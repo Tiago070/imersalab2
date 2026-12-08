@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="https://res.cloudinary.com/duay00cii/image/upload/c_crop,w_820,h_780,x_0,y_0/c_pad,w_180,h_180,b_white/v1777036824/LogoImersaLab_fl9two.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
   </head>
-  <body class="site">
+  <body class="site" id="topo">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="site-header">
@@ -262,31 +262,45 @@
     </main>
 
     <footer class="rodape">
+      <div class="rodape__grade-vr" aria-hidden="true"></div>
       <div class="container">
         <div class="rodape__grade">
           <div>
-            <a class="rodape__marca" href="../../"><img src="https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab" width="103" height="40" loading="lazy" /></a>
-            <p>Este tour é feito com o ImersaLab, plataforma aberta de tours 360° acessíveis.</p>
+            <a class="rodape__marca" href="../../"><img src="https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab, página inicial" width="103" height="40" loading="lazy" /></a>
+            <p>Este tour é feito com o ImersaLab, plataforma aberta de tours virtuais 360° acessíveis.</p>
+            <ul class="rodape__selos" aria-label="Compromissos do projeto">
+              <li><span data-icon="accessibility"></span>Checagem WCAG AA</li>
+              <li><span data-icon="file-code-2"></span>Código aberto</li>
+              <li><span data-icon="shield"></span>Sem cookies</li>
+            </ul>
           </div>
-          <div>
-            <h2>Tour</h2>
+          <nav aria-labelledby="rodape-tour">
+            <h2 id="rodape-tour">Tour</h2>
             <ul>
               <li><a class="js-iniciar" href="../../player/?tour=campus-ceres">Abrir o tour</a></li>
               <li><a href="#como-usar">Como usar</a></li>
+              <li><a href="#areas">Áreas do campus</a></li>
               <li><a href="#historia">Como foi feito</a></li>
             </ul>
-          </div>
-          <div>
-            <h2>Fale conosco</h2>
+          </nav>
+          <nav aria-labelledby="rodape-campus">
+            <h2 id="rodape-campus">O campus</h2>
             <ul>
-              <li><a href="../../#contato">Enviar mensagem ao ImersaLab</a></li>
-              <li><a href="https://www.ifgoiano.edu.br/ceres" target="_blank" rel="noopener">Site do IF Goiano – Campus Ceres</a></li>
+              <li><a href="https://www.ifgoiano.edu.br/ceres" target="_blank" rel="noopener">IF Goiano · Campus Ceres</a></li>
+              <li><a href="#creditos">Créditos</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>ImersaLab</h2>
+            <ul>
+              <li><a href="../../">Conheça a plataforma</a></li>
+              <li><a href="../../#contato">Enviar mensagem</a></li>
             </ul>
           </div>
         </div>
         <div class="rodape__base">
-          <span>© <span data-ano>2026</span> ImersaLab, de Tiago Cardoso Ferreira. Tour do Campus Ceres com orientação do Prof. Adriano Honorato Braga.</span>
-          <span>Fotos e textos sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" rel="license">CC BY 4.0</a> · Sem cookies; visitas contadas de forma anônima</span>
+          <span>© <span data-ano>2026</span> ImersaLab, de Tiago Cardoso Ferreira · Tour com orientação do Prof. Adriano Honorato Braga · Fotos e textos <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" rel="license">CC BY 4.0</a></span>
+          <a class="rodape__topo" href="#topo"><span data-icon="arrow-up"></span>Voltar ao topo</a>
         </div>
       </div>
     </footer>
