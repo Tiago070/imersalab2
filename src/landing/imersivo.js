@@ -15,9 +15,10 @@ import { icon } from '../shared/icons.js';
 const VELOCIDADE = 0.04; // rad/s
 const INTRO_MS = 3400;
 const PITCH = -0.68; // olhando para baixo, para os prédios (e não para a mata e o céu)
-// Começa com Baú da Ciência, Quiosques e Alojamento à vista e gira no sentido em que aparecem
-// Viveiro, Agroindústria, Biblioteca, Campo de Futebol e, por último, a Piscina.
-const YAW_INICIAL = -12;
+// Começa com Baú da Ciência e Quiosques à direita do título (fora da área do texto, de 1366 a 1920 px
+// de largura); o giro traz o Alojamento logo em seguida e depois Viveiro, Agroindústria, Biblioteca,
+// Campo de Futebol e, por último, a Piscina.
+const YAW_INICIAL = -52;
 const RETOMAR_MS = 7000; // depois que a pessoa solta, volta a girar sozinho
 
 // Pontos espalhados em volta (yaw diferentes) para sempre haver algum à vista enquanto gira.

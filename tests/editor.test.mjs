@@ -132,3 +132,29 @@ test('resumo das mudanças fala em cenas e pontos', async () => {
   assert.equal(volta.label, a.title);
   assert.equal(volta.position.yaw, -150);
 });
+
+import { mesclar3 } from '../src/editor/mesclar.js';
+
+test('mesclar3: mudança só da main não é desfeita pelo rascunho', () => {
+  const base = { tour: { contentLicense: 'CC-BY-4.0', title: 'A' }, scenes: [{ id: 's1', title: 'Um', hotspots: [] }] };
+  const deles = { tour: { contentLicense: 'CC-BY-NC-4.0', title: 'A' }, scenes: [{ id: 's1', title: 'Um', hotspots: [] }, { id: 's3', title: 'Três' }] };
+  const meu = { tour: { contentLicense: 'CC-BY-4.0', title: 'A' }, scenes: [{ id: 's1', title: 'Um editado', hotspots: [{ id: 'h', label: 'x' }] }, { id: 's2', title: 'Dois' }] };
+  const { valor, conflitos } = mesclar3(base, meu, deles);
+  assert.equal(valor.tour.contentLicense, 'CC-BY-NC-4.0');
+  assert.equal(valor.scenes[0].title, 'Um editado');
+  assert.equal(valor.scenes[0].hotspots.length, 1);
+  assert.deepEqual(valor.scenes.map((s) => s.id), ['s1', 's2', 's3']);
+  assert.deepEqual(conflitos, []);
+});
+
+test('mesclar3: os dois mudaram o mesmo campo, vale o rascunho e avisa', () => {
+  const { valor, conflitos } = mesclar3({ t: 'a' }, { t: 'b' }, { t: 'c' });
+  assert.equal(valor.t, 'b');
+  assert.deepEqual(conflitos, ['t']);
+});
+
+test('mesclar3: item apagado no rascunho e intocado na main continua apagado', () => {
+  const base = { s: [{ id: 'a' }, { id: 'b' }] };
+  const { valor } = mesclar3(base, { s: [{ id: 'a' }] }, base);
+  assert.deepEqual(valor.s, [{ id: 'a' }]);
+});
