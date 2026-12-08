@@ -128,8 +128,34 @@ try {
   );
   await vrPage.goto(`${BASE}player/?tour=campus-ceres&scene=bloco-c-fundos&vr=simular`);
   await vrPage.waitForFunction(() => !document.querySelector('#vr-root').hidden && document.querySelector('a-scene')?.hasLoaded, null, { timeout: 30000 });
+  // Os pontos só aparecem depois que a foto da cena carrega.
+  await vrPage.waitForFunction(() => document.querySelectorAll('a-scene .clicavel').length > 3, null, { timeout: 30000 });
   const vrInfo = await vrPage.evaluate(() => ({ alvos: document.querySelectorAll('a-scene .clicavel').length, largura: document.querySelector('a-scene canvas').width }));
   assert.ok(vrInfo.alvos > 3 && vrInfo.largura > 300, `simulação VR incompleta: ${JSON.stringify(vrInfo)}`);
+  // Troca de cena: com a foto nova atrasada, nenhum ponto da cena seguinte pode aparecer antes dela.
+  let liberarFoto;
+  const fotoPresa = new Promise((r) => (liberarFoto = r));
+  await vrPage.unroute(/^https?:\/\/(?!localhost)/);
+  await vrPage.route(/^https?:\/\/(?!localhost)/, async (route) => {
+    if (route.request().resourceType() === 'image' || /\.(jpe?g|png|webp)(\?|$)/i.test(route.request().url())) {
+      if (/360/.test(route.request().url())) await fotoPresa;
+      return route.fulfill({ status: 200, contentType: 'image/jpeg', body: jpeg, headers: { 'access-control-allow-origin': '*' } });
+    }
+    return route.abort();
+  });
+  const pontosVr = () => [...document.querySelectorAll('a-scene a-circle.clicavel')].length;
+  const navVr = await vrPage.evaluate(() => {
+    const alvo = [...document.querySelectorAll('a-scene a-circle.clicavel')].find((el) => el.parentNode?.hotspot?.type === 'navigation');
+    if (!alvo) return null;
+    alvo.emit('click');
+    return alvo.parentNode.hotspot.target;
+  });
+  assert.ok(navVr, "nenhum ponto de navegação na cena do teste VR");
+  await vrPage.waitForTimeout(800);
+  const durante = await vrPage.evaluate(pontosVr);
+  assert.equal(durante, 0, `pontos da próxima cena apareceram antes da foto: ${durante}`);
+  liberarFoto();
+  await vrPage.waitForFunction(pontosVr, null, { timeout: 30000 });
   await vrPage.close();
   ok(`simulação do modo VR abre com ${vrInfo.alvos} alvos clicáveis`);
 
