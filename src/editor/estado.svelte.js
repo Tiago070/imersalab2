@@ -4,7 +4,8 @@
  */
 import { salvarRascunho, lerRascunho, salvarArquivo, lerArquivo, PREFIXO_LOCAL, ehLocal } from '../shared/rascunho.js';
 import { tourUrl } from '../shared/tour.js';
-import { novoTour, prepararParaEdicao } from './modelo.js';
+import { novoTour, prepararParaEdicao, limpar } from './modelo.js';
+import { temToken, lerTourDoGithub, shaNaMain, publicarTour } from '../shared/github.js';
 
 export const ed = $state({
   tour: null,
@@ -15,7 +16,19 @@ export const ed = $state({
   salvoEm: null,
   carregando: true,
   aviso: '',
+  github: temToken(), // há token neste navegador
 });
+
+// Versão publicada (sha do tour.json na main) da qual o rascunho partiu, para avisar se a main mudou.
+const CHAVE_BASE = 'imersalab-editor-base';
+const lerBase = () => {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE_BASE)) ?? null;
+  } catch {
+    return null;
+  }
+};
+const gravarBase = (b) => (b ? localStorage.setItem(CHAVE_BASE, JSON.stringify(b)) : localStorage.removeItem(CHAVE_BASE));
 
 export const cenaAtual = () => ed.tour?.scenes.find((s) => s.id === ed.cenaId) ?? null;
 export const pontoAtual = () => cenaAtual()?.hotspots?.find((h) => h.id === ed.pontoId) ?? null;
@@ -80,32 +93,86 @@ function abrirTour(tour, aviso = '') {
 }
 
 export async function iniciar() {
+  const params = new URLSearchParams(location.search);
+  const pedido = params.get('tour');
+  const cenaPedida = params.get('scene');
   try {
     const r = await lerRascunho();
-    if (r?.tour) {
+    if (r?.tour && (!pedido || r.tour.tour?.id === pedido)) {
       abrirTour(r.tour, `Rascunho recuperado deste navegador (salvo em ${new Date(r.salvoEm).toLocaleString('pt-BR')}).`);
+    } else if (pedido && /^[a-z0-9-]+$/.test(pedido)) {
+      await abrirDoSite(pedido);
     } else {
       abrirTour(novoTour());
     }
   } catch (err) {
     console.error(err);
-    abrirTour(novoTour(), 'Não foi possível ler o rascunho salvo; comecei um tour em branco.');
+    abrirTour(novoTour(), `Não foi possível abrir o tour (${err.message}); comecei um tour em branco.`);
+  }
+  if (cenaPedida && ed.tour.scenes.some((s) => s.id === cenaPedida)) {
+    ed.cenaId = cenaPedida;
+    ed.aba = 'cena';
   }
   ed.carregando = false;
 }
 
+/** Abre um tour publicado: direto da main pelo GitHub quando há token (mais atual), senão do site. */
 export async function abrirDoSite(id) {
+  if (temToken()) {
+    const r = await lerTourDoGithub(id, 'main');
+    if (!r) throw new Error(`O tour "${id}" não existe na main do repositório.`);
+    abrirTour(r.tour, `Tour "${id}" aberto da versão publicada (main do GitHub). Para publicar as mudanças, use GitHub > Publicar.`);
+    gravarBase({ id, sha: r.sha });
+    return;
+  }
   const res = await fetch(tourUrl(id), { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Não foi possível baixar o tour (${res.status}).`);
   abrirTour(await res.json(), `Tour "${id}" aberto a partir do site. As mudanças ficam só neste navegador até você exportar.`);
+  gravarBase(null);
+}
+
+async function resumoHash(tour) {
+  const dados = new TextEncoder().encode(JSON.stringify(tour));
+  const h = await crypto.subtle.digest('SHA-256', dados);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Publica pelo GitHub (abre ou atualiza um PR).
+ * confirmar(texto) é chamado quando a main mudou depois que o rascunho foi aberto.
+ */
+export async function publicar(confirmar) {
+  const tour = limpar($state.snapshot(ed.tour));
+  const id = tour.tour.id;
+  const base = lerBase();
+  const atual = await shaNaMain(id);
+  let mainMudou = atual && base?.id === id && base.sha !== atual;
+  if (mainMudou && base.publicado) {
+    // A main mudou porque o PR deste editor foi integrado? Então não há o que perder.
+    const r = await lerTourDoGithub(id, 'main');
+    if ((await resumoHash(r.tour)) === base.publicado) mainMudou = false;
+  }
+  if (mainMudou) {
+    const ok = await confirmar('O tour publicado mudou no GitHub depois que você abriu este rascunho (outro PR foi integrado). Publicar agora pode desfazer essas mudanças. Abra o PR e confira a diferença antes do merge. Continuar?');
+    if (!ok) return null;
+  }
+  if (atual && base?.id !== id) {
+    const ok = await confirmar(`Este rascunho não foi aberto da versão publicada de "${id}". Publicar substitui o tour.json inteiro. Continuar?`);
+    if (!ok) return null;
+  }
+  const r = await publicarTour(tour);
+  gravarBase({ id, sha: atual, publicado: await resumoHash(tour) });
+  return r;
 }
 
 export async function abrirArquivo(file) {
   const tour = JSON.parse(await file.text());
   abrirTour(tour, `Arquivo ${file.name} importado.`);
+  gravarBase(null);
 }
 
 export function abrirNovo() {
+  gravarBase(null);
   abrirTour(novoTour(), 'Tour em branco. Comece pelos dados do tour e depois adicione as cenas.');
 }
 

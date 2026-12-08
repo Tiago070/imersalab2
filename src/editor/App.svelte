@@ -6,8 +6,9 @@
   import FormPonto from './FormPonto.svelte';
   import {
     ed, cenaAtual, pontoAtual, iniciar, registrarMudanca, historico, desfazer, refazer,
-    abrirDoSite, abrirArquivo, abrirNovo, guardarFoto,
+    abrirDoSite, abrirArquivo, abrirNovo, guardarFoto, publicar,
   } from './estado.svelte.js';
+  import { verificarToken, guardarToken, esquecerToken, REPO } from '../shared/github.js';
   import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA } from './modelo.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
@@ -25,6 +26,12 @@
   let mensagem = $state('');
   let inputJson;
   let inputFotos;
+  let dialogoGithub;
+  let tokenDigitado = $state('');
+  let erroToken = $state('');
+  let conectando = $state(false);
+  let publicando = $state(false);
+  let linkPr = $state(null); // { url, numero, novo }
 
   const cena = $derived(cenaAtual());
   const ponto = $derived(pontoAtual());
@@ -184,6 +191,56 @@
     }
   }
 
+  // ------------------------------------------------------------ GitHub
+  async function conectar(e) {
+    e.preventDefault();
+    erroToken = '';
+    conectando = true;
+    try {
+      const { login } = await verificarToken(tokenDigitado);
+      guardarToken(tokenDigitado);
+      ed.github = true;
+      tokenDigitado = '';
+      dialogoGithub.close();
+      avisar(`Conectado ao GitHub${login ? ` como ${login}` : ''}. O token ficou guardado só neste navegador.`);
+    } catch (err) {
+      erroToken = err.message;
+    } finally {
+      conectando = false;
+    }
+  }
+  function desconectar() {
+    if (!confirm('Esquecer o token do GitHub neste navegador?')) return;
+    esquecerToken();
+    ed.github = false;
+    avisar('Token removido deste navegador. Para revogar de vez, apague o token no GitHub.');
+  }
+  async function publicarNoGithub() {
+    if (resultado.erros.length) {
+      verProblemas = true;
+      avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar: o teste do GitHub recusaria o tour.`);
+      return;
+    }
+    const locais = ed.tour.scenes.filter((s) => s.media.src?.startsWith('local:') || s.media.thumb?.startsWith('local:') || s.hotspots.some((h) => h.card?.image?.startsWith('local:')));
+    if (locais.length) {
+      avisar(`${locais.length} cena(s) têm fotos novas que ainda não estão no R2 (${locais.map((s) => s.title).join(', ')}). Exporte o pacote .zip e rode o envio, ou troque por uma URL, antes de publicar.`);
+      return;
+    }
+    publicando = true;
+    linkPr = null;
+    try {
+      const r = await publicar(async (t) => confirm(t));
+      if (!r) return;
+      linkPr = r;
+      mensagem = '';
+      ed.aviso = '';
+    } catch (err) {
+      avisar(err.message);
+    } finally {
+      publicando = false;
+    }
+  }
+
   // ------------------------------------------------------------ teclado
   function teclado(e) {
     const campo = e.target.closest?.('input, textarea, select, [contenteditable]');
@@ -246,6 +303,21 @@
         {resultado.erros.length ? `${resultado.erros.length} problema(s)` : 'Tour válido'}
         <span class="ed-topo__nota" title="Itens de acessibilidade preenchidos">Acessibilidade {nota}/100</span>
       </button>
+      {#if ed.github}
+        <details class="menu-suspenso">
+          <summary class="btn">GitHub</summary>
+          <div class="menu-suspenso__lista">
+            <button type="button" onclick={publicarNoGithub} disabled={publicando}>{publicando ? 'Publicando…' : 'Publicar (abre um PR)'}</button>
+            {#each TOURS_DO_SITE as t (t.id)}
+              <button type="button" onclick={() => abrir(abrirDoSite, t.id)}>Abrir {t.nome} publicado</button>
+            {/each}
+            <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">Ver PRs abertos</a>
+            <button type="button" onclick={desconectar}>Desconectar deste navegador</button>
+          </div>
+        </details>
+      {:else}
+        <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
+      {/if}
       <button type="button" class="btn" onclick={preVisualizar} disabled={!ed.tour.scenes.length}>Pré-visualizar</button>
       <details class="menu-suspenso menu-suspenso--direita">
         <summary class="btn btn--primario">Exportar</summary>
@@ -276,7 +348,16 @@
       </section>
     {/if}
 
-    {#if ed.aviso || mensagem}
+    {#if linkPr}
+      <p class="ed-aviso ed-aviso--ok" role="status">
+        <span>
+          {linkPr.semMudanca ? 'O PR já tem estas mudanças:' : linkPr.novo ? 'PR aberto:' : 'PR atualizado:'}
+          <a href={linkPr.url} target="_blank" rel="noopener">#{linkPr.numero}</a>.
+          O tour no ar muda quando você integrar o PR (depois que o teste "build" passar).
+        </span>
+        <button type="button" class="link" onclick={() => (linkPr = null)} aria-label="Fechar aviso">Fechar</button>
+      </p>
+    {:else if ed.aviso || mensagem}
       <p class="ed-aviso" role="status">
         {mensagem || ed.aviso}
         <button type="button" class="link" onclick={() => { ed.aviso = ''; mensagem = ''; }} aria-label="Fechar aviso">Fechar</button>
@@ -374,4 +455,27 @@
       </div>
     </aside>
   </div>
+
+  <dialog bind:this={dialogoGithub} class="ed-dialogo" aria-labelledby="gh-titulo">
+    <form onsubmit={conectar}>
+      <h2 id="gh-titulo">Conectar ao GitHub</h2>
+      <p>Com um token do GitHub, o editor abre o tour publicado e publica suas mudanças abrindo um pull request em <b>{REPO}</b>. O token fica guardado só neste navegador.</p>
+      <ol>
+        <li>Em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com › Fine-grained tokens › Generate new token</a>, escolha expiração de 90 dias.</li>
+        <li>Repository access: <b>Only select repositories</b> › <b>imersalab2</b>.</li>
+        <li>Permissions › Repository: <b>Contents</b> e <b>Pull requests</b> em <b>Read and write</b>.</li>
+        <li>Gere, copie e cole abaixo.</li>
+      </ol>
+      <div class="campo">
+        <label for="gh-token">Token</label>
+        <input id="gh-token" type="password" autocomplete="off" spellcheck="false" bind:value={tokenDigitado} required placeholder="github_pat_…" />
+      </div>
+      {#if erroToken}<p class="nota nota--alerta" role="alert">{erroToken}</p>{/if}
+      <p class="nota">Não use este editor com token em computador compartilhado. Para revogar, apague o token no GitHub.</p>
+      <div class="linha linha--botoes">
+        <button type="submit" class="btn btn--primario" disabled={conectando || !tokenDigitado}>{conectando ? 'Verificando…' : 'Conectar'}</button>
+        <button type="button" class="btn" onclick={() => dialogoGithub.close()}>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
 {/if}
