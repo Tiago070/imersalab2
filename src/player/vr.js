@@ -19,7 +19,7 @@ import { thumbUrl } from '../shared/tour.js';
 let AFRAME;
 let THREE;
 let ctx; // { root, tour, getScene, onNavigate, onExit }
-let sceneEl, rig, sky, hotspotsEl, menuBtn, panel, pointBtn, opcoesEl;
+let sceneEl, rig, sky, hotspotsEl, menuBtn, panel, pointBtn, opcoesEl, avisoCarregando;
 let opcoesAbertas = false;
 let opcoesTimer;
 
@@ -150,6 +150,50 @@ function textPlane(opts) {
   };
   if (el.hasLoaded) apply();
   else el.addEventListener('loaded', apply, { once: true });
+  return el;
+}
+
+/**
+ * Rótulo do ponto do tamanho do texto (pílula como no 2D), em vez de uma placa larga fixa.
+ * Até duas linhas; a placa acompanha a largura da linha mais longa.
+ */
+const LABEL_FONT = 80; // px no canvas (desenhado em 2x para ficar nítido)
+const LABEL_M_POR_PX = 0.00234; // mantém a letra do mesmo tamanho de antes (~0,19 m)
+function labelPlane(text) {
+  const g0 = document.createElement('canvas').getContext('2d');
+  const font = `700 ${LABEL_FONT}px system-ui, sans-serif`;
+  g0.font = font;
+  const lines = wrap(g0, text, 1000).slice(0, 2);
+  const textW = Math.max(...lines.map((l) => g0.measureText(l).width));
+  const padX = LABEL_FONT * 0.45;
+  const padY = LABEL_FONT * 0.18;
+  const lineH = LABEL_FONT * 1.2;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(textW + padX * 2);
+  canvas.height = Math.ceil(lines.length * lineH + padY * 2);
+  const g = canvas.getContext('2d');
+  const r = Math.min(canvas.height / 2, LABEL_FONT * 0.7);
+  g.beginPath();
+  g.roundRect(2, 2, canvas.width - 4, canvas.height - 4, r);
+  g.fillStyle = 'rgba(11,20,48,0.86)';
+  g.fill();
+  g.lineWidth = 3;
+  g.strokeStyle = 'rgba(255,255,255,0.35)';
+  g.stroke();
+  g.font = font;
+  g.fillStyle = '#ffffff';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  lines.forEach((l, i) => g.fillText(l, canvas.width / 2, padY + lineH * (i + 0.5)));
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const el = document.createElement('a-plane');
+  el.setAttribute('width', canvas.width * LABEL_M_POR_PX);
+  el.setAttribute('height', canvas.height * LABEL_M_POR_PX);
+  el.setAttribute('material', 'shader: flat; transparent: true; side: double');
+  el.alturaM = canvas.height * LABEL_M_POR_PX;
+  applyMap(el, tex);
   return el;
 }
 
@@ -287,15 +331,48 @@ function placeInFront(el, yaw, pitch, r) {
 }
 
 // ------------------------------------------------------------ cena
+/**
+ * Troca de cena em duas etapas: some com os pontos da cena atual, espera a foto nova chegar
+ * (a antiga continua no céu enquanto isso) e só então gira a vista e cria os pontos novos.
+ * Assim ninguém clica num ponto da cena seguinte "por cima" da foto anterior.
+ */
+const ESPERA_MAX_MS = 20000; // se a foto falhar, os pontos aparecem mesmo assim
+let carregando = false;
+let trocaSeq = 0;
 function loadScene(scene) {
   current = scene;
   closePanel();
-  sky.setAttribute('src', scene.media.srcLow ?? scene.media.src);
-  // Alinha a vista inicial: gira o "rig" para que o yaw inicial fique à frente.
-  rig.object3D.rotation.y = deg(scene.initialView?.yaw ?? 0);
   hotspotsEl.replaceChildren();
   focoAtual = null;
   pointBtn?.setAttribute('visible', false);
+  const src = scene.media.srcLow ?? scene.media.src;
+  const seq = ++trocaSeq;
+  const concluir = () => {
+    if (seq !== trocaSeq) return; // outra troca começou depois desta
+    clearTimeout(timer);
+    sky.removeEventListener('materialtextureloaded', concluir);
+    setCarregando(false);
+    // Alinha a vista inicial: gira o "rig" para que o yaw inicial fique à frente.
+    rig.object3D.rotation.y = deg(scene.initialView?.yaw ?? 0);
+    buildHotspots(scene);
+  };
+  let timer;
+  if (sky.getAttribute('src') === src) {
+    concluir();
+    return;
+  }
+  setCarregando(true);
+  sky.addEventListener('materialtextureloaded', concluir);
+  timer = setTimeout(concluir, ESPERA_MAX_MS);
+  sky.setAttribute('src', src);
+}
+
+function setCarregando(on) {
+  carregando = on;
+  avisoCarregando?.setAttribute('visible', on);
+}
+
+function buildHotspots(scene) {
   for (const h of scene.hotspots ?? []) {
     const group = document.createElement('a-entity');
     const p = spherical(h.position.yaw, h.position.pitch, R_HOTSPOT);
@@ -303,8 +380,10 @@ function loadScene(scene) {
     const isNav = h.type === 'navigation';
     const dot = iconDisc(h, isNav);
     dot.classList.add('clicavel');
-    const label = textPlane({ width: 2.4, height: h.label.length > 20 ? 0.66 : 0.46, title: h.label, align: 'center', size: 40, maxLines: 2, bg: 'rgba(11,20,48,0.78)' });
-    label.setAttribute('position', `0 ${h.label.length > 20 ? -0.72 : -0.62} 0`);
+    const label = labelPlane(h.label);
+    // Logo abaixo do disco (raio 0,36) ou da prévia (meia altura 0,645), com uma folga pequena.
+    const labelY = (acima) => `0 ${-(acima + 0.06 + label.alturaM / 2)} 0`;
+    label.setAttribute('position', labelY(0.36));
 
     // Prévia: com a mira ou o laser em cima, o disco dá lugar à capa do ambiente.
     const prevUrl = hotspotPreview(h, ctx.tour);
@@ -329,7 +408,7 @@ function loadScene(scene) {
       if (preview) {
         preview.setAttribute('visible', on);
         dot.setAttribute('visible', !on);
-        label.setAttribute('position', on ? '0 -0.92 0' : '0 -0.62 0');
+        label.setAttribute('position', labelY(on ? 0.645 : 0.36));
         if (on && !preview.dataset.carregada) {
           preview.dataset.carregada = '1';
           previewTexture(thumbUrl(prevUrl, 400)).then((tex) => applyMap(preview, tex), () => {});
@@ -389,8 +468,10 @@ function snapTurn(degrees) {
 }
 
 function navigate(id) {
+  // Durante a troca, cliques em outros destinos são ignorados.
+  if (carregando) return;
   const scene = ctx.tour.byId.get(id);
-  if (!scene) return;
+  if (!scene || scene.id === current?.id) return closePanel();
   loadScene(scene);
   ctx.onNavigate(id);
 }
@@ -503,6 +584,12 @@ export async function prepare(options) {
   cursor.setAttribute('animation__fuse', 'property: scale; startEvents: fusing; from: 1 1 1; to: 0.4 0.4 0.4; dur: 1600');
   cursor.setAttribute('animation__reset', 'property: scale; startEvents: mouseleave; to: 1 1 1; dur: 150');
   camera.append(cursor);
+  // Aviso discreto de carregamento, preso à vista, logo abaixo da mira.
+  avisoCarregando = textPlane({ width: 0.42, height: 0.08, title: 'Carregando…', align: 'center', maxLines: 1, bg: 'rgba(11,20,48,0.8)' });
+  avisoCarregando.setAttribute('position', '0 -0.16 -1.2');
+  avisoCarregando.setAttribute('visible', false);
+  avisoCarregando.setAttribute('animation', 'property: material.opacity; from: 1; to: 0.45; dir: alternate; loop: true; dur: 700; easing: easeInOutSine');
+  camera.append(avisoCarregando);
 
   const hands = ['left', 'right'].map((hand) => {
     const el = document.createElement('a-entity');
