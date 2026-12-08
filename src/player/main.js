@@ -6,7 +6,7 @@ import '@photo-sphere-viewer/markers-plugin/index.css';
 import '../styles/base.css';
 import '../styles/player.css';
 
-import { loadTour, pickSrc, tourHomeUrl, angleDiff, directionWords } from '../shared/tour.js';
+import { loadTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl } from '../shared/tour.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
@@ -85,12 +85,24 @@ function createViewer(scene) {
       gyroscope: 'Mover com o celular',
     },
     plugins: [
-      [MarkersPlugin, { clickEventOnMarker: false, defaultHoverScale: true }],
+      [MarkersPlugin, { clickEventOnMarker: false, defaultHoverScale: false }],
       [GyroscopePlugin, { touchmove: true }],
     ],
   });
   markers = viewer.getPlugin(MarkersPlugin);
   markers.addEventListener('select-marker', ({ marker }) => activateHotspot(marker.data.hotspot));
+  viewer.addEventListener('ready', hideLoadingCover, { once: true });
+
+  // Prévia dos pontos: a capa só é baixada quando o mouse passa ou o teclado foca o ponto.
+  const loadPreview = (e) => {
+    const img = e.target.closest?.('.hs--com-prev')?.querySelector('img[data-src]');
+    if (img) {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    }
+  };
+  $('#viewer').addEventListener('pointerover', (e) => e.pointerType === 'mouse' && loadPreview(e));
+  $('#viewer').addEventListener('focusin', loadPreview);
 
   // Teclado: setas giram a vista quando o visualizador tem o foco.
   const container = $('#viewer');
@@ -124,6 +136,7 @@ async function goTo(sceneId, { fromNavigation = false } = {}) {
   const previous = state.scene;
   state.scene = scene;
   updateSceneUi(scene);
+  showLoadingCover(scene);
   if (!viewer) {
     createViewer(scene);
     viewer.addEventListener('ready', () => renderMarkers(scene), { once: true });
@@ -139,11 +152,13 @@ async function goTo(sceneId, { fromNavigation = false } = {}) {
       });
     } catch (err) {
       if (state.scene !== scene) return; // outra cena foi pedida no meio do carregamento
+      hideLoadingCover();
       console.error(err);
       showError('Não foi possível carregar esta imagem 360°. Verifique sua conexão.');
       return;
     }
     if (state.scene !== scene) return;
+    hideLoadingCover();
     renderMarkers(scene);
   }
   const url = new URL(location.href);
@@ -157,6 +172,26 @@ async function goTo(sceneId, { fromNavigation = false } = {}) {
     announce(`${scene.title}. ${scene.hotspots?.length ?? 0} pontos nesta cena.`);
   }
   document.dispatchEvent(new CustomEvent('imersalab:scene', { detail: scene }));
+}
+
+// Enquanto a foto 360° carrega, mostra a capa da cena desfocada (só se a espera passar de 250 ms).
+let coverTimer;
+function showLoadingCover(scene) {
+  const el = $('#capa-carregando');
+  clearTimeout(coverTimer);
+  if (!scene.media.thumb) return;
+  coverTimer = setTimeout(() => {
+    el.style.backgroundImage = `url("${thumbUrl(scene.media.thumb, 640)}")`;
+    el.querySelector('span').textContent = scene.title;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add('visivel'));
+  }, 250);
+}
+function hideLoadingCover() {
+  clearTimeout(coverTimer);
+  const el = $('#capa-carregando');
+  el.classList.remove('visivel');
+  setTimeout(() => !el.classList.contains('visivel') && (el.hidden = true), 400);
 }
 
 function renderMarkers(scene) {
@@ -378,7 +413,7 @@ function renderMenu() {
     b.className = 'cena-item';
     b.dataset.scene = s.id;
     const thumb = s.media.thumb
-      ? `<img src="${s.media.thumb.replace('/image/upload/', '/image/upload/w_220,q_auto,f_auto/')}" alt="" loading="lazy" />`
+      ? `<img src="${thumbUrl(s.media.thumb, 220)}" alt="" loading="lazy" />`
       : `<span class="cena-item__sem-foto" aria-hidden="true">${iconHtml(s.icon ?? 'scan-eye', 22)}</span>`;
     b.innerHTML = `${thumb}<span class="cena-item__texto"><span class="cena-item__titulo"></span><span class="cena-item__cat"></span></span>`;
     b.querySelector('.cena-item__titulo').textContent = s.title;
@@ -564,20 +599,17 @@ function setupControls() {
 
 // ---------------------------------------------------------------- realidade virtual
 async function setupVr() {
-  if (!navigator.xr?.isSessionSupported) return;
+  const simular = params.get('vr') === 'simular';
   let supported = false;
   try {
-    supported = await navigator.xr.isSessionSupported('immersive-vr');
+    supported = (await navigator.xr?.isSessionSupported?.('immersive-vr')) ?? false;
   } catch {
     supported = false;
   }
-  if (!supported) return;
-  const btn = $('#btn-vr');
-  btn.hidden = false;
+  if (!supported && !simular) return;
   // Carrega o módulo de VR antes do clique: o navegador só abre a sessão imersiva
   // se o pedido vier logo depois do toque do usuário.
-  const vrModule = import('./vr.js');
-  const vr = await vrModule;
+  const vr = await import('./vr.js');
   await vr.prepare({
     root: $('#vr-root'),
     tour: state.tour,
@@ -587,6 +619,14 @@ async function setupVr() {
       document.body.classList.remove('em-vr');
     },
   });
+  if (simular) {
+    document.body.classList.add('em-vr');
+    vr.simulate(state.scene);
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && vr.isSimulating() && vr.stopSimulation());
+  }
+  if (!supported) return;
+  const btn = $('#btn-vr');
+  btn.hidden = false;
   btn.addEventListener('click', () => {
     document.body.classList.add('em-vr');
     vr.enter(state.scene).catch((err) => {

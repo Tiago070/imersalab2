@@ -2,20 +2,28 @@
  * Modo de realidade virtual (WebXR) com A-Frame, carregado só em aparelhos que suportam VR.
  *
  * - Céu 360° com a mesma imagem da cena (versão leve, quando existe).
- * - Hotspots clicáveis com o controle (laser) ou pelo olhar (mira com tempo).
- * - Botão "Menu" que acompanha o olhar na parte de baixo da vista e abre um painel
- *   com categorias e cenas, paginado, além de "Sair da VR".
+ * - Pontos com o mesmo ícone do 2D; com o laser ou a mira em cima, o ícone dá lugar à capa do ambiente.
+ * - Barra que acompanha o olhar embaixo da vista: "‹ Ponto", "Menu" e "Ponto ›". As setas giram o
+ *   mundo até o próximo ponto e oferecem "Ir: <nome>", para quem tem dificuldade de mirar.
+ * - Controle do Quest: B/Y abre o menu, A/X vai ao próximo ponto, alavanca gira 30° por vez.
+ * - ?vr=simular mostra esta mesma interface no computador, com o mouse no lugar do laser.
  * - Textos desenhados em canvas, para os acentos aparecerem corretamente.
  *
  * Convenção de ângulos: a mesma do tour.json (yaw positivo para a direita, pitch positivo para cima).
  */
 
+import { hotspotIconName, hotspotPreview } from './markers.js';
+import { icon, hasIcon } from '../shared/icons.js';
+import { thumbUrl } from '../shared/tour.js';
+
 let AFRAME;
 let THREE;
 let ctx; // { root, tour, getScene, onNavigate, onExit }
-let sceneEl, rig, sky, hotspotsEl, menuBtn, panel;
+let sceneEl, rig, sky, hotspotsEl, menuBtn, panel, pointBtn;
 let current;
 let gazeEnabled = true;
+let simulating = false;
+const textureCache = new Map();
 
 const R_HOTSPOT = 8;
 const R_PANEL = 2.6;
@@ -116,6 +124,81 @@ function textPlane(opts) {
   return el;
 }
 
+/** Aplica uma textura (canvas ou imagem) ao material de um plano/círculo do A-Frame. */
+function applyMap(el, tex) {
+  const go = () => {
+    const mesh = el.getObject3D('mesh');
+    mesh.material.map = tex;
+    mesh.material.color?.set('#ffffff');
+    mesh.material.needsUpdate = true;
+  };
+  if (el.hasLoaded) go();
+  else el.addEventListener('loaded', go, { once: true });
+}
+
+/** Disco do ponto com o mesmo ícone do modo 2D (SVG do Lucide ou letra), desenhado em canvas. */
+function iconDisc(h, isNav) {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d');
+  const fill = isNav ? COLORS.laranja : COLORS.azul;
+  const ink = isNav ? '#0b1430' : '#ffffff';
+  g.beginPath();
+  g.arc(size / 2, size / 2, size / 2 - 10, 0, Math.PI * 2);
+  g.fillStyle = fill;
+  g.fill();
+  g.lineWidth = 14;
+  g.strokeStyle = '#ffffff';
+  g.stroke();
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const name = hotspotIconName(h, ctx.tour);
+  if (hasIcon(name)) {
+    const svg = icon(name, { size: 120 }).replace(/currentColor/g, ink);
+    const img = new Image();
+    img.onload = () => {
+      g.drawImage(img, size / 2 - 60, size / 2 - 60, 120, 120);
+      tex.needsUpdate = true;
+    };
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  } else {
+    g.fillStyle = ink;
+    g.font = `800 ${name.length > 1 ? 96 : 120}px system-ui, sans-serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(name, size / 2, size / 2 + 6);
+  }
+  const el = document.createElement('a-circle');
+  el.setAttribute('radius', 0.36);
+  el.setAttribute('material', 'shader: flat; transparent: true; side: double');
+  applyMap(el, tex);
+  return el;
+}
+
+/** Textura da capa (baixada uma vez, na primeira vez em que a mira passa no ponto). */
+function previewTexture(url) {
+  if (!textureCache.has(url)) {
+    textureCache.set(
+      url,
+      new Promise((resolve, reject) => {
+        const loader = new THREE.TextureLoader();
+        loader.setCrossOrigin('anonymous');
+        loader.load(
+          url,
+          (tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            resolve(tex);
+          },
+          undefined,
+          reject,
+        );
+      }),
+    );
+  }
+  return textureCache.get(url);
+}
+
 function button(label, onClick, { width = 1.1, height = 0.2, primary = false, disabled = false } = {}) {
   const el = textPlane({
     width,
@@ -182,40 +265,98 @@ function loadScene(scene) {
   // Alinha a vista inicial: gira o "rig" para que o yaw inicial fique à frente.
   rig.object3D.rotation.y = deg(scene.initialView?.yaw ?? 0);
   hotspotsEl.replaceChildren();
+  focoAtual = null;
+  pointBtn?.setAttribute('visible', false);
   for (const h of scene.hotspots ?? []) {
     const group = document.createElement('a-entity');
     const p = spherical(h.position.yaw, h.position.pitch, R_HOTSPOT);
     group.object3D.position.set(p.x, p.y + 1.6, p.z);
     const isNav = h.type === 'navigation';
-    const dot = document.createElement('a-circle');
-    dot.setAttribute('radius', 0.32);
-    dot.setAttribute('material', `shader: flat; color: ${isNav ? COLORS.laranja : COLORS.azul}; opacity: 0.95; transparent: true; side: double`);
+    const dot = iconDisc(h, isNav);
     dot.classList.add('clicavel');
-    const icon = document.createElement('a-ring');
-    icon.setAttribute('radius-inner', 0.24);
-    icon.setAttribute('radius-outer', 0.3);
-    icon.setAttribute('material', 'shader: flat; color: #fff; side: double');
-    icon.setAttribute('position', '0 0 0.01');
-    dot.append(icon);
-    const label = textPlane({ width: 2.2, height: 0.42, title: isNav ? `→ ${h.label}` : h.label, align: 'center', size: 64, maxLines: 2 });
+    const label = textPlane({ width: 2.4, height: 0.46, title: h.label, align: 'center', size: 40, maxLines: 2, bg: 'rgba(11,20,48,0.78)' });
     label.setAttribute('position', '0 -0.62 0');
-    label.setAttribute('visible', false);
-    dot.addEventListener('mouseenter', () => {
-      label.setAttribute('visible', true);
-      dot.object3D.scale.set(1.2, 1.2, 1.2);
-    });
-    dot.addEventListener('mouseleave', () => {
-      label.setAttribute('visible', false);
-      dot.object3D.scale.set(1, 1, 1);
-    });
-    dot.addEventListener('click', () => {
-      if (isNav) navigate(h.target);
-      else showInfo(h);
-    });
+
+    // Prévia: com a mira ou o laser em cima, o disco dá lugar à capa do ambiente.
+    const prevUrl = hotspotPreview(h, ctx.tour);
+    let preview;
+    if (prevUrl) {
+      preview = document.createElement('a-plane');
+      preview.setAttribute('width', 1.9);
+      preview.setAttribute('height', 1.19);
+      preview.setAttribute('material', `shader: flat; color: #0b1430; side: double`);
+      preview.setAttribute('visible', false);
+      const borda = document.createElement('a-plane');
+      borda.setAttribute('width', 2.0);
+      borda.setAttribute('height', 1.29);
+      borda.setAttribute('position', '0 0 -0.01');
+      borda.setAttribute('material', `shader: flat; color: ${isNav ? COLORS.laranja : '#93c5fd'}; side: double`);
+      preview.append(borda);
+    }
+    const focus = (on) => {
+      // Em foco, o ponto chega um pouco mais perto para ficar na frente dos vizinhos.
+      const q = spherical(h.position.yaw, h.position.pitch, on ? R_HOTSPOT - 0.6 : R_HOTSPOT);
+      group.object3D.position.set(q.x, q.y + 1.6, q.z);
+      if (preview) {
+        preview.setAttribute('visible', on);
+        dot.setAttribute('visible', !on);
+        label.setAttribute('position', on ? '0 -0.92 0' : '0 -0.62 0');
+        if (on && !preview.dataset.carregada) {
+          preview.dataset.carregada = '1';
+          previewTexture(thumbUrl(prevUrl, 400)).then((tex) => applyMap(preview, tex), () => {});
+        }
+      } else {
+        dot.object3D.scale.set(on ? 1.2 : 1, on ? 1.2 : 1, 1);
+      }
+    };
+    group.focus = focus;
+    group.hotspot = h;
+    // O disco continua sendo o alvo do clique; a prévia é só visual (e um pouco maior).
+    dot.addEventListener('mouseenter', () => focus(true));
+    dot.addEventListener('mouseleave', () => focus(false));
+    dot.addEventListener('click', () => activate(h));
     group.append(dot, label);
+    if (preview) group.append(preview);
     hotspotsEl.append(group);
     group.addEventListener('loaded', () => group.object3D.lookAt(0, 1.6, 0), { once: true });
   }
+}
+
+function activate(h) {
+  if (h.type === 'navigation') navigate(h.target);
+  else showInfo(h);
+}
+
+// ------------------------------------------------------------ ponto anterior/próximo
+let focoAtual = null;
+/** Gira o mundo para deixar o próximo ponto (em sentido horário) bem à frente e destaca a prévia. */
+function cyclePoint(dir) {
+  const groups = [...hotspotsEl.children];
+  if (!groups.length) return;
+  const cam = cameraYaw();
+  const v = new THREE.Vector3();
+  const rel = groups
+    .map((g) => {
+      g.object3D.getWorldPosition(v);
+      const yaw = Math.atan2(v.x, -v.z) * (180 / Math.PI);
+      return { g, d: ((yaw - cam + 540) % 360) - 180 };
+    })
+    .sort((a, b) => a.d - b.d);
+  const idx = focoAtual ? rel.findIndex((r) => r.g === focoAtual) : -1;
+  let next;
+  if (idx >= 0) next = rel[(idx + dir + rel.length) % rel.length];
+  else next = dir > 0 ? (rel.find((r) => r.d > 2) ?? rel[0]) : ([...rel].reverse().find((r) => r.d < -2) ?? rel.at(-1));
+  rig.object3D.rotation.y += deg(next.d);
+  focoAtual?.focus(false);
+  focoAtual = next.g;
+  focoAtual.focus(true);
+  const h = next.g.hotspot;
+  pointBtn.replaceChildren(button(h.type === 'navigation' ? `Ir: ${h.label}` : `Abrir: ${h.label}`, () => activate(h), { width: 1.9, height: 0.2, primary: true }));
+  pointBtn.setAttribute('visible', true);
+}
+
+function snapTurn(degrees) {
+  rig.object3D.rotation.y += deg(degrees);
 }
 
 function navigate(id) {
@@ -271,7 +412,7 @@ function showMenu() {
     const rows = Math.ceil(cats.length / 2);
     const yEnd = 0.68 - rows * 0.25 - 0.08;
     add(p, button('Fechar menu', closePanel, { width: 1.1, height: 0.2 }), -0.58, yEnd);
-    add(p, button('Sair da VR', () => sceneEl.exitVR(), { width: 1.1, height: 0.2, primary: true }), 0.58, yEnd);
+    add(p, button(simulating ? 'Sair da simulação' : 'Sair da VR', () => (simulating ? stopSimulation() : sceneEl.exitVR()), { width: 1.1, height: 0.2, primary: true }), 0.58, yEnd);
   });
 }
 
@@ -346,11 +487,33 @@ export async function prepare(options) {
       cursor.setAttribute('visible', false);
       cursor.setAttribute('raycaster', 'enabled: false');
     });
+    // Quest: B ou Y abre/fecha o menu; A ou X vai ao próximo ponto; alavanca para os lados gira 30°.
+    const toggleMenu = () => (panel.getAttribute('visible') ? closePanel() : showMenu());
+    el.addEventListener('bbuttondown', toggleMenu);
+    el.addEventListener('ybuttondown', toggleMenu);
+    el.addEventListener('abuttondown', () => cyclePoint(1));
+    el.addEventListener('xbuttondown', () => cyclePoint(1));
+    let turned = false;
+    el.addEventListener('thumbstickmoved', (e) => {
+      const x = e.detail.x;
+      if (!turned && Math.abs(x) > 0.75) {
+        turned = true;
+        snapTurn(x > 0 ? -30 : 30);
+      } else if (Math.abs(x) < 0.3) turned = false;
+    });
     return el;
   });
 
-  menuBtn = button('☰ Menu', showMenu, { width: 0.7, height: 0.2, primary: true });
+  // Barra embaixo da vista, acompanhando o olhar: ponto anterior, menu, próximo ponto.
+  // Acima dela aparece "Ir: <ponto>" quando um ponto foi escolhido pelas setas.
+  menuBtn = document.createElement('a-entity');
   menuBtn.setAttribute('seguir-olhar', '');
+  add(menuBtn, button('‹ Ponto', () => cyclePoint(-1), { width: 0.6, height: 0.2 }), -0.68, 0);
+  add(menuBtn, button('☰ Menu', showMenu, { width: 0.7, height: 0.2, primary: true }), 0, 0);
+  add(menuBtn, button('Ponto ›', () => cyclePoint(1), { width: 0.6, height: 0.2 }), 0.68, 0);
+  pointBtn = document.createElement('a-entity');
+  pointBtn.setAttribute('visible', false);
+  add(menuBtn, pointBtn, 0, 0.26);
   panel = document.createElement('a-entity');
   panel.setAttribute('visible', false);
 
@@ -363,6 +526,28 @@ export async function prepare(options) {
     ctx.onExit?.(current?.id);
   });
 }
+
+/**
+ * Simulação no computador (?vr=simular): mostra a mesma cena do modo VR na tela, sem óculos,
+ * com o mouse fazendo o papel do laser. Serve para conferir a interface e tirar prints.
+ */
+export function simulate(scene) {
+  if (!sceneEl) throw new Error('VR não preparada');
+  simulating = true;
+  ctx.root.hidden = false;
+  sceneEl.querySelector('[cursor]').setAttribute('cursor', 'rayOrigin: mouse; fuse: false');
+  loadScene(scene);
+  // A cena foi criada escondida: recalcula o tamanho do canvas agora que está visível.
+  requestAnimationFrame(() => sceneEl.resize?.());
+}
+
+export function stopSimulation() {
+  simulating = false;
+  ctx.root.hidden = true;
+  ctx.onExit?.(current?.id);
+}
+
+export const isSimulating = () => simulating;
 
 export async function enter(scene) {
   if (!sceneEl) throw new Error('VR não preparada');

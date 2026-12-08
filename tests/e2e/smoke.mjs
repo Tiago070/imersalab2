@@ -92,6 +92,32 @@ try {
   assert.ok(await page.evaluate(() => document.body.classList.contains('mostrar-rotulos')), 'nomes deveriam estar visíveis por padrão');
   ok('nomes dos pontos visíveis por padrão');
 
+  // Prévia: passar o mouse num ponto com capa troca o ícone pela foto do ambiente
+  const comPrev = page.locator('.hs--com-prev').first();
+  await comPrev.hover();
+  await page.waitForFunction(() => {
+    const el = document.querySelector('.hs--com-prev:hover .hs__prev');
+    return el && el.querySelector('img').getAttribute('src') && getComputedStyle(el).opacity === '1';
+  });
+  await page.screenshot({ path: '/tmp/prev-hover.png' });
+  await page.mouse.move(5, 400);
+  ok('passar o mouse num ponto mostra a capa do ambiente');
+
+  // Simulação do modo VR no computador (?vr=simular): cena A-Frame com pontos clicáveis e barra de menu
+  const vrPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  vrPage.on('pageerror', (e) => erros.push(e.message));
+  await vrPage.route(/^https?:\/\/(?!localhost)/, (route) =>
+    route.request().resourceType() === 'image' || /\.(jpe?g|png|webp)(\?|$)/i.test(route.request().url())
+      ? route.fulfill({ status: 200, contentType: 'image/jpeg', body: jpeg, headers: { 'access-control-allow-origin': '*' } })
+      : route.abort(),
+  );
+  await vrPage.goto(`${BASE}player/?tour=campus-ceres&scene=bloco-c-fundos&vr=simular`);
+  await vrPage.waitForFunction(() => !document.querySelector('#vr-root').hidden && document.querySelector('a-scene')?.hasLoaded, null, { timeout: 30000 });
+  const vrInfo = await vrPage.evaluate(() => ({ alvos: document.querySelectorAll('a-scene .clicavel').length, largura: document.querySelector('a-scene canvas').width }));
+  assert.ok(vrInfo.alvos > 3 && vrInfo.largura > 300, `simulação VR incompleta: ${JSON.stringify(vrInfo)}`);
+  await vrPage.close();
+  ok(`simulação do modo VR abre com ${vrInfo.alvos} alvos clicáveis`);
+
   // Painel de pontos
   await page.keyboard.press('p');
   await page.waitForSelector('#painel-pontos:not([hidden])');
