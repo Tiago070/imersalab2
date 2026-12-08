@@ -29,6 +29,9 @@ import i_vibrate from 'lucide-static/icons/vibrate.svg?raw';
 import i_keyboard from 'lucide-static/icons/keyboard.svg?raw';
 import i_search from 'lucide-static/icons/search.svg?raw';
 import i_list from 'lucide-static/icons/list.svg?raw';
+import i_arrow_up from 'lucide-static/icons/arrow-up.svg?raw';
+import i_play from 'lucide-static/icons/play.svg?raw';
+import i_pause from 'lucide-static/icons/pause.svg?raw';
 import i_compass from 'lucide-static/icons/compass.svg?raw';
 import i_folder_tree from 'lucide-static/icons/folder-tree.svg?raw';
 import i_scan_eye from 'lucide-static/icons/scan-eye.svg?raw';
@@ -137,6 +140,9 @@ export default {
   'keyboard': i_keyboard,
   'search': i_search,
   'list': i_list,
+  'arrow-up': i_arrow_up,
+  'play': i_play,
+  'pause': i_pause,
   'compass': i_compass,
   'folder-tree': i_folder_tree,
   'scan-eye': i_scan_eye,
