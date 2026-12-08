@@ -6,7 +6,7 @@ O primeiro tour publicado é o do **IF Goiano – Campus Ceres** (`tours/campus-
 
 ## O que o player faz
 
-- **Visual:** panorama 360° (Photo Sphere Viewer), pontos no estilo ThingLink (setas laranja levam a outro ambiente, círculos azuis abrem um cartão com texto, foto, vídeo ou link), botão **Nomes** para mostrar o rótulo de todos os pontos, menu de cenas com busca, filtro por área e miniaturas, roteiros guiados com "próxima parada".
+- **Visual:** panorama 360° (Photo Sphere Viewer), pontos no estilo ThingLink (círculos laranja com o ícone do lugar de destino levam a outro ambiente, círculos azuis abrem um cartão em vidro escuro com texto, foto, vídeo ou link), nomes dos pontos visíveis por padrão (botão **Nomes**), menu de cenas com busca, filtro por área e miniaturas, roteiros guiados com "próxima parada".
 - **Áudio-guiado:** voz em português descreve a cena e as saídas ("Biblioteca, à sua direita"); um bipe com som espacial (HRTF) indica de que lado está cada ponto; vibração no celular. Todos os pontos ficam numa lista navegável por teclado e leitor de tela.
 - **Conforto:** sem transições nem inércia (`?mode=conforto`, também ativado por "reduzir movimento" do sistema).
 - **Realidade virtual:** em navegadores com WebXR (Meta Quest Browser, por exemplo) aparece o botão VR. Dentro da VR, os pontos funcionam com o controle ou pelo olhar, e um botão **Menu** abre áreas e cenas paginadas e a opção de sair. O A-Frame só é baixado nesses aparelhos.
@@ -17,13 +17,14 @@ Atalhos: `M` cenas, `P` pontos, `A` áudio, `N` nomes, `D` descrever, `V` VR, `?
 ## Estrutura
 
 ```
-index.html                      vitrine da plataforma
+index.html                      vitrine do ImersaLab (recursos, sobre, formulário de contato)
 player/index.html               player (abre qualquer tour: ?tour=<id>&scene=<id>&mode=audio|conforto&route=<id>)
-tours/campus-ceres/             página inicial enxuta do tour e página "sobre"
+tours/campus-ceres/             página do tour (como usar, áreas, roteiros, como foi feito, créditos)
 public/tours/<id>/tour.json     dados de cada tour
 schema/tour.schema.json         formato aberto do tour (JSON Schema 2020-12)
 src/player/                     main.js (2D), vr.js (WebXR), markers.js, senses.js (voz, som espacial, vibração)
-src/shared/                     carregamento do tour, regras de integridade, métricas
+src/shared/                     carregamento do tour, ícones, regras de integridade, métricas
+src/styles/                     identidade visual (base.css), páginas (site.css) e player (player.css)
 scripts/                        validador e importador do ThingLink
 tests/                          testes de unidade (node --test) e teste no navegador (Playwright + Chrome)
 docs/                           documento acadêmico da versão anterior
@@ -41,6 +42,7 @@ docs/                           documento acadêmico da versão anterior
     "id": "biblioteca",
     "title": "Biblioteca",
     "category": "espacos-comuns",
+    "icon": "library",
     "media": { "type": "photo360", "src": "https://.../biblioteca.jpg", "srcLow": "https://.../biblioteca-4k.jpg" },
     "initialView": { "yaw": 0, "pitch": 0 },
     "a11y": { "alt": "...", "audioDescription": { "text": "...", "reviewed": true, "source": "human" } },
@@ -53,7 +55,7 @@ docs/                           documento acadêmico da versão anterior
 }
 ```
 
-Ângulos em graus: `yaw` de -180 a 180 (positivo para a direita), `pitch` de -90 a 90 (positivo para cima). O validador (`npm run validate`) confere o schema, as ligações entre cenas e calcula uma pontuação de acessibilidade (descrições, textos alternativos).
+`icon` é um nome de ícone (lista em `scripts/gen-icons.mjs`, da biblioteca Lucide) ou até duas letras/números, como `B` para um bloco. Ângulos em graus: `yaw` de -180 a 180 (positivo para a direita), `pitch` de -90 a 90 (positivo para cima). O validador (`npm run validate`) confere o schema, as ligações entre cenas e calcula uma pontuação de acessibilidade (descrições, textos alternativos).
 
 ## Desenvolvimento
 
@@ -62,14 +64,14 @@ npm install
 npm run dev          # http://localhost:5173/imersalab2/
 npm test             # schema e integridade
 npm run build        # valida os tours e gera dist/
-npm run test:e2e     # teste no navegador (precisa do build e do Google Chrome)
+npm run test:e2e     # teste no navegador + axe-core WCAG A/AA (precisa do build e do Google Chrome)
 ```
 
 Publicação: o workflow `.github/workflows/pages.yml` testa e publica `dist/` no GitHub Pages a cada push na `main`. Em *Settings > Pages*, a origem deve ser **GitHub Actions**. Para outro caminho, use `BASE_PATH=/meu-caminho/ npm run build`.
 
 ### Reimportar do ThingLink
 
-`scripts/data/thinglink-export.json` guarda as cenas e pontos capturados do tour ImmersIF Ceres no ThingLink. `node scripts/import-thinglink.mjs` gera `public/tours/campus-ceres/tour.json` a partir dele e dos textos da versão anterior. Edições feitas à mão no `tour.json` são perdidas se o import rodar de novo.
+`scripts/data/thinglink-export.json` guarda as cenas e pontos capturados do tour ImmersIF Ceres no ThingLink. `node scripts/import-thinglink.mjs > public/tours/campus-ceres/tour.json` gera `public/tours/campus-ceres/tour.json` a partir dele e dos textos da versão anterior. Edições feitas à mão no `tour.json` são perdidas se o import rodar de novo.
 
 ## Limitações conhecidas
 
