@@ -1,3 +1,357 @@
+/* ---------- Primeira tela imersiva (página inicial) ---------- */
+.imersivo {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: max(560px, calc(100svh - 72px));
+  overflow: hidden;
+  color: #fff;
+  background: var(--azul-noite);
+  isolation: isolate;
+}
+.imersivo__cena {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.imersivo__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 60% 70%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Sem o 360° (celular, economia de dados): a foto aérea faz um movimento lento de câmera */
+  .imersivo:not(.com-360) .imersivo__foto {
+    animation: camera 28s ease-in-out infinite alternate;
+  }
+}
+@keyframes camera {
+  from {
+    transform: scale(1.08) translate(1.5%, 1%);
+  }
+  to {
+    transform: scale(1.18) translate(-2%, -1.5%);
+  }
+}
+.imersivo .vitrine360 {
+  pointer-events: auto;
+  cursor: grab;
+}
+.imersivo .vitrine360:active {
+  cursor: grabbing;
+}
+.imersivo__veu {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(11 20 48 / 0.88) 0%, rgb(11 20 48 / 0.55) 38%, transparent 70%),
+    linear-gradient(0deg, rgb(11 20 48 / 0.9) 0%, transparent 45%);
+}
+.imersivo__conteudo {
+  position: relative;
+  padding-block: 4rem clamp(4.5rem, 10vh, 7rem);
+  pointer-events: none;
+}
+.imersivo__conteudo > * {
+  width: fit-content;
+}
+.imersivo__conteudo a,
+.imersivo__conteudo button {
+  pointer-events: auto;
+}
+.rotulo--claro {
+  color: #fdba74;
+}
+.imersivo h1 {
+  max-width: 13ch;
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+}
+.destaque-claro {
+  background: linear-gradient(90deg, #fdba74, var(--laranja) 60%, #fb923c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.imersivo__sub {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  color: #e2e8f0;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+.imersivo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.btn--brilho {
+  box-shadow: 0 0 0 0 rgb(249 115 22 / 0.55), 0 12px 30px -8px rgb(249 115 22 / 0.7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn--brilho {
+    animation: chamar 2.8s ease-out infinite;
+  }
+}
+@keyframes chamar {
+  0% {
+    box-shadow: 0 0 0 0 rgb(249 115 22 / 0.55), 0 12px 30px -8px rgb(249 115 22 / 0.7);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgb(249 115 22 / 0), 0 12px 30px -8px rgb(249 115 22 / 0.7);
+  }
+}
+.btn--vidro {
+  --btn-bg: rgb(255 255 255 / 0.1);
+  --btn-fg: #fff;
+  border-color: rgb(255 255 255 / 0.45);
+  backdrop-filter: blur(8px);
+}
+.btn--vidro:hover {
+  --btn-bg: #fff;
+  --btn-fg: var(--tinta);
+}
+.imersivo__atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.75rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+.imersivo__atalhos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.imersivo__atalhos a {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(11 20 48 / 0.45);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.imersivo__atalhos a:hover {
+  border-color: var(--laranja);
+  background: var(--laranja);
+  color: var(--tinta);
+}
+.imersivo__dica {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(11 20 48 / 0.6);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+.imersivo .vitrine360__pausa {
+  top: auto;
+  right: 1.25rem;
+  bottom: 3.6rem;
+}
+.imersivo__rolar {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  border-radius: 50%;
+  color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .imersivo__rolar {
+    animation: quicar 2.2s ease-in-out infinite;
+  }
+}
+@keyframes quicar {
+  50% {
+    transform: translateY(6px);
+  }
+}
+/* Pontos do 360° da primeira tela (mesmo visual do tour, em versão compacta) */
+.imersivo-ponto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  background: rgb(11 20 48 / 0.72);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: 600 0.85rem/1.2 Inter Variable, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.imersivo-ponto__ic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--laranja);
+  color: var(--tinta);
+}
+.imersivo .psv-marker {
+  transition: opacity 0.3s ease;
+}
+.imersivo .psv-marker.psv-marker.atras-do-texto {
+  opacity: 0 !important; /* o plugin define a opacidade dos marcadores visíveis */
+  pointer-events: none;
+}
+.imersivo-ponto:hover {
+  border-color: var(--laranja);
+}
+@media (max-width: 700px) {
+  .imersivo__veu {
+    background: linear-gradient(0deg, rgb(11 20 48 / 0.95) 0%, rgb(11 20 48 / 0.6) 55%, rgb(11 20 48 / 0.25) 100%);
+  }
+  .imersivo h1 {
+    font-size: clamp(2.3rem, 11vw, 3rem);
+  }
+}
+
+/* ---------- Ver · Ouvir · Sentir ---------- */
+.sentidos__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 860px) {
+  .sentidos__lista {
+    grid-template-columns: 1fr;
+  }
+}
+.sentido {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.75rem 1.75rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--raio-lg);
+  background: rgb(255 255 255 / 0.04);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.sentido:hover {
+  transform: translateY(-4px);
+  border-color: rgb(249 115 22 / 0.6);
+}
+.sentido__num {
+  position: absolute;
+  top: 0.4rem;
+  right: 1rem;
+  color: rgb(255 255 255 / 0.07);
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.sentido__icone {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--laranja), #fb923c);
+  color: var(--tinta);
+  box-shadow: 0 12px 30px -10px rgb(249 115 22 / 0.8);
+}
+.sentido h3 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1.9rem;
+}
+.sentido p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+.sentidos__extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sentidos__extras li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.sentidos__extras svg {
+  width: 18px;
+  height: 18px;
+  color: #fdba74;
+}
+
+/* ---------- Para instituições ---------- */
+.instituicoes {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+.instituicoes__caixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--raio-lg);
+  background:
+    radial-gradient(600px 300px at 100% 0%, rgb(249 115 22 / 0.35), transparent 60%),
+    linear-gradient(135deg, var(--azul), var(--azul-noite));
+  color: #e2e8f0;
+  box-shadow: var(--sombra-lg);
+}
+.instituicoes h2 {
+  margin: 0 0 0.4rem;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+.instituicoes p {
+  margin: 0;
+  max-width: 36rem;
+}
+.instituicoes__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 /* Páginas do site: vitrine do ImersaLab e página do tour. */
 
 .destaque {
@@ -21,42 +375,6 @@
 }
 
 /* ---------- Vitrine (página inicial) ---------- */
-.hero-home {
-  padding-block: clamp(2.5rem, 7vw, 5.5rem);
-  background:
-    radial-gradient(800px 420px at 100% 0%, rgb(249 115 22 / 0.12), transparent 65%),
-    radial-gradient(700px 400px at 0% 100%, rgb(59 130 246 / 0.1), transparent 60%);
-}
-.hero-home__grade {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
-}
-@media (max-width: 900px) {
-  .hero-home__grade {
-    grid-template-columns: 1fr;
-  }
-}
-.hero-home h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.2rem, 5.2vw, 3.6rem);
-  font-weight: 800;
-}
-.hero-home__sub {
-  max-width: 36rem;
-  margin: 0 0 1.75rem;
-  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-  color: var(--cinza);
-}
-.hero-home__acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.hero-home__caixa {
-  position: relative;
-}
 .vitrine360 {
   position: absolute;
   inset: 0;
@@ -89,62 +407,6 @@
 .vitrine360__pausa:hover {
   background: var(--laranja);
   color: var(--tinta);
-}
-.hero-home__vitrine {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: var(--raio-lg);
-  box-shadow: var(--sombra-lg);
-  aspect-ratio: 16 / 11;
-  color: #fff;
-  text-decoration: none;
-  isolation: isolate;
-}
-.hero-home__vitrine img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s ease;
-}
-.hero-home__vitrine:hover img {
-  transform: scale(1.04);
-}
-.hero-home__vitrine::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgb(11 20 48 / 0.85));
-}
-.hero-home__selo {
-  position: absolute;
-  z-index: 1;
-  top: 1rem;
-  left: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  background: var(--laranja);
-  color: var(--tinta);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-.hero-home__legenda {
-  position: absolute;
-  z-index: 1;
-  left: 1.25rem;
-  right: 1.25rem;
-  bottom: 1.1rem;
-  display: grid;
-}
-.hero-home__legenda b {
-  font-size: 1.2rem;
-}
-.hero-home__legenda span {
-  color: #e2e8f0;
-  font-size: 0.92rem;
 }
 
 .tour-card {

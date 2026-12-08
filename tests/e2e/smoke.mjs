@@ -70,6 +70,21 @@ try {
   assert.equal(semRotulo, 0, 'campo do formulário sem rótulo');
   ok('vitrine do ImersaLab com formulário de contato acessível');
 
+  // Primeira tela: 360° interativo com pontos que levam ao tour, e números vindos do tour.json
+  await page.waitForSelector('.imersivo.com-pontos .imersivo-ponto', { state: 'attached', timeout: 20000 });
+  const primeira = await page.evaluate(() => ({
+    pontos: document.querySelectorAll('.imersivo-ponto').length,
+    cenas: document.querySelector('[data-tour-num=cenas]').textContent,
+    pausa: document.querySelector('.imersivo .vitrine360__pausa')?.getAttribute('aria-label'),
+    editor: !!document.querySelector('a[href="./editor/"]'),
+  }));
+  assert.ok(primeira.pontos >= 3, 'poucos pontos na primeira tela');
+  const tourJson = JSON.parse(readFileSync(new URL('../../public/tours/campus-ceres/tour.json', import.meta.url), 'utf8'));
+  assert.equal(primeira.cenas, String(tourJson.scenes.length), 'número de ambientes diferente do tour.json');
+  assert.ok(primeira.pausa, 'botão de pausa sem nome');
+  assert.ok(primeira.editor, 'sem link para o editor');
+  ok(`primeira tela com 360° interativo, ${primeira.pontos} pontos, pausa e link para o editor`);
+
   // Página inicial do tour
   await page.goto(`${BASE}tours/campus-ceres/`);
   await page.waitForSelector('#lista-areas .area');

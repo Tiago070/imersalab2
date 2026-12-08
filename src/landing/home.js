@@ -1,11 +1,31 @@
 import '../styles/base.css';
 import '../styles/site.css';
 import { initSite } from '../shared/site.js';
-import { iniciarVitrine360 } from './vitrine360.js';
+import { iniciarImersivo } from './imersivo.js';
+import { loadTour } from '../shared/tour.js';
 
 initSite();
-// Depois que a página já respondeu: a vitrine viva é um enfeite, não pode atrasar nada.
-(window.requestIdleCallback ?? ((f) => setTimeout(f, 800)))(() => iniciarVitrine360(document.querySelector('.hero-home__vitrine'), 'campus-ceres'));
+const TOUR = 'campus-ceres';
+const tourPronto = loadTour(TOUR).catch(() => null);
+
+// Números do tour vêm do próprio tour.json (o HTML já traz um valor de reserva).
+tourPronto.then((t) => {
+  if (!t) return;
+  const n = {
+    cenas: t.scenes?.length ?? t.byId.size,
+    areas: t.categories?.length ?? 0,
+    roteiros: t.routes?.length ?? 0,
+  };
+  for (const el of document.querySelectorAll('[data-tour-num]')) {
+    const v = n[el.dataset.tourNum];
+    if (v) el.textContent = String(v);
+  }
+});
+
+// Depois que a página já respondeu: o 360° da primeira tela é enfeite, não pode atrasar nada.
+(window.requestIdleCallback ?? ((f) => setTimeout(f, 800)))(async () =>
+  iniciarImersivo(document.querySelector('.imersivo'), TOUR, (await tourPronto) ?? undefined),
+);
 
 // Formulário de contato (Formspree). Sem JavaScript, o envio comum também funciona.
 const form = document.querySelector('#form-contato');
