@@ -13,7 +13,7 @@
       "Fotos 360° e aéreas: projeto PIBITI ImmersIF Ceres / ImersaLab (2024–2026)",
       "Desenvolvimento: Tiago Cardoso Ferreira. Orientação: Prof. Adriano Honorato Braga"
     ],
-    "contentLicense": "CC-BY-NC-4.0"
+    "contentLicense": "CC-BY-4.0"
   },
   "categories": [
     {
@@ -217,8 +217,8 @@
           "id": "ir-piscina",
           "type": "navigation",
           "position": {
-            "yaw": -61,
-            "pitch": -46
+            "yaw": -57.4,
+            "pitch": -37.9
           },
           "label": "Piscina",
           "target": "piscina"
@@ -514,7 +514,8 @@
       "initialView": {
         "yaw": -6.1,
         "pitch": -44.5
-      }
+      },
+      "hidden": false
     },
     {
       "id": "bloco-c-fundos",
@@ -6222,8 +6223,8 @@
           "id": "ir-quiosques-piscina",
           "type": "navigation",
           "position": {
-            "yaw": 0,
-            "pitch": -12
+            "yaw": 53.6,
+            "pitch": -12.9
           },
           "label": "Quiosques da Piscina",
           "target": "quiosques-piscina"
@@ -6237,12 +6238,43 @@
           },
           "label": "Voltar à vista aérea",
           "target": "campus-ceres-aereo"
+        },
+        {
+          "id": "ir-para",
+          "type": "navigation",
+          "position": {
+            "yaw": 142.6,
+            "pitch": -10.4
+          },
+          "label": "Mecanização Agrícola",
+          "target": "mecanizacao-agricola"
+        },
+        {
+          "id": "ir-para-2",
+          "type": "navigation",
+          "position": {
+            "yaw": 61.6,
+            "pitch": -6.9
+          },
+          "label": "Quadra",
+          "target": "quadra"
+        },
+        {
+          "id": "ir-para-3",
+          "type": "navigation",
+          "position": {
+            "yaw": 23.3,
+            "pitch": -7.8
+          },
+          "label": "CAE e Bloco Administrativo",
+          "target": "cae"
         }
       ],
       "initialView": {
         "yaw": 0,
         "pitch": -30
-      }
+      },
+      "hidden": false
     }
   ],
   "routes": [
