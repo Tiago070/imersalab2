@@ -82,6 +82,7 @@
         "alt": "Vista aérea do Campus Ceres ao amanhecer, com prédios de telhado vermelho entre árvores, um rio ao fundo e plantações ao redor.",
         "audioDescription": {
           "text": "Foto aérea feita por drone ao amanhecer. No horizonte, o sol nasce sobre morros baixos e uma faixa de neblina cobre parte da paisagem. Um rio faz curvas no meio de uma mata fechada. Mais perto, ficam os prédios do campus: telhados de cerâmica vermelha e coberturas metálicas brancas, ligados por caminhos e canteiros gramados. Na entrada principal há uma pequena rotatória circular. De um lado aparecem o campo de futebol com pista de terra, a piscina e o ginásio de cobertura arredondada. Em volta de tudo, estradas de terra vermelha, pastagens e áreas de plantio.",
+          "audio": "audiodescricao/campus-ceres-aereo.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -529,6 +530,7 @@
         "alt": "Corredor interno do Bloco C com armários de aço verdes dos dois lados e portas de madeira dos laboratórios.",
         "audioDescription": {
           "text": "Corredor interno longo e bem iluminado. O piso é claro e brilhante. Dos dois lados, fileiras de armários de aço verdes, com portas pequenas numeradas, cobrem a parte de baixo das paredes. Acima dos armários, a parede é de tijolo aparente. Entre as fileiras ficam portas de madeira escura que dão acesso aos laboratórios, com avisos de papel colados. No fim do corredor, uma luz forte vem da saída.",
+          "audio": "audiodescricao/bloco-c-fundos.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -637,6 +639,7 @@
         "alt": "Interior do Baú da Ciência, um compartimento estreito de paredes metálicas com bancadas, microscópios e computadores.",
         "audioDescription": {
           "text": "Interior estreito e comprido, com paredes metálicas brancas, teto e piso verdes. Numa bancada escura ficam dois microscópios e uma caixa de madeira com amostras. Na parede verde, um desenho de moléculas feito com círculos e linhas e, numa prateleira, um notebook aberto. Ao lado, um cartaz verde diz Informática no Baú da Ciência. Do outro lado, um jovem de camiseta preta trabalha sentado numa bancada com equipamentos eletrônicos. Ao fundo, pela porta aberta, entra luz do dia e algumas pessoas conversam de pé.",
+          "audio": "audiodescricao/bau-ciencia.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -688,6 +691,7 @@
         "alt": "Salão do refeitório com teto de madeira em arcos e muitas mesas brancas compridas.",
         "audioDescription": {
           "text": "Salão amplo e claro. O teto é de madeira escura, formado por arcos sustentados por vigas brancas curvas, com luminárias compridas. O piso é de cerâmica marrom. Dezenas de mesas brancas compridas, com bancos presos à estrutura, ficam enfileiradas pelo salão. As paredes têm janelões com venezianas verdes e ventiladores. Numa parede, um quadro grande mostra pães e frutas sobre uma mesa. Ao fundo, um balcão de distribuição de comida com vidros e azulejos brancos.",
+          "audio": "audiodescricao/refeitorio.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -751,6 +755,7 @@
         "alt": "Acesso ao Auditório Multifuncional, com via asfaltada, gramado e palmeiras em frente ao prédio.",
         "audioDescription": {
           "text": "Área externa em dia de sol, com céu azul e nuvens brancas. Uma via asfaltada, dividida ao meio por um canteiro estreito pintado de amarelo, leva até um prédio de fachada bege com entrada central. Dos dois lados da via há gramados verdes com palmeiras e árvores. Ao fundo, à direita do prédio, aparece outra construção branca e baixa.",
+          "audio": "audiodescricao/auditorio-multifuncional.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -819,6 +824,7 @@
         "alt": "Portão de entrada do campus, com arco verde e o letreiro Instituto Federal Goiano, ao lado da guarita.",
         "audioDescription": {
           "text": "Entrada do campus vista da estrada. Um portal verde em forma de arco traz o letreiro Instituto Federal Goiano e, nas colunas, Campus Ceres. Ao lado do portal fica a guarita, uma pequena construção branca e verde com telhado de cerâmica vermelha, e muros baixos pintados de vermelho. Uma estrada asfaltada passa em frente, ladeada por capim, árvores e um poste de luz. O céu está nublado e, ao longe, aparecem pastagens e morros.",
+          "audio": "audiodescricao/guarita.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -877,6 +883,7 @@
         "alt": "Rua de bloquetes na Vila dos Servidores, com casas térreas de telhado vermelho e uma árvore grande ao centro.",
         "audioDescription": {
           "text": "Rua larga calçada com bloquetes sextavados de cor terrosa, em dia de céu carregado de nuvens. Em volta, casas térreas de paredes claras e telhados de cerâmica vermelha, com gramados, arbustos e calçadas estreitas. No centro, uma árvore grande de copa larga faz sombra sobre uma das casas. Há postes de luz, fios elétricos e, nas pontas da rua, contêineres de lixo verdes.",
+          "audio": "audiodescricao/vila-dos-servidores.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -937,6 +944,7 @@
         "alt": "Salão do Centro de Vivências, com paredes de tijolo aparente, cobertura metálica curva e carteiras verdes em degraus.",
         "audioDescription": {
           "text": "Salão coberto com paredes de tijolo aparente e cobertura metálica branca em curva, apoiada em treliças. O piso é de lajotas vermelhas e desce em degraus largos, como uma arquibancada baixa. Sobre os degraus, dezenas de carteiras escolares verde-água ficam voltadas para uma tela de projeção branca, montada na parede do fundo. Há janelas largas nas laterais, aparelhos de ar-condicionado e luminárias compridas.",
+          "audio": "audiodescricao/centro-vivencias.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -975,6 +983,7 @@
         "alt": "Dois quiosques com cobertura de telha e mesas de concreto, sobre gramado, perto dos ônibus estacionados.",
         "audioDescription": {
           "text": "Área de lazer ao ar livre em dia de sol forte. Dois quiosques de estrutura de madeira e telhado de cerâmica, abertos dos lados, abrigam mesas e bancos de concreto. Caminhos cimentados ligam os quiosques e cortam um gramado em declive com árvores. Ao fundo aparecem prédios brancos, um poste com transformador e, de um lado, ônibus escolares estacionados.",
+          "audio": "audiodescricao/quiosques.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1073,6 +1082,7 @@
         "alt": "Pátio entre os dois prédios da biblioteca, com piso de pedra, palmeiras e janelas escuras.",
         "audioDescription": {
           "text": "Pátio de piso de pedra irregular, entre duas alas de um prédio bege de um pavimento, com janelas largas de vidro escuro. Palmeiras finas projetam sombras longas no chão. Entre as duas alas há uma abertura por onde se vê um campo gramado, traves e árvores. O céu está azul com nuvens brancas grandes.",
+          "audio": "audiodescricao/biblioteca.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1141,6 +1151,7 @@
         "alt": "Praça em frente ao Bloco A, com canteiro circular florido, mastros de bandeira e prédios de tijolo aparente.",
         "audioDescription": {
           "text": "Praça calçada com bloquetes sextavados de cor terrosa, em dia de sol. No centro, um canteiro circular com arbustos verdes e flores vermelhas, cercado por meio-fio pintado de branco, e três mastros de bandeira sem bandeiras. Dos dois lados, prédios térreos de tijolo aparente e telhado de cerâmica vermelha. Num deles, um pórtico verde traz o letreiro Instituto Federal Goiano. Ao fundo, árvores grandes, uma caixa-d'água alta e um galpão de cobertura arredondada.",
+          "audio": "audiodescricao/bloco-a.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1254,6 +1265,7 @@
         "alt": "Gramado do campo de futebol, com fileira de eucaliptos ao fundo e céu azul.",
         "audioDescription": {
           "text": "Gramado amplo e plano, de grama verde bem aparada, sob sol forte e céu azul. De um lado, uma fileira de eucaliptos altos e uma trave de futebol. Ao longe, em volta do campo, aparecem árvores, a cobertura arredondada do ginásio, telhados vermelhos e torres de iluminação.",
+          "audio": "audiodescricao/campo-futebol-atletismo.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1357,6 +1369,7 @@
         "alt": "Quiosques de telhado vermelho entre árvores e gramado, com a piscina ao fundo.",
         "audioDescription": {
           "text": "Área de lazer arborizada em dia de sol forte. Dois caminhos cimentados atravessam um gramado em declive e levam a quiosques abertos, de estrutura de madeira e telhado de cerâmica vermelha, com mesas e bancos de concreto embaixo. Ao fundo, entre as árvores, aparece a água azul da piscina e uma cobertura metálica grande em arco.",
+          "audio": "audiodescricao/quiosques-piscina.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1459,6 +1472,7 @@
         "alt": "Pátio de bloquetes da Agroindústria, com um prédio amarelo, uma casa de máquinas e uma pequena construção ao centro.",
         "audioDescription": {
           "text": "Pátio aberto calçado com bloquetes sextavados de cor terrosa, sob céu azul com nuvens. De um lado, um prédio térreo amarelo-claro com janelas basculantes e uma porta de entrada. Do outro, uma pequena construção aberta, de telhado metálico, abriga máquinas e tubulações, ligada por canos a outra construção pequena, de paredes verde-claras. Ao fundo, cerca de arame, postes de luz e árvores.",
+          "audio": "audiodescricao/agroindustria.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1532,6 +1546,7 @@
         "alt": "Entrada do Centro de Equoterapia, com picadeiro coberto de telhado vermelho e caminho entre árvores.",
         "audioDescription": {
           "text": "Área rural sombreada por árvores grandes, com piso de bloquetes cobertos de terra vermelha. De um lado fica um picadeiro coberto, uma construção baixa e arredondada com telhado de cerâmica vermelha, mureta pintada de verde-claro e laterais abertas. Em frente a ele, uma motocicleta vermelha estacionada e cercas de madeira. Do outro lado, um caminho segue entre cercas e arbustos até um portão com placa.",
+          "audio": "audiodescricao/equoterapia.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1619,6 +1634,7 @@
         "alt": "Terreno gramado em frente à Fábrica de Ração, com um coqueiro, galpões e silo metálico.",
         "audioDescription": {
           "text": "Terreno aberto de grama baixa e terra vermelha, em dia de sol com nuvens. No centro, um coqueiro alto. De um lado, um galpão de paredes amarelas e telhado de cerâmica e, ao lado dele, uma construção branca com um silo metálico. Do outro lado, uma estrada de terra vermelha, um poste com transformador e uma mata densa ao fundo. Uma cerca de arame com porteira separa um pasto.",
+          "audio": "audiodescricao/fabrica-racao.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1706,6 +1722,7 @@
         "alt": "Salão interno do CIPPI, com pé-direito alto, cobertura metálica em arcos e mezanino com portas de laboratórios.",
         "audioDescription": {
           "text": "Salão amplo de pé-direito alto, com piso de cimento liso e cobertura metálica clara sustentada por treliças em arco, com luminárias redondas penduradas. No fundo, um grande portão aberto deixa entrar luz do dia. Nas laterais, portas e janelas de salas no térreo e, acima delas, um mezanino com guarda-corpo de metal. Junto às paredes ficam bancadas, cadeiras plásticas brancas empilhadas, estantes de metal laranja e um vaso com galhos de flores cor-de-rosa.",
+          "audio": "audiodescricao/salao-cippi.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1838,6 +1855,7 @@
         "alt": "Área externa do Bloco F, com prédios de tijolo aparente, caminhos de bloquetes e um gramado amplo.",
         "audioDescription": {
           "text": "Área externa entre prédios térreos de tijolo aparente, sob céu com nuvens carregadas. Os prédios têm varandas cobertas e janelas em sequência. Caminhos de bloquetes e de tijolos cortam o terreno, com arbustos e um pé de flores laranja. De um lado se abre um gramado verde amplo, com um quiosque de telhado vermelho ao fundo e uma mata baixa no horizonte.",
+          "audio": "audiodescricao/bloco-f.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1900,6 +1918,7 @@
         "alt": "Terreno gramado do setor de Avicultura, com galpões baixos de telhado vermelho e árvores.",
         "audioDescription": {
           "text": "Terreno amplo de grama baixa com folhas secas espalhadas, sob céu azul com muitas nuvens. Em volta, construções térreas de paredes claras e telhados de cerâmica: galpões compridos e baixos, com laterais abertas teladas, e casas pequenas de serviço. Uma árvore grande de copa larga faz sombra de um lado. Ao fundo, eucaliptos altos e outras árvores.",
+          "audio": "audiodescricao/avicultura.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -1977,6 +1996,7 @@
         "alt": "Pátio de terra vermelha do setor de Bovinocultura, com currais cobertos, uma construção de serviço e árvores.",
         "audioDescription": {
           "text": "Pátio de bloquetes cobertos de terra vermelha, com árvores que fazem sombra no chão. Ao fundo, currais cobertos com telhado de cerâmica e cercas de madeira, e uma pequena casa branca. De um lado, uma construção de serviço com varanda e telhado de duas águas. Há postes de luz, um canteiro com flores vermelhas e, mais longe, pastos verdes cercados.",
+          "audio": "audiodescricao/bovinocultura.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2038,6 +2058,7 @@
         "alt": "Rua interna entre os dois prédios do Bloco D, de tijolo aparente, com portas verdes e marquises curvas.",
         "audioDescription": {
           "text": "Rua estreita de bloquetes entre dois prédios compridos e térreos de tijolo aparente, em dia de céu azul. Os prédios têm portas verdes e janelas pequenas no alto das paredes, com calçadas cimentadas na frente. Nas pontas, marquises curvas de cobertura clara avançam sobre a passagem. Entre os prédios, a rua segue reta até um grupo de árvores ao fundo. De um lado há gramado e jardim.",
+          "audio": "audiodescricao/bloco-d.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2143,6 +2164,7 @@
         "alt": "Passarela coberta do Mirante, com telhado de telhas vermelhas sobre vigas de madeira e jardins dos dois lados.",
         "audioDescription": {
           "text": "Passarela coberta com telhas de cerâmica alaranjadas apoiadas em vigas e pilares de madeira escura. O piso é de tijolos vermelhos e, num trecho, desce em degraus largos, com um banco de concreto. A luz do sol passa por frestas e desenha manchas no chão. Dos dois lados, jardins com arbustos, palmeiras pequenas e árvores. Ao redor aparecem prédios de tijolo aparente e um caminho cimentado que segue entre a vegetação, com uma placa informativa.",
+          "audio": "audiodescricao/mirante.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2225,6 +2247,7 @@
         "alt": "Pátio do Bloco B, com piso de bloquetes, árvore grande, bancos de concreto e jardins floridos.",
         "audioDescription": {
           "text": "Pátio aberto em dia de sol, com piso de bloquetes de cor terrosa. No centro, um poste alto de iluminação e uma árvore grande de copa densa, com um banco embaixo. De um lado, um prédio térreo com paredes de azulejo claro, ar-condicionado e canteiro de flores amarelas. Do outro, um prédio comprido de tijolo aparente com painéis verdes sob a janela e bancos de concreto em frente. Na ponta, um arbusto de flores cor-de-rosa.",
+          "audio": "audiodescricao/bloco-b.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2323,6 +2346,7 @@
         "alt": "Pátio Central, área aberta de bloquetes com degraus curvos nas laterais e prédios de telhado vermelho ao redor.",
         "audioDescription": {
           "text": "Grande área aberta de bloquetes de cor terrosa, sob céu azul e sol forte. Nas laterais, degraus largos e curvos formam uma espécie de pequena arena. Um poste alto de iluminação fica no meio. Ao redor, prédios térreos de tijolo aparente e telhados de cerâmica vermelha, com varandas cobertas, gramados, palmeiras e árvores.",
+          "audio": "audiodescricao/patio-central.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2401,6 +2425,7 @@
         "alt": "Lavoura de milho irrigada por pivô central, com a estrutura metálica do pivô e um grupo de visitantes.",
         "audioDescription": {
           "text": "Área de lavoura aberta sob céu azul com nuvens grandes. Plantações altas de milho cercam um terreno de capim e terra vermelha. Ao centro, a estrutura metálica do pivô central: uma torre com um braço longo de tubos que se estende sobre a plantação. Perto dela, uma pequena caixa de controle num poste. Do outro lado, um grupo de pessoas de pé observa a lavoura.",
+          "audio": "audiodescricao/pivo-central.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2454,6 +2479,7 @@
         "alt": "Trilha de terra entre árvores na Trilha Curumim, com chão coberto de folhas secas.",
         "audioDescription": {
           "text": "Trilha estreita de terra vermelha dentro de uma mata, com o chão coberto de folhas secas. Árvores de troncos finos e muitos arbustos fecham os dois lados, e as copas formam uma cobertura verde com aberturas por onde passa a luz do céu. A trilha se divide em dois caminhos que seguem para dentro da mata.",
+          "audio": "audiodescricao/trilha-curumim.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2525,6 +2551,7 @@
         "alt": "Área externa dos Alojamentos Masculinos, com prédios brancos térreos, gramado e caminhos com faixa amarela.",
         "audioDescription": {
           "text": "Área externa em dia de sol, com céu azul. De um lado, um prédio comprido e térreo de paredes brancas, com janelas e uma entrada de vidro. Do outro, um prédio branco com uma fachada mais alta, amarelo-clara, com uma janela em arco. Entre eles, gramado com palmeiras baixas e canteiros. Calçadas cimentadas com faixa amarela no chão ligam os prédios, e uma canaleta de drenagem acompanha o caminho de bloquetes. Ao fundo, árvores e um poste de luz.",
+          "audio": "audiodescricao/alojamentos-masc.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2633,6 +2660,7 @@
         "alt": "Varanda do pavimento superior do Bloco E, com pilares cor de pêssego, guarda-corpos brancos e vista para outros prédios.",
         "audioDescription": {
           "text": "Varanda coberta do pavimento superior de um prédio de dois andares, com piso claro, pilares largos cor de pêssego e guarda-corpos de tubos brancos. De um lado, a varanda contorna um vão aberto e se vê, embaixo, um prédio vermelho com cobertura verde e jardins. Do outro, portas de madeira e janelas das salas se alinham ao longo do corredor.",
+          "audio": "audiodescricao/bloco-e.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2756,6 +2784,7 @@
         "alt": "Pátio do Bloco E sob uma árvore grande, com banco circular de concreto e escadaria ao fundo.",
         "audioDescription": {
           "text": "Pátio de bloquetes sombreado por uma árvore grande, de tronco grosso coberto por uma trepadeira. Em volta do tronco há um canteiro com banco de concreto em curva. De um lado, o prédio do Bloco E, de dois andares, cor de pêssego, com varandas e guarda-corpos brancos. Ao fundo, uma escadaria larga sobe entre arbustos aparados, ao lado de uma caixa-d'água azul, e caminhos cimentados cortam o gramado.",
+          "audio": "audiodescricao/patio-bloco-e.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2854,6 +2883,7 @@
         "alt": "Quadra poliesportiva coberta, com cobertura metálica em arco e piso pintado de verde e vermelho.",
         "audioDescription": {
           "text": "Quadra poliesportiva coberta por uma estrutura metálica em arco, apoiada em pilares e treliças escuras. O piso é pintado de verde e vermelho, com linhas brancas e amarelas de demarcação. Nas pontas ficam as traves e tabelas de basquete. As laterais são abertas e mostram gramado, árvores, quiosques e prédios de telhado vermelho ao redor.",
+          "audio": "audiodescricao/quadra.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2932,6 +2962,7 @@
         "alt": "Interior do ginásio, com cobertura metálica em arco, piso de quadra verde e vermelho e arquibancadas nas laterais.",
         "audioDescription": {
           "text": "Ginásio amplo coberto por uma estrutura metálica em arco, com refletores acesos no alto. O piso da quadra é pintado de verde e vermelho, com linhas de demarcação, e tem marcas de desgaste. Nas pontas ficam as traves de futsal e, numa delas, colchonetes azuis apoiados na parede. Nas laterais, arquibancadas baixas de concreto pintadas de verde e algumas cadeiras plásticas brancas. Uma faixa de aberturas no alto das paredes deixa entrar luz.",
+          "audio": "audiodescricao/ginasio.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -2970,6 +3001,7 @@
         "alt": "Galpão da Mecanização Agrícola, com cobertura metálica em arco sobre chão de terra, caminhão, tratores e implementos.",
         "audioDescription": {
           "text": "Galpão grande e aberto dos lados, com cobertura metálica em arco sobre chão de terra vermelha. De um lado, um caminhão branco com baú decorado com desenhos coloridos e uma caminhonete. No meio, uma pequena construção de alvenaria, implementos agrícolas vermelhos e uma plantadeira verde. Do outro lado, um trator vermelho e uma van branca estacionados. Pelas laterais abertas se vê uma lavoura verde e árvores.",
+          "audio": "audiodescricao/mecanizacao-agricola.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3033,6 +3065,7 @@
         "alt": "Vista do alto da área de Fruticultura, com pomar em fileiras, estufas brancas e canteiros de terra vermelha.",
         "audioDescription": {
           "text": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. De um lado, um pomar de árvores baixas plantadas em fileiras regulares e, do outro, talhões de frutíferas e outras culturas. No meio, chão de terra vermelha com canteiros, estufas de plástico branco em forma de túnel, uma estufa aberta com bancadas de mudas, caixas-d'água e reservatórios. Ao fundo, prédios brancos e morros no horizonte.",
+          "audio": "audiodescricao/fruticultura.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3141,6 +3174,7 @@
         "alt": "Laboratório de Robótica, com computadores nas bancadas, impressora 3D e uma mesa com kits de robótica e peças impressas.",
         "audioDescription": {
           "text": "Sala de aula clara, com piso cinza e cortinas rosa nas janelas. Ao longo das paredes, bancadas brancas com computadores e cadeiras estofadas verdes. No fundo, uma tela de projeção mostra uma imagem colorida, e ao lado há um banner e um quadro com um brasão. Em primeiro plano, uma mesa comprida em forma de L reúne kits de robótica, uma caixa amarela com componentes, pequenos robôs e peças coloridas feitas em impressora 3D. Na ponta da mesa, uma impressora 3D de estrutura preta e, mais atrás, um armário de vidro.",
+          "audio": "audiodescricao/lab-robotica.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3194,6 +3228,7 @@
         "alt": "Gramado amplo em frente ao Bloco G, prédio comprido de tijolo aparente com varanda e pilares.",
         "audioDescription": {
           "text": "Gramado verde e amplo sob um céu cheio de nuvens. Dois caminhos de tijolos partem de um piso de bloquetes e cortam o gramado. Um deles leva ao Bloco G, prédio comprido e térreo de tijolo aparente, com telhado de cerâmica e varanda sustentada por pilares. O outro segue até um prédio com painéis verdes nas janelas. Ao fundo, árvores e um quiosque de telhado vermelho.",
+          "audio": "audiodescricao/bloco-g.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3262,6 +3297,7 @@
         "alt": "Área arborizada do Viveiro, com árvores jovens, mudas e uma pequena construção de tijolos entre a vegetação.",
         "audioDescription": {
           "text": "Área de vegetação densa em dia de sol. Árvores jovens de troncos finos e claros, arbustos e mudas crescem sobre um chão de grama e folhas secas. No meio da vegetação, um caminho de terra vermelha leva a uma pequena construção de tijolos e paredes claras, parcialmente escondida pelas folhas.",
+          "audio": "audiodescricao/viveiro.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3330,6 +3366,7 @@
         "alt": "Primeiro ponto da Trilha Ecológica, um caminho de terra sob um bambuzal, ao lado de um curso d'água.",
         "audioDescription": {
           "text": "Caminho estreito de terra que passa sob um bambuzal denso. Os bambus altos e finos se curvam por cima e formam um túnel verde, com o chão coberto de folhas secas de bambu. A luz do sol atravessa as folhas e desenha manchas claras no chão. Por entre os bambus aparece a água de um rio ou córrego, e uma cerca baixa de estacas acompanha a margem.",
+          "audio": "audiodescricao/trilha-1.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3392,6 +3429,7 @@
         "alt": "Gramado do setor de Suinocultura, com um galpão coberto aberto, cercas e casas de telhado vermelho ao fundo.",
         "audioDescription": {
           "text": "Terreno gramado em dia de sol forte e céu azul com nuvens. De um lado, um galpão de alvenaria com telhado de cerâmica e laterais abertas, apoiado em pilares brancos, com baias baixas por dentro. Um caminho de terra vermelha passa ao lado. Cercas de arame com mourões dividem os pastos e, ao fundo, aparecem uma casa de telhado vermelho, árvores e postes de luz.",
+          "audio": "audiodescricao/suinocultura.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3465,6 +3503,7 @@
         "alt": "Estacionamento em frente ao prédio da CAE, com vagas pintadas de amarelo, carros sob coberturas verdes e prédio de tijolo.",
         "audioDescription": {
           "text": "Estacionamento de bloquetes sextavados, com vagas demarcadas por faixas amarelas, sob céu azul com muitas nuvens pequenas. No centro, um prédio térreo de tijolo aparente com janelas, aparelhos de ar-condicionado e uma porta de entrada. Dos dois lados, carros estacionados sob coberturas de lona verde e mais carros nas vagas abertas. Ao redor, árvores e outros prédios de telhado vermelho.",
+          "audio": "audiodescricao/cae.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3569,6 +3608,7 @@
         "alt": "Academia de musculação com esteiras, bicicletas ergométricas, aparelhos de musculação e uma parede de espelho.",
         "audioDescription": {
           "text": "Salão de academia com teto de madeira escura, paredes brancas e piso de cimento esverdeado. Há esteiras, bicicletas ergométricas, aparelhos de musculação com pesos e bancos de supino estofados de preto. Numa parede, um espelho comprido reflete o ambiente e, embaixo dele, halteres enfileirados no chão. Um pilar branco fica no meio da sala e luminárias tubulares iluminam o espaço.",
+          "audio": "audiodescricao/academia-musculacao.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3617,6 +3657,7 @@
         "alt": "Corredor do Bloco C, com parede de tijolo aparente, quadros e placas de um lado e armários verdes do outro.",
         "audioDescription": {
           "text": "Corredor interno com piso claro e brilhante e teto branco. De um lado, uma parede de tijolo aparente com placas comemorativas, quadros emoldurados com fotos e textos e um extintor de incêndio vermelho. Do outro, uma longa fileira de armários de aço verdes. O corredor se estende até uma saída iluminada ao fundo.",
+          "audio": "audiodescricao/bloco-c.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3698,6 +3739,7 @@
         "alt": "Laboratório de Programação, com fileiras de computadores em bancadas de granito, quadros brancos e piso decorado.",
         "audioDescription": {
           "text": "Sala comprida com dezenas de computadores de monitor preto. Uma bancada central de granito, com computadores dos dois lados, atravessa a sala, e outras bancadas acompanham as paredes, com cadeiras estofadas verdes. Nas paredes das pontas, de tijolo aparente, ficam quadros brancos e telas de projeção enroladas. Um projetor está preso ao teto. O piso de cerâmica tem desenhos geométricos em cinza e branco, e há uma porta de madeira e janelas pequenas no alto.",
+          "audio": "audiodescricao/lab-programacao.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3751,6 +3793,7 @@
         "alt": "Laboratório de Manutenção e Redes, com computadores ao longo das paredes, mesas redondas e racks de equipamentos.",
         "audioDescription": {
           "text": "Sala ampla e clara, com piso de cerâmica bege e teto branco com luminárias compridas. Ao longo das paredes, bancadas com computadores e cadeiras estofadas verdes. No meio, uma mesa comprida e duas mesas redondas brancas, também com cadeiras verdes. Há estantes metálicas com equipamentos de rede e gabinetes empilhados, um armário de aço, quadros brancos nas paredes das pontas, ventilador e aparelhos de ar-condicionado.",
+          "audio": "audiodescricao/lab-manutencao-redes.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3802,6 +3845,7 @@
         "alt": "Laboratório de Análise de Sistemas, com fileiras de bancadas brancas e computadores, quadros brancos e projetor no teto.",
         "audioDescription": {
           "text": "Sala de aula com fileiras de bancadas brancas de bordas de madeira, cada uma com vários computadores de monitor preto e cadeiras estofadas verdes. As fileiras deixam um corredor no meio. As paredes são brancas, com faixa verde e revestimento bege na parte de baixo. Nas duas pontas há quadros brancos e telas de projeção enroladas, e um projetor pende do teto. De um lado, janelas com grades verdes; do outro, uma porta de madeira.",
+          "audio": "audiodescricao/lab-analise-sistemas.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3855,6 +3899,7 @@
         "alt": "Laboratório de Banco de Dados, com bancadas de computadores dos dois lados e um rack de rede com cabos azuis no centro.",
         "audioDescription": {
           "text": "Sala de aula com bancadas brancas e computadores enfileirados dos dois lados, com cadeiras estofadas verdes. No centro, encostado na parede, um rack de rede preto com porta de vidro mostra muitos cabos azuis e uma placa que diz Laboratório 02. Acima dele, um ventilador de parede e luzes de emergência. Janelas com grades verdes ocupam uma das paredes.",
+          "audio": "audiodescricao/lab-banco-dados.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3912,6 +3957,7 @@
         "alt": "Laboratório de Física, com uma mesa branca comprida no centro, bancada com pia e quadros brancos nas paredes.",
         "audioDescription": {
           "text": "Sala retangular com uma mesa branca muito comprida no centro, cercada por cadeiras escolares. Ao longo de uma parede, uma bancada com armários brancos, pia e materiais de experimentos. Do outro lado, mesas com computadores e uma impressora. Nas paredes das pontas há quadros brancos e telas de projeção enroladas; um projetor pende do teto e uma televisão fica no fundo. Há cartazes de astronomia, um mural de cortiça, dois extintores de incêndio e uma porta de madeira.",
+          "audio": "audiodescricao/lab-fisica.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -3963,6 +4009,7 @@
         "alt": "Laboratório de Informática, com bancadas brancas em fileiras, computadores e janelas com grades verdes.",
         "audioDescription": {
           "text": "Sala de aula com piso de granitina cinza e várias fileiras de bancadas brancas com bordas de madeira, cada uma com computadores de monitor preto e cadeiras estofadas verdes. As paredes são brancas com faixa verde e revestimento bege embaixo. De um lado, uma sequência de janelas com grades verdes. Nas pontas, quadros brancos e telas de projeção, com projetores presos ao teto. Há uma porta de madeira com um mural amarelo ao lado.",
+          "audio": "audiodescricao/lab-informatica.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4016,6 +4063,7 @@
         "alt": "Interior do Auditório Multifuncional, com centenas de poltronas, palco decorado e letras iluminadas de verde.",
         "audioDescription": {
           "text": "Auditório grande e iluminado, com teto curvo branco e muitas luzes embutidas. Centenas de poltronas pretas ficam em dois blocos, separados por um corredor central de piso claro, onde algumas pessoas caminham. Em primeiro plano, perto do palco, letras grandes brancas formam as palavras IF Goiano e estão iluminadas por luz verde, entre vasos de plantas. No palco, uma mesa de honra com toalha preta, a marca do Instituto Federal Goiano e balões dourados com o número 30. Nas paredes laterais, telas de projeção acesas.",
+          "audio": "audiodescricao/auditorio-interior.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4079,6 +4127,7 @@
         "alt": "Área dos Alojamentos Femininos, com casas térreas, uma delas cor-de-rosa, entre duas ruas asfaltadas e gramado.",
         "audioDescription": {
           "text": "Terreno gramado entre duas ruas asfaltadas com meio-fio branco, sob céu carregado de nuvens escuras. Ao fundo, casas térreas de telhado de cerâmica; a mais próxima tem paredes pintadas de cor-de-rosa e branco. As ruas são ladeadas por árvores de copa larga, e à margem delas há pastos e morros ao longe. Postes e fios elétricos acompanham a rua.",
+          "audio": "audiodescricao/alojamentos-fem.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4171,6 +4220,7 @@
         "alt": "Salão de estudos da biblioteca, com mesas de madeira para grupos, computadores e cortinas claras.",
         "audioDescription": {
           "text": "Salão claro, de paredes cor de creme e piso cerâmico branco e brilhante. Mesas de madeira com cadeiras pretas, para estudo em grupo, ficam espalhadas pela sala. De um lado, uma passagem larga mostra outro salão com baias individuais de estudo. Do outro, um corredor leva a uma área com computadores e um balcão de atendimento. Há cortinas verticais claras nas janelas, aparelhos de ar-condicionado, um extintor de incêndio e um mural com avisos.",
+          "audio": "audiodescricao/biblioteca-salao-estudos.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4226,6 +4276,7 @@
         "alt": "Acervo da biblioteca, com fileiras de estantes de aço verdes e beges cheias de livros.",
         "audioDescription": {
           "text": "Salão amplo e muito claro, com piso branco e teto com luminárias compridas. Fileiras de estantes de aço, com laterais verdes e prateleiras beges, se estendem pela sala e estão cheias de livros de várias cores. Corredores estreitos separam as estantes. No fundo, uma parede de janelas com persianas claras deixa entrar luz.",
+          "audio": "audiodescricao/biblioteca-acervo.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4276,6 +4327,7 @@
         "alt": "Área arborizada da Apicultura e do Centro Agroecológico, com chão de terra vermelha, árvores e construções ao fundo.",
         "audioDescription": {
           "text": "Área aberta de chão de terra vermelha e grama, sombreada por árvores de troncos finos e claros. A luz do sol atravessa as copas. Caminhos de terra se abrem entre as árvores. Ao fundo, por entre a vegetação, aparecem construções baixas de telhado de cerâmica e uma mata mais fechada.",
+          "audio": "audiodescricao/apicultura.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4359,6 +4411,7 @@
         "alt": "Fábrica de Software, sala colorida com parede amarela, estações de trabalho com vários monitores e pufes coloridos.",
         "audioDescription": {
           "text": "Sala de trabalho moderna e colorida, com piso branco. Numa parede amarela, o letreiro Fábrica de Software em letras de estilo pixelado, uma lâmpada desenhada com ícones e engrenagens coloridas. No centro, estações de trabalho de madeira escura com vários monitores; dois jovens trabalham em computadores. Há uma mesa oval de reuniões, um tapete de borracha colorido no chão, pufes quadrados vermelho, amarelo, verde e azul e uma mesinha feita de carretel. Numa parede cinza, um desenho de árvore com ícones e armários decorados com personagens de videogame.",
+          "audio": "audiodescricao/fabrica-software.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4397,6 +4450,7 @@
         "alt": "Copa do CIPPI, com cozinha de bancada de granito, geladeira, mesa oval escura e cadeiras pretas.",
         "audioDescription": {
           "text": "Sala clara de paredes brancas e piso de granitina. De um lado, uma cozinha pequena com bancada de granito, micro-ondas, fritadeira elétrica, pia e geladeira branca. No centro, uma mesa oval de madeira escura com cadeiras pretas e alguns objetos em cima, como uma garrafa e um pote. Encostadas nas paredes, longarinas de cadeiras pretas. Janelas altas com grades deixam entrar luz.",
+          "audio": "audiodescricao/copa-cippi.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4435,6 +4489,7 @@
         "alt": "Sala do GPSaCA, com mesas de trabalho em curva, computadores, bandeiras de vários países e pessoas trabalhando.",
         "audioDescription": {
           "text": "Sala ampla e clara, de piso branco, onde várias pessoas trabalham em computadores. Mesas de madeira escura em formato curvo formam estações com monitores. Uma mesa redonda reúne jovens com notebooks. Sobre um armário, bandeiras de vários países, entre elas Espanha, França, Brasil e Uruguai, e ao lado um esqueleto humano de modelo anatômico. Nas paredes, quadros brancos, um calendário grande, quadros com fotos e uma televisão.",
+          "audio": "audiodescricao/gpsaca.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4473,6 +4528,7 @@
         "alt": "Laboratório do CEBIO, com um biorreator de aço inoxidável, bancadas com pias e salas envidraçadas.",
         "audioDescription": {
           "text": "Laboratório amplo de paredes brancas e azulejos, com pé-direito alto. No centro, junto à parede, um biorreator de aço inoxidável, um equipamento com tanque cilíndrico, tubos e válvulas. Ao lado, bancadas de granito com pias. Grandes janelas de vidro deixam ver outras salas de laboratório com bancadas. Por uma porta aberta, três pessoas de jaleco branco e touca conversam. Perto da parede, uma longarina de cadeiras pretas.",
+          "audio": "audiodescricao/cebio.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4511,6 +4567,7 @@
         "alt": "Auditório do CIPPI, com fileiras de poltronas pretas, piso claro e uma porta de madeira ao fundo.",
         "audioDescription": {
           "text": "Auditório de paredes cinza-claras e piso cerâmico claro e brilhante, iluminado por luzes embutidas no teto. Fileiras de poltronas pretas estão organizadas em blocos, com corredores entre eles, voltadas para uma área livre na frente. Ao fundo, no centro, uma porta dupla de madeira. Há aparelhos de ar-condicionado nas paredes e, num canto, caixas de som.",
+          "audio": "audiodescricao/auditorio-cippi.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4553,6 +4610,7 @@
         "alt": "Sala do ProfEPT, com mesas de trabalho, mesas redondas, armários de madeira e televisões na parede.",
         "audioDescription": {
           "text": "Sala ampla de paredes brancas e piso claro. Há mesas de trabalho de madeira com cadeiras de escritório pretas, mesas redondas para reuniões e cadeiras plásticas brancas empilhadas. Nas paredes, quadros brancos, duas televisões, um mural verde com fotos e armários de madeira escura. Janelas com persianas claras deixam entrar luz.",
+          "audio": "audiodescricao/profept.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4591,6 +4649,7 @@
         "alt": "LabTI, laboratório com bancada de granito em curva, computadores, geladeira e bancadas com equipamentos.",
         "audioDescription": {
           "text": "Laboratório de paredes brancas e azulejos, com piso claro. Em primeiro plano, uma bancada de granito em curva com computadores e cadeiras pretas. Ao fundo, bancadas com pia e pequenos equipamentos, uma geladeira e um freezer, armários e uma estante com caixas. Na parede, um quadro branco com anotações, murais de cortiça e portas de madeira que levam a outras salas.",
+          "audio": "audiodescricao/labti.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4659,6 +4718,7 @@
         "alt": "LIMBIO, laboratório com bancadas de granito, equipamentos, salas de vidro e um pesquisador trabalhando numa mesa.",
         "audioDescription": {
           "text": "Laboratório amplo e claro, de paredes brancas com azulejos. Bancadas de granito acompanham as paredes, com equipamentos de laboratório, frascos e materiais. No meio, duas salas pequenas com paredes de vidro. Um jovem trabalha sentado numa mesa de madeira escura. Mais ao fundo, estufas e geladeiras brancas e, num canto, uma pessoa de jaleco branco junto a uma bancada. Perto da porta, um pequeno freezer azul com a marca CEBIO.",
+          "audio": "audiodescricao/limbio.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4697,6 +4757,7 @@
         "alt": "LABAM, laboratório com bancadas de granito, geladeiras, computadores e equipamentos de análise.",
         "audioDescription": {
           "text": "Laboratório amplo e claro, com piso cerâmico, paredes brancas e azulejos. Bancadas de granito contornam a sala e a parte da frente, com equipamentos de análise, computadores e uma impressora. Há duas geladeiras brancas lado a lado, um freezer, um armário de madeira escura e cadeiras pretas de rodinha. Nas pontas, divisórias de vidro separam áreas com pias e outras bancadas. Janelas pequenas no alto deixam ver o exterior.",
+          "audio": "audiodescricao/labam.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4735,6 +4796,7 @@
         "alt": "Pátio entre os Blocos F e G, com caminhos de tijolos, gramados, palmeiras e prédios de tijolo aparente.",
         "audioDescription": {
           "text": "Pátio ajardinado sob céu azul com nuvens grandes. Caminhos de tijolos se cruzam entre gramados verdes, com palmeiras e postes de luz. De um lado, prédios térreos de tijolo aparente e telhado de cerâmica, com portas verdes e canteiros de flores. Do outro, um estacionamento com carros e um prédio branco moderno, com uma caixa-d'água ao fundo.",
+          "audio": "audiodescricao/patio-blocos-f-g.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4813,6 +4875,7 @@
         "alt": "Setor de Ovinocultura, com ovinos pastando num piquete cercado, galpão comprido de telhado vermelho e árvores.",
         "audioDescription": {
           "text": "Terreno de capim baixo e terra, em dia de sol com muitas nuvens. De um lado, um galpão comprido e baixo, de telhado de cerâmica vermelha e laterais abertas, com baias por dentro. Em frente a ele, num piquete cercado com mourões de madeira, alguns ovinos de pelagem escura pastam. Do outro lado, árvores grandes fazem sombra e, ao longe, aparecem outras construções do campus.",
+          "audio": "audiodescricao/ovinocultura.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4896,6 +4959,7 @@
         "alt": "Sala de aula do Bloco D, com carteiras verdes, quadro de vidro, tela de projeção e janelas com venezianas verdes.",
         "audioDescription": {
           "text": "Sala de aula clara, de paredes brancas e piso de granitina. Carteiras escolares com assento verde e prancheta branca estão enfileiradas, voltadas para a parede da frente. Nessa parede, um quadro de vidro e uma tela de projeção branca. Um projetor está preso ao teto, ao lado de um aparelho de ar-condicionado. Uma parede tem janelas com venezianas verdes, e uma porta aberta, ao fundo, deixa entrar a luz de fora. Perto do quadro fica a mesa do professor.",
+          "audio": "audiodescricao/sala-bloco-d.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4934,6 +4998,7 @@
         "alt": "Sala dos Professores, com baias de trabalho separadas por divisórias de vidro e alumínio.",
         "audioDescription": {
           "text": "Sala ampla dividida em baias individuais de trabalho, com divisórias de painel branco, alumínio e vidro na parte de cima. Dentro das baias, mesas, cadeiras e objetos pessoais. Um corredor central passa entre elas. Nas paredes há janelas com cortinas claras, um quadro de avisos amarelo e aparelhos de ar-condicionado.",
+          "audio": "audiodescricao/sala-professores.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -4972,6 +5037,7 @@
         "alt": "Corredor de entrada do Alojamento Masculino do Ensino Médio, com paredes de azulejo, bancos e extintor.",
         "audioDescription": {
           "text": "Hall de entrada com piso cerâmico vermelho e paredes revestidas de azulejos claros em diagonal. De um lado, uma porta de vidro aberta mostra a área externa iluminada pelo sol. No meio, começa um corredor comprido e escuro, com bancos de madeira. Há um extintor vermelho, avisos de papel colados na parede, uma longarina de cadeiras pretas, um quadro de cortiça, uma geladeira branca e uma televisão presa no alto.",
+          "audio": "audiodescricao/alojamento-masc-corredor.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5021,6 +5087,7 @@
         "alt": "Exposição dos 30 anos do Campus Ceres no miniauditório, com painéis de fotos em estruturas metálicas pretas.",
         "audioDescription": {
           "text": "Sala ampla e clara, de piso de granitina e paredes brancas, montada como exposição. Estruturas metálicas pretas, em forma de painéis, sustentam fotos antigas e recentes do campus presas por fios. Junto à parede, quadros emoldurados estão apoiados no chão. Perto da entrada, uma mesa coberta com toalha preta tem folhas de papel e duas cadeiras. Um rapaz observa as fotos. Há um quadro branco, janelas com cortinas e uma porta aberta para a varanda.",
+          "audio": "audiodescricao/exposicao-30-anos.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5059,6 +5126,7 @@
         "alt": "Laboratório de Dispositivos Móveis, com mesas de madeira em semicírculo, notebooks brancos e cadeiras pretas.",
         "audioDescription": {
           "text": "Sala grande e clara, com teto em duas abóbadas e piso de granitina. Várias mesas de madeira escura em formato de semicírculo estão espalhadas pela sala, cada uma com notebooks brancos e cadeiras pretas em volta. No centro, a mesa do professor com um projetor. Na parede da frente, um quadro branco comprido. Postes finos de metal descem do teto até as mesas, levando energia. Há janelas largas com persianas, portas de madeira, armários e aparelhos de ar-condicionado.",
+          "audio": "audiodescricao/lab-dispositivos-moveis.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5120,6 +5188,7 @@
         "alt": "Laboratório de Práticas Pedagógicas, com mesa central de granito e bancadas cheias de maquetes e materiais didáticos.",
         "audioDescription": {
           "text": "Sala clara com uma mesa de granito muito comprida no centro. Na parede do fundo, o letreiro azul Laboratório de Práticas Pedagógicas, acima de janelas com persianas. Ao longo das paredes, bancadas cheias de maquetes, jogos e materiais didáticos coloridos, como uma maquete sobre herbivoria. Num canto, uma escultura de um animal preto com penas em leque, feita de material reciclado. Há quadros brancos nas pontas, desenhos de alunos numa parede, cadeiras plásticas brancas e uma porta de madeira.",
+          "audio": "audiodescricao/lab-pedagogia.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5171,6 +5240,7 @@
         "alt": "Sala de aula do Bloco E, com carteiras verdes, quadro branco, cartazes na parede e projetor no teto.",
         "audioDescription": {
           "text": "Sala de aula clara, de paredes brancas e piso de granitina. Dezenas de carteiras escolares com assento verde e prancheta branca estão espalhadas pela sala. Na parede da frente, um quadro branco e a mesa do professor; um projetor está preso ao teto. Em outra parede, cartazes de papel feitos pelos alunos e um mosaico de pequenas fotos em preto e branco. Há janelas com cortinas claras e aparelhos de ar-condicionado.",
+          "audio": "audiodescricao/sala-bloco-e.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5209,6 +5279,7 @@
         "alt": "Laboratório de Inteligência Artificial, com computadores em bancadas de granito ao longo das paredes e um quadro branco.",
         "audioDescription": {
           "text": "Sala clara, de paredes brancas e piso de granitina. Bancadas de granito cinza com computadores de monitor preto e cadeiras pretas contornam a sala. Na parede da frente, um quadro branco grande. Há uma porta de madeira, uma caixa de som presa à parede, janelas com persianas claras, um projetor no teto e aparelhos de ar-condicionado.",
+          "audio": "audiodescricao/lab-inteligencia-artificial.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5260,6 +5331,7 @@
         "alt": "Segundo ponto da Trilha Ecológica, caminho de terra entre touceiras altas de bambu.",
         "audioDescription": {
           "text": "Trilha de terra coberta de folhas secas de bambu, que passa entre touceiras altas e densas de bambu verde. Os bambus se curvam no alto e formam um arco sobre o caminho, filtrando a luz do sol. De um lado, por entre os bambus, aparece o brilho da água de um curso d'água. Uma cerca baixa de estacas acompanha um trecho do caminho.",
+          "audio": "audiodescricao/trilha-2.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5323,6 +5395,7 @@
         "alt": "Tanque de piscicultura com água barrenta, cercado por estradas de terra vermelha e vegetação.",
         "audioDescription": {
           "text": "Grande tanque de água barrenta, de margens cobertas por capim alto, sob céu azul e sol forte. Duas estradas de terra vermelha, com marcas de pneus, contornam o tanque. Em volta, arbustos, árvores e algumas flores amarelas. Ao fundo, na outra margem, uma mata. De um lado aparecem um poste de luz e uma construção de telhado vermelho.",
+          "audio": "audiodescricao/piscicultura.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5375,6 +5448,7 @@
         "alt": "Fundos da academia de musculação, com aparelhos de musculação, parede de tijolo aparente e teto de madeira.",
         "audioDescription": {
           "text": "Outra parte da academia, com teto de madeira escura e piso de cimento esverdeado. Uma parede de tijolo aparente divide o espaço, com uma passagem larga para a sala da frente. Em volta, aparelhos de musculação brancos com assentos pretos, suportes de anilhas, um espelho, ventiladores de parede e janelas que deixam entrar a luz do dia.",
+          "audio": "audiodescricao/academia-musculacao-fundos.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5414,6 +5488,7 @@
         "alt": "Laboratório de Química, com bancadas de granito, armários de vidrarias, chuveiro de emergência e quadro branco.",
         "audioDescription": {
           "text": "Laboratório de paredes brancas com revestimento bege embaixo e piso de granitina escura. De um lado, uma bancada comprida de granito com banquetas de madeira, frascos, suportes e tubulações de gás; um estudante de jaleco branco trabalha nela. Na parede, armários de madeira com portas de vidro guardam vidrarias. No centro, um quadro branco grande. Do outro lado, uma porta de madeira, extintores de incêndio, um chuveiro de emergência com lava-olhos e uma bancada branca com pia e reagentes.",
+          "audio": "audiodescricao/lab-quimica.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5465,6 +5540,7 @@
         "alt": "Oitavo ponto da Trilha Ecológica, caminho de terra vermelha em mata de cerrado, com placas de identificação de árvores.",
         "audioDescription": {
           "text": "Trilha estreita de terra vermelha que atravessa uma mata de cerrado, com árvores de troncos finos e tortuosos e o chão coberto de folhas secas e galhos. A luz do dia passa pelas copas. Perto do caminho, pequenas placas brancas presas em estacas e nos troncos identificam as árvores.",
+          "audio": "audiodescricao/trilha-8.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5518,6 +5594,7 @@
         "alt": "Plantação vertical do LabTI, com prateleiras de mudas iluminadas por painéis de LED roxos, azuis e vermelhos.",
         "audioDescription": {
           "text": "Sala pequena tomada por uma luz roxa. Duas estruturas metálicas de prateleiras sustentam painéis de LED que emitem luz azul, vermelha e roxa sobre as plantas. Numa delas, bandejas com pequenos discos de substrato para germinação. Na outra, vasos pretos com mudas de folhas verdes e arroxeadas em dois níveis. No chão, um reservatório redondo preto e, nos cantos, banquinhos de madeira.",
+          "audio": "audiodescricao/labti-plantacao-vertical.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5557,6 +5634,7 @@
         "alt": "Sala de automação agrícola do LabTI, com armário de componentes eletrônicos, computadores e banners do laboratório.",
         "audioDescription": {
           "text": "Sala de paredes brancas e piso claro. Um armário de madeira escura com prateleiras abertas guarda placas eletrônicas, fios, sensores e caixas de componentes; em cima dele, dois monitores. Uma bancada comprida escura, junto à janela com cortinas claras, tem computadores e um notebook. Nas paredes, banners azuis e verdes com a marca LabTI. Há mesas de escritório com cadeiras pretas e uma porta de madeira.",
+          "audio": "audiodescricao/labti-automacao-agricola.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5596,6 +5674,7 @@
         "alt": "Sala de irrigação do LabTI, com armários de madeira escura, bancada com pia e peças de tubulação e conexões.",
         "audioDescription": {
           "text": "Sala de paredes brancas e azulejos, com piso de granitina. No centro, um conjunto alto de armários de madeira escura com portas numeradas por etiquetas. De um lado, uma bancada de granito com pia, caixas e um rolo de material preto. Do outro, junto à janela, uma bancada com conexões, registros, filtros e tubos de irrigação azuis e pretos, e banquetas de madeira. No chão, um trecho de tubulação montado. Há também uma porta de madeira e um armário menor.",
+          "audio": "audiodescricao/labti-irrigacao.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5635,6 +5714,7 @@
         "alt": "Quarto do Alojamento Masculino do Ensino Médio, com beliches de metal branco, armários verdes e toalhas penduradas.",
         "audioDescription": {
           "text": "Quarto amplo de paredes brancas com a parte de baixo pintada de verde-escuro e piso de granitina. Há beliches e camas de metal branco, algumas com colchão e outras só com o estrado de madeira. De um lado, um conjunto de armários de aço verdes, com malas em cima. Ao lado, um cabideiro de madeira com toalhas penduradas. As janelas ficam no alto, com venezianas verdes, e há duas passagens para outras partes do alojamento, além de um quadro de avisos.",
+          "audio": "audiodescricao/alojamento-masc-quarto.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5684,6 +5764,7 @@
         "alt": "Terceiro ponto da Trilha Ecológica, trilha de terra batida entre árvores finas, com folhas secas no chão.",
         "audioDescription": {
           "text": "Trilha larga de terra batida e clara, que sobe levemente entre árvores de troncos finos. O chão em volta é coberto de folhas secas e plantas baixas. As copas das árvores formam uma cobertura verde, com claros por onde passa a luz do sol. Mais à frente, a trilha se divide e segue para dentro da mata.",
+          "audio": "audiodescricao/trilha-3.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5747,6 +5828,7 @@
         "alt": "Sétimo ponto da Trilha Ecológica, clareira com banco de madeira e caminhos de terra entre arbustos do cerrado.",
         "audioDescription": {
           "text": "Clareira no fim da tarde, com céu azul-claro e vegetação em sombra. No centro, um banco comprido de madeira, levemente curvo, convida ao descanso. Dois caminhos de terra vermelha partem da clareira entre capim alto, arbustos e árvores baixas do cerrado. Ao fundo, a copa de algumas árvores ainda recebe a luz dourada do sol.",
+          "audio": "audiodescricao/trilha-7.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5816,6 +5898,7 @@
         "alt": "Sala de estudos do Alojamento Masculino, com bancada comprida de concreto, tomadas e paredes brancas e verdes.",
         "audioDescription": {
           "text": "Sala de paredes brancas com a parte de baixo pintada de verde-escuro e piso de granitina. Ao longo de uma parede, uma bancada comprida de concreto, com tomadas e pontos de rede logo acima. As janelas ficam no alto, com caixilhos verdes. Uma porta verde aberta leva a um corredor e, mais adiante, a um quarto com camas, onde uma pessoa passa.",
+          "audio": "audiodescricao/alojamento-masc-sala-estudo.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5878,6 +5961,7 @@
         "alt": "Quarto ponto da Trilha Ecológica, bifurcação de trilhas de terra vermelha dentro de uma mata.",
         "audioDescription": {
           "text": "Trilha de terra vermelha que se divide em dois caminhos dentro de uma mata de árvores de troncos finos, arbustos e cipós. O chão tem folhas secas e pequenos galhos. As copas fecham o alto e a luz do sol aparece no fundo, entre as folhas. De um lado, um tronco mais grosso se destaca perto do caminho.",
+          "audio": "audiodescricao/trilha-4.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -5951,6 +6035,7 @@
         "alt": "Atalho do quarto ponto da Trilha Ecológica, caminho de terra vermelha que sobe entre árvores finas.",
         "audioDescription": {
           "text": "Caminho estreito de terra vermelha que sobe em linha reta por dentro de uma mata, entre árvores altas de troncos finos e claros. O chão tem folhas secas e pequenas plantas. A luz do sol entra por entre as copas e ilumina o fim do caminho. De um lado, outro trecho de trilha faz uma curva e se afasta.",
+          "audio": "audiodescricao/trilha-4-atalho.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -6010,6 +6095,7 @@
         "alt": "Sexto ponto da Trilha Ecológica, trecho de mata fechada com cipós, árvores grandes e luz do sol entre as folhas.",
         "audioDescription": {
           "text": "Trecho de mata mais fechada, com árvores de vários tamanhos e um tronco grosso e escuro em destaque. Cipós grossos se curvam perto do chão e sobem pelos troncos. O chão de terra vermelha é coberto de folhas secas. A luz do sol atravessa a mata em faixas claras e ilumina parte da trilha.",
+          "audio": "audiodescricao/trilha-6.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -6069,6 +6155,7 @@
         "alt": "Quinto ponto da Trilha Ecológica, trilha de terra entre árvores de troncos tortuosos e folhas secas no chão.",
         "audioDescription": {
           "text": "Trilha de terra vermelha que faz curvas por dentro de uma mata de árvores de troncos finos e tortuosos, uma delas bem arqueada sobre o caminho. O chão é coberto de folhas secas, com algumas plantas novas de folhas verdes. As copas formam uma cobertura verde com muitos claros de luz.",
+          "audio": "audiodescricao/trilha-5.mp3",
           "reviewed": false,
           "source": "ai"
         }
@@ -6120,6 +6207,7 @@
         "alt": "Vista aérea da piscina, com a água azul em primeiro plano, quiosques, galpões e pastos ao redor.",
         "audioDescription": {
           "text": "Vista do alto, feita por drone, sobre a piscina. Em primeiro plano, a água azul-clara com faixas pretas de raia no fundo e a borda de cerâmica alaranjada. Em volta, pequenas construções de telhado vermelho, um gramado com palmeiras jovens e caminhos de terra. Mais adiante, quiosques redondos de telhado de cerâmica, dois galpões de cobertura metálica arredondada, árvores e, ao longe, pastos verdes e morros.",
+          "audio": "audiodescricao/piscina.mp3",
           "reviewed": false,
           "source": "ai"
         }
