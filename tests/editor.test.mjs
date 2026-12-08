@@ -110,3 +110,25 @@ test('o tour do Campus Ceres sobrevive a abrir e exportar sem mudanças', () => 
   assert.deepEqual(tour, limpar(structuredClone(ceres)));
   assert.ok(validate(tour));
 });
+
+test('resumo das mudanças fala em cenas e pontos', async () => {
+  const { compararTours, resumoEmTexto, pontoDeVolta, temPontoPara } = await import('../src/editor/modelo.js');
+  const antes = tourDeDuasCenas();
+  const depois = structuredClone(antes);
+  depois.scenes[0].title = 'Biblioteca';
+  depois.scenes[0].hotspots[0].position.yaw = 50;
+  depois.scenes.push(novaCena(depois, { titulo: 'Quadra', src: 'x.jpg' }));
+  const c = compararTours(antes, depois);
+  assert.deepEqual(c.novas, ['Quadra']);
+  assert.equal(c.alteradas[0].titulo, 'Biblioteca');
+  assert.deepEqual(c.alteradas[0].itens, ['título', 'ponto "Ir para…" reposicionado']);
+  assert.match(resumoEmTexto(c), /Cena nova: Quadra/);
+  assert.equal(compararTours(antes, structuredClone(antes)).total, 0);
+
+  const [a, b] = antes.scenes;
+  assert.ok(!temPontoPara(b, a.id));
+  const volta = pontoDeVolta(a, a.hotspots[0], b);
+  assert.equal(volta.target, a.id);
+  assert.equal(volta.label, a.title);
+  assert.equal(volta.position.yaw, -150);
+});

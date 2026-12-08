@@ -151,8 +151,8 @@
     {/if}
   </fieldset>
 
-  <fieldset class="grupo">
-    <legend>Som ambiente</legend>
+  <details class="grupo">
+    <summary>Som ambiente <small>{cena.ambientSound?.src ? (cena.ambientSound.src.startsWith('sintetico:') ? '(gerado)' : '(arquivo)') : '(nenhum)'}</small></summary>
     {#if cena.ambientSound}
       <div class="campo">
         <label for="c-som">Arquivo de áudio (URL)</label>
@@ -172,7 +172,7 @@
     {:else}
       <button type="button" class="link" onclick={garantirSom}>+ Adicionar som ambiente</button>
     {/if}
-  </fieldset>
+  </details>
 
   <details class="grupo">
     <summary>Avançado</summary>
