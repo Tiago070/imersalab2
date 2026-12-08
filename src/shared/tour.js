@@ -9,6 +9,18 @@ export const playerUrl = (tourId, params = {}) => {
 };
 export const tourHomeUrl = (tourId) => `${BASE}tours/${encodeURIComponent(tourId)}/`;
 
+/**
+ * URL de uma imagem reduzida para a largura pedida. No Cloudinary usa a transformação da própria URL;
+ * nos demais (R2), a capa já vem pequena e a URL fica como está.
+ */
+export function thumbUrl(url, width = 640) {
+  if (!url) return url;
+  if (url.includes('res.cloudinary.com') && url.includes('/image/upload/') && !/\/upload\/[a-z]_/.test(url)) {
+    return url.replace('/image/upload/', `/image/upload/w_${width},q_auto,f_auto/`);
+  }
+  return url;
+}
+
 export async function loadTour(id) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Identificador de tour inválido.');
   const res = await fetch(tourUrl(id), { cache: 'no-cache' }); // revalida (ETag) para não usar um tour.json antigo

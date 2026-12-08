@@ -1,6 +1,6 @@
 import '../styles/base.css';
 import '../styles/site.css';
-import { loadTour, playerUrl } from '../shared/tour.js';
+import { loadTour, playerUrl, thumbUrl } from '../shared/tour.js';
 import { initSite } from '../shared/site.js';
 import { icon } from '../shared/icons.js';
 
@@ -37,7 +37,7 @@ async function main() {
     a.className = 'area';
     a.href = link({ scene: cenas[0].id });
     a.innerHTML = `<span class="area__img">${
-      capa ? `<img src="${capa.media.thumb.replace('/upload/', '/upload/w_560,q_auto,f_auto/')}" alt="" loading="lazy" />` : ''
+      capa ? `<img src="${thumbUrl(capa.media.thumb, 560)}" alt="" loading="lazy" />` : ''
     }<span class="area__icone">${icon(c.icon, { size: 20 })}</span></span><span class="area__texto"><b></b><span></span></span>`;
     a.querySelector('b').textContent = c.name;
     a.querySelector('.area__texto span').textContent = plural(cenas.length, 'ambiente', 'ambientes');
