@@ -148,6 +148,99 @@ try {
   await page.waitForFunction(() => document.querySelector('#p-rotulo')?.value === 'Refeitório');
   await page.screenshot({ path: '/tmp/editor-ceres.png' });
 
+  // GitHub (API simulada): conectar, publicar abre PR com o tour.json, botão Editar aparece no player
+  const ceresTxt = readFileSync(new URL('../../public/tours/campus-ceres/tour.json', import.meta.url), 'utf8');
+  const b64 = (t) => Buffer.from(t, 'utf8').toString('base64');
+  const chamadas = [];
+  await ctx.route('https://api.github.com/**', async (route) => {
+    const req = route.request();
+    const u = new URL(req.url());
+    chamadas.push(`${req.method()} ${u.pathname}`);
+    const json = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body), headers: { 'access-control-allow-origin': '*' } });
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+    if (u.pathname === '/repos/Tiago070/imersalab2') return json({ permissions: { push: true }, owner: { login: 'Tiago070' } });
+    if (u.pathname === '/user') return json({ login: 'Tiago070' });
+    if (u.pathname.endsWith('/contents/public/tours/campus-ceres/tour.json') && req.method() === 'GET') {
+      return u.searchParams.get('ref') === 'main' ? json({ sha: 'sha-main', content: b64(ceresTxt) }) : json({ sha: 'sha-main', content: b64(ceresTxt) });
+    }
+    if (u.pathname.endsWith('/pulls') && req.method() === 'GET') return json([]);
+    if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'abc123' } });
+    if (u.pathname.endsWith('/git/refs')) return json({ ref: JSON.parse(req.postData()).ref }, 201);
+    if (u.pathname.endsWith('/contents/public/tours/campus-ceres/tour.json') && req.method() === 'PUT') {
+      chamadas.push('CONTEUDO ' + Buffer.from(JSON.parse(req.postData()).content, 'base64').toString('utf8'));
+      return json({ content: { sha: 'novo' } });
+    }
+    if (u.pathname.endsWith('/pulls') && req.method() === 'POST') return json({ html_url: 'https://github.com/Tiago070/imersalab2/pull/99', number: 99 }, 201);
+    return json({ message: 'não simulado' }, 404);
+  });
+  await page.click('text=Conectar ao GitHub');
+  await page.fill('#gh-token', 'github_pat_teste');
+  await page.click('.ed-dialogo button[type=submit]');
+  await page.waitForSelector('summary:has-text("GitHub")');
+  await page.click('summary:has-text("GitHub")');
+  await page.click('text=Abrir Tour do Campus Ceres publicado');
+  await page.waitForSelector('text=versão publicada (main do GitHub)');
+  await page.waitForSelector('text=Tour válido', { timeout: 8000 });
+  await page.fill('#c-titulo', 'Vista aérea do Campus Ceres (editada)');
+  await page.waitForTimeout(700);
+  await page.click('summary:has-text("GitHub")');
+  await page.click('text=Publicar (abre um PR)');
+  await page.waitForSelector('.ed-aviso--ok a[href$="/pull/99"]');
+  const conteudo = chamadas.find((c) => c.startsWith('CONTEUDO ')).slice(9);
+  assert.ok(conteudo.includes('Vista aérea do Campus Ceres (editada)'));
+  assert.ok(chamadas.some((c) => c.startsWith('POST') && c.endsWith('/git/refs')), 'deveria criar uma branch');
+  ok('conectado ao GitHub, publicar cria branch e abre PR com o tour.json editado');
+
+  // R2 (simulado): conectar testa PUT+DELETE; publicar envia a foto nova e a capa antes do PR
+  const r2 = [];
+  await ctx.route('https://conta-teste.r2.cloudflarestorage.com/**', (route) => {
+    const req = route.request();
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'PUT, DELETE' };
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    r2.push(`${req.method()} ${new URL(req.url()).pathname} ${(req.headers().authorization ?? '').slice(0, 16)}`);
+    return route.fulfill({ status: 200, body: '', headers: cors });
+  });
+  await page.click('summary:has-text("GitHub")');
+  await page.click('text=Fotos: conectar ao R2');
+  await page.fill('#r2-conta', 'conta-teste');
+  await page.fill('#r2-id', 'chave');
+  await page.fill('#r2-segredo', 'segredo');
+  await page.click('#r2-titulo ~ .linha button[type=submit], .ed-dialogo[open] button[type=submit]');
+  await page.waitForSelector('text=R2 conectado');
+  assert.ok(r2.some((x) => x.startsWith('PUT /imersalab-midia/_editor/teste-') && x.endsWith('AWS4-HMAC-SHA256')), 'teste de envio assinado');
+  assert.ok(r2.some((x) => x.startsWith('DELETE /imersalab-midia/_editor/teste-')), 'teste deveria apagar o arquivo');
+  await page.setInputFiles('input[type=file][multiple]', [{ name: 'sala-nova.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(fotos[1], 'base64') }]);
+  await page.waitForSelector('.ed-cenas__lista li.ativo:has-text("Sala nova")');
+  await page.waitForTimeout(700);
+  await page.click('summary:has-text("GitHub")');
+  await page.click('text=Publicar (abre um PR)');
+  try {
+    await page.waitForFunction(() => document.querySelector('.ed-aviso--ok') && !document.body.textContent.includes('Publicando…'), null, { timeout: 20000 });
+  } catch (e) {
+    console.log('AVISO:', await page.locator('.ed-aviso').textContent().catch(() => '-'), r2, chamadas.filter((c) => !c.startsWith('CONTEUDO')).slice(-6));
+    throw e;
+  }
+  const ultimo = chamadas.filter((c) => c.startsWith('CONTEUDO ')).at(-1).slice(9);
+  const sala = JSON.parse(ultimo).scenes.find((x) => x.id === 'sala-nova');
+  assert.match(sala.media.src, /^https:\/\/pub-[a-z0-9]+\.r2\.dev\/campus-ceres\/cenas\/sala-nova\/360-[0-9a-f]{10}\.jpg$/);
+  assert.match(sala.media.thumb, /\/capa-[0-9a-f]{10}\.jpg$/);
+  assert.ok(!ultimo.includes('local:'), 'tour publicado não pode ter local:');
+  ok(`R2: conectar testa a chave; publicar envia ${r2.filter((x) => x.includes('/cenas/')).length} arquivo(s) e o PR leva as URLs públicas`);
+
+  const player = await ctx.newPage();
+  await player.goto(`${BASE}player/?tour=campus-ceres`);
+  await player.waitForSelector('.tbtn--editar');
+  await player.click('.tbtn--editar');
+  await player.waitForURL(/editor\/\?tour=campus-ceres&scene=/);
+  await player.close();
+  const anonimo = await browser.newPage();
+  await anonimo.goto(`${BASE}player/?tour=campus-ceres`);
+  await anonimo.waitForFunction(() => document.querySelector('#cena-titulo').textContent !== 'Carregando…');
+  assert.equal(await anonimo.locator('.tbtn--editar').count(), 0, 'visitante sem token não pode ver o botão Editar');
+  await anonimo.close();
+  ok('botão Editar aparece no player só para quem tem o token');
+  await page.screenshot({ path: '/tmp/editor-gh.png' });
+
   // axe-core no editor
   const axeSrc = readFileSync(new URL('../../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
   await page.addScriptTag({ content: axeSrc });
