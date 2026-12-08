@@ -649,3 +649,54 @@ body.editor {
 .linha {
   align-items: start;
 }
+.menu-suspenso__lista a {
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.menu-suspenso__lista a:hover {
+  background: var(--laranja-claro);
+}
+.menu-suspenso__lista button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.ed-aviso--ok {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.ed-aviso a {
+  color: inherit;
+  font-weight: 700;
+}
+.ed-dialogo {
+  width: min(34rem, 100% - 2rem);
+  padding: 1.4rem 1.5rem;
+  border: 0;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-lg);
+  color: var(--texto);
+  font-size: 0.92rem;
+}
+.ed-dialogo::backdrop {
+  background: rgb(11 20 48 / 0.55);
+}
+.ed-dialogo h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+}
+.ed-dialogo ol {
+  padding-left: 1.2rem;
+}
+.ed-dialogo form {
+  display: grid;
+  gap: 0.6rem;
+}
+.ed-dialogo input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}

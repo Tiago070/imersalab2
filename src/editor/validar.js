@@ -29,7 +29,7 @@ export function validar(tourEditado) {
   }
   const avisos = [];
   const locais = tour.scenes?.filter((s) => s.media?.src?.startsWith('local:')).length ?? 0;
-  if (locais) avisos.push(`${locais} cena(s) com foto nova só neste navegador: exporte o pacote .zip e rode o envio ao R2.`);
+  if (locais) avisos.push(`${locais} cena(s) com foto nova só neste navegador: publique com o R2 conectado ou exporte o pacote .zip e rode o envio.`);
   for (const c of locaisNaoSuportados(tour)) avisos.push(`Arquivo local em ${c} não é enviado pelo script; use uma URL.`);
   const semReview = tour.scenes?.filter((s) => s.a11y?.audioDescription?.text && !s.a11y.audioDescription.reviewed).length ?? 0;
   if (semReview) avisos.push(`${semReview} audiodescrição(ões) ainda sem revisão humana.`);
