@@ -12,7 +12,7 @@
   import { urlVisivel } from './estado.svelte.js';
   import { normalizarYaw, arred } from './modelo.js';
 
-  let { cena, tour, selecionado = null, posicionando = null, rotulos = true, onclicar, onselecionar, onmover } = $props();
+  let { cena, tour, selecionado = null, posicionando = null, rotulos = true, onclicar, onselecionar, onmover, onabrir } = $props();
 
   let caixa;
   let viewer;
@@ -20,6 +20,7 @@
   let pronto = $state(false);
   let erroFoto = $state('');
   let arrasto = null;
+  let ultimoClique = { id: null, t: 0 };
 
   const graus = (rad) => (rad * 180) / Math.PI;
   const rad = (g) => (g * Math.PI) / 180;
@@ -86,8 +87,19 @@
     if (!arrasto) return;
     const a = arrasto;
     arrasto = null;
-    if (a.moveu && a.pos) onmover?.(a.id, normalizarYaw(graus(a.pos.yaw)), arred(graus(a.pos.pitch)));
-    else onselecionar?.(a.id);
+    if (a.moveu && a.pos) {
+      onmover?.(a.id, normalizarYaw(graus(a.pos.yaw)), arred(graus(a.pos.pitch)));
+      return;
+    }
+    const agora = performance.now();
+    // Duplo clique num ponto: abre a cena de destino.
+    if (ultimoClique.id === a.id && agora - ultimoClique.t < 400) {
+      ultimoClique = { id: null, t: 0 };
+      onabrir?.(a.id);
+      return;
+    }
+    ultimoClique = { id: a.id, t: agora };
+    onselecionar?.(a.id);
   }
 
   // Troca de foto: só quando muda a cena ou o arquivo.
