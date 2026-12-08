@@ -41,6 +41,10 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13" /></svg>
           <span>Nomes</span>
         </button>
+        <button type="button" class="tbtn" id="btn-ajuda" aria-haspopup="dialog" aria-controls="ajuda" title="Como navegar (?)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01" /></svg>
+          <span>Ajuda</span>
+        </button>
         <button type="button" class="tbtn tbtn--vr" id="btn-vr" hidden title="Entrar em realidade virtual (V)">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v8h-6l-3-3-3 3H3z" /></svg>
           <span>VR</span>
@@ -53,6 +57,7 @@
       <div id="capa-carregando" class="capa-carregando" hidden aria-hidden="true"><span></span></div>
       <p id="cena-descricao" class="sr-only"></p>
       <p id="som-aviso" class="som-aviso" hidden></p>
+      <p id="dica-inicial" class="dica-inicial" hidden><span>Arraste para olhar em volta</span><span>Toque nos círculos para entrar nos lugares</span></p>
 
       <aside id="painel-pontos" class="painel" hidden aria-labelledby="painel-pontos-titulo">
         <div class="painel__head">
@@ -60,6 +65,7 @@
           <button type="button" class="icon-btn" id="fechar-pontos" aria-label="Fechar painel de pontos"><span data-icon="x"></span></button>
         </div>
         <p class="painel__resumo" id="cena-resumo"></p>
+        <button type="button" class="link-btn painel__mais" id="resumo-mais" aria-expanded="false" aria-controls="cena-resumo" hidden>Ler mais</button>
         <button type="button" class="link-btn" id="btn-descrever">Ouvir descrição da cena (D)</button>
         <details class="voz" id="voz-ajustes">
           <summary>Voz da descrição</summary>
