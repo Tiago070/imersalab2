@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tour 360° | ImersaLab</title>
+    <meta name="description" content="Visualizador de tours 360° do ImersaLab, com modo áudio-guiado e realidade virtual." />
+    <meta name="theme-color" content="#1E3A8A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body class="player">
+    <a class="skip-link" href="#pontos-lista">Pular para os pontos desta cena</a>
+
+    <header class="topbar" role="banner">
+      <a class="topbar__back" id="voltar-inicio" href="#" aria-label="Voltar à página inicial do tour">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+      </a>
+      <div class="topbar__title">
+        <p class="topbar__category" id="cena-categoria"></p>
+        <h1 id="cena-titulo">Carregando…</h1>
+      </div>
+      <nav class="topbar__actions" aria-label="Controles do tour">
+        <button type="button" class="tbtn" id="btn-menu" aria-haspopup="dialog" aria-controls="menu-cenas" title="Cenas (M)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <span>Cenas</span>
+        </button>
+        <button type="button" class="tbtn" id="btn-pontos" aria-expanded="false" aria-controls="painel-pontos" title="Pontos desta cena (P)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8" /></svg>
+          <span>Pontos</span>
+        </button>
+        <button type="button" class="tbtn" id="btn-audio" aria-pressed="false" title="Modo áudio-guiado (A)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" /></svg>
+          <span>Áudio</span>
+        </button>
+        <button type="button" class="tbtn" id="btn-rotulos" aria-pressed="false" title="Mostrar nomes dos pontos (N)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13" /></svg>
+          <span>Nomes</span>
+        </button>
+        <button type="button" class="tbtn tbtn--vr" id="btn-vr" hidden title="Entrar em realidade virtual (V)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v8h-6l-3-3-3 3H3z" /></svg>
+          <span>VR</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <div id="viewer" class="viewer" role="application" aria-roledescription="visualizador 360°" aria-describedby="cena-descricao"></div>
+      <p id="cena-descricao" class="sr-only"></p>
+
+      <aside id="painel-pontos" class="painel" hidden aria-labelledby="painel-pontos-titulo">
+        <div class="painel__head">
+          <h2 id="painel-pontos-titulo">Nesta cena</h2>
+          <button type="button" class="icon-btn" id="fechar-pontos" aria-label="Fechar painel de pontos">×</button>
+        </div>
+        <p class="painel__resumo" id="cena-resumo"></p>
+        <button type="button" class="link-btn" id="btn-descrever">Ouvir descrição da cena (D)</button>
+        <ul id="pontos-lista" class="pontos" aria-label="Pontos desta cena"></ul>
+        <div id="roteiro-nav" class="roteiro" hidden></div>
+      </aside>
+    </main>
+
+    <dialog id="menu-cenas" class="menu" aria-labelledby="menu-titulo">
+      <div class="menu__head">
+        <h2 id="menu-titulo">Cenas do tour</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fechar menu de cenas">×</button>
+      </div>
+      <label class="menu__busca">
+        <span class="sr-only">Buscar cena</span>
+        <input type="search" id="busca-cena" placeholder="Buscar ambiente…" autocomplete="off" />
+      </label>
+      <div class="menu__filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <section id="roteiros" class="menu__roteiros" hidden aria-labelledby="roteiros-titulo">
+        <h3 id="roteiros-titulo">Roteiros guiados</h3>
+        <ul id="roteiros-lista"></ul>
+      </section>
+      <ul id="lista-cenas" class="menu__lista" aria-label="Cenas"></ul>
+    </dialog>
+
+    <dialog id="cartao" class="cartao" aria-labelledby="cartao-titulo">
+      <button type="button" class="icon-btn cartao__fechar" data-close aria-label="Fechar">×</button>
+      <figure class="cartao__midia" id="cartao-midia" hidden></figure>
+      <h2 id="cartao-titulo"></h2>
+      <div id="cartao-texto" class="cartao__texto"></div>
+      <p id="cartao-link" hidden></p>
+    </dialog>
+
+    <dialog id="ajuda" class="cartao" aria-labelledby="ajuda-titulo">
+      <button type="button" class="icon-btn cartao__fechar" data-close aria-label="Fechar">×</button>
+      <h2 id="ajuda-titulo">Como navegar</h2>
+      <ul class="ajuda">
+        <li><b>Olhar em volta:</b> arraste a imagem, use as setas do teclado ou gire o celular.</li>
+        <li><b>Pontos:</b> círculos com seta levam a outro ambiente; círculos com "i" abrem informações.</li>
+        <li><b>Modo áudio (A):</b> uma voz descreve a cena e um som indica de que lado está cada ponto. Use fones de ouvido.</li>
+        <li><b>Atalhos:</b> M cenas · P pontos · A áudio · N nomes · D descrever · V realidade virtual · ? ajuda.</li>
+        <li><b>Realidade virtual:</b> o botão VR aparece em navegadores de óculos compatíveis, como o Meta Quest Browser.</li>
+      </ul>
+    </dialog>
+
+    <div id="vr-root" class="vr-root" hidden></div>
+    <div id="anuncio" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="erro" class="erro" role="alert" hidden></div>
+
+    <script type="module" src="/src/player/main.js"></script>
+  </body>
+</html>

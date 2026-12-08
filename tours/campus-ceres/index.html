@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tour Virtual do Campus Ceres | IF Goiano</title>
+    <meta name="description" content="Conheça em 360° os laboratórios, setores de produção e espaços do IF Goiano – Campus Ceres. Com modo áudio-guiado e realidade virtual." />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta property="og:title" content="Tour Virtual do Campus Ceres" />
+    <meta property="og:description" content="Laboratórios, setores de produção e espaços do IF Goiano – Campus Ceres em 360°." />
+    <meta property="og:image" content="https://res.cloudinary.com/duay00cii/image/upload/w_1200,q_auto/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body class="landing">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="hero">
+      <div class="hero__fundo" aria-hidden="true"></div>
+      <div class="hero__conteudo">
+        <p class="hero__inst">Instituto Federal Goiano · Campus Ceres</p>
+        <h1>Tour Virtual do Campus Ceres</h1>
+        <p class="hero__sub">Laboratórios, setores de produção e espaços do campus em 360°, para explorar com os olhos, com os ouvidos ou com óculos de realidade virtual.</p>
+        <div class="hero__acoes">
+          <a class="btn btn--grande" id="iniciar" href="#">Iniciar o tour</a>
+          <a class="btn btn--sec" id="iniciar-audio" href="#">Tour com áudio-guia</a>
+        </div>
+        <p class="hero__dados" id="dados-tour"></p>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="secao" aria-labelledby="modos-titulo">
+        <h2 id="modos-titulo">Escolha como explorar</h2>
+        <ul class="modos">
+          <li>
+            <a class="modo" data-modo="" href="#">
+              <span class="modo__icone" aria-hidden="true">👁</span>
+              <b>Visual</b>
+              <span>Arraste para olhar em volta e toque nos pontos para entrar nos ambientes ou ver informações.</span>
+            </a>
+          </li>
+          <li>
+            <a class="modo" data-modo="audio" href="#">
+              <span class="modo__icone" aria-hidden="true">🎧</span>
+              <b>Áudio-guiado</b>
+              <span>Uma voz descreve cada cena e um som indica de que lado estão as saídas. Funciona com leitor de tela. Use fones.</span>
+            </a>
+          </li>
+          <li>
+            <a class="modo" data-modo="conforto" href="#">
+              <span class="modo__icone" aria-hidden="true">🌙</span>
+              <b>Conforto</b>
+              <span>Sem animações nem transições, para quem sente enjoo ou prefere menos movimento.</span>
+            </a>
+          </li>
+          <li>
+            <div class="modo modo--info">
+              <span class="modo__icone" aria-hidden="true">🥽</span>
+              <b>Realidade virtual</b>
+              <span>Abra o tour no navegador do seu óculos (como o Meta Quest) e toque em VR. O menu funciona dentro da experiência.</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao" aria-labelledby="areas-titulo">
+        <h2 id="areas-titulo">Áreas do campus</h2>
+        <ul class="areas" id="areas"></ul>
+      </section>
+
+      <section class="secao" id="secao-roteiros" hidden aria-labelledby="roteiros-titulo">
+        <h2 id="roteiros-titulo">Roteiros guiados</h2>
+        <ul class="roteiros" id="roteiros"></ul>
+      </section>
+
+      <section class="secao secao--sobre" aria-labelledby="sobre-titulo">
+        <h2 id="sobre-titulo">Sobre o projeto</h2>
+        <p>O tour nasceu no projeto ImmersIF Ceres / ImersaLab, do Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI) do IF Goiano – Campus Ceres, para levar os espaços científicos e educacionais do campus a quem não pode visitá-los pessoalmente.</p>
+        <p><a href="./sobre.html">Leia mais sobre o projeto e a equipe</a></p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div>
+        <p><b>Créditos.</b> <span id="creditos"></span></p>
+        <p>Fotos e textos sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" rel="license">CC BY 4.0</a>. Código sob licença MIT.</p>
+        <p><b>Privacidade.</b> Este site não usa cookies nem coleta dados pessoais. As visitas são contadas de forma anônima e agregada pelo Cloudflare Web Analytics, e a contagem é desligada quando o navegador pede para não ser rastreado.</p>
+      </div>
+      <div>
+        <p><b>Contato.</b> <a href="mailto:adriano.braga@ifgoiano.edu.br">adriano.braga@ifgoiano.edu.br</a></p>
+        <p class="feito">Feito com <a href="../../">ImersaLab</a>, plataforma aberta de tours 360° acessíveis.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/landing/campus-ceres.js"></script>
+  </body>
+</html>
