@@ -33,6 +33,10 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" /></svg>
           <span>Áudio</span>
         </button>
+        <button type="button" class="tbtn" id="btn-som" aria-pressed="false" title="Som ambiente (S)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></svg>
+          <span>Som</span>
+        </button>
         <button type="button" class="tbtn" id="btn-rotulos" aria-pressed="true" title="Mostrar nomes dos pontos (N)">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13" /></svg>
           <span>Nomes</span>
@@ -48,6 +52,7 @@
       <div id="viewer" class="viewer" role="application" aria-roledescription="visualizador 360°" aria-describedby="cena-descricao"></div>
       <div id="capa-carregando" class="capa-carregando" hidden aria-hidden="true"><span></span></div>
       <p id="cena-descricao" class="sr-only"></p>
+      <p id="som-aviso" class="som-aviso" hidden></p>
 
       <aside id="painel-pontos" class="painel" hidden aria-labelledby="painel-pontos-titulo">
         <div class="painel__head">
@@ -106,7 +111,7 @@
         <li><b>Olhar em volta:</b> arraste a imagem, use as setas do teclado ou gire o celular.</li>
         <li><b>Pontos:</b> círculos laranja levam a outro ambiente e mostram o tipo de lugar (livro para a biblioteca, letra para os blocos); círculos azuis com "i" abrem informações. O botão Nomes mostra ou esconde os rótulos.</li>
         <li><b>Modo áudio (A):</b> uma voz descreve a cena e um som indica de que lado está cada ponto. Use fones de ouvido.</li>
-        <li><b>Atalhos:</b> M cenas · P pontos · A áudio · N nomes · D descrever · V realidade virtual · ? ajuda.</li>
+        <li><b>Atalhos:</b> M cenas · P pontos · A áudio · S som ambiente · N nomes · D descrever · V realidade virtual · ? ajuda.</li>
         <li><b>Realidade virtual:</b> o botão VR aparece em navegadores de óculos compatíveis, como o Meta Quest Browser.</li>
       </ul>
     </dialog>

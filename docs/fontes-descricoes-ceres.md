@@ -50,17 +50,24 @@ Baseados na ABNT NBR 16452:2016 (Acessibilidade na comunicação: audiodescriç�
 - frases curtas, que a voz sintética lê com pausas naturais. Média de 66 palavras por
   cena, máximo de 96.
 
+## Decisões confirmadas pela equipe
+
+- **Bloco E** (confirmado por Tiago em 08/12/2026): dois andares; no térreo, as salas de
+  aula; no andar de cima, os laboratórios e o miniauditório. Bate com o PPC de SI (F1).
+- **Fruticultura e Área Experimental** são o mesmo lugar e usavam a mesma foto: viraram
+  uma cena só, chamada Fruticultura.
+- **Card "Sobre o projeto"** na vista aérea: resume a evolução de 2024 a 2026 com base em
+  documentos internos do projeto (artigo submetido ao SBIE 2026 e certificados do 8º Integra
+  IF Goiano e do SVR 2026), sem link por serem documentos não publicados.
+
 ## Pontos que precisam de conferência
 
-1. **Bloco E:** o card atual do tour diz que os laboratórios ficam no térreo e as salas
-   embaixo; o PPC de SI (F1, p. 35) diz que o térreo tem 6 salas e os laboratórios ficam
-   no pavimento superior. O resumo novo evita dizer o andar até alguém confirmar.
-2. **Laboratório de Dispositivos Móveis:** 120 m² no documento do projeto (F3) e
+1. **Laboratório de Dispositivos Móveis:** 120 m² no documento do projeto (F3) e
    121,05 m² no PPC (F1). Usei "cerca de 120 m²".
-3. **Fruticultura e Área Experimental** usam a mesma foto 360. Vale fotografar a
-   fruticultura ou unir as duas cenas.
-4. Siglas sem nome completo confirmado (por exemplo CIPPI) ficaram sem expansão.
-5. Números do documento do projeto (F3), como quantidade de computadores e lugares do
+2. **Piscina:** cena sem nenhum ponto que leve até ela (só pelo menu e pelo roteiro de
+   esportes). Falta marcar onde ela aparece na foto dos Quiosques da Piscina.
+3. Siglas sem nome completo confirmado (por exemplo CIPPI) ficaram sem expansão.
+4. Números do documento do projeto (F3), como quantidade de computadores e lugares do
    auditório, não foram conferidos em fonte pública.
 
 ## Como revisar
