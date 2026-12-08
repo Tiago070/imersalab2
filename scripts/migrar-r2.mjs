@@ -13,7 +13,11 @@
 //
 // Variáveis opcionais: R2_BUCKET (padrão imersalab-midia) e R2_URL_PUBLICA (padrão: a URL r2.dev do bucket).
 // Pode rodar de novo à vontade: arquivos já baixados ou já enviados são pulados.
-import { mkdir, readFile, writeFile, access, stat } from 'node:fs/promises';
+//
+// Fotos novas do editor (/editor/): o pacote .zip exportado já põe as fotos em midia/<tour>/cenas/<cena>/
+// e marca no tour.json com "local:...". Para essas cenas o script refaz a versão leve e a capa
+// e envia de novo, mesmo que a cena já tenha sido enviada antes.
+import { mkdir, readFile, writeFile, access, stat, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { dirname, join } from 'node:path';
@@ -38,6 +42,9 @@ const existe = (p) => access(p).then(() => true, () => false);
 /** Baixa uma URL (com 3 tentativas) para o disco, se ainda não estiver lá. */
 async function baixar(url, destino) {
   if (await existe(destino)) return destino;
+  if (url.startsWith('local:')) {
+    throw new Error(`Foto nova "${url}" não encontrada em ${destino}. Extraia o .zip exportado pelo editor na pasta do projeto.`);
+  }
   await mkdir(dirname(destino), { recursive: true });
   for (let tentativa = 1; ; tentativa++) {
     try {
@@ -65,9 +72,27 @@ async function recorte360(origem, destino, yawGraus = 0) {
   await img.extract({ left, top, width: w, height: h }).resize(640, 400).jpeg({ quality: 80, mozjpeg: true }).toFile(destino);
 }
 
+/** Nomes de arquivo de uma cena que vieram do editor como "local:" (precisam ser reprocessados e reenviados). */
+function arquivosNovos(s) {
+  const novos = new Set();
+  if (s.media.src.startsWith('local:')) novos.add('360.jpg').add('360-4k.jpg');
+  if (s.media.src.startsWith('local:') || s.media.thumb?.startsWith('local:')) novos.add('capa.jpg');
+  for (const h of s.hotspots ?? []) {
+    if (h.card?.image?.startsWith('local:')) novos.add(h.card.image.split('/').pop());
+  }
+  return novos;
+}
+
 async function prepararCena(s) {
   const base = join(pasta, 'cenas', s.id);
   const arquivos = [];
+  // Foto trocada no editor: versões derivadas antigas não valem mais.
+  const novos = arquivosNovos(s);
+  for (const derivado of ['360-4k.jpg', 'capa.jpg', 'capa-original']) {
+    if (novos.has(derivado) || (derivado === 'capa-original' && novos.has('capa.jpg') && !s.media.thumb?.startsWith('local:'))) {
+      await rm(join(base, derivado), { force: true });
+    }
+  }
   const original = await baixar(s.media.src, join(base, '360.jpg'));
   arquivos.push(['360.jpg', original]);
 
@@ -112,6 +137,8 @@ let bytes = 0;
 
 for (const [i, s] of tour.scenes.entries()) {
   process.stdout.write(`[${i + 1}/${tour.scenes.length}] ${s.id} `);
+  const novos = arquivosNovos(s);
+  for (const nome of novos) jaEnviados.delete(`${tourId}/cenas/${s.id}/${nome}`);
   const arquivos = await prepararCena(s);
   const url = (nome) => `${PUBLICA}/${tourId}/cenas/${s.id}/${nome}`;
   for (const [nome, arquivo] of arquivos) {

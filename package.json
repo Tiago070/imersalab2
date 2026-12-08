@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "validate": "node scripts/validate-tours.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:e2e": "node tests/e2e/smoke.mjs"
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "test:editor": "node tests/e2e/editor.mjs"
   },
   "author": "Tiago Cardoso Ferreira",
   "license": "MIT",
@@ -23,15 +24,18 @@
     "@photo-sphere-viewer/core": "5.15.1",
     "@photo-sphere-viewer/gyroscope-plugin": "5.15.1",
     "@photo-sphere-viewer/markers-plugin": "5.15.1",
-    "aframe": "1.8.0"
+    "aframe": "1.8.0",
+    "fflate": "^0.8.4"
   },
   "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "ajv": "^8.17.1",
     "axe-core": "^4.14.1",
     "lucide-static": "^1.89.0",
     "playwright-core": "^1.57.0",
     "sharp": "^0.35.6",
     "simple-icons": "^16.40.0",
+    "svelte": "^5.60.2",
     "vite": "^8.4.1",
     "wrangler": "^4.171.1"
   }
