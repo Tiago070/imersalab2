@@ -50,12 +50,12 @@ async function main() {
     const primeira = tour.byId.get(r.scenes[0]);
     const li = document.createElement('li');
     li.className = 'surge visivel';
-    li.innerHTML = `<a class="roteiro-card"><span class="icone-bolha">${icon('route')}</span><b></b><span class="roteiro-card__desc"></span><span class="roteiro-card__meta"></span></a>`;
+    li.innerHTML = `<a class="roteiro-card"><span class="roteiro-card__num">${r.scenes.length}<small> paradas</small></span><span class="roteiro-card__texto"><b></b><span class="roteiro-card__desc"></span><span class="roteiro-card__meta"></span></span></a>`;
     const a = li.querySelector('a');
     a.href = link({ route: r.id });
     a.querySelector('b').textContent = r.title;
     a.querySelector('.roteiro-card__desc').textContent = r.description ?? '';
-    a.querySelector('.roteiro-card__meta').textContent = `${plural(r.scenes.length, 'parada', 'paradas')} · começa em ${primeira?.title ?? ''}`;
+    a.querySelector('.roteiro-card__meta').textContent = `Começa em ${primeira?.title ?? ''}`;
     ulr.append(li);
   }
 }
