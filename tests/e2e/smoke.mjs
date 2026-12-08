@@ -75,7 +75,9 @@ try {
   await page.waitForSelector('#lista-areas .area');
   const areas = await page.locator('#lista-areas .area').count();
   assert.ok(areas >= 8, `esperava ao menos 8 áreas, veio ${areas}`);
-  ok(`página do tour lista ${areas} áreas`);
+  const semIcone = await page.locator('#lista-areas .area__icone:not(:has(svg))').count();
+  assert.equal(semIcone, 0, `${semIcone} áreas sem ícone`);
+  ok(`página do tour lista ${areas} áreas, todas com ícone`);
   await page.click('.hero-tour .js-iniciar');
 
   // Player
