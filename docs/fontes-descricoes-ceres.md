@@ -78,6 +78,15 @@ Para cada cena, no `scripts/data/descricoes-ceres.json`:
 - [ ] A audiodescrição corresponde ao que a foto mostra?
 - [ ] Algo importante da foto ficou de fora?
 
+## Voz gravada
+
+Cada cena tem a audiodescrição gravada com a voz Alex, do modelo aberto Kokoro (licença
+Apache 2.0), em `public/tours/campus-ceres/audiodescricao/`. O player toca a gravação
+(título e descrição) e lê as saídas da cena com a voz do aparelho, porque elas mudam
+conforme o lado para onde a pessoa está olhando. Se um texto mudar, o teste
+`tests/audiodescricao.test.mjs` falha até a cena ser regravada com
+`scripts/voz/gerar-audiodescricao.py` (só as cenas alteradas são regravadas).
+
 Depois de revisar, marque `reviewed: true` e `source: "human"` na cena dentro do
 `tour.json` (o script de aplicação não sobrescreve cenas revisadas, a menos que seja
 chamado com `--forcar`). Quando houver gravação (por exemplo no ElevenLabs), coloque o

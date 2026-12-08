@@ -388,7 +388,7 @@ async function describeScene() {
     speech.say(sceneDescriptionText(scene));
     return;
   }
-  // Audiodescrição gravada: título na voz do aparelho, gravação, depois as saídas.
+  // Audiodescrição gravada: a gravação (título e descrição), depois as saídas na voz do aparelho.
   // Se outra fala começar ou o modo áudio for desligado no meio, a sequência para.
   const { head, body, tail } = sceneDescriptionText(scene, { parts: true });
   const step = async (start) => {
@@ -397,8 +397,9 @@ async function describeScene() {
     await p;
     return speech.generation === gen && state.scene === scene;
   };
-  if (!(await step(() => speech.say(head)))) return;
-  if (!(await step(() => speech.play(ad.audio, body)))) return;
+  // A gravação já traz o título e a descrição; endereços relativos partem da pasta do tour.json.
+  const url = new URL(ad.audio, new URL(`${import.meta.env.BASE_URL}tours/${tourId}/`, location.href)).href;
+  if (!(await step(() => speech.play(url, `${head}. ${body}`)))) return;
   speech.say(tail, { interrupt: false });
 }
 
