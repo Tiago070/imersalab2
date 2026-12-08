@@ -72,7 +72,7 @@
   <div class="linha">
     <div class="campo">
       <label for="t-lic">Licença do conteúdo</label>
-      <input id="t-lic" bind:value={tour.tour.contentLicense} placeholder="CC-BY-4.0" />
+      <input id="t-lic" bind:value={tour.tour.contentLicense} placeholder="CC-BY-NC-4.0" />
     </div>
     <div class="campo">
       <label for="t-contato">Contato</label>

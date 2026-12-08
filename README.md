@@ -117,4 +117,8 @@ O script gera para cada cena a foto original, uma versão de 4096 px para celula
 
 ## Licença
 
-Código: [MIT](LICENSE). Fotos e textos dos tours: [CC BY 4.0](LICENSE-CC-BY-4.0).
+Código: [MIT](LICENSE), com crédito a Tiago Cardoso Ferreira.
+
+Fotos, textos e áudios dos tours: [CC BY-NC 4.0](LICENSE-CC-BY-NC-4.0) (uso não comercial, com crédito). Para uso comercial do conteúdo, entre em contato. O conteúdo publicado antes desta mudança, sob CC BY 4.0, continua valendo nessa licença para quem já o obteve.
+
+Como citar: veja [CITATION.cff](CITATION.cff).

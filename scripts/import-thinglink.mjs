@@ -260,7 +260,7 @@ const tour = {
       'Fotos 360° e aéreas: projeto PIBITI ImmersIF Ceres / ImersaLab (2024–2026)',
       'Desenvolvimento: Tiago Cardoso Ferreira. Orientação: Prof. Adriano Honorato Braga',
     ],
-    contentLicense: 'CC-BY-4.0',
+    contentLicense: 'CC-BY-NC-4.0',
   },
   categories,
   scenes,

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se usar o ImersaLab, cite assim."
+title: "ImersaLab: plataforma aberta de tours virtuais 360° acessíveis"
+type: software
+authors:
+  - family-names: Ferreira
+    given-names: Tiago Cardoso
+repository-code: "https://github.com/Tiago070/imersalab2"
+url: "https://tiago070.github.io/imersalab2/"
+license: MIT
+version: 2.0.0-alpha.1
+date-released: 2026-12-08
+keywords:
+  - realidade virtual
+  - tour virtual 360
+  - acessibilidade
+  - audiodescrição
+  - WebXR
