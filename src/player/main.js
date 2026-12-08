@@ -230,7 +230,9 @@ function renderHotspotList(scene) {
     btn.type = 'button';
     btn.className = `ponto ponto--${h.type}`;
     btn.innerHTML = `<span class="ponto__icone" aria-hidden="true">${iconHtml(hotspotIconName(h, state.tour), 18)}</span><span class="ponto__texto"></span>`;
-    btn.querySelector('.ponto__texto').textContent = h.type === 'navigation' ? `Ir para: ${h.label}` : h.label;
+    // "Voltar à vista aérea" já diz a ação; não vira "Ir para: Voltar...".
+    const jaEAcao = /^(voltar|ir |entrar|sair|subir|descer)/i.test(h.label);
+    btn.querySelector('.ponto__texto').textContent = h.type === 'navigation' && !jaEAcao ? `Ir para: ${h.label}` : h.label;
     btn.addEventListener('focus', () => previewHotspot(h));
     btn.addEventListener('mouseenter', () => markers.showMarkerTooltip?.(h.id));
     btn.addEventListener('mouseleave', () => markers.hideMarkerTooltip?.(h.id));
@@ -760,12 +762,25 @@ function renderRouteNav() {
   }
   const { route, index } = state.route;
   box.hidden = false;
-  box.innerHTML = `<p class="roteiro__titulo"></p><div class="roteiro__botoes">
+  box.innerHTML = `<div class="roteiro__topo"><p class="roteiro__titulo"></p>
+      <button type="button" class="link-btn roteiro__sair">Sair do roteiro</button></div>
+      <div class="roteiro__barra" aria-hidden="true"><span></span></div>
+      <p class="roteiro__seguir"></p>
+      <div class="roteiro__botoes">
       <button type="button" class="btn btn--sec" data-dir="-1">Anterior</button>
       <button type="button" class="btn" data-dir="1">Próxima parada</button>
     </div>`;
   box.querySelector('.roteiro__titulo').textContent = `Roteiro "${route.title}": parada ${index + 1} de ${route.scenes.length}`;
-  const [prev, next] = box.querySelectorAll('button');
+  box.querySelector('.roteiro__barra span').style.width = `${((index + 1) / route.scenes.length) * 100}%`;
+  // Diz para onde a próxima parada leva, para a pessoa decidir se segue.
+  const proxima = state.tour.byId.get(route.scenes[index + 1]);
+  box.querySelector('.roteiro__seguir').textContent = proxima ? `A seguir: ${proxima.title}` : 'Última parada do roteiro.';
+  box.querySelector('.roteiro__sair').addEventListener('click', () => {
+    state.route = null;
+    box.hidden = true;
+    announce('Você saiu do roteiro. Continue explorando à vontade.');
+  });
+  const [prev, next] = box.querySelectorAll('.roteiro__botoes button');
   prev.disabled = index === 0;
   if (index === route.scenes.length - 1) next.textContent = 'Encerrar roteiro';
   for (const b of [prev, next]) {
@@ -832,7 +847,61 @@ function setupDicaInicial() {
   setTimeout(sumir, 7000);
 }
 
+/**
+ * Celular: o painel de pontos é uma folha que se arrasta pela alça. Solta perto de uma das
+ * alturas (baixo, meio, alto), encaixa nela; puxada até embaixo, fecha. Tocar na alça (ou
+ * Enter no teclado) alterna entre as alturas, para quem não consegue arrastar.
+ */
+function setupPainelArrastavel() {
+  const painel = $('#painel-pontos');
+  const alca = $('#painel-alca');
+  // Espaço entre a barra de botões e o rodapé: o painel nunca cobre os botões do topo.
+  const espaco = () => painel.getBoundingClientRect().bottom - ($('.topbar')?.getBoundingClientRect().bottom ?? 0) - 8;
+  const alturas = () => [0.35, 0.65, 1].map((f) => Math.round(espaco() * f));
+  const definir = (px) => painel.style.setProperty('--altura-painel', `${px}px`);
+  let inicioY = 0;
+  let inicioAltura = 0;
+  let moveu = false;
+  alca.addEventListener('pointerdown', (e) => {
+    inicioY = e.clientY;
+    inicioAltura = painel.getBoundingClientRect().height;
+    moveu = false;
+    alca.setPointerCapture(e.pointerId);
+    painel.classList.add('arrastando');
+  });
+  alca.addEventListener('pointermove', (e) => {
+    if (!alca.hasPointerCapture(e.pointerId)) return;
+    const dy = inicioY - e.clientY;
+    if (Math.abs(dy) > 4) moveu = true;
+    definir(Math.max(80, Math.min(espaco(), inicioAltura + dy)));
+  });
+  const soltar = (e) => {
+    if (!alca.hasPointerCapture(e.pointerId)) return;
+    alca.releasePointerCapture(e.pointerId);
+    painel.classList.remove('arrastando');
+    if (!moveu) return;
+    const h = painel.getBoundingClientRect().height;
+    if (h < espaco() * 0.2) {
+      openPanel(false);
+      definir(alturas()[1]);
+      return;
+    }
+    definir(alturas().reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a)));
+  };
+  alca.addEventListener('pointerup', soltar);
+  alca.addEventListener('pointercancel', soltar);
+  alca.addEventListener('click', () => {
+    if (moveu) return;
+    const h = painel.getBoundingClientRect().height;
+    const lista = alturas();
+    const prox = lista.find((x) => x > h + 10) ?? lista[0];
+    definir(prox);
+    announce(prox === lista[0] ? 'Painel baixo.' : prox === lista[2] ? 'Painel alto.' : 'Painel no meio.');
+  });
+}
+
 function setupControls() {
+  setupPainelArrastavel();
   $('#btn-ajuda').addEventListener('click', () => $('#ajuda').showModal());
   $('#resumo-mais').addEventListener('click', () => {
     const p = $('#cena-resumo');
