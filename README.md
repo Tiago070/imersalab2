@@ -18,10 +18,12 @@ Atalhos: `M` cenas, `P` pontos, `A` áudio, `N` nomes, `D` descrever, `V` VR, `?
 
 ```
 index.html                      vitrine do ImersaLab (recursos, sobre, formulário de contato)
+editor/index.html               editor de tours (Svelte 5), funciona só no navegador
 player/index.html               player (abre qualquer tour: ?tour=<id>&scene=<id>&mode=audio|conforto&route=<id>)
 tours/campus-ceres/             página do tour (como usar, áreas, roteiros, como foi feito, créditos)
 public/tours/<id>/tour.json     dados de cada tour
 schema/tour.schema.json         formato aberto do tour (JSON Schema 2020-12)
+src/editor/                     editor: App.svelte, formulários, modelo.js (regras), validar.js, exportar.js
 src/player/                     main.js (2D), vr.js (WebXR), markers.js, senses.js (voz, som espacial, vibração)
 src/shared/                     carregamento do tour, ícones, regras de integridade, métricas
 src/styles/                     identidade visual (base.css), páginas (site.css) e player (player.css)
@@ -65,6 +67,7 @@ npm run dev          # http://localhost:5173/imersalab2/
 npm test             # schema e integridade
 npm run build        # valida os tours e gera dist/
 npm run test:e2e     # teste no navegador + axe-core WCAG A/AA (precisa do build e do Google Chrome)
+npm run test:editor  # teste do editor no navegador (precisa do build e do Google Chrome)
 ```
 
 Publicação: o workflow `.github/workflows/pages.yml` testa e publica `dist/` no GitHub Pages a cada push na `main`. Em *Settings > Pages*, a origem deve ser **GitHub Actions**. Para outro caminho, use `BASE_PATH=/meu-caminho/ npm run build`.
@@ -72,6 +75,26 @@ Publicação: o workflow `.github/workflows/pages.yml` testa e publica `dist/` n
 ### Reimportar do ThingLink
 
 `scripts/data/thinglink-export.json` guarda as cenas e pontos capturados do tour ImmersIF Ceres no ThingLink. `node scripts/import-thinglink.mjs > public/tours/campus-ceres/tour.json` gera `public/tours/campus-ceres/tour.json` a partir dele e dos textos da versão anterior. Edições feitas à mão no `tour.json` são perdidas se o import rodar de novo.
+
+## Editor de tours
+
+`/editor/` (https://tiago070.github.io/imersalab2/editor/) edita um tour inteiro no navegador, sem servidor e sem login:
+
+- **Abrir:** o tour do Campus Ceres do site, um `tour.json` do computador ou um tour em branco. O rascunho, com as fotos novas, fica salvo sozinho no navegador (IndexedDB).
+- **Cenas:** "Cenas a partir de fotos" cria uma cena por foto 360° (JPEG 2:1). Título, categoria, ícone, resumo, vista inicial, texto alternativo, audiodescrição (com origem e revisão humana), som ambiente.
+- **Pontos:** "+ Ponto de navegação" ou "+ Ponto de informação" e um clique na foto cria o ponto; arrastar move; clicar seleciona. Cartão, link, descrição para o modo áudio e vibração no painel. Ctrl+Z desfaz.
+- **Validação ao vivo** com o mesmo schema e as mesmas regras do `npm run validate`, em português e com link para o campo, e o índice de acessibilidade.
+- **Pré-visualizar** abre o rascunho no player de verdade (`player/?rascunho=1`).
+- **Exportar:** só o `tour.json`, ou um `.zip` com `public/tours/<id>/tour.json` e as fotos novas em `midia/<id>/cenas/<cena>/`. Fotos novas ficam marcadas como `local:...` no tour.json até o envio:
+
+```bash
+# extraia o .zip na pasta do projeto, depois:
+node scripts/migrar-r2.mjs <id>            # gera versão leve e capa das fotos novas
+node scripts/migrar-r2.mjs <id> --enviar   # envia ao R2 e troca "local:" pelas URLs públicas
+npm run validate                           # falha enquanto houver "local:" no tour
+```
+
+Ainda não faz: upload direto ao R2 (precisa de login para não abrir upload público), roteiros, linha do tempo, vídeo 360° e rascunho de audiodescrição por IA. Esses campos são preservados ao importar e exportar.
 
 ## Imagens no Cloudflare R2
 

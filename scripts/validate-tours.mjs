@@ -23,6 +23,9 @@ for (const dir of readdirSync(toursDir)) {
   } else {
     problems.push(...checkIntegrity(tour));
   }
+  // Fotos novas do editor ainda não enviadas: o site publicado não teria como abri-las.
+  const locais = JSON.stringify(tour).match(/"local:[^"]*"/g);
+  if (locais) problems.push(`${locais.length} arquivo(s) "local:" do editor ainda não enviados: rode node scripts/migrar-r2.mjs ${dir} --enviar`);
   if (problems.length) {
     failed = true;
     console.error(`✗ ${dir}/tour.json`);
