@@ -2,34 +2,212 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ImersaLab | Tours 360° abertos e acessíveis</title>
-    <meta name="description" content="ImersaLab: plataforma aberta para tours virtuais 360° multissensoriais e acessíveis, com modo áudio-guiado e realidade virtual." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ImersaLab | Tours virtuais 360° para ver, ouvir e sentir</title>
+    <meta name="description" content="ImersaLab é uma plataforma aberta de tours virtuais 360° acessíveis, com áudio-guia, realidade virtual e pontos interativos. Conheça o tour do IF Goiano – Campus Ceres." />
     <meta name="theme-color" content="#1E3A8A" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ImersaLab | Tours virtuais 360° para ver, ouvir e sentir" />
+    <meta property="og:description" content="Plataforma aberta de tours virtuais 360° acessíveis, com áudio-guia e realidade virtual." />
+    <meta property="og:image" content="https://res.cloudinary.com/duay00cii/image/upload/w_1200,h_630,c_fill,q_auto/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" />
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/duay00cii/image/upload/c_crop,w_820,h_780,x_0,y_0/c_pad,w_192,h_192/v1777036824/LogoImersaLab_fl9two.png" />
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/duay00cii/image/upload/c_crop,w_820,h_780,x_0,y_0/c_pad,w_180,h_180,b_white/v1777036824/LogoImersaLab_fl9two.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
   </head>
-  <body class="landing">
+  <body class="site">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo-simples"><a href="./">ImersaLab</a></header>
-    <main id="conteudo" class="pagina">
-      <h1>Tours 360° que dá para ver, ouvir e sentir</h1>
-      <p>O ImersaLab é uma plataforma aberta para publicar tours virtuais em 360° com camadas de acessibilidade: descrição de cada cena, modo áudio-guiado com som espacial, vibração no celular e realidade virtual com menu próprio. O tour é um arquivo em formato aberto, hospedado em qualquer servidor estático.</p>
-      <h2>Tours publicados</h2>
-      <ul class="areas">
-        <li>
-          <a class="area" href="./tours/campus-ceres/">
-            <img src="https://res.cloudinary.com/duay00cii/image/upload/w_640,q_auto,f_auto/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" alt="" />
-            <span class="area__texto"><b>Campus Ceres – IF Goiano</b><span>Laboratórios, setores de produção e espaços do campus</span></span>
+
+    <header class="site-header">
+      <div class="container site-header__barra">
+        <a class="marca" href="./" aria-label="ImersaLab, página inicial">
+          <img src="https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab" width="118" height="46" />
+        </a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span data-icon="menu"></span></button>
+        <nav id="site-nav" class="site-nav" aria-label="Principal">
+          <ul>
+            <li><a href="#tours">Tours</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a class="btn" href="./tours/campus-ceres/">Explorar tour</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero-home">
+        <div class="container hero-home__grade">
+          <div class="hero-home__texto">
+            <p class="rotulo">Plataforma aberta de tours 360°</p>
+            <h1>Lugares reais para <span class="destaque">ver, ouvir e sentir</span>, de qualquer lugar.</h1>
+            <p class="hero-home__sub">O ImersaLab transforma fotos 360° em tours virtuais acessíveis: com pontos interativos, áudio-guia que descreve cada ambiente, realidade virtual e um modo de conforto para quem prefere menos movimento.</p>
+            <div class="hero-home__acoes">
+              <a class="btn btn--grande" href="./tours/campus-ceres/"><span data-icon="compass"></span>Explorar o Campus Ceres</a>
+              <a class="btn btn--grande btn--contorno-azul" href="#recursos">Ver recursos</a>
+            </div>
+          </div>
+          <a class="hero-home__vitrine" href="./tours/campus-ceres/" aria-label="Abrir o Tour Virtual do Campus Ceres">
+            <img src="https://res.cloudinary.com/duay00cii/image/upload/w_1100,q_auto,f_auto/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" alt="" width="1100" height="619" />
+            <span class="hero-home__selo"><span data-icon="eye" data-size="18"></span>Tour em destaque</span>
+            <span class="hero-home__legenda">
+              <b>IF Goiano – Campus Ceres</b>
+              <span>89 ambientes em 360° · 3 roteiros guiados</span>
+            </span>
           </a>
-        </li>
-      </ul>
-      <h2>Para instituições</h2>
-      <p>O código é livre (licença MIT). A estrutura de um tour está descrita em um esquema JSON público, e um editor visual está em desenvolvimento. Código e documentação: <a href="https://github.com/Tiago070/imersalab2">github.com/Tiago070/imersalab2</a>.</p>
+        </div>
+      </section>
+
+      <section id="tours" class="secao secao--suave">
+        <div class="container">
+          <div class="secao__cabeca">
+            <p class="rotulo">Tours publicados</p>
+            <h2>Comece por aqui</h2>
+            <p>Cada tour tem sua própria página, com contexto, roteiros e acesso direto ao visualizador 360°.</p>
+          </div>
+          <article class="tour-card surge">
+            <img class="tour-card__img" src="https://res.cloudinary.com/duay00cii/image/upload/w_900,q_auto,f_auto/v1771597688/quiosques-preview_bhrv9s.jpg" alt="" loading="lazy" width="900" height="506" />
+            <div class="tour-card__corpo">
+              <p class="tour-card__inst">Instituto Federal Goiano</p>
+              <h3>Tour Virtual do Campus Ceres</h3>
+              <p>Laboratórios, setores de produção, blocos de aula, espaços de convivência e a trilha ecológica do campus, registrados com câmera 360° e drone.</p>
+              <ul class="tour-card__dados">
+                <li><b>89</b> ambientes</li>
+                <li><b>10</b> áreas</li>
+                <li><b>3</b> roteiros</li>
+              </ul>
+              <a class="btn" href="./tours/campus-ceres/">Conhecer o tour <span data-icon="chevron-right" data-size="18"></span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="recursos" class="secao secao--escura">
+        <div class="container">
+          <div class="secao__cabeca">
+            <p class="rotulo">Recursos</p>
+            <h2>Um tour que funciona para mais pessoas</h2>
+            <p>A mesma visita pode ser feita com os olhos, com os ouvidos ou com óculos de realidade virtual.</p>
+          </div>
+          <ul class="grade grade--3">
+            <li class="cartao-info surge"><span class="icone-bolha"><span data-icon="map-pinned"></span></span><h3>Pontos interativos</h3><p>Cada local tem um ícone próprio. Toque para entrar no ambiente ou abrir informações com fotos, vídeos e links.</p></li>
+            <li class="cartao-info surge"><span class="icone-bolha"><span data-icon="headphones"></span></span><h3>Áudio-guia</h3><p>Uma voz descreve a cena e um som espacial indica de que lado estão as saídas. Funciona com leitor de tela e teclado.</p></li>
+            <li class="cartao-info surge"><span class="icone-bolha"><span data-icon="glasses"></span></span><h3>Realidade virtual</h3><p>Nos óculos compatíveis, o tour abre em VR com menu próprio para trocar de área e de ambiente.</p></li>
+            <li class="cartao-info surge"><span class="icone-bolha"><span data-icon="route"></span></span><h3>Roteiros guiados</h3><p>Percursos com próxima parada, como a trilha ecológica ou os laboratórios de informática.</p></li>
+            <li class="cartao-info surge"><span class="icone-bolha"><span data-icon="moon"></span></span><h3>Modo conforto</h3><p>Sem animações nem transições, para quem sente enjoo ou prefere menos movimento.</p></li>
+            <li class="cartao-info surge"><span class="icone-bolha"><span data-icon="globe"></span></span><h3>Aberto e sem servidor</h3><p>O tour é um arquivo em formato aberto, publicado como site estático. Outras instituições podem criar os seus.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sobre" class="secao">
+        <div class="container sobre">
+          <img class="sobre__foto surge" src="https://res.cloudinary.com/duay00cii/image/upload/w_640,h_640,c_fill,g_face,q_auto,f_auto/v1777309706/IMG-20251014-WA0074_sbq1tb.jpg" alt="Tiago Cardoso Ferreira" width="320" height="320" loading="lazy" />
+          <div>
+            <p class="rotulo">Sobre o ImersaLab</p>
+            <h2>Criado por Tiago Cardoso Ferreira</h2>
+            <p>O ImersaLab é um projeto autoral de <b>Tiago Cardoso Ferreira</b>, estudante de Bacharelado em Sistemas de Informação no IF Goiano – Campus Ceres. Nasceu da pesquisa de iniciação tecnológica (PIBITI) sobre realidade virtual na divulgação de ambientes educacionais e evoluiu para uma plataforma aberta, pensada para que qualquer instituição publique tours 360° acessíveis.</p>
+            <p>O primeiro tour publicado é o do Campus Ceres, feito com a orientação do Prof. Adriano Honorato Braga.</p>
+            <ul class="links-perfil">
+              <li><a href="https://github.com/Tiago070" target="_blank" rel="noopener"><span data-icon="github" data-size="18"></span>GitHub</a></li>
+              <li><a href="https://linkedin.com/in/tiago-cardoso-ferreira-6236b8208" target="_blank" rel="noopener"><span data-icon="briefcase-business" data-size="18"></span>LinkedIn</a></li>
+              <li><a href="http://lattes.cnpq.br/3050600083414822" target="_blank" rel="noopener"><span data-icon="graduation-cap" data-size="18"></span>Currículo Lattes</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="secao secao--suave">
+        <div class="container contato">
+          <div class="contato__intro">
+            <p class="rotulo">Contato</p>
+            <h2>Fale com o ImersaLab</h2>
+            <p>Sugestões de ambientes, dúvidas, parcerias com outras instituições ou relato de algum problema de acessibilidade: a mensagem chega direto ao desenvolvedor.</p>
+            <ul class="contato__canais">
+              <li><span class="icone-bolha"><span data-icon="mail"></span></span><div><b>E-mail</b><a href="mailto:tiagocardoso1357@gmail.com">tiagocardoso1357@gmail.com</a></div></li>
+              <li><span class="icone-bolha"><span data-icon="github"></span></span><div><b>Código aberto</b><a href="https://github.com/Tiago070/imersalab2" target="_blank" rel="noopener">github.com/Tiago070/imersalab2</a></div></li>
+            </ul>
+            <details class="faq">
+              <summary>Como sugerir um novo ambiente?</summary>
+              <p>Use o formulário e escolha "Sugestão de ambiente". Diga qual espaço gostaria de ver e, se puder, por quê.</p>
+            </details>
+            <details class="faq">
+              <summary>Posso usar as imagens do tour?</summary>
+              <p>Sim, com atribuição. Fotos e textos estão sob a licença Creative Commons Atribuição 4.0.</p>
+            </details>
+            <details class="faq">
+              <summary>Minha instituição pode criar um tour?</summary>
+              <p>Pode. O código é livre (licença MIT) e o formato do tour é aberto. Escreva pelo formulário para conversarmos.</p>
+            </details>
+          </div>
+
+          <form class="form surge" id="form-contato" action="https://formspree.io/f/xreaqvdn" method="POST" novalidate>
+            <h3>Enviar mensagem</h3>
+            <div class="form__linha">
+              <label class="campo">
+                <span>Nome</span>
+                <input type="text" name="nome" autocomplete="name" required />
+              </label>
+              <label class="campo">
+                <span>E-mail</span>
+                <input type="email" name="email" autocomplete="email" required />
+              </label>
+            </div>
+            <label class="campo">
+              <span>Assunto</span>
+              <select name="tipo" required>
+                <option value="">Escolha uma opção</option>
+                <option>Sugestão de ambiente</option>
+                <option>Feedback sobre o tour</option>
+                <option>Acessibilidade</option>
+                <option>Parceria ou uso por outra instituição</option>
+                <option>Outro</option>
+              </select>
+            </label>
+            <label class="campo">
+              <span>Mensagem</span>
+              <textarea name="mensagem" rows="5" required></textarea>
+            </label>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+            <label class="campo-check">
+              <input type="checkbox" name="consentimento" required />
+              <span>Concordo que meu nome e e-mail sejam usados só para responder a esta mensagem.</span>
+            </label>
+            <button class="btn btn--grande" type="submit"><span data-icon="send" data-size="20"></span>Enviar mensagem</button>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
-    <script type="module">
-      import '/src/styles/base.css';
-      import '/src/styles/landing.css';
-    </script>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="rodape__grade">
+          <div>
+            <a class="rodape__marca" href="./"><img src="https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab" width="103" height="40" loading="lazy" /></a>
+            <p>Plataforma aberta de tours virtuais 360° acessíveis.</p>
+          </div>
+          <div>
+            <h2>Tours</h2>
+            <ul>
+              <li><a href="./tours/campus-ceres/">Campus Ceres – IF Goiano</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Projeto</h2>
+            <ul>
+              <li><a href="#sobre">Sobre</a></li>
+              <li><a href="#contato">Contato</a></li>
+              <li><a href="https://github.com/Tiago070/imersalab2" target="_blank" rel="noopener">Código no GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="rodape__base">
+          <span>© <span data-ano>2026</span> ImersaLab. Desenvolvido por Tiago Cardoso Ferreira.</span>
+          <span>Código sob licença MIT · Conteúdo sob CC BY 4.0 · Sem cookies</span>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="/src/landing/home.js"></script>
   </body>
 </html>

@@ -5,6 +5,7 @@
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/imersalab2/`;
@@ -62,13 +63,20 @@ try {
     return route.abort();
   });
 
+  // Vitrine do ImersaLab: formulário de contato presente e com rótulos
+  await page.goto(BASE);
+  await page.waitForSelector('#form-contato');
+  const semRotulo = await page.evaluate(() => [...document.querySelectorAll('#form-contato input:not([name=_gotcha]), #form-contato select, #form-contato textarea')].filter((el) => !el.closest('label')).length);
+  assert.equal(semRotulo, 0, 'campo do formulário sem rótulo');
+  ok('vitrine do ImersaLab com formulário de contato acessível');
+
   // Página inicial do tour
   await page.goto(`${BASE}tours/campus-ceres/`);
-  await page.waitForSelector('#areas .area');
-  const areas = await page.locator('#areas .area').count();
+  await page.waitForSelector('#lista-areas .area');
+  const areas = await page.locator('#lista-areas .area').count();
   assert.ok(areas >= 8, `esperava ao menos 8 áreas, veio ${areas}`);
   ok(`página do tour lista ${areas} áreas`);
-  await page.click('#iniciar');
+  await page.click('.hero-tour .js-iniciar');
 
   // Player
   await page.waitForURL(/player\//);
@@ -79,6 +87,9 @@ try {
   assert.ok(marcadores > 5, 'cena aérea deveria ter vários pontos');
   ok(`player abriu "${titulo}" com ${marcadores} marcadores`);
 
+  assert.ok(await page.evaluate(() => document.body.classList.contains('mostrar-rotulos')), 'nomes deveriam estar visíveis por padrão');
+  ok('nomes dos pontos visíveis por padrão');
+
   // Painel de pontos
   await page.keyboard.press('p');
   await page.waitForSelector('#painel-pontos:not([hidden])');
@@ -88,7 +99,7 @@ try {
 
   // Navegação por um ponto da lista
   const nav = page.locator('#pontos-lista .ponto--navigation').first();
-  const destino = (await nav.textContent()).replace('Ir para:', '').trim();
+  const destino = (await nav.locator('.ponto__texto').textContent()).replace('Ir para:', '').trim();
   await nav.click();
   await page.waitForFunction((t) => document.querySelector('#cena-titulo').textContent.trim() === t, destino, { timeout: 20000 });
   assert.match(page.url(), /scene=/);
@@ -139,6 +150,19 @@ try {
   );
   assert.equal(semNome, 0, 'há botões visíveis sem nome acessível');
   ok('todos os botões visíveis têm nome acessível');
+
+  // Acessibilidade automática (axe-core, regras WCAG 2 A e AA) nas três páginas
+  const axeSrc = readFileSync(new URL('../../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+  for (const u of ['', 'tours/campus-ceres/', 'player/?tour=campus-ceres']) {
+    await page.goto(BASE + u);
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => document.querySelectorAll('.surge').forEach((e) => e.classList.add('visivel')));
+    await page.waitForTimeout(700);
+    await page.addScriptTag({ content: axeSrc });
+    const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((x) => `${x.id}: ${x.nodes.length}`));
+    assert.deepEqual(v, [], `violações de acessibilidade em /${u}: ${v.join(', ')}`);
+  }
+  ok('axe-core sem violações WCAG A/AA na vitrine, na página do tour e no player');
 
   const relevantes = erros.filter((e) => !/WebGL|XR/.test(e));
   assert.deepEqual(relevantes, [], `erros de JavaScript: ${relevantes.join(' | ')}`);

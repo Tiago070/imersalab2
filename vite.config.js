@@ -15,7 +15,6 @@ export default defineConfig({
         home: resolve(import.meta.dirname, 'index.html'),
         player: resolve(import.meta.dirname, 'player/index.html'),
         campusCeres: resolve(import.meta.dirname, 'tours/campus-ceres/index.html'),
-        campusCeresSobre: resolve(import.meta.dirname, 'tours/campus-ceres/sobre.html'),
       },
     },
   },
