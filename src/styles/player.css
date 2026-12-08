@@ -797,3 +797,20 @@ dialog *,
 .psv-loader {
   color: #fdba74;
 }
+
+/* Aviso do som ambiente (ilustrativo ou gravado no local) */
+.som-aviso {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5rem;
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 0.82rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
