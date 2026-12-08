@@ -127,9 +127,9 @@ async function goTo(sceneId, { fromNavigation = false } = {}) {
     createViewer(scene);
     viewer.addEventListener('ready', () => renderMarkers(scene), { once: true });
   } else {
-    const position = scene.initialView
-      ? { yaw: toRad(scene.initialView.yaw), pitch: toRad(scene.initialView.pitch) }
-      : undefined;
+    // Sem vista inicial definida, volta ao centro da foto (como o ThingLink);
+    // senão a cena nova herdaria o ângulo da anterior (ex.: olhando para o chão depois da vista aérea).
+    const position = { yaw: toRad(scene.initialView?.yaw ?? 0), pitch: toRad(scene.initialView?.pitch ?? 0) };
     try {
       await viewer.setPanorama(pickSrc(scene.media), {
         position,
