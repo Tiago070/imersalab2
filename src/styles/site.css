@@ -626,6 +626,8 @@ a.modo:hover {
   background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
 }
 .area__img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
