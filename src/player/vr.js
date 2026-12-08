@@ -19,7 +19,30 @@ import { thumbUrl } from '../shared/tour.js';
 let AFRAME;
 let THREE;
 let ctx; // { root, tour, getScene, onNavigate, onExit }
-let sceneEl, rig, sky, hotspotsEl, menuBtn, panel, pointBtn;
+let sceneEl, rig, sky, hotspotsEl, menuBtn, panel, pointBtn, opcoesEl;
+let opcoesAbertas = false;
+let opcoesTimer;
+
+/**
+ * Abre ou fecha as opções do botão discreto. Os botões são criados e removidos (e não só
+ * escondidos) para o laser não acertar botões invisíveis.
+ */
+function mostrarOpcoes(abrir) {
+  clearTimeout(opcoesTimer);
+  opcoesAbertas = abrir;
+  opcoesEl?.replaceChildren();
+  // O "Ir: <ponto>" sobe para ficar acima das opções quando elas estão abertas.
+  pointBtn?.setAttribute('position', `0 ${abrir ? 0.52 : 0.26} 0.01`);
+  if (!abrir || !opcoesEl) return;
+  const adiar = () => {
+    clearTimeout(opcoesTimer);
+    opcoesTimer = setTimeout(() => mostrarOpcoes(false), 12000);
+  };
+  add(opcoesEl, button('‹ Ponto', () => (cyclePoint(-1), adiar()), { width: 0.6, height: 0.2 }), -0.68, 0);
+  add(opcoesEl, button('☰ Menu', () => (mostrarOpcoes(false), showMenu()), { width: 0.7, height: 0.2, primary: true }), 0, 0);
+  add(opcoesEl, button('Ponto ›', () => (cyclePoint(1), adiar()), { width: 0.6, height: 0.2 }), 0.68, 0);
+  adiar();
+}
 let current;
 let gazeEnabled = true;
 let simulating = false;
@@ -510,13 +533,14 @@ export async function prepare(options) {
     return el;
   });
 
-  // Barra embaixo da vista, acompanhando o olhar: ponto anterior, menu, próximo ponto.
-  // Acima dela aparece "Ir: <ponto>" quando um ponto foi escolhido pelas setas.
+  // Embaixo da vista, acompanhando o olhar, fica só um botão discreto (como no ThingLink).
+  // Ele abre as opções acima dele: ponto anterior, menu e próximo ponto. Acima das opções
+  // aparece "Ir: <ponto>" quando um ponto foi escolhido. As opções se fecham sozinhas.
   menuBtn = document.createElement('a-entity');
   menuBtn.setAttribute('seguir-olhar', '');
-  add(menuBtn, button('‹ Ponto', () => cyclePoint(-1), { width: 0.6, height: 0.2 }), -0.68, 0);
-  add(menuBtn, button('☰ Menu', showMenu, { width: 0.7, height: 0.2, primary: true }), 0, 0);
-  add(menuBtn, button('Ponto ›', () => cyclePoint(1), { width: 0.6, height: 0.2 }), 0.68, 0);
+  add(menuBtn, button('☰', () => mostrarOpcoes(!opcoesAbertas), { width: 0.3, height: 0.2, primary: true }), 0, 0);
+  opcoesEl = document.createElement('a-entity');
+  add(menuBtn, opcoesEl, 0, 0.26);
   pointBtn = document.createElement('a-entity');
   pointBtn.setAttribute('visible', false);
   add(menuBtn, pointBtn, 0, 0.26);

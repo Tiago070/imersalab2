@@ -133,6 +133,38 @@ try {
   await vrPage.close();
   ok(`simulação do modo VR abre com ${vrInfo.alvos} alvos clicáveis`);
 
+  // Celular: painel de pontos arrastável pela alça (sobe, encaixa e fecha puxando para baixo).
+  const cel = await browser.newPage({ viewport: { width: 390, height: 760 }, hasTouch: false });
+  await cel.route(/^https?:\/\/(?!localhost)/, (route) =>
+    route.request().resourceType() === 'image' || /\.(jpe?g|png|webp)(\?|$)/i.test(route.request().url())
+      ? route.fulfill({ status: 200, contentType: 'image/jpeg', body: jpeg, headers: { 'access-control-allow-origin': '*' } })
+      : route.abort(),
+  );
+  await cel.goto(`${BASE}player/?tour=campus-ceres`);
+  await cel.waitForSelector('.psv-marker', { state: 'attached' });
+  await cel.click('#btn-pontos');
+  const altura = () => cel.locator('#painel-pontos').evaluate((e) => e.getBoundingClientRect().height);
+  const antes = await altura();
+  const alca = await cel.locator('#painel-alca').boundingBox();
+  await cel.mouse.move(alca.x + alca.width / 2, alca.y + alca.height / 2);
+  await cel.mouse.down();
+  await cel.mouse.move(alca.x + alca.width / 2, alca.y - 200, { steps: 6 });
+  await cel.mouse.up();
+  await cel.waitForTimeout(300);
+  const depois = await altura();
+  assert.ok(depois > antes + 80, `painel não cresceu ao arrastar (${antes} -> ${depois})`);
+  const topo = await cel.locator('.topbar').evaluate((e) => e.getBoundingClientRect().bottom);
+  const painelTopo = await cel.locator('#painel-pontos').evaluate((e) => e.getBoundingClientRect().top);
+  assert.ok(painelTopo >= topo, 'painel cobriu a barra de botões');
+  const alca2 = await cel.locator('#painel-alca').boundingBox();
+  await cel.mouse.move(alca2.x + alca2.width / 2, alca2.y + 5);
+  await cel.mouse.down();
+  await cel.mouse.move(alca2.x + alca2.width / 2, 740, { steps: 6 });
+  await cel.mouse.up();
+  await cel.waitForSelector('#painel-pontos[hidden]', { state: 'attached' });
+  await cel.close();
+  ok(`celular: painel arrasta de ${Math.round(antes)} para ${Math.round(depois)} px sem cobrir os botões e fecha puxando para baixo`);
+
   // Painel de pontos
   await page.keyboard.press('p');
   await page.waitForSelector('#painel-pontos:not([hidden])');

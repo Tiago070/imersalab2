@@ -340,6 +340,9 @@ body.player {
   color: #fff;
   overflow: auto;
 }
+.painel__alca {
+  display: none;
+}
 /* O painel rola inteiro: nenhum bloco pode encolher (o resumo cortado em 4 linhas tem overflow
    hidden e, sem isto, o flex o espremia até altura zero quando havia muitos pontos). */
 .painel > * {
@@ -352,7 +355,34 @@ body.player {
     right: 0.5rem;
     bottom: 3.6rem;
     width: auto;
-    max-height: 50vh;
+    height: var(--altura-painel, 50vh);
+    max-height: calc(100dvh - 11rem);
+    padding-top: 0.2rem;
+    transition: height 0.2s ease;
+  }
+  .painel.arrastando {
+    transition: none;
+  }
+  /* Alça para arrastar o painel para cima ou para baixo (só no celular). */
+  .painel__alca {
+    display: flex;
+    order: -3;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 32px;
+    margin: 0 0 0.1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+  }
+  .painel__alca span {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.55);
   }
   /* No celular o painel tem meia tela: o roteiro vem logo abaixo do título, senão os botões
      de parada ficam fora da vista, embaixo do resumo e da voz. */
