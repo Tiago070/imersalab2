@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="https://res.cloudinary.com/duay00cii/image/upload/c_crop,w_820,h_780,x_0,y_0/c_pad,w_180,h_180,b_white/v1777036824/LogoImersaLab_fl9two.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
   </head>
-  <body class="site">
+  <body class="site" id="topo">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="site-header">
@@ -47,14 +47,16 @@
               <a class="btn btn--grande btn--contorno-azul" href="#recursos">Ver recursos</a>
             </div>
           </div>
-          <a class="hero-home__vitrine" href="./tours/campus-ceres/" aria-label="Abrir o Tour Virtual do Campus Ceres">
-            <img src="https://res.cloudinary.com/duay00cii/image/upload/w_1100,q_auto,f_auto/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" alt="" width="1100" height="619" />
-            <span class="hero-home__selo"><span data-icon="eye" data-size="18"></span>Tour em destaque</span>
-            <span class="hero-home__legenda">
-              <b>IF Goiano – Campus Ceres</b>
-              <span>89 ambientes em 360° · 3 roteiros guiados</span>
-            </span>
-          </a>
+          <div class="hero-home__caixa">
+            <a class="hero-home__vitrine" href="./tours/campus-ceres/" aria-label="Abrir o Tour Virtual do Campus Ceres">
+              <img src="https://res.cloudinary.com/duay00cii/image/upload/w_1100,q_auto,f_auto/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" alt="" width="1100" height="619" />
+              <span class="hero-home__selo"><span data-icon="eye" data-size="18"></span>Tour em destaque</span>
+              <span class="hero-home__legenda">
+                <b>IF Goiano – Campus Ceres</b>
+                <span>89 ambientes em 360° · 3 roteiros guiados</span>
+              </span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -181,30 +183,44 @@
     </main>
 
     <footer class="rodape">
+      <div class="rodape__grade-vr" aria-hidden="true"></div>
       <div class="container">
         <div class="rodape__grade">
           <div>
-            <a class="rodape__marca" href="./"><img src="https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab" width="103" height="40" loading="lazy" /></a>
-            <p>Plataforma aberta de tours virtuais 360° acessíveis.</p>
-          </div>
-          <div>
-            <h2>Tours</h2>
-            <ul>
-              <li><a href="./tours/campus-ceres/">Campus Ceres – IF Goiano</a></li>
+            <a class="rodape__marca" href="./"><img src="https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab, página inicial" width="103" height="40" loading="lazy" /></a>
+            <p>Lugares reais para ver, ouvir e sentir. Plataforma aberta de tours virtuais 360° acessíveis.</p>
+            <ul class="rodape__selos" aria-label="Compromissos do projeto">
+              <li><span data-icon="accessibility"></span>Checagem WCAG AA</li>
+              <li><span data-icon="file-code-2"></span>Código aberto</li>
+              <li><span data-icon="shield"></span>Sem cookies</li>
             </ul>
           </div>
-          <div>
-            <h2>Projeto</h2>
+          <nav aria-labelledby="rodape-tours">
+            <h2 id="rodape-tours">Tours</h2>
             <ul>
-              <li><a href="#sobre">Sobre</a></li>
-              <li><a href="#contato">Contato</a></li>
+              <li><a href="./tours/campus-ceres/">Campus Ceres · IF Goiano</a></li>
+              <li><a href="./player/?tour=campus-ceres">Abrir direto no 360°</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="rodape-projeto">
+            <h2 id="rodape-projeto">Projeto</h2>
+            <ul>
+              <li><a href="#recursos">Recursos</a></li>
+              <li><a href="#sobre">Sobre o criador</a></li>
               <li><a href="https://github.com/Tiago070/imersalab2" target="_blank" rel="noopener">Código no GitHub</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Contato</h2>
+            <ul>
+              <li><a href="#contato">Enviar mensagem</a></li>
+              <li><a href="mailto:tiagocardoso1357@gmail.com">tiagocardoso1357@gmail.com</a></li>
             </ul>
           </div>
         </div>
         <div class="rodape__base">
-          <span>© <span data-ano>2026</span> ImersaLab. Desenvolvido por Tiago Cardoso Ferreira.</span>
-          <span>Código sob licença MIT · Conteúdo sob CC BY 4.0 · Sem cookies</span>
+          <span>© <span data-ano>2026</span> ImersaLab · Criado por Tiago Cardoso Ferreira · Código MIT · Conteúdo <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" rel="license">CC BY 4.0</a></span>
+          <a class="rodape__topo" href="#topo"><span data-icon="arrow-up"></span>Voltar ao topo</a>
         </div>
       </div>
     </footer>

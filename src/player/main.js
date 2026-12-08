@@ -10,7 +10,7 @@ import { loadTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl } f
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
-import { icon } from '../shared/icons.js';
+import { icon, hydrateIcons } from '../shared/icons.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -639,6 +639,7 @@ async function setupVr() {
 
 // ---------------------------------------------------------------- início
 async function main() {
+  hydrateIcons();
   initAnalytics();
   try {
     state.tour = await loadTour(tourId);

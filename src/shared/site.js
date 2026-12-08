@@ -9,6 +9,18 @@ export function initSite() {
   hydrateIcons();
   initAnalytics();
 
+  // Luz que segue o mouse nos cartões (efeito só visual; sem mouse, nada acontece)
+  if (matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest?.('.cartao-info, .modo, .area, .roteiro-card, .tour-card');
+      if (!el) return;
+      el.classList.add('luz');
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  }
+
   // Menu no celular
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.site-nav');
