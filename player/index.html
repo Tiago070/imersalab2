@@ -84,16 +84,32 @@
         <h2 id="menu-titulo">Cenas do tour</h2>
         <button type="button" class="icon-btn" data-close aria-label="Fechar menu de cenas"><span data-icon="x"></span></button>
       </div>
-      <label class="menu__busca">
-        <span class="sr-only">Buscar cena</span>
-        <input type="search" id="busca-cena" placeholder="Buscar ambiente…" autocomplete="off" />
-      </label>
-      <div class="menu__filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
-      <section id="roteiros" class="menu__roteiros" hidden aria-labelledby="roteiros-titulo">
-        <h3 id="roteiros-titulo">Roteiros guiados</h3>
+      <div class="menu__abas" role="tablist" aria-label="O que mostrar">
+        <button type="button" role="tab" class="menu__aba" id="aba-ambientes" aria-controls="painel-ambientes" aria-selected="true">
+          <span data-icon="map-pinned" data-size="18"></span>Ambientes <span class="menu__conta" id="conta-ambientes"></span>
+        </button>
+        <button type="button" role="tab" class="menu__aba" id="aba-roteiros" aria-controls="roteiros" aria-selected="false" tabindex="-1" hidden>
+          <span data-icon="route" data-size="18"></span>Roteiros<span class="menu__extra"> guiados</span> <span class="menu__conta" id="conta-roteiros"></span>
+        </button>
+      </div>
+      <div class="menu__painel" id="painel-ambientes" role="tabpanel" aria-labelledby="aba-ambientes">
+        <label class="menu__busca">
+          <span class="sr-only">Buscar ambiente</span>
+          <span data-icon="search" data-size="18" class="menu__lupa"></span>
+          <input type="search" id="busca-cena" placeholder="Buscar ambiente…" autocomplete="off" />
+        </label>
+        <div class="menu__filtros" id="filtros" role="group" aria-label="Filtrar por área"></div>
+        <label class="menu__area">
+          <span>Área</span>
+          <select id="filtro-area"></select>
+        </label>
+        <p class="menu__vazio" id="menu-vazio" hidden>Nenhum ambiente encontrado. Tente outra palavra ou a área "Todas".</p>
+        <ul id="lista-cenas" class="menu__lista" aria-label="Ambientes"></ul>
+      </div>
+      <section id="roteiros" class="menu__painel menu__roteiros" role="tabpanel" aria-labelledby="aba-roteiros" hidden>
+        <p class="menu__dica">Percursos prontos: o tour vai de parada em parada e você avança quando quiser.</p>
         <ul id="roteiros-lista"></ul>
       </section>
-      <ul id="lista-cenas" class="menu__lista" aria-label="Cenas"></ul>
     </dialog>
 
     <dialog id="cartao" class="cartao" aria-labelledby="cartao-titulo">
