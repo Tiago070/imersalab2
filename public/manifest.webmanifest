@@ -7,5 +7,5 @@
   "display": "standalone",
   "background_color": "#0f1f4d",
   "theme_color": "#1E3A8A",
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [{ "src": "https://res.cloudinary.com/duay00cii/image/upload/c_crop,w_820,h_780,x_0,y_0/c_pad,w_512,h_512,b_white/v1777036824/LogoImersaLab_fl9two.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
 }

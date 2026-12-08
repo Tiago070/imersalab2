@@ -9,7 +9,8 @@ import '../styles/player.css';
 import { loadTour, pickSrc, tourHomeUrl, angleDiff, directionWords } from '../shared/tour.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
-import { hotspotMarker, ICONS } from './markers.js';
+import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
+import { icon } from '../shared/icons.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -159,7 +160,7 @@ async function goTo(sceneId, { fromNavigation = false } = {}) {
 }
 
 function renderMarkers(scene) {
-  markers.setMarkers((scene.hotspots ?? []).map((h) => hotspotMarker(h)));
+  markers.setMarkers((scene.hotspots ?? []).map((h) => hotspotMarker(h, state.tour)));
   renderHotspotList(scene);
 }
 
@@ -189,7 +190,7 @@ function renderHotspotList(scene) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `ponto ponto--${h.type}`;
-    btn.innerHTML = `<span class="ponto__icone" aria-hidden="true">${ICONS[h.type] ?? ICONS.info}</span><span class="ponto__texto"></span>`;
+    btn.innerHTML = `<span class="ponto__icone" aria-hidden="true">${iconHtml(hotspotIconName(h, state.tour), 18)}</span><span class="ponto__texto"></span>`;
     btn.querySelector('.ponto__texto').textContent = h.type === 'navigation' ? `Ir para: ${h.label}` : h.label;
     btn.addEventListener('focus', () => previewHotspot(h));
     btn.addEventListener('mouseenter', () => markers.showMarkerTooltip?.(h.id));
@@ -352,7 +353,8 @@ function renderMenu() {
     b.type = 'button';
     b.className = 'chip';
     b.dataset.filter = c.id;
-    b.textContent = count === null ? c.name : `${c.name} (${count})`;
+    b.innerHTML = `${c.icon ? icon(c.icon, { size: 16 }) : ''}<span></span>`;
+    b.querySelector('span').textContent = count === null ? c.name : `${c.name} (${count})`;
     b.setAttribute('aria-pressed', String(c.id === state.filter));
     b.addEventListener('click', () => {
       state.filter = c.id;
@@ -376,8 +378,8 @@ function renderMenu() {
     b.className = 'cena-item';
     b.dataset.scene = s.id;
     const thumb = s.media.thumb
-      ? `<img src="${s.media.thumb}" alt="" loading="lazy" />`
-      : `<span class="cena-item__sem-foto" aria-hidden="true">360°</span>`;
+      ? `<img src="${s.media.thumb.replace('/image/upload/', '/image/upload/w_220,q_auto,f_auto/')}" alt="" loading="lazy" />`
+      : `<span class="cena-item__sem-foto" aria-hidden="true">${iconHtml(s.icon ?? 'scan-eye', 22)}</span>`;
     b.innerHTML = `${thumb}<span class="cena-item__texto"><span class="cena-item__titulo"></span><span class="cena-item__cat"></span></span>`;
     b.querySelector('.cena-item__titulo').textContent = s.title;
     b.querySelector('.cena-item__cat').textContent = tour.categoryName.get(s.category) ?? '';
@@ -512,11 +514,20 @@ function setupControls() {
   });
   $('#btn-audio').addEventListener('click', () => setAudioMode(!state.audioMode));
   $('#btn-descrever').addEventListener('click', describeScene);
-  $('#btn-rotulos').addEventListener('click', (e) => {
-    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
-    setPressed(e.currentTarget, on);
+  // Nomes dos pontos: ligados por padrão; a escolha fica guardada no navegador.
+  const setLabels = (on) => {
+    setPressed($('#btn-rotulos'), on);
     document.body.classList.toggle('mostrar-rotulos', on);
-  });
+    try {
+      localStorage.setItem('imersalab:nomes', on ? '1' : '0');
+    } catch {}
+  };
+  let labelsOn = true;
+  try {
+    labelsOn = localStorage.getItem('imersalab:nomes') !== '0';
+  } catch {}
+  setLabels(labelsOn);
+  $('#btn-rotulos').addEventListener('click', (e) => setLabels(e.currentTarget.getAttribute('aria-pressed') !== 'true'));
 
   for (const dlg of document.querySelectorAll('dialog')) {
     dlg.addEventListener('click', (e) => {

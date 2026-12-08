@@ -26,17 +26,41 @@ if (existsSync(v2Path)) {
 }
 
 const categories = [
-  { id: 'espacos-comuns', name: 'Espaços Comuns' },
-  { id: 'laboratorios', name: 'Laboratórios' },
-  { id: 'blocos', name: 'Blocos' },
-  { id: 'salas-de-aula', name: 'Salas de Aula' },
-  { id: 'assistencia-estudantil', name: 'Assistência Estudantil' },
-  { id: 'nucleo-esportivo', name: 'Núcleo Esportivo' },
-  { id: 'setores-de-producao', name: 'Setores de Produção' },
-  { id: 'projetos-institucionais', name: 'Projetos Institucionais' },
-  { id: 'cippi', name: 'CIPPI' },
-  { id: 'trilha-ecologica', name: 'Trilha Ecológica' },
+  { id: 'espacos-comuns', name: 'Espaços Comuns', icon: 'landmark' },
+  { id: 'laboratorios', name: 'Laboratórios', icon: 'flask-conical' },
+  { id: 'blocos', name: 'Blocos', icon: 'building-2' },
+  { id: 'salas-de-aula', name: 'Salas de Aula', icon: 'school' },
+  { id: 'assistencia-estudantil', name: 'Assistência Estudantil', icon: 'hand-heart' },
+  { id: 'nucleo-esportivo', name: 'Núcleo Esportivo', icon: 'trophy' },
+  { id: 'setores-de-producao', name: 'Setores de Produção', icon: 'tractor' },
+  { id: 'projetos-institucionais', name: 'Projetos Institucionais', icon: 'sparkles' },
+  { id: 'cippi', name: 'CIPPI', icon: 'microscope' },
+  { id: 'trilha-ecologica', name: 'Trilha Ecológica', icon: 'trees' },
 ];
+
+// Ícone de cada cena (aparece no ponto que leva até ela). Letras para os blocos, como no ThingLink.
+const SCENE_ICONS = {
+  'campus-ceres-aereo': 'drone', 'bloco-a': 'A', 'bloco-b': 'B', 'bloco-c': 'C', 'bloco-c-fundos': 'C', 'bloco-d': 'D',
+  'bloco-e': 'E', 'bloco-f': 'F', 'bloco-g': 'G', 'bau-ciencia': 'atom', refeitorio: 'utensils',
+  'auditorio-multifuncional': 'presentation', 'auditorio-interior': 'presentation', 'auditorio-cippi': 'presentation',
+  guarita: 'shield', 'vila-dos-servidores': 'house', 'centro-vivencias': 'armchair', quiosques: 'tent',
+  'quiosques-piscina': 'tent', biblioteca: 'library', 'biblioteca-salao-estudos': 'lamp-desk', 'biblioteca-acervo': 'book-open',
+  'campo-futebol-atletismo': 'goal', agroindustria: 'factory', equoterapia: 'heart-handshake', 'fabrica-racao': 'wheat',
+  'salao-cippi': 'microscope', avicultura: 'bird', bovinocultura: 'milk', mirante: 'binoculars', 'patio-central': 'trees',
+  'pivo-central': 'droplets', 'trilha-curumim': 'footprints', 'alojamentos-masc': 'bed-double', 'alojamentos-fem': 'bed-double',
+  'alojamento-masc-corredor': 'door-open', 'alojamento-masc-quarto': 'bed-double', 'alojamento-masc-sala-estudo': 'lamp-desk',
+  'patio-bloco-e': 'sofa', 'patio-blocos-f-g': 'sofa', quadra: 'volleyball', ginasio: 'trophy', piscina: 'waves',
+  'mecanizacao-agricola': 'tractor', 'area-experimental': 'sprout', 'lab-robotica': 'bot', viveiro: 'leafy-green',
+  suinocultura: 'paw-print', ovinocultura: 'paw-print', piscicultura: 'fish', apicultura: 'hexagon', fruticultura: 'apple',
+  cae: 'users', 'academia-musculacao': 'dumbbell', 'academia-musculacao-fundos': 'dumbbell',
+  'lab-programacao': 'code', 'lab-manutencao-redes': 'network', 'lab-analise-sistemas': 'file-code-2',
+  'lab-banco-dados': 'database', 'lab-fisica': 'atom', 'lab-informatica': 'monitor', 'lab-quimica': 'test-tube',
+  'lab-dispositivos-moveis': 'smartphone', 'lab-pedagogia': 'graduation-cap', 'lab-inteligencia-artificial': 'brain-circuit',
+  'fabrica-software': 'code', 'copa-cippi': 'coffee', gpsaca: 'leaf', cebio: 'dna', profept: 'graduation-cap',
+  labti: 'cpu', 'labti-plantacao-vertical': 'sprout', 'labti-automacao-agricola': 'cpu', 'labti-irrigacao': 'droplets',
+  limbio: 'microscope', labam: 'flask-conical', 'sala-bloco-d': 'school', 'sala-bloco-e': 'school',
+  'sala-professores': 'users', 'exposicao-30-anos': 'landmark',
+};
 
 // índice no export -> [id, categoria, título exibido (ou null = título do ThingLink), id na v2 (descrição), oculta do menu]
 const MAP = [
@@ -190,6 +214,8 @@ const scenes = tl.map((s, i) => {
     a11y: { alt: `Foto 360° de ${title}, IF Goiano – Campus Ceres` },
     hotspots,
   };
+  const icon = SCENE_ICONS[id] ?? (id.match(/^trilha-(\d)$/)?.[1]) ?? (id.startsWith('trilha-') ? 'footprints' : null);
+  if (icon) scene.icon = icon;
   const summary = v2id && v2[v2id]?.descricao;
   if (summary) scene.summary = summary;
   if (v2id && v2[v2id]?.imagemPreview) scene.media.thumb = v2[v2id].imagemPreview;
@@ -205,6 +231,7 @@ for (const extra of ['piscina', 'fruticultura']) {
   scenes.push({
     id: a.id,
     title: a.titulo,
+    icon: SCENE_ICONS[a.id],
     category: extra === 'piscina' ? 'nucleo-esportivo' : 'setores-de-producao',
     summary: a.descricao,
     media: {
