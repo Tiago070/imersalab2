@@ -73,6 +73,19 @@ Publicação: o workflow `.github/workflows/pages.yml` testa e publica `dist/` n
 
 `scripts/data/thinglink-export.json` guarda as cenas e pontos capturados do tour ImmersIF Ceres no ThingLink. `node scripts/import-thinglink.mjs > public/tours/campus-ceres/tour.json` gera `public/tours/campus-ceres/tour.json` a partir dele e dos textos da versão anterior. Edições feitas à mão no `tour.json` são perdidas se o import rodar de novo.
 
+## Imagens no Cloudflare R2
+
+As fotos ficam no bucket `imersalab-midia` (URL pública r2.dev, CORS liberado para `tiago070.github.io` e `localhost`). Para migrar um tour que ainda aponta para ThingLink ou Cloudinary:
+
+```bash
+npx wrangler login                                  # uma vez, autoriza pelo navegador
+node scripts/migrar-r2.mjs campus-ceres             # baixa e prepara em midia/ (backup local)
+node scripts/migrar-r2.mjs campus-ceres --enviar    # envia ao R2 e reescreve o tour.json
+npm run validate
+```
+
+O script gera para cada cena a foto original, uma versão de 4096 px para celulares (`srcLow`) e uma capa de 640x400. Quando a cena não tem capa, ela é recortada da própria foto 360°, no ângulo inicial.
+
 ## Limitações conhecidas
 
 - As fotos 360° ainda são servidas pelo ThingLink (S3) e pelo Cloudinary. As posições dos pontos correspondem a essas imagens. Migrar para armazenamento próprio (Cloudflare R2) é o próximo passo.
