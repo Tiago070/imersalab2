@@ -14,17 +14,22 @@ import { icon } from '../shared/icons.js';
 
 const VELOCIDADE = 0.04; // rad/s
 const INTRO_MS = 3400;
-const PITCH = -0.5; // olhando um pouco para baixo, onde estão os prédios
+const PITCH = -0.68; // olhando para baixo, para os prédios (e não para a mata e o céu)
+// Começa com Baú da Ciência, Quiosques e Alojamento à vista e gira no sentido em que aparecem
+// Viveiro, Agroindústria, Biblioteca, Campo de Futebol e, por último, a Piscina.
+const YAW_INICIAL = -12;
 const RETOMAR_MS = 7000; // depois que a pessoa solta, volta a girar sozinho
 
 // Pontos espalhados em volta (yaw diferentes) para sempre haver algum à vista enquanto gira.
 const PONTOS = [
-  { cena: 'bau-ciencia', icone: 'flask-conical' },
-  { cena: 'centro-vivencias', icone: 'users' },
-  { cena: 'agroindustria', icone: 'factory' },
-  { cena: 'campo-futebol-atletismo', icone: 'trophy' },
-  { cena: 'biblioteca', icone: 'library' },
-  { cena: 'viveiro', icone: 'sprout' },
+  'bau-ciencia',
+  'quiosques',
+  'alojamentos-masc',
+  'viveiro',
+  'agroindustria',
+  'biblioteca',
+  'campo-futebol-atletismo',
+  'piscina',
 ];
 
 export function podeAnimar() {
@@ -65,13 +70,13 @@ export async function iniciarImersivo(secao, tourId, tour) {
   palco.append(alvo);
 
   const base = new URL('./player/', document.baseURI);
-  const marcadores = PONTOS.map(({ cena: id, icone }) => {
+  const marcadores = PONTOS.map((id) => {
     const h = cena.hotspots?.find((x) => x.target === id);
     if (!h || !tour.byId.has(id)) return null;
     return {
       id,
       position: { yaw: rad(h.position.yaw), pitch: rad(h.position.pitch) },
-      html: `<span class="imersivo-ponto"><span class="imersivo-ponto__ic">${icon(icone, { size: 16 })}</span>${h.label}</span>`,
+      html: `<span class="imersivo-ponto"><span class="imersivo-ponto__ic">${icon(tour.byId.get(id).icon ?? 'map-pinned', { size: 16 })}</span>${h.label}</span>`,
       anchor: 'center center',
       data: { href: `${base.pathname}?tour=${encodeURIComponent(tourId)}&scene=${encodeURIComponent(id)}` },
     };
@@ -89,7 +94,7 @@ export async function iniciarImersivo(secao, tourId, tour) {
     moveInertia: true,
     fisheye: 2,
     defaultPitch: -Math.PI / 2,
-    defaultYaw: rad(cena.initialView?.yaw ?? 0),
+    defaultYaw: rad(YAW_INICIAL),
     defaultZoomLvl: 0,
     plugins: [[MarkersPlugin, { markers: [] }]],
   });
