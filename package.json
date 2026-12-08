@@ -25,7 +25,8 @@
     "@photo-sphere-viewer/gyroscope-plugin": "5.15.1",
     "@photo-sphere-viewer/markers-plugin": "5.15.1",
     "aframe": "1.8.0",
-    "fflate": "^0.8.4"
+    "fflate": "^0.8.4",
+    "three": "0.185.1"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
