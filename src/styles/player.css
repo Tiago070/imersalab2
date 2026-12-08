@@ -1015,8 +1015,3 @@ dialog *,
   white-space: nowrap;
 }
 
-/* Botão "Editar" (só para quem conectou o editor ao GitHub neste navegador) */
-.tbtn--editar {
-  text-decoration: none;
-  border-style: dashed;
-}
