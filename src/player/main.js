@@ -350,31 +350,103 @@ function updateSceneUi(scene) {
   renderRouteNav();
 }
 
-function sceneDescriptionText(scene) {
+/**
+ * Texto falado ao descrever a cena: título, audiodescrição (ou resumo) e saídas com direção.
+ * Com { parts: true } devolve as partes separadas, para tocar uma gravação no meio.
+ */
+function sceneDescriptionText(scene, { parts: asParts = false } = {}) {
   const ad = scene.a11y?.audioDescription;
-  const parts = [scene.title];
-  if (ad?.text) parts.push(ad.text);
-  else if (scene.summary) parts.push(scene.summary);
+  const head = scene.title;
+  const body = ad?.text || scene.summary || '';
+  const tail = [];
   const yaw = viewer ? currentYawDeg() : 0;
   const hs = scene.hotspots ?? [];
   const nav = hs.filter((h) => h.type === 'navigation');
   const info = hs.filter((h) => h.type !== 'navigation');
-  if (info.length) parts.push(`${info.length} ${info.length === 1 ? 'ponto' : 'pontos'} de informação.`);
+  if (info.length) tail.push(`${info.length} ${info.length === 1 ? 'ponto' : 'pontos'} de informação.`);
   if (nav.length) {
     const exits = nav
       .slice(0, 8)
       .map((h) => `${h.label}, ${directionWords(angleDiff(h.position.yaw, yaw))}`)
       .join('; ');
-    parts.push(`Saídas: ${exits}.`);
+    tail.push(`Saídas: ${exits}.`);
   }
-  if (!hs.length) parts.push('Sem pontos nesta cena. Abra o menu de cenas com a tecla M.');
-  return parts.join('. ').replace(/\.\./g, '.');
+  if (!hs.length) tail.push('Sem pontos nesta cena. Abra o menu de cenas com a tecla M.');
+  const join = (arr) => arr.filter(Boolean).join('. ').replace(/\.\./g, '.');
+  if (asParts) return { head, body, tail: join(tail) };
+  return join([head, body, ...tail]);
 }
 
-function describeScene() {
-  const text = sceneDescriptionText(state.scene);
-  announce(text);
-  speech.say(text);
+async function describeScene() {
+  const scene = state.scene;
+  announce(sceneDescriptionText(scene));
+  const ad = scene.a11y?.audioDescription;
+  if (!ad?.audio) {
+    speech.say(sceneDescriptionText(scene));
+    return;
+  }
+  // Audiodescrição gravada: título na voz do aparelho, gravação, depois as saídas.
+  // Se outra fala começar ou o modo áudio for desligado no meio, a sequência para.
+  const { head, body, tail } = sceneDescriptionText(scene, { parts: true });
+  const step = async (start) => {
+    const p = start();
+    const gen = speech.generation;
+    await p;
+    return speech.generation === gen && state.scene === scene;
+  };
+  if (!(await step(() => speech.say(head)))) return;
+  if (!(await step(() => speech.play(ad.audio, body)))) return;
+  speech.say(tail, { interrupt: false });
+}
+
+// ---------------------------------------------------------------- ajustes da voz
+function setupVoiceControls() {
+  const select = $('#voz-select');
+  const rate = $('#voz-velocidade');
+  const rateOut = $('#voz-velocidade-valor');
+  const tip = $('#voz-dica');
+  if (!speech.available) {
+    $('#voz-ajustes').hidden = true;
+    return;
+  }
+  const fmt = (r) => `${Number(r).toFixed(2).replace(/0$/, '').replace('.', ',')}×`;
+  const fill = () => {
+    const voices = speech.voices;
+    select.replaceChildren(
+      ...voices.map((v) => {
+        const o = document.createElement('option');
+        o.value = v.name;
+        o.textContent = `${v.name.replace(/^(Microsoft|Google)\s+/, '')} (${v.lang})`;
+        o.selected = v === speech.voice;
+        return o;
+      }),
+    );
+    select.disabled = !voices.length;
+    // Sem voz neural no aparelho: sugere onde encontrar uma voz mais natural, de graça.
+    const best = voices[0];
+    const natural = best && /natural|neural|online|google|premium|enhanced|aprimorad/i.test(best.name);
+    tip.hidden = Boolean(natural);
+    tip.textContent = voices.length
+      ? 'Para uma voz mais natural, abra o tour no Microsoft Edge (vozes Francisca ou Antonio) ou no Google Chrome (Google português do Brasil). No iPhone, baixe a voz Luciana Aprimorada em Ajustes, Acessibilidade, Conteúdo Falado.'
+      : 'Este aparelho não tem voz em português instalada.';
+  };
+  fill();
+  speech.onVoicesChange(fill);
+  rate.value = String(speech.rate);
+  rateOut.textContent = fmt(speech.rate);
+  select.addEventListener('change', () => {
+    speech.setVoice(select.value);
+    speech.say('Olá! Esta é a voz que vai descrever os ambientes do tour.');
+  });
+  rate.addEventListener('input', () => {
+    speech.setRate(rate.value);
+    rateOut.textContent = fmt(speech.rate);
+  });
+  rate.addEventListener('change', () => speech.say('Velocidade da voz ajustada.'));
+  $('#voz-testar').addEventListener('click', () => {
+    const scene = state.scene;
+    speech.say(scene?.a11y?.audioDescription?.text || scene?.summary || 'Olá! Esta é a voz do tour.');
+  });
 }
 
 // ---------------------------------------------------------------- menu de cenas
@@ -550,6 +622,7 @@ function setupControls() {
   });
   $('#btn-audio').addEventListener('click', () => setAudioMode(!state.audioMode));
   $('#btn-descrever').addEventListener('click', describeScene);
+  setupVoiceControls();
   // Nomes dos pontos: ligados por padrão; a escolha fica guardada no navegador.
   const setLabels = (on) => {
     setPressed($('#btn-rotulos'), on);

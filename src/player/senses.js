@@ -4,36 +4,173 @@
  */
 
 // ---------- Voz ----------
-let voice;
-function pickVoice() {
-  const voices = speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith('pt'));
-  const score = (v) =>
-    (/natural|neural|online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.lang === 'pt-BR' ? 1 : 0);
-  voices.sort((a, b) => score(b) - score(a));
-  voice = voices[0];
+// Sem custo: usa as vozes do próprio sistema (Web Speech API), escolhendo as neurais quando existem.
+// Melhores vozes gratuitas em pt-BR, por ordem: Microsoft Francisca/Thalita/Antonio "Online (Natural)"
+// no Edge, "Google português do Brasil" no Chrome e Luciana/Felipe "Premium" ou "Aprimorada" no iPhone e Mac.
+// Quando a cena tiver áudio gravado (audioDescription.audio, por exemplo gerado no ElevenLabs),
+// o player toca o arquivo no lugar da voz sintética.
+const PREFS_KEY = 'imersalab:voz';
+let prefs = { voice: '', rate: 1 };
+try {
+  prefs = { ...prefs, ...JSON.parse(localStorage.getItem(PREFS_KEY) ?? '{}') };
+} catch {}
+
+/** Nota de qualidade de uma voz em pt: neurais primeiro, vozes antigas do Windows e eSpeak por último. */
+export function voiceScore(v) {
+  const n = v.name ?? '';
+  let s = 0;
+  if (/natural|neural|online/i.test(n)) s += 8;
+  if (/premium|enhanced|aprimorad/i.test(n)) s += 6;
+  if (/google/i.test(n)) s += 5;
+  if (/francisca|thalita|antonio|luciana|felipe|fernanda/i.test(n)) s += 2;
+  if (/espeak|desktop|maria|daniel/i.test(n) && !/natural|online/i.test(n)) s -= 4;
+  if (v.lang?.replace('_', '-') === 'pt-BR') s += 3;
+  else if (/^pt-PT/i.test(v.lang ?? '')) s -= 2;
+  if (v.localService === false) s += 1;
+  return s;
 }
-if ('speechSynthesis' in window) {
+
+let voice;
+let voiceList = [];
+function pickVoice() {
+  voiceList = speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang?.toLowerCase().startsWith('pt'))
+    .sort((a, b) => voiceScore(b) - voiceScore(a));
+  voice = voiceList.find((v) => v.name === prefs.voice) ?? voiceList[0];
+  listeners.forEach((fn) => fn());
+}
+const listeners = new Set();
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   pickVoice();
   speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
 }
+
+/** Ajusta o texto para a leitura em voz alta (unidades, siglas com pronúncia conhecida, abreviações). */
+export function forSpeech(text) {
+  return String(text)
+    .replace(/(\d)\.(\d{3})\b/g, '$1$2') // 1.300 vira 1300 (o ponto quebraria a frase)
+    .replace(/(\d),(\d)/g, '$1 vírgula $2')
+    .replace(/\bm²/g, ' metros quadrados')
+    .replace(/(\d)\s?km\b/g, '$1 quilômetros')
+    .replace(/(\d)\s?m\b/g, '$1 metros')
+    .replace(/(\d)\s?ha\b/g, '$1 hectares')
+    .replace(/\bLab\.\s?(\d)/g, 'Laboratório $1')
+    .replace(/\bGO-(\d+)/g, 'GO $1')
+    .replace(/\bKm\b/g, 'quilômetro')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Divide em frases curtas: pausas mais naturais e evita o corte de falas longas no Chrome (cerca de 15 s). */
+export function splitSentences(text) {
+  const parts = forSpeech(text).match(/[^.!?;:]+[.!?;:]*/g) ?? [];
+  const out = [];
+  for (const p of parts.map((x) => x.trim()).filter(Boolean)) {
+    if (p.length <= 220) {
+      out.push(p);
+      continue;
+    }
+    // Frase muito longa: quebra nas vírgulas.
+    let buf = '';
+    for (const c of p.split(/(?<=,)\s+/)) {
+      if (buf && (buf + ' ' + c).length > 220) {
+        out.push(buf);
+        buf = c;
+      } else buf = buf ? `${buf} ${c}` : c;
+    }
+    if (buf) out.push(buf);
+  }
+  return out;
+}
+
+let token = 0;
+let player;
 
 export const speech = {
   get available() {
     return 'speechSynthesis' in window;
   },
+  /** Vozes em português disponíveis neste aparelho, da melhor para a pior. */
+  get voices() {
+    return voiceList;
+  },
+  get voice() {
+    return voice;
+  },
+  get rate() {
+    return prefs.rate;
+  },
+  /** Muda a cada fala nova ou interrupção; serve para saber se uma sequência foi cortada. */
+  get generation() {
+    return token;
+  },
+  onVoicesChange(fn) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  },
+  setVoice(name) {
+    prefs.voice = name;
+    voice = voiceList.find((v) => v.name === name) ?? voiceList[0];
+    save();
+  },
+  setRate(rate) {
+    prefs.rate = Math.min(1.5, Math.max(0.7, Number(rate) || 1));
+    save();
+  },
   say(text, { interrupt = true } = {}) {
-    if (!this.available || !text) return;
-    if (interrupt) speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'pt-BR';
-    if (voice) u.voice = voice;
-    u.rate = 1;
-    speechSynthesis.speak(u);
+    if (!this.available || !text) return Promise.resolve();
+    if (interrupt) this.stop();
+    const my = token;
+    const sentences = splitSentences(text);
+    return new Promise((resolve) => {
+      let i = 0;
+      const next = () => {
+        if (my !== token || i >= sentences.length) return resolve();
+        const u = new SpeechSynthesisUtterance(sentences[i++]);
+        u.lang = voice?.lang ?? 'pt-BR';
+        if (voice) u.voice = voice;
+        // Vozes neurais já soam naturais em 1; as antigas ficam menos robóticas um pouco mais lentas.
+        u.rate = prefs.rate * (voiceScore(voice ?? {}) >= 8 ? 1 : 0.95);
+        u.pitch = 1;
+        u.onend = next;
+        u.onerror = next;
+        speechSynthesis.speak(u);
+      };
+      next();
+    });
+  },
+  /** Toca uma gravação (por exemplo, audiodescrição gravada ou gerada no ElevenLabs). Se falhar, usa a voz sintética. */
+  play(url, fallbackText) {
+    this.stop();
+    const my = token;
+    return new Promise((resolve) => {
+      player = new Audio(url);
+      player.playbackRate = prefs.rate;
+      const fallback = () => {
+        if (my !== token) return resolve();
+        this.say(fallbackText, { interrupt: false }).then(resolve);
+      };
+      player.onended = () => resolve();
+      player.onerror = fallback;
+      player.play().catch(fallback);
+    });
   },
   stop() {
+    token += 1;
+    if (player) {
+      player.pause();
+      player = null;
+    }
     if (this.available) speechSynthesis.cancel();
   },
 };
+
+function save() {
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  } catch {}
+}
 
 // ---------- Som espacial ----------
 let ctx;
