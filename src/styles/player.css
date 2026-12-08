@@ -450,9 +450,16 @@ body.player {
   color: #dbe3f0;
 }
 .roteiro {
-  margin-top: auto;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgb(255 255 255 / 0.18);
+  /* Fica no topo, logo abaixo da voz da descrição: com muitos pontos, não precisa rolar para avançar. */
+  margin: 0.6rem 0 0.4rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgb(249 115 22 / 0.45);
+  border-radius: 12px;
+  background: linear-gradient(rgb(249 115 22 / 0.14), rgb(249 115 22 / 0.14)), #101a3a;
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 .roteiro__titulo {
   margin: 0 0 0.5rem;
