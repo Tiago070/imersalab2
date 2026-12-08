@@ -135,6 +135,8 @@ export const speech = {
         u.pitch = 1;
         u.onend = next;
         u.onerror = next;
+        // Chrome às vezes começa uma fala que já foi cancelada: corta na hora.
+        u.onstart = () => my !== token && speechSynthesis.cancel();
         speechSynthesis.speak(u);
       };
       next();
@@ -155,9 +157,21 @@ export const speech = {
         if (my !== token) return resolve();
         this.say(fallbackText, { interrupt: false }).then(resolve);
       };
+      const el = player;
       player.onended = () => resolve();
       player.onerror = fallback;
-      player.play().catch(fallback);
+      player.play().catch((err) => {
+        if (err?.name !== 'NotAllowedError') return fallback();
+        // O navegador só deixa tocar depois de um toque ou tecla: espera por isso
+        // em vez de cair na voz sintética.
+        const retry = () => {
+          removeEventListener('pointerdown', retry, true);
+          removeEventListener('keydown', retry, true);
+          if (my === token && el === player) el.play().catch(fallback);
+        };
+        addEventListener('pointerdown', retry, true);
+        addEventListener('keydown', retry, true);
+      });
     });
   },
   stop() {
