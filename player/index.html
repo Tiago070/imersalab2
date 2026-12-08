@@ -56,6 +56,19 @@
         </div>
         <p class="painel__resumo" id="cena-resumo"></p>
         <button type="button" class="link-btn" id="btn-descrever">Ouvir descrição da cena (D)</button>
+        <details class="voz" id="voz-ajustes">
+          <summary>Voz da descrição</summary>
+          <label class="voz__campo">
+            <span>Voz</span>
+            <select id="voz-select"></select>
+          </label>
+          <label class="voz__campo">
+            <span>Velocidade <output id="voz-velocidade-valor" for="voz-velocidade">1,0×</output></span>
+            <input type="range" id="voz-velocidade" min="0.7" max="1.5" step="0.05" value="1" />
+          </label>
+          <button type="button" class="link-btn" id="voz-testar">Testar voz</button>
+          <p class="voz__dica" id="voz-dica" hidden></p>
+        </details>
         <ul id="pontos-lista" class="pontos" aria-label="Pontos desta cena"></ul>
         <div id="roteiro-nav" class="roteiro" hidden></div>
       </aside>
