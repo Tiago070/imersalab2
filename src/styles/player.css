@@ -365,6 +365,44 @@ body.player {
   font-size: 0.92rem;
   color: #dbe3f0;
 }
+.painel__resumo.curto {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.painel__mais {
+  align-self: flex-start;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+}
+/* Dica da primeira visita, no centro da tela */
+.dica-inicial {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.8rem 1.2rem;
+  translate: -50% -50%;
+  border-radius: 14px;
+  background: rgb(11 20 48 / 0.82);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+.dica-inicial span + span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+.dica-inicial[hidden] {
+  display: none;
+}
 /* Ajustes da voz (audiodescrição) */
 .voz {
   margin: 0.2rem 0 0.4rem;
@@ -450,9 +488,16 @@ body.player {
   color: #dbe3f0;
 }
 .roteiro {
-  margin-top: auto;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgb(255 255 255 / 0.18);
+  /* Fica no topo, logo abaixo da voz da descrição: com muitos pontos, não precisa rolar para avançar. */
+  margin: 0.6rem 0 0.4rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgb(249 115 22 / 0.45);
+  border-radius: 12px;
+  background: linear-gradient(rgb(249 115 22 / 0.14), rgb(249 115 22 / 0.14)), #101a3a;
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 .roteiro__titulo {
   margin: 0 0 0.5rem;

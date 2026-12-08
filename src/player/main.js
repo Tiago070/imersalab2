@@ -346,6 +346,7 @@ function updateSceneUi(scene) {
   $('#cena-titulo').textContent = scene.title;
   $('#cena-categoria').textContent = state.tour.categoryName.get(scene.category) ?? '';
   $('#cena-resumo').textContent = scene.summary ?? '';
+  ajustarResumo();
   $('#cena-descricao').textContent = scene.a11y?.alt ?? scene.title;
   for (const btn of document.querySelectorAll('#lista-cenas [data-scene]')) {
     btn.toggleAttribute('aria-current', btn.dataset.scene === scene.id);
@@ -802,7 +803,46 @@ function setAudioMode(on) {
   }
 }
 
+// Resumo longo fica em 4 linhas, com "Ler mais", para os pontos aparecerem sem rolar (principalmente no celular).
+function ajustarResumo() {
+  const p = $('#cena-resumo');
+  const mais = $('#resumo-mais');
+  // Pelo tamanho do texto (o painel pode estar fechado, sem altura para medir).
+  const longo = p.textContent.length > 200;
+  p.classList.remove('aberto');
+  p.classList.toggle('curto', longo);
+  mais.hidden = !longo;
+  mais.setAttribute('aria-expanded', 'false');
+  mais.textContent = 'Ler mais';
+}
+
+// Dica da primeira visita: some no primeiro arraste ou toque, ou depois de alguns segundos.
+function setupDicaInicial() {
+  const chave = 'imersalab:dica-vista';
+  if (localStorage.getItem(chave) || params.get('mode') === 'audio') return;
+  const dica = $('#dica-inicial');
+  dica.hidden = false;
+  const sumir = () => {
+    dica.hidden = true;
+    localStorage.setItem(chave, '1');
+    $('#viewer').removeEventListener('pointerdown', sumir);
+  };
+  $('#viewer').addEventListener('pointerdown', sumir);
+  document.querySelector('.topbar__actions')?.addEventListener('click', sumir, { once: true });
+  setTimeout(sumir, 7000);
+}
+
 function setupControls() {
+  $('#btn-ajuda').addEventListener('click', () => $('#ajuda').showModal());
+  $('#resumo-mais').addEventListener('click', () => {
+    const p = $('#cena-resumo');
+    const abrir = !p.classList.contains('aberto');
+    p.classList.toggle('aberto', abrir);
+    p.classList.toggle('curto', !abrir);
+    $('#resumo-mais').setAttribute('aria-expanded', String(abrir));
+    $('#resumo-mais').textContent = abrir ? 'Ler menos' : 'Ler mais';
+  });
+  setupDicaInicial();
   $('#voltar-inicio').href = params.get('rascunho') ? `${import.meta.env.BASE_URL}editor/` : tourHomeUrl(state.tour.tour.id);
   $('#btn-menu').addEventListener('click', () => {
     state.showMenuTab?.('ambientes');
@@ -871,7 +911,7 @@ function setupControls() {
       s: () => $('#btn-som').click(),
       d: toggleDescription,
       v: () => !$('#btn-vr').hidden && $('#btn-vr').click(),
-      '?': () => $('#ajuda').showModal(),
+      '?': () => $('#btn-ajuda').click(),
     };
     const fn = actions[e.key.toLowerCase()];
     if (fn) {
