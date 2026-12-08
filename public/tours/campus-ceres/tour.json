@@ -4,8 +4,8 @@
   "tour": {
     "id": "campus-ceres",
     "title": "Tour Virtual do Campus Ceres",
-    "subtitle": "Laboratórios, setores de produção e espaços do IF Goiano – Campus Ceres em 360°",
-    "institution": "Instituto Federal Goiano – Campus Ceres",
+    "subtitle": "Laboratórios, setores de produção e espaços do IF Goiano - Campus Ceres em 360°",
+    "institution": "Instituto Federal Goiano - Campus Ceres",
     "lang": "pt-BR",
     "startScene": "campus-ceres-aereo",
     "logo": "https://res.cloudinary.com/duay00cii/image/upload/v1773409785/LogoImmersIFCeres_ctene7.png",
@@ -85,6 +85,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:alto",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -404,8 +409,8 @@
             "yaw": -157.6,
             "pitch": -26.1
           },
-          "label": "Área Experimental (vista aérea)",
-          "target": "area-experimental"
+          "label": "Fruticultura",
+          "target": "fruticultura"
         },
         {
           "id": "ir-lab-robotica",
@@ -484,10 +489,10 @@
             "yaw": -31.6,
             "pitch": 5.2
           },
-          "label": "Realidade Virtual como Ferramenta de Divulgação de Ambientes Educacionais, Científicos e Tecnológicos",
+          "label": "Sobre o projeto ImersaLab",
           "card": {
-            "title": "Realidade Virtual como Ferramenta de Divulgação de Ambientes Educacionais, Científicos e Tecnológicos",
-            "text": "Aprovado no edital Nº 02 de 27 de março de 2024 - Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI) do Instituto Federal de Educação, Ciência e Tecnologia Goiano (IF Goiano), o presente projeto objetiva utilizar a Realidade Virtual (RV) para divulgação da educação, ciência e tecnologia ao registrar imagens 360° de espaços do Campus Ceres do IF Goiano, após isso tratar essas imagens em um software de tour virtual. A visualização pode ser melhor compreendida utilizando de um óculos de RV com o intuito de permitir que pessoas possam conhecer a unidade sem se deslocar presencialmente. Desta forma, a ferramenta se mostra com grande potencial para fortalecer os objetivos da Educação Profissional, Ciemtífica e Tecnológica e cumpre seu papel de divulgação dos ambientes do Campus Ceres.",
+            "title": "Sobre o projeto: do PIBITI ao ImersaLab",
+            "text": "O projeto nasceu em 2024, no Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI) do IF Goiano - Campus Ceres, com a proposta de usar a realidade virtual para divulgar os ambientes educacionais, científicos e tecnológicos do campus.\n\nA primeira etapa foi esta foto aérea em 360°, feita com drone e vista em óculos de realidade virtual. Em seguida, os principais espaços do campus foram fotografados com câmera 360° e reunidos em um tour na plataforma ThingLink, levado a eventos como o EducaMundo 4.0, em Vitória (ES).\n\nNo ciclo 2025-2026, o tour deixou a plataforma proprietária e virou o ImersaLab: uma aplicação web própria e de código aberto, que funciona direto no navegador e nos óculos de realidade virtual, com roteiros guiados, audiodescrição e som ambiente. Nas demonstrações, cerca de 110 pessoas já experimentaram as versões do projeto, que também foi apresentado no 8º Integra IF Goiano e no Simpósio de Realidade Virtual e Aumentada (SVR 2026), em Goiânia.",
             "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campus-ceres-aereo/info-40.jpg",
             "imageAlt": "Foto ilustrativa: Realidade Virtual como Ferramenta de Divulgação de Ambientes Educacionais, Científicos e Tecnológicos"
           }
@@ -517,6 +522,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -621,6 +631,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -642,7 +657,7 @@
           "label": "Báu da Ciência",
           "card": {
             "title": "Báu da Ciência",
-            "text": "O Baú da Ciência é um projeto de extensão voltado à divulgação científica e tecnológica, que leva atividades práticas e interativas para escolas e comunidades.\n\nSeu principal objetivo é despertar o interesse por ciência, tecnologia e inovação por meio de experimentos, demonstrações e exposições itinerantes.\n\nO projeto busca tornar o aprendizado mais dinâmico, acessível e envolvente, aproximando a comunidade do ambiente acadêmico e incentivando o ingresso em cursos técnicos e superiores.\n\nNo contexto do Instituto Federal Goiano – Campus Ceres, o Baú da Ciência atua como uma ponte entre a instituição e a sociedade, promovendo popularização da ciência, inclusão digital e formação cidadã."
+            "text": "O Baú da Ciência é um projeto de extensão voltado à divulgação científica e tecnológica, que leva atividades práticas e interativas para escolas e comunidades.\n\nSeu principal objetivo é despertar o interesse por ciência, tecnologia e inovação por meio de experimentos, demonstrações e exposições itinerantes.\n\nO projeto busca tornar o aprendizado mais dinâmico, acessível e envolvente, aproximando a comunidade do ambiente acadêmico e incentivando o ingresso em cursos técnicos e superiores.\n\nNo contexto do Instituto Federal Goiano - Campus Ceres, o Baú da Ciência atua como uma ponte entre a instituição e a sociedade, promovendo popularização da ciência, inclusão digital e formação cidadã."
           }
         }
       ],
@@ -666,6 +681,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -725,6 +745,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -763,8 +788,8 @@
             "yaw": -69.3,
             "pitch": 1.4
           },
-          "label": "Área Experimental (vista aérea)",
-          "target": "area-experimental"
+          "label": "Fruticultura",
+          "target": "fruticultura"
         }
       ],
       "icon": "presentation",
@@ -787,6 +812,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -840,6 +870,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -896,6 +931,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-alojamentos-masc",
@@ -928,6 +968,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -1022,6 +1067,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -1084,6 +1134,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -1193,6 +1248,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -1291,6 +1351,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -1378,6 +1443,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-biblioteca",
@@ -1396,8 +1466,8 @@
             "yaw": -13.1,
             "pitch": 6.9
           },
-          "label": "Área Experimental (vista aérea)",
-          "target": "area-experimental"
+          "label": "Fruticultura",
+          "target": "fruticultura"
         },
         {
           "id": "ir-campus-ceres-aereo",
@@ -1446,6 +1516,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-fabrica-racao",
@@ -1484,8 +1559,8 @@
             "yaw": 125.5,
             "pitch": 2.5
           },
-          "label": "Área Experimental (vista aérea)",
-          "target": "area-experimental"
+          "label": "Fruticultura",
+          "target": "fruticultura"
         },
         {
           "id": "info-5",
@@ -1528,6 +1603,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-apicultura",
@@ -1566,8 +1646,8 @@
             "yaw": -84.6,
             "pitch": 5.2
           },
-          "label": "Área Experimental (vista aérea)",
-          "target": "area-experimental"
+          "label": "Fruticultura",
+          "target": "fruticultura"
         },
         {
           "id": "info-5",
@@ -1609,6 +1689,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -1737,6 +1822,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -1793,6 +1883,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -1866,6 +1961,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -1884,8 +1984,8 @@
             "yaw": -168.5,
             "pitch": 2.3
           },
-          "label": "Área Experimental (vista aérea)",
-          "target": "area-experimental"
+          "label": "Fruticultura",
+          "target": "fruticultura"
         },
         {
           "id": "info-3",
@@ -1921,6 +2021,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -2022,6 +2127,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -2098,6 +2208,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -2192,6 +2307,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-patio-bloco-e",
@@ -2265,6 +2385,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -2312,6 +2437,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -2378,6 +2508,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -2482,6 +2617,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-exposicao-30-anos",
@@ -2573,14 +2713,14 @@
           "label": "Bloco E",
           "card": {
             "title": "Bloco E",
-            "text": "Conta com 3 laboratórios e 1 miniauditório no térreo e 6 salas de aula no subsolo",
+            "text": "Prédio de dois andares. No térreo ficam 6 salas de aula; no andar de cima, 3 laboratórios e 1 miniauditório.",
             "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-e/info-9.jpg",
             "imageAlt": "Foto ilustrativa: Bloco E"
           }
         }
       ],
       "icon": "E",
-      "summary": "O Bloco E tem dois pavimentos. Reúne salas de aula, o Laboratório de Práticas Pedagógicas, o Laboratório de Dispositivos Móveis, o Laboratório de Inteligência Artificial e um miniauditório."
+      "summary": "O Bloco E tem dois andares. No térreo ficam as salas de aula; no andar de cima, os laboratórios de Práticas Pedagógicas, de Dispositivos Móveis e de Inteligência Artificial e um miniauditório."
     },
     {
       "id": "patio-bloco-e",
@@ -2599,6 +2739,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -2693,6 +2838,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -2766,6 +2916,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-bloco-a",
@@ -2798,6 +2953,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -2840,8 +3000,8 @@
       "summary": "O setor de Mecanização Agrícola guarda tratores, implementos e veículos usados nas aulas, pesquisas e atividades produtivas dos cursos de Ciências Agrárias."
     },
     {
-      "id": "area-experimental",
-      "title": "Área Experimental (vista aérea)",
+      "id": "fruticultura",
+      "title": "Fruticultura",
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
@@ -2850,12 +3010,17 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/area-experimental/capa.jpg"
       },
       "a11y": {
-        "alt": "Vista do alto da Área Experimental, com estufas brancas, canteiros de terra vermelha e plantações em fileiras.",
+        "alt": "Vista do alto da área de Fruticultura, com pomar em fileiras, estufas brancas e canteiros de terra vermelha.",
         "audioDescription": {
-          "text": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. O chão é de terra vermelha, dividido em canteiros e talhões. Há estufas cobertas de plástico branco, em forma de túnel, uma estufa sem cobertura com bancadas de mudas, caixas-d'água e reservatórios. Em volta, plantações em fileiras, um pomar de árvores baixas e pastos. Ao fundo, prédios brancos e uma linha de morros no horizonte.",
+          "text": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. De um lado, um pomar de árvores baixas plantadas em fileiras regulares e, do outro, talhões de frutíferas e outras culturas. No meio, chão de terra vermelha com canteiros, estufas de plástico branco em forma de túnel, uma estufa aberta com bancadas de mudas, caixas-d'água e reservatórios. Ao fundo, prédios brancos e morros no horizonte.",
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:alto",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -2939,8 +3104,8 @@
           "target": "salao-cippi"
         }
       ],
-      "icon": "sprout",
-      "summary": "Área Experimental vista do alto, com estufas, canteiros e lavouras usados em aulas práticas e pesquisas dos cursos de Ciências Agrárias."
+      "icon": "apple",
+      "summary": "Área de Fruticultura vista do alto, com pomares, estufas e canteiros usados em aulas práticas e pesquisas dos cursos de Ciências Agrárias."
     },
     {
       "id": "lab-robotica",
@@ -2959,6 +3124,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3007,6 +3177,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3071,6 +3246,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -3134,6 +3314,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:riacho",
+        "volume": 0.6,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-campus-ceres-aereo",
@@ -3190,6 +3375,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3258,6 +3448,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3358,6 +3553,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-cae",
@@ -3400,6 +3600,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3477,6 +3682,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-bloco-c-fundos",
@@ -3525,6 +3735,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-bloco-c-fundos",
@@ -3570,6 +3785,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3618,6 +3838,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3671,6 +3896,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-bloco-c-fundos",
@@ -3716,6 +3946,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3764,6 +3999,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3822,6 +4062,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -3910,6 +4155,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-biblioteca",
@@ -3960,6 +4210,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-biblioteca",
@@ -4004,6 +4259,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:abelhas",
+        "volume": 0.55,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4083,6 +4343,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-salao-cippi",
@@ -4115,6 +4380,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4149,6 +4419,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-salao-cippi",
@@ -4182,6 +4457,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-salao-cippi",
@@ -4214,6 +4494,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4252,6 +4537,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-salao-cippi",
@@ -4284,6 +4574,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4348,6 +4643,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-salao-cippi",
@@ -4381,6 +4681,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-salao-cippi",
@@ -4413,6 +4718,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:patio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4486,6 +4796,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4565,6 +4880,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-bloco-d",
@@ -4598,6 +4918,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-bloco-b",
@@ -4630,6 +4955,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4675,6 +5005,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-bloco-e",
@@ -4688,7 +5023,7 @@
         }
       ],
       "icon": "landmark",
-      "summary": "Exposição de fotos sobre os 30 anos do Campus Ceres, inaugurado em 1994, montada no miniauditório do Bloco E."
+      "summary": "Exposição de fotos sobre os 30 anos do Campus Ceres, inaugurado em 1994, montada no miniauditório, no andar de cima do Bloco E."
     },
     {
       "id": "lab-dispositivos-moveis",
@@ -4707,6 +5042,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4744,7 +5084,7 @@
         }
       ],
       "icon": "smartphone",
-      "summary": "Laboratório de Dispositivos Móveis, com cerca de 120 m², 46 notebooks, 12 tablets, projetor e quadro branco, organizado em mesas de trabalho em grupo."
+      "summary": "Laboratório de Dispositivos Móveis, no andar de cima do Bloco E, com cerca de 120 m², 46 notebooks, 12 tablets, projetor e quadro branco, organizado em mesas de trabalho em grupo."
     },
     {
       "id": "lab-pedagogia",
@@ -4763,6 +5103,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4790,7 +5135,7 @@
         }
       ],
       "icon": "graduation-cap",
-      "summary": "Laboratório de Práticas Pedagógicas, usado por estudantes dos cursos técnicos e das licenciaturas para produzir materiais didáticos e desenvolver atividades de ensino."
+      "summary": "Laboratório de Práticas Pedagógicas, no andar de cima do Bloco E, usado por estudantes dos cursos técnicos e das licenciaturas para produzir materiais didáticos e desenvolver atividades de ensino."
     },
     {
       "id": "sala-bloco-e",
@@ -4810,6 +5155,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-patio-bloco-e",
@@ -4823,7 +5173,7 @@
         }
       ],
       "icon": "school",
-      "summary": "Sala de aula do Bloco E, com carteiras, quadro branco e projetor."
+      "summary": "Sala de aula no térreo do Bloco E, com carteiras, quadro branco e projetor."
     },
     {
       "id": "lab-inteligencia-artificial",
@@ -4842,6 +5192,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4869,7 +5224,7 @@
         }
       ],
       "icon": "brain-circuit",
-      "summary": "Laboratório de Inteligência Artificial, com 41 computadores com Linux Mint, projetor e quadro branco."
+      "summary": "Laboratório de Inteligência Artificial, no andar de cima do Bloco E, com 41 computadores com Linux Mint, projetor e quadro branco."
     },
     {
       "id": "trilha-2",
@@ -4888,6 +5243,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -4947,6 +5307,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:campo",
+        "volume": 0.55,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-suinocultura",
@@ -4994,6 +5359,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-academia-musculacao",
@@ -5027,6 +5397,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5073,6 +5448,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5122,6 +5502,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-labti",
@@ -5155,6 +5540,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:computadores",
+        "volume": 0.5,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5190,6 +5580,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:laboratorio",
+        "volume": 0.5,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-labti",
@@ -5223,6 +5618,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5267,6 +5667,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5325,6 +5730,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5390,6 +5800,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:interior",
+        "volume": 0.45,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-alojamento-masc-corredor",
@@ -5446,6 +5861,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5515,6 +5935,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-trilha-7",
@@ -5568,6 +5993,11 @@
           "reviewed": false,
           "source": "ai"
         }
+      },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": [
         {
@@ -5623,6 +6053,11 @@
           "source": "ai"
         }
       },
+      "ambientSound": {
+        "src": "sintetico:mata",
+        "volume": 0.6,
+        "recordedOnSite": false
+      },
       "hotspots": [
         {
           "id": "ir-trilha-4",
@@ -5669,32 +6104,32 @@
           "source": "ai"
         }
       },
-      "hotspots": []
-    },
-    {
-      "id": "fruticultura",
-      "title": "Fruticultura",
-      "icon": "apple",
-      "category": "setores-de-producao",
-      "summary": "Área de Fruticultura, ao lado da Área Experimental, com pomares e estufas usados em aulas e pesquisas.",
-      "media": {
-        "type": "photo360",
-        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/360.jpg",
-        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/360-4k.jpg",
-        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/capa.jpg"
-      },
-      "a11y": {
-        "alt": "Vista do alto da área de Fruticultura e da Área Experimental, com pomar em fileiras, estufas e canteiros de terra vermelha.",
-        "audioDescription": {
-          "text": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. De um lado, um pomar de árvores baixas plantadas em fileiras regulares e, do outro, talhões de frutíferas e outras culturas. No meio, chão de terra vermelha com canteiros, estufas de plástico branco em forma de túnel, uma estufa aberta com bancadas de mudas, caixas-d'água e reservatórios. Ao fundo, prédios brancos e morros no horizonte.",
-          "reviewed": false,
-          "source": "ai"
-        }
+      "ambientSound": {
+        "src": "sintetico:alto",
+        "volume": 0.6,
+        "recordedOnSite": false
       },
       "hotspots": []
     }
   ],
   "routes": [
+    {
+      "id": "visita-rapida",
+      "title": "Visita rápida pelo IF",
+      "description": "Uma volta curta pelos lugares mais marcantes do campus, da vista aérea ao Mirante.",
+      "scenes": [
+        "campus-ceres-aereo",
+        "guarita",
+        "patio-central",
+        "refeitorio",
+        "biblioteca",
+        "bloco-c",
+        "auditorio-multifuncional",
+        "ginasio",
+        "fruticultura",
+        "mirante"
+      ]
+    },
     {
       "id": "trilha-ecologica",
       "title": "Trilha Ecológica",
@@ -5742,6 +6177,89 @@
         "cebio",
         "gpsaca",
         "fabrica-software"
+      ]
+    },
+    {
+      "id": "laboratorios",
+      "title": "Laboratórios do campus",
+      "description": "Um laboratório de cada área: robótica, computação, ciências, pesquisa agrícola e educação.",
+      "scenes": [
+        "lab-robotica",
+        "lab-inteligencia-artificial",
+        "lab-dispositivos-moveis",
+        "lab-informatica",
+        "lab-quimica",
+        "lab-fisica",
+        "limbio",
+        "labam",
+        "labti",
+        "lab-pedagogia"
+      ]
+    },
+    {
+      "id": "ciencias-da-natureza",
+      "title": "Ciências da natureza",
+      "description": "Química, física, biologia e meio ambiente, dos laboratórios à Trilha Ecológica.",
+      "scenes": [
+        "lab-quimica",
+        "lab-fisica",
+        "limbio",
+        "labam",
+        "cebio",
+        "bau-ciencia",
+        "viveiro",
+        "trilha-curumim",
+        "trilha-1",
+        "apicultura"
+      ]
+    },
+    {
+      "id": "tecnologia-computacao",
+      "title": "Tecnologia e computação",
+      "description": "Laboratórios de informática, inteligência artificial, dispositivos móveis, robótica e a Fábrica de Software.",
+      "scenes": [
+        "bloco-c",
+        "lab-informatica",
+        "lab-programacao",
+        "lab-banco-dados",
+        "bloco-e",
+        "lab-inteligencia-artificial",
+        "lab-dispositivos-moveis",
+        "lab-robotica",
+        "fabrica-software",
+        "labti-automacao-agricola"
+      ]
+    },
+    {
+      "id": "setores-de-producao",
+      "title": "Agropecuária e setores de produção",
+      "description": "Criação animal, lavouras, irrigação, máquinas e agroindústria da escola-fazenda.",
+      "scenes": [
+        "avicultura",
+        "suinocultura",
+        "bovinocultura",
+        "ovinocultura",
+        "piscicultura",
+        "apicultura",
+        "fruticultura",
+        "pivo-central",
+        "mecanizacao-agricola",
+        "fabrica-racao",
+        "agroindustria"
+      ]
+    },
+    {
+      "id": "esportes-e-lazer",
+      "title": "Esportes e lazer",
+      "description": "Campo, quadra, ginásio, academia e piscina do complexo esportivo.",
+      "scenes": [
+        "campo-futebol-atletismo",
+        "quadra",
+        "ginasio",
+        "academia-musculacao",
+        "academia-musculacao-fundos",
+        "piscina",
+        "quiosques-piscina"
       ]
     }
   ]
