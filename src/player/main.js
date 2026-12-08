@@ -847,7 +847,61 @@ function setupDicaInicial() {
   setTimeout(sumir, 7000);
 }
 
+/**
+ * Celular: o painel de pontos é uma folha que se arrasta pela alça. Solta perto de uma das
+ * alturas (baixo, meio, alto), encaixa nela; puxada até embaixo, fecha. Tocar na alça (ou
+ * Enter no teclado) alterna entre as alturas, para quem não consegue arrastar.
+ */
+function setupPainelArrastavel() {
+  const painel = $('#painel-pontos');
+  const alca = $('#painel-alca');
+  // Espaço entre a barra de botões e o rodapé: o painel nunca cobre os botões do topo.
+  const espaco = () => painel.getBoundingClientRect().bottom - ($('.topbar')?.getBoundingClientRect().bottom ?? 0) - 8;
+  const alturas = () => [0.35, 0.65, 1].map((f) => Math.round(espaco() * f));
+  const definir = (px) => painel.style.setProperty('--altura-painel', `${px}px`);
+  let inicioY = 0;
+  let inicioAltura = 0;
+  let moveu = false;
+  alca.addEventListener('pointerdown', (e) => {
+    inicioY = e.clientY;
+    inicioAltura = painel.getBoundingClientRect().height;
+    moveu = false;
+    alca.setPointerCapture(e.pointerId);
+    painel.classList.add('arrastando');
+  });
+  alca.addEventListener('pointermove', (e) => {
+    if (!alca.hasPointerCapture(e.pointerId)) return;
+    const dy = inicioY - e.clientY;
+    if (Math.abs(dy) > 4) moveu = true;
+    definir(Math.max(80, Math.min(espaco(), inicioAltura + dy)));
+  });
+  const soltar = (e) => {
+    if (!alca.hasPointerCapture(e.pointerId)) return;
+    alca.releasePointerCapture(e.pointerId);
+    painel.classList.remove('arrastando');
+    if (!moveu) return;
+    const h = painel.getBoundingClientRect().height;
+    if (h < espaco() * 0.2) {
+      openPanel(false);
+      definir(alturas()[1]);
+      return;
+    }
+    definir(alturas().reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a)));
+  };
+  alca.addEventListener('pointerup', soltar);
+  alca.addEventListener('pointercancel', soltar);
+  alca.addEventListener('click', () => {
+    if (moveu) return;
+    const h = painel.getBoundingClientRect().height;
+    const lista = alturas();
+    const prox = lista.find((x) => x > h + 10) ?? lista[0];
+    definir(prox);
+    announce(prox === lista[0] ? 'Painel baixo.' : prox === lista[2] ? 'Painel alto.' : 'Painel no meio.');
+  });
+}
+
 function setupControls() {
+  setupPainelArrastavel();
   $('#btn-ajuda').addEventListener('click', () => $('#ajuda').showModal());
   $('#resumo-mais').addEventListener('click', () => {
     const p = $('#cena-resumo');
