@@ -10,6 +10,7 @@ import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, t
 import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
+import { ambiente } from './ambiente.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
 import { icon, hydrateIcons } from '../shared/icons.js';
 
@@ -172,6 +173,8 @@ async function goTo(sceneId, { fromNavigation = false } = {}) {
   } else {
     announce(`${scene.title}. ${scene.hotspots?.length ?? 0} pontos nesta cena.`);
   }
+  ambiente.mudarCena(scene);
+  updateSoundNotice();
   document.dispatchEvent(new CustomEvent('imersalab:scene', { detail: scene }));
 }
 
@@ -449,6 +452,53 @@ function setupVoiceControls() {
   });
 }
 
+// ---------------------------------------------------------------- som ambiente
+function updateSoundNotice() {
+  const el = $('#som-aviso');
+  const info = ambiente.info(state.scene);
+  if (!ambiente.ligado) {
+    el.hidden = true;
+    return;
+  }
+  el.hidden = false;
+  el.textContent = !info
+    ? 'Esta cena ainda não tem som ambiente.'
+    : info.ilustrativo
+      ? `Som ilustrativo: ${info.nome}`
+      : 'Som gravado no local';
+}
+
+function setupSound() {
+  const btn = $('#btn-som');
+  if (!ambiente.disponivel) {
+    btn.hidden = true;
+    return;
+  }
+  const set = async (on) => {
+    setPressed(btn, on);
+    await ambiente.ligar(on);
+    updateSoundNotice();
+  };
+  btn.addEventListener('click', () => {
+    const on = !ambiente.ligado;
+    set(on);
+    const info = ambiente.info(state.scene);
+    announce(on ? `Som ambiente ligado.${info?.ilustrativo ? ' Som ilustrativo, gerado no navegador.' : ''}` : 'Som ambiente desligado.');
+  });
+  // Quem deixou o som ligado na última visita: o navegador só permite tocar depois de um toque ou tecla.
+  if (ambiente.preferido) {
+    setPressed(btn, true);
+    const start = (e) => {
+      document.removeEventListener('pointerdown', start, true);
+      document.removeEventListener('keydown', start, true);
+      if (e.target.closest?.('#btn-som') || e.key?.toLowerCase() === 's' || ambiente.ligado) return; // o próprio botão resolve
+      if (btn.getAttribute('aria-pressed') === 'true') set(true);
+    };
+    document.addEventListener('pointerdown', start, true);
+    document.addEventListener('keydown', start, true);
+  }
+}
+
 // ---------------------------------------------------------------- menu de cenas
 function renderMenu() {
   const { tour } = state;
@@ -623,6 +673,7 @@ function setupControls() {
   $('#btn-audio').addEventListener('click', () => setAudioMode(!state.audioMode));
   $('#btn-descrever').addEventListener('click', describeScene);
   setupVoiceControls();
+  setupSound();
   // Nomes dos pontos: ligados por padrão; a escolha fica guardada no navegador.
   const setLabels = (on) => {
     setPressed($('#btn-rotulos'), on);
@@ -659,6 +710,7 @@ function setupControls() {
       p: () => $('#btn-pontos').click(),
       a: () => $('#btn-audio').click(),
       n: () => $('#btn-rotulos').click(),
+      s: () => $('#btn-som').click(),
       d: describeScene,
       v: () => !$('#btn-vr').hidden && $('#btn-vr').click(),
       '?': () => $('#ajuda').showModal(),

@@ -224,7 +224,7 @@
       ]
     },
     "bloco-e": {
-      "summary": "O Bloco E tem dois pavimentos. Reúne salas de aula, o Laboratório de Práticas Pedagógicas, o Laboratório de Dispositivos Móveis, o Laboratório de Inteligência Artificial e um miniauditório.",
+      "summary": "O Bloco E tem dois andares. No térreo ficam as salas de aula; no andar de cima, os laboratórios de Práticas Pedagógicas, de Dispositivos Móveis e de Inteligência Artificial e um miniauditório.",
       "alt": "Varanda do pavimento superior do Bloco E, com pilares cor de pêssego, guarda-corpos brancos e vista para outros prédios.",
       "audiodescricao": "Varanda coberta do pavimento superior de um prédio de dois andares, com piso claro, pilares largos cor de pêssego e guarda-corpos de tubos brancos. De um lado, a varanda contorna um vão aberto e se vê, embaixo, um prédio vermelho com cobertura verde e jardins. Do outro, portas de madeira e janelas das salas se alinham ao longo do corredor.",
       "fontes": [
@@ -260,14 +260,6 @@
       "summary": "O setor de Mecanização Agrícola guarda tratores, implementos e veículos usados nas aulas, pesquisas e atividades produtivas dos cursos de Ciências Agrárias.",
       "alt": "Galpão da Mecanização Agrícola, com cobertura metálica em arco sobre chão de terra, caminhão, tratores e implementos.",
       "audiodescricao": "Galpão grande e aberto dos lados, com cobertura metálica em arco sobre chão de terra vermelha. De um lado, um caminhão branco com baú decorado com desenhos coloridos e uma caminhonete. No meio, uma pequena construção de alvenaria, implementos agrícolas vermelhos e uma plantadeira verde. Do outro lado, um trator vermelho e uma van branca estacionados. Pelas laterais abertas se vê uma lavoura verde e árvores.",
-      "fontes": [
-        "F3"
-      ]
-    },
-    "area-experimental": {
-      "summary": "Área Experimental vista do alto, com estufas, canteiros e lavouras usados em aulas práticas e pesquisas dos cursos de Ciências Agrárias.",
-      "alt": "Vista do alto da Área Experimental, com estufas brancas, canteiros de terra vermelha e plantações em fileiras.",
-      "audiodescricao": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. O chão é de terra vermelha, dividido em canteiros e talhões. Há estufas cobertas de plástico branco, em forma de túnel, uma estufa sem cobertura com bancadas de mudas, caixas-d'água e reservatórios. Em volta, plantações em fileiras, um pomar de árvores baixas e pastos. Ao fundo, prédios brancos e uma linha de morros no horizonte.",
       "fontes": [
         "F3"
       ]
@@ -547,7 +539,7 @@
       ]
     },
     "exposicao-30-anos": {
-      "summary": "Exposição de fotos sobre os 30 anos do Campus Ceres, inaugurado em 1994, montada no miniauditório do Bloco E.",
+      "summary": "Exposição de fotos sobre os 30 anos do Campus Ceres, inaugurado em 1994, montada no miniauditório, no andar de cima do Bloco E.",
       "alt": "Exposição dos 30 anos do Campus Ceres no miniauditório, com painéis de fotos em estruturas metálicas pretas.",
       "audiodescricao": "Sala ampla e clara, de piso de granitina e paredes brancas, montada como exposição. Estruturas metálicas pretas, em forma de painéis, sustentam fotos antigas e recentes do campus presas por fios. Junto à parede, quadros emoldurados estão apoiados no chão. Perto da entrada, uma mesa coberta com toalha preta tem folhas de papel e duas cadeiras. Um rapaz observa as fotos. Há um quadro branco, janelas com cortinas e uma porta aberta para a varanda.",
       "fontes": [
@@ -556,7 +548,7 @@
       ]
     },
     "lab-dispositivos-moveis": {
-      "summary": "Laboratório de Dispositivos Móveis, com cerca de 120 m², 46 notebooks, 12 tablets, projetor e quadro branco, organizado em mesas de trabalho em grupo.",
+      "summary": "Laboratório de Dispositivos Móveis, no andar de cima do Bloco E, com cerca de 120 m², 46 notebooks, 12 tablets, projetor e quadro branco, organizado em mesas de trabalho em grupo.",
       "alt": "Laboratório de Dispositivos Móveis, com mesas de madeira em semicírculo, notebooks brancos e cadeiras pretas.",
       "audiodescricao": "Sala grande e clara, com teto em duas abóbadas e piso de granitina. Várias mesas de madeira escura em formato de semicírculo estão espalhadas pela sala, cada uma com notebooks brancos e cadeiras pretas em volta. No centro, a mesa do professor com um projetor. Na parede da frente, um quadro branco comprido. Postes finos de metal descem do teto até as mesas, levando energia. Há janelas largas com persianas, portas de madeira, armários e aparelhos de ar-condicionado.",
       "fontes": [
@@ -565,7 +557,7 @@
       ]
     },
     "lab-pedagogia": {
-      "summary": "Laboratório de Práticas Pedagógicas, usado por estudantes dos cursos técnicos e das licenciaturas para produzir materiais didáticos e desenvolver atividades de ensino.",
+      "summary": "Laboratório de Práticas Pedagógicas, no andar de cima do Bloco E, usado por estudantes dos cursos técnicos e das licenciaturas para produzir materiais didáticos e desenvolver atividades de ensino.",
       "alt": "Laboratório de Práticas Pedagógicas, com mesa central de granito e bancadas cheias de maquetes e materiais didáticos.",
       "audiodescricao": "Sala clara com uma mesa de granito muito comprida no centro. Na parede do fundo, o letreiro azul Laboratório de Práticas Pedagógicas, acima de janelas com persianas. Ao longo das paredes, bancadas cheias de maquetes, jogos e materiais didáticos coloridos, como uma maquete sobre herbivoria. Num canto, uma escultura de um animal preto com penas em leque, feita de material reciclado. Há quadros brancos nas pontas, desenhos de alunos numa parede, cadeiras plásticas brancas e uma porta de madeira.",
       "fontes": [
@@ -574,7 +566,7 @@
       ]
     },
     "sala-bloco-e": {
-      "summary": "Sala de aula do Bloco E, com carteiras, quadro branco e projetor.",
+      "summary": "Sala de aula no térreo do Bloco E, com carteiras, quadro branco e projetor.",
       "alt": "Sala de aula do Bloco E, com carteiras verdes, quadro branco, cartazes na parede e projetor no teto.",
       "audiodescricao": "Sala de aula clara, de paredes brancas e piso de granitina. Dezenas de carteiras escolares com assento verde e prancheta branca estão espalhadas pela sala. Na parede da frente, um quadro branco e a mesa do professor; um projetor está preso ao teto. Em outra parede, cartazes de papel feitos pelos alunos e um mosaico de pequenas fotos em preto e branco. Há janelas com cortinas claras e aparelhos de ar-condicionado.",
       "fontes": [
@@ -583,7 +575,7 @@
       ]
     },
     "lab-inteligencia-artificial": {
-      "summary": "Laboratório de Inteligência Artificial, com 41 computadores com Linux Mint, projetor e quadro branco.",
+      "summary": "Laboratório de Inteligência Artificial, no andar de cima do Bloco E, com 41 computadores com Linux Mint, projetor e quadro branco.",
       "alt": "Laboratório de Inteligência Artificial, com computadores em bancadas de granito ao longo das paredes e um quadro branco.",
       "audiodescricao": "Sala clara, de paredes brancas e piso de granitina. Bancadas de granito cinza com computadores de monitor preto e cadeiras pretas contornam a sala. Na parede da frente, um quadro branco grande. Há uma porta de madeira, uma caixa de som presa à parede, janelas com persianas claras, um projetor no teto e aparelhos de ar-condicionado.",
       "fontes": [
@@ -731,8 +723,8 @@
       ]
     },
     "fruticultura": {
-      "summary": "Área de Fruticultura, ao lado da Área Experimental, com pomares e estufas usados em aulas e pesquisas.",
-      "alt": "Vista do alto da área de Fruticultura e da Área Experimental, com pomar em fileiras, estufas e canteiros de terra vermelha.",
+      "summary": "Área de Fruticultura vista do alto, com pomares, estufas e canteiros usados em aulas práticas e pesquisas dos cursos de Ciências Agrárias.",
+      "alt": "Vista do alto da área de Fruticultura, com pomar em fileiras, estufas brancas e canteiros de terra vermelha.",
       "audiodescricao": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. De um lado, um pomar de árvores baixas plantadas em fileiras regulares e, do outro, talhões de frutíferas e outras culturas. No meio, chão de terra vermelha com canteiros, estufas de plástico branco em forma de túnel, uma estufa aberta com bancadas de mudas, caixas-d'água e reservatórios. Ao fundo, prédios brancos e morros no horizonte.",
       "fontes": [
         "F3"
