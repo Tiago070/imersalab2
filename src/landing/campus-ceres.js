@@ -20,7 +20,7 @@ async function main() {
     $('#lista-areas').innerHTML = '<li class="aviso">Não foi possível carregar a lista de áreas agora. O tour pode ser aberto pelo botão "Iniciar o tour".</li>';
     return;
   }
-  const visiveis = tour.scenes.filter((s) => !s.hidden);
+  const visiveis = tour.scenes;
   const [amb, areas, rot] = $('#dados-tour').querySelectorAll('b');
   amb.textContent = tour.scenes.length;
   areas.textContent = tour.categories.length;
