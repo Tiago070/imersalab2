@@ -513,7 +513,7 @@ function renderMenu() {
   };
   seletor.addEventListener('change', () => aplicarFiltro(seletor.value));
   for (const c of all) {
-    const count = c.id === 'todas' ? null : tour.scenes.filter((s) => s.category === c.id && !s.hidden).length;
+    const count = c.id === 'todas' ? null : tour.scenes.filter((s) => s.category === c.id).length;
     if (count === 0) continue;
     const b = document.createElement('button');
     b.type = 'button';
@@ -531,7 +531,6 @@ function renderMenu() {
   for (const s of tour.scenes) {
     const li = document.createElement('li');
     li.dataset.category = s.category;
-    li.dataset.hidden = s.hidden ? '1' : '';
     li.dataset.search = `${s.title} ${tour.categoryName.get(s.category) ?? ''}`
       .normalize('NFD')
       .replace(/[̀-ͯ]/g, '')
@@ -556,7 +555,7 @@ function renderMenu() {
   }
 
   const rotas = tour.routes ?? [];
-  $('#conta-ambientes').textContent = String(tour.scenes.filter((s) => !s.hidden).length);
+  $('#conta-ambientes').textContent = String(tour.scenes.length);
   if (rotas.length) {
     $('#aba-roteiros').hidden = false;
     $('#conta-roteiros').textContent = String(rotas.length);
@@ -614,9 +613,7 @@ function filterMenu() {
   let visible = 0;
   for (const li of $('#lista-cenas').children) {
     const matchCat = state.filter === 'todas' || li.dataset.category === state.filter;
-    // Cenas internas (pontos de trilha, salas dentro de outros ambientes) só aparecem na busca ou no filtro.
-    const hiddenOk = !li.dataset.hidden || q || state.filter !== 'todas';
-    const show = matchCat && hiddenOk && (!q || li.dataset.search.includes(q));
+    const show = matchCat && (!q || li.dataset.search.includes(q));
     li.hidden = !show;
     if (show) visible += 1;
   }
