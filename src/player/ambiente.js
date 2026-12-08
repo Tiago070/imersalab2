@@ -26,9 +26,13 @@ export const PAISAGENS = {
   abelhas: { ganho: 4.5, vento: 0.3, rajadas: 0.3, passaros: 0.45, abelhas: 1 },
   campo: { ganho: 4, vento: 0.55, rajadas: 0.5, passaros: 0.5, insetos: 0.6 },
   patio: { ganho: 5, vento: 0.35, rajadas: 0.35, passaros: 0.6 },
-  interior: { ganho: 2.5, sala: 0.8, ar: 0.5 },
-  laboratorio: { ganho: 2.4, sala: 0.7, ar: 0.6, zumbido: 0.7 },
-  computadores: { ganho: 2.8, sala: 0.6, ar: 0.4, ventoinhas: 1 },
+  interior: { ganho: 2.5, sala: 0.8, ar: 0.5, musica: "calma" },
+  laboratorio: { ganho: 2.4, sala: 0.7, ar: 0.6, zumbido: 0.5, musica: "ciencia" },
+  computadores: { ganho: 2.8, sala: 0.6, ar: 0.4, ventoinhas: 0.7, musica: "tecnologia" },
+  quadra: { ganho: 3, sala: 0.6, apito: 1, bola: 1, ritmo: 112 },
+  academia: { ganho: 3, sala: 0.6, metal: 1, ritmo: 124 },
+  esporte: { ganho: 3.2, vento: 0.5, rajadas: 0.5, passaros: 0.4, apito: 0.7 },
+  refeitorio: { ganho: 3.5, sala: 0.8, ar: 0.4, louca: 1 },
 };
 
 export const NOMES_PAISAGENS = {
@@ -38,9 +42,13 @@ export const NOMES_PAISAGENS = {
   abelhas: "abelhas e pássaros",
   campo: "campo aberto",
   patio: "área externa do campus",
-  interior: "ambiente interno silencioso",
-  laboratorio: "laboratório com equipamentos",
-  computadores: "sala de computadores",
+  interior: "ambiente interno com fundo musical suave",
+  laboratorio: "laboratório com equipamentos e fundo musical",
+  computadores: "sala de computadores com fundo musical",
+  quadra: "quadra com apito, bola e ritmo",
+  academia: "academia com pesos e ritmo",
+  esporte: "campo com apito ao longe",
+  refeitorio: "refeitório com pratos e talheres",
 };
 
 /** Lê `sintetico:mata` e devolve "mata"; para arquivos devolve null. */
@@ -385,6 +393,239 @@ function montar(nivel, saida) {
     fontes.push(src, o);
   }
 
+
+  // ---------- fundo musical (ambientes internos): acordes lentos e notas soltas, bem baixos
+  if (nivel.musica) {
+    const estilos = {
+      // graus em semitons a partir da tônica; notas soltas na escala pentatônica
+      calma: { raiz: 220, acordes: [[0, 4, 7, 14], [-3, 0, 4, 11], [-7, -3, 0, 9], [-5, -1, 2, 9]], escala: [0, 2, 4, 7, 9, 12, 14, 16], dur: 8, notas: [2.5, 6], timbre: "sine" },
+      ciencia: { raiz: 196, acordes: [[0, 7, 14, 16], [-2, 5, 12, 14], [-4, 3, 10, 15], [-5, 2, 9, 14]], escala: [0, 2, 7, 9, 12, 14, 19, 21], dur: 9, notas: [1.8, 4.5], timbre: "sine" },
+      tecnologia: { raiz: 220, acordes: [[-12, 0, 3, 7, 10], [-16, -4, 0, 3, 7], [-21, -9, -5, 0, 3], [-17, -5, -2, 2, 5]], escala: [0, 3, 5, 7, 10, 12, 15], dur: 6, notas: [0.5, 0.5], timbre: "triangle", arpejo: true },
+    };
+    const e = estilos[nivel.musica] ?? estilos.calma;
+    const hz = (st) => e.raiz * 2 ** (st / 12);
+    const bus = ganho(0.5);
+    const lp = filtro("lowpass", 1600, 0.5);
+    // eco curto para dar sensação de espaço
+    const eco = ctx.createDelay(1);
+    eco.delayTime.value = 0.37;
+    const fb = ganho(0.32);
+    const ecoLp = filtro("lowpass", 2200);
+    bus.connect(lp).connect(saida);
+    lp.connect(eco).connect(ecoLp).connect(fb).connect(eco);
+    ecoLp.connect(ganho(0.5)).connect(saida);
+    let passo = 0;
+    const acorde = () => {
+      const t = ctx.currentTime + 0.05;
+      const notas = e.acordes[passo++ % e.acordes.length];
+      for (const st of notas) {
+        for (const det of [-4, 4]) {
+          const o = ctx.createOscillator();
+          o.type = "triangle";
+          o.frequency.value = hz(st);
+          o.detune.value = det;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.012, t + e.dur * 0.35);
+          g.gain.linearRampToValueAtTime(0.0001, t + e.dur * 1.25);
+          o.connect(g).connect(bus);
+          o.start(t);
+          o.stop(t + e.dur * 1.3);
+        }
+      }
+    };
+    const sino = (t, st, vol) => {
+      for (const [mult, v, dec] of [[1, 1, 2.2], [2, 0.35, 1.2], [3.01, 0.12, 0.6]]) {
+        const o = ctx.createOscillator();
+        o.type = e.timbre;
+        o.frequency.value = hz(st + 12) * mult;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol * v, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+        o.connect(g).connect(painel(rand(-0.5, 0.5))).connect(bus);
+        o.start(t);
+        o.stop(t + dec + 0.05);
+      }
+    };
+    acorde();
+    const iAcorde = setInterval(() => vivo && acorde(), e.dur * 1000);
+    timers.push(iAcorde);
+    if (e.arpejo) {
+      // arpejo suave em colcheias, seguindo o acorde da vez
+      let k = 0;
+      const iArp = setInterval(() => {
+        if (!vivo) return;
+        const notas = e.acordes[(passo - 1 + e.acordes.length) % e.acordes.length];
+        const st = notas[k++ % notas.length] + (k % 8 < 4 ? 12 : 0);
+        sino(ctx.currentTime + 0.02, st, 0.014);
+      }, 60000 / 92 / 2);
+      timers.push(iArp);
+    } else {
+      repetir(() => {
+        const st = e.escala[Math.floor(Math.random() * e.escala.length)];
+        sino(ctx.currentTime + 0.05, st, 0.02);
+        if (Math.random() < 0.4) sino(ctx.currentTime + 0.4, e.escala[Math.floor(Math.random() * e.escala.length)], 0.014);
+      }, e.notas[0], e.notas[1]);
+    }
+  }
+
+  // ---------- ritmo (lugares de esporte): bumbo, chimbal e palma bem leves
+  if (nivel.ritmo) {
+    const beat = 60 / nivel.ritmo;
+    const bus = ganho(0.6);
+    bus.connect(saida);
+    const bumbo = (t) => {
+      const o = ctx.createOscillator();
+      o.frequency.setValueAtTime(120, t);
+      o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.09, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      o.connect(g).connect(bus);
+      o.start(t);
+      o.stop(t + 0.3);
+    };
+    const chiado = (t, dur, vol, freq) => {
+      const s = ctx.createBufferSource();
+      s.buffer = ruido("branco");
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(filtro("highpass", freq)).connect(g).connect(bus);
+      s.start(t, rand(0, 3));
+      s.stop(t + dur + 0.02);
+    };
+    let n = 0;
+    let prox = ctx.currentTime + 0.1;
+    const agenda = () => {
+      if (!vivo) return;
+      while (prox < ctx.currentTime + 0.3) {
+        const pos = n % 8; // colcheias
+        if (pos === 0 || pos === 3 || pos === 4) bumbo(prox);
+        if (pos % 2 === 1) chiado(prox, 0.05, 0.02, 7000);
+        if (pos === 2 || pos === 6) chiado(prox, 0.12, 0.035, 1500);
+        prox += beat / 2;
+        n++;
+      }
+    };
+    timers.push(setInterval(agenda, 100));
+  }
+
+  // ---------- apito: dois toques curtos com o trinado da bolinha
+  if (nivel.apito) {
+    const apito = (t, dur) => {
+      const o = ctx.createOscillator();
+      o.frequency.value = rand(2600, 3100);
+      const trem = ctx.createOscillator();
+      trem.frequency.value = rand(28, 40);
+      const tremG = ganho(180);
+      trem.connect(tremG).connect(o.frequency);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.03 * nivel.apito, t + 0.02);
+      g.gain.setValueAtTime(0.03 * nivel.apito, t + dur - 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(painel(rand(-0.6, 0.6))).connect(saida);
+      o.start(t);
+      trem.start(t);
+      o.stop(t + dur + 0.02);
+      trem.stop(t + dur + 0.02);
+    };
+    repetir(() => {
+      const t = ctx.currentTime + 0.05;
+      if (Math.random() < 0.5) {
+        apito(t, 0.18);
+        apito(t + 0.3, 0.55);
+      } else apito(t, rand(0.3, 0.7));
+    }, 7, 16);
+  }
+
+  // ---------- bola quicando e tênis rangendo na quadra
+  if (nivel.bola) {
+    const quique = (t, vol, pan) => {
+      const o = ctx.createOscillator();
+      o.frequency.setValueAtTime(rand(150, 190), t);
+      o.frequency.exponentialRampToValueAtTime(60, t + 0.08);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g).connect(painel(pan)).connect(saida);
+      o.start(t);
+      o.stop(t + 0.15);
+    };
+    const rangido = (t, pan) => {
+      const o = ctx.createOscillator();
+      o.type = "sawtooth";
+      const f = rand(1400, 2200);
+      o.frequency.setValueAtTime(f, t);
+      o.frequency.linearRampToValueAtTime(f * rand(1.1, 1.3), t + 0.07);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.006, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(filtro("bandpass", f * 1.2, 3)).connect(g).connect(painel(pan)).connect(saida);
+      o.start(t);
+      o.stop(t + 0.1);
+    };
+    repetir(() => {
+      const t = ctx.currentTime + 0.05;
+      const pan = rand(-0.8, 0.8);
+      const vezes = Math.floor(rand(3, 9));
+      const intervalo = rand(0.42, 0.55);
+      for (let i = 0; i < vezes; i++) quique(t + i * intervalo, 0.035 * nivel.bola * (1 - i * 0.07), pan);
+      if (Math.random() < 0.6) rangido(t + vezes * intervalo + 0.1, pan);
+    }, 3, 8);
+  }
+
+  // ---------- anilhas e barras de ferro batendo na academia
+  if (nivel.metal) {
+    const batida = (t, vol) => {
+      const f0 = rand(320, 520);
+      const pan = rand(-0.7, 0.7);
+      for (const [mult, v, dec] of [[1, 1, 0.9], [2.76, 0.5, 0.5], [5.4, 0.3, 0.3], [8.93, 0.15, 0.2]]) {
+        const o = ctx.createOscillator();
+        o.frequency.value = f0 * mult;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol * v, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+        o.connect(g).connect(painel(pan)).connect(saida);
+        o.start(t);
+        o.stop(t + dec + 0.02);
+      }
+    };
+    repetir(() => {
+      const t = ctx.currentTime + 0.05;
+      batida(t, 0.04 * nivel.metal);
+      if (Math.random() < 0.5) batida(t + rand(0.08, 0.2), 0.025 * nivel.metal);
+    }, 2.5, 7);
+  }
+
+  // ---------- pratos e talheres no refeitório
+  if (nivel.louca) {
+    const tilintar = (t) => {
+      const f0 = rand(2200, 4200);
+      const pan = rand(-0.8, 0.8);
+      for (const [mult, v, dec] of [[1, 1, 0.25], [1.51, 0.6, 0.18], [2.33, 0.35, 0.12]]) {
+        const o = ctx.createOscillator();
+        o.frequency.value = f0 * mult;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.012 * nivel.louca * v, t + 0.002);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+        o.connect(g).connect(painel(pan)).connect(saida);
+        o.start(t);
+        o.stop(t + dec + 0.02);
+      }
+    };
+    repetir(() => {
+      const t = ctx.currentTime + 0.05;
+      const n = Math.floor(rand(1, 4));
+      for (let i = 0; i < n; i++) tilintar(t + i * rand(0.06, 0.2));
+    }, 0.4, 2.2);
+  }
+
   return () => {
     vivo = false;
     timers.forEach(clearTimeout);
@@ -446,7 +687,7 @@ function vigiarVoz() {
     const agora = speechSynthesis.speaking;
     if (agora === falando) return;
     falando = agora;
-    master.gain.setTargetAtTime(agora ? 0.3 : 1, ctx.currentTime, 0.25);
+    master.gain.setTargetAtTime(agora ? 0.22 : 1, ctx.currentTime, 0.25);
   }, 250);
 }
 

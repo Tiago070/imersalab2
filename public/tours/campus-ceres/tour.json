@@ -213,6 +213,16 @@
           "target": "quiosques-piscina"
         },
         {
+          "id": "ir-piscina",
+          "type": "navigation",
+          "position": {
+            "yaw": -61,
+            "pitch": -46
+          },
+          "label": "Piscina",
+          "target": "piscina"
+        },
+        {
           "id": "ir-agroindustria",
           "type": "navigation",
           "position": {
@@ -683,8 +693,8 @@
         }
       },
       "ambientSound": {
-        "src": "sintetico:interior",
-        "volume": 0.45,
+        "src": "sintetico:refeitorio",
+        "volume": 0.5,
         "recordedOnSite": false
       },
       "hotspots": [
@@ -1249,8 +1259,8 @@
         }
       },
       "ambientSound": {
-        "src": "sintetico:campo",
-        "volume": 0.55,
+        "src": "sintetico:esporte",
+        "volume": 0.5,
         "recordedOnSite": false
       },
       "hotspots": [
@@ -1420,6 +1430,16 @@
             "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques-piscina/info-6.jpg",
             "imageAlt": "Foto ilustrativa: Área de lazer"
           }
+        },
+        {
+          "id": "ir-piscina",
+          "type": "navigation",
+          "position": {
+            "yaw": 12,
+            "pitch": -1
+          },
+          "label": "Piscina",
+          "target": "piscina"
         }
       ],
       "icon": "tent",
@@ -2839,7 +2859,7 @@
         }
       },
       "ambientSound": {
-        "src": "sintetico:patio",
+        "src": "sintetico:quadra",
         "volume": 0.5,
         "recordedOnSite": false
       },
@@ -2917,8 +2937,8 @@
         }
       },
       "ambientSound": {
-        "src": "sintetico:interior",
-        "volume": 0.45,
+        "src": "sintetico:quadra",
+        "volume": 0.5,
         "recordedOnSite": false
       },
       "hotspots": [
@@ -3554,8 +3574,8 @@
         }
       },
       "ambientSound": {
-        "src": "sintetico:interior",
-        "volume": 0.45,
+        "src": "sintetico:academia",
+        "volume": 0.5,
         "recordedOnSite": false
       },
       "hotspots": [
@@ -5360,8 +5380,8 @@
         }
       },
       "ambientSound": {
-        "src": "sintetico:interior",
-        "volume": 0.45,
+        "src": "sintetico:academia",
+        "volume": 0.5,
         "recordedOnSite": false
       },
       "hotspots": [
@@ -6109,7 +6129,32 @@
         "volume": 0.6,
         "recordedOnSite": false
       },
-      "hotspots": []
+      "hotspots": [
+        {
+          "id": "ir-quiosques-piscina",
+          "type": "navigation",
+          "position": {
+            "yaw": 0,
+            "pitch": -12
+          },
+          "label": "Quiosques da Piscina",
+          "target": "quiosques-piscina"
+        },
+        {
+          "id": "ir-campus-ceres-aereo",
+          "type": "navigation",
+          "position": {
+            "yaw": 180,
+            "pitch": 5
+          },
+          "label": "Voltar à vista aérea",
+          "target": "campus-ceres-aereo"
+        }
+      ],
+      "initialView": {
+        "yaw": 0,
+        "pitch": -30
+      }
     }
   ],
   "routes": [
