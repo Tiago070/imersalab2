@@ -86,7 +86,10 @@ try {
   ok(`ponto de navegação criado com um clique na foto (yaw ${yaw1}°) e destino escolhido`);
 
   // Arrastar o ponto para a esquerda
-  const m = await page.locator('.hs-marker.is-sel').boundingBox();
+  // boundingBox() não espera: devolve null se o marcador ainda não foi desenhado (máquina lenta no CI).
+  const marcador = page.locator('.hs-marker.is-sel');
+  await marcador.waitFor({ state: 'visible' });
+  const m = await marcador.boundingBox();
   await page.mouse.move(m.x + m.width / 2, m.y + m.height / 2);
   await page.mouse.down();
   await page.mouse.move(m.x - 150, m.y + 10, { steps: 8 });
