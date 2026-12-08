@@ -1,8 +1,11 @@
 import '../styles/base.css';
 import '../styles/site.css';
 import { initSite } from '../shared/site.js';
+import { iniciarVitrine360 } from './vitrine360.js';
 
 initSite();
+// Depois que a página já respondeu: a vitrine viva é um enfeite, não pode atrasar nada.
+(window.requestIdleCallback ?? ((f) => setTimeout(f, 800)))(() => iniciarVitrine360(document.querySelector('.hero-home__vitrine'), 'campus-ceres'));
 
 // Formulário de contato (Formspree). Sem JavaScript, o envio comum também funciona.
 const form = document.querySelector('#form-contato');

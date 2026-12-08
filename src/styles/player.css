@@ -456,8 +456,31 @@ dialog h3 {
 dialog a {
   color: #fdba74;
 }
-dialog .icon-btn:hover {
-  background: rgb(255 255 255 / 0.12);
+dialog .icon-btn,
+.painel .icon-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+dialog .icon-btn svg,
+.painel .icon-btn svg {
+  width: 24px;
+  height: 24px;
+}
+dialog .icon-btn:hover,
+.painel .icon-btn:hover {
+  border-color: var(--laranja);
+  background: var(--laranja);
+  color: var(--tinta);
+}
+/* Rolagem dentro dos painéis escuros */
+dialog,
+dialog *,
+.painel,
+.painel * {
+  scrollbar-color: rgb(249 115 22 / 0.7) transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] {
@@ -647,9 +670,7 @@ dialog .icon-btn:hover {
 }
 .cartao__fechar {
   float: right;
-  margin: -0.6rem -0.6rem 0 0.4rem;
-  font-size: 1.7rem;
-  line-height: 1;
+  margin: -0.4rem -0.4rem 0 0.6rem;
 }
 .cartao h2 {
   margin: 0 0 0.6rem;

@@ -11,7 +11,7 @@ import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
-import { icon } from '../shared/icons.js';
+import { icon, hydrateIcons } from '../shared/icons.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -640,6 +640,7 @@ async function setupVr() {
 
 // ---------------------------------------------------------------- início
 async function main() {
+  hydrateIcons();
   if (!params.get('rascunho')) initAnalytics(); // a pré-visualização do editor não conta visita
   try {
     // ?rascunho=1: pré-visualização do editor, lida do próprio navegador.
