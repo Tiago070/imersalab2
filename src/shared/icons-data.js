@@ -30,6 +30,8 @@ import i_keyboard from 'lucide-static/icons/keyboard.svg?raw';
 import i_search from 'lucide-static/icons/search.svg?raw';
 import i_list from 'lucide-static/icons/list.svg?raw';
 import i_arrow_up from 'lucide-static/icons/arrow-up.svg?raw';
+import i_chevron_down from 'lucide-static/icons/chevron-down.svg?raw';
+import i_hand from 'lucide-static/icons/hand.svg?raw';
 import i_play from 'lucide-static/icons/play.svg?raw';
 import i_pause from 'lucide-static/icons/pause.svg?raw';
 import i_compass from 'lucide-static/icons/compass.svg?raw';
@@ -141,6 +143,8 @@ export default {
   'search': i_search,
   'list': i_list,
   'arrow-up': i_arrow_up,
+  'chevron-down': i_chevron_down,
+  'hand': i_hand,
   'play': i_play,
   'pause': i_pause,
   'compass': i_compass,
