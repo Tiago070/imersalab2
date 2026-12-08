@@ -1,0 +1,610 @@
+import { Viewer } from '@photo-sphere-viewer/core';
+import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
+import { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
+import '@photo-sphere-viewer/core/index.css';
+import '@photo-sphere-viewer/markers-plugin/index.css';
+import '../styles/base.css';
+import '../styles/player.css';
+
+import { loadTour, pickSrc, tourHomeUrl, angleDiff, directionWords } from '../shared/tour.js';
+import { initAnalytics } from '../shared/analytics.js';
+import { speech, sonar, chime, haptic } from './senses.js';
+import { hotspotMarker, ICONS } from './markers.js';
+
+const $ = (sel) => document.querySelector(sel);
+const params = new URLSearchParams(location.search);
+const tourId = params.get('tour') || 'campus-ceres';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches || params.get('mode') === 'conforto';
+
+const state = {
+  tour: null,
+  scene: null,
+  audioMode: params.get('mode') === 'audio',
+  route: null, // { route, index }
+  filter: 'todas',
+};
+
+let viewer;
+let markers;
+
+// ---------------------------------------------------------------- utilidades
+function announce(text) {
+  const el = $('#anuncio');
+  el.textContent = '';
+  // Pequeno atraso para o leitor de tela perceber a mudança mesmo com texto repetido.
+  setTimeout(() => (el.textContent = text), 60);
+}
+
+function showError(message) {
+  const el = $('#erro');
+  el.textContent = message;
+  el.hidden = false;
+}
+
+const toRad = (deg) => (deg * Math.PI) / 180;
+const toDeg = (rad) => (rad * 180) / Math.PI;
+
+function currentYawDeg() {
+  return toDeg(viewer.getPosition().yaw);
+}
+
+function setPressed(btn, on) {
+  btn.setAttribute('aria-pressed', String(on));
+  btn.classList.toggle('is-on', on);
+}
+
+// ---------------------------------------------------------------- viewer
+function createViewer(scene) {
+  viewer = new Viewer({
+    container: $('#viewer'),
+    panorama: pickSrc(scene.media),
+    defaultYaw: toRad(scene.initialView?.yaw ?? 0),
+    defaultPitch: toRad(scene.initialView?.pitch ?? 0),
+    navbar: ['zoom', 'gyroscope', 'fullscreen'],
+    keyboard: false,
+    mousewheelCtrlKey: false,
+    touchmoveTwoFingers: false,
+    loadingTxt: 'Carregando a imagem 360°…',
+    moveInertia: !reduceMotion,
+    lang: {
+      zoom: 'Zoom',
+      zoomOut: 'Afastar',
+      zoomIn: 'Aproximar',
+      moveUp: 'Olhar para cima',
+      moveDown: 'Olhar para baixo',
+      moveLeft: 'Olhar para a esquerda',
+      moveRight: 'Olhar para a direita',
+      fullscreen: 'Tela cheia',
+      loading: 'Carregando…',
+      close: 'Fechar',
+      twoFingers: 'Use dois dedos para navegar',
+      ctrlZoom: 'Use Ctrl + rolagem para aproximar',
+      loadError: 'Não foi possível carregar esta imagem 360°.',
+      webglError: 'Seu navegador não tem suporte a WebGL.',
+      gyroscope: 'Mover com o celular',
+    },
+    plugins: [
+      [MarkersPlugin, { clickEventOnMarker: false, defaultHoverScale: true }],
+      [GyroscopePlugin, { touchmove: true }],
+    ],
+  });
+  markers = viewer.getPlugin(MarkersPlugin);
+  markers.addEventListener('select-marker', ({ marker }) => activateHotspot(marker.data.hotspot));
+
+  // Teclado: setas giram a vista quando o visualizador tem o foco.
+  const container = $('#viewer');
+  container.tabIndex = 0;
+  container.setAttribute('aria-label', 'Imagem 360°. Use as setas para olhar em volta.');
+  container.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 45 : 15;
+    const pos = viewer.getPosition();
+    const moves = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, step / 2],
+      ArrowDown: [0, -step / 2],
+    };
+    const m = moves[e.key];
+    if (!m) return;
+    e.preventDefault();
+    const yaw = toDeg(pos.yaw) + m[0];
+    const pitch = Math.max(-85, Math.min(85, toDeg(pos.pitch) + m[1]));
+    viewer.rotate({ yaw: toRad(yaw), pitch: toRad(pitch) });
+    if (state.audioMode) describeFacing();
+  });
+}
+
+async function goTo(sceneId, { fromNavigation = false } = {}) {
+  const scene = state.tour.byId.get(sceneId);
+  if (!scene) {
+    showError(`A cena "${sceneId}" não existe neste tour.`);
+    return;
+  }
+  const previous = state.scene;
+  state.scene = scene;
+  updateSceneUi(scene);
+  if (!viewer) {
+    createViewer(scene);
+    viewer.addEventListener('ready', () => renderMarkers(scene), { once: true });
+  } else {
+    const position = scene.initialView
+      ? { yaw: toRad(scene.initialView.yaw), pitch: toRad(scene.initialView.pitch) }
+      : undefined;
+    try {
+      await viewer.setPanorama(pickSrc(scene.media), {
+        position,
+        transition: reduceMotion ? false : { speed: 900, rotation: false, effect: 'fade' },
+        showLoader: true,
+      });
+    } catch (err) {
+      if (state.scene !== scene) return; // outra cena foi pedida no meio do carregamento
+      console.error(err);
+      showError('Não foi possível carregar esta imagem 360°. Verifique sua conexão.');
+      return;
+    }
+    if (state.scene !== scene) return;
+    renderMarkers(scene);
+  }
+  const url = new URL(location.href);
+  url.searchParams.set('scene', scene.id);
+  history.replaceState(null, '', url);
+  if (fromNavigation && previous) haptic('navigation');
+  if (state.audioMode) {
+    chime();
+    describeScene();
+  } else {
+    announce(`${scene.title}. ${scene.hotspots?.length ?? 0} pontos nesta cena.`);
+  }
+  document.dispatchEvent(new CustomEvent('imersalab:scene', { detail: scene }));
+}
+
+function renderMarkers(scene) {
+  markers.setMarkers((scene.hotspots ?? []).map((h) => hotspotMarker(h)));
+  renderHotspotList(scene);
+}
+
+// ---------------------------------------------------------------- pontos
+function activateHotspot(h) {
+  if (h.type === 'navigation') {
+    goTo(h.target, { fromNavigation: true });
+    return;
+  }
+  haptic('info');
+  openCard(h);
+}
+
+function renderHotspotList(scene) {
+  const list = $('#pontos-lista');
+  list.replaceChildren();
+  const hotspots = [...(scene.hotspots ?? [])].sort((a, b) => (a.type === 'navigation') - (b.type === 'navigation'));
+  if (!hotspots.length) {
+    const li = document.createElement('li');
+    li.className = 'pontos__vazio';
+    li.textContent = 'Esta cena ainda não tem pontos. Use o menu de cenas para ir a outro ambiente.';
+    list.append(li);
+    return;
+  }
+  for (const h of hotspots) {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `ponto ponto--${h.type}`;
+    btn.innerHTML = `<span class="ponto__icone" aria-hidden="true">${ICONS[h.type] ?? ICONS.info}</span><span class="ponto__texto"></span>`;
+    btn.querySelector('.ponto__texto').textContent = h.type === 'navigation' ? `Ir para: ${h.label}` : h.label;
+    btn.addEventListener('focus', () => previewHotspot(h));
+    btn.addEventListener('mouseenter', () => markers.showMarkerTooltip?.(h.id));
+    btn.addEventListener('mouseleave', () => markers.hideMarkerTooltip?.(h.id));
+    btn.addEventListener('click', () => activateHotspot(h));
+    li.append(btn);
+    list.append(li);
+  }
+}
+
+/** Ao focar um ponto na lista: gira a vista até ele e, no modo áudio, diz onde está. */
+function previewHotspot(h) {
+  const rel = angleDiff(h.position.yaw, currentYawDeg());
+  if (state.audioMode) {
+    sonar(rel, h.position.pitch);
+    const desc = h.a11y?.description ? ` ${h.a11y.description}` : '';
+    speech.say(`${h.type === 'navigation' ? 'Passagem para' : 'Informação:'} ${h.label}, ${directionWords(rel)}.${desc}`);
+    haptic(h.type === 'navigation' ? 'edge' : 'info');
+  }
+  const target = { yaw: toRad(h.position.yaw), pitch: toRad(Math.max(-30, Math.min(30, h.position.pitch))) };
+  if (reduceMotion) viewer.rotate(target);
+  else viewer.animate({ ...target, speed: '4rpm' });
+}
+
+/** Modo áudio: o que está à frente depois de girar com as setas. */
+let facingTimer;
+function describeFacing() {
+  clearTimeout(facingTimer);
+  facingTimer = setTimeout(() => {
+    const yaw = currentYawDeg();
+    const near = (state.scene.hotspots ?? [])
+      .map((h) => ({ h, d: Math.abs(angleDiff(h.position.yaw, yaw)) }))
+      .filter((x) => x.d < 25)
+      .sort((a, b) => a.d - b.d)[0];
+    if (near) {
+      sonar(angleDiff(near.h.position.yaw, yaw), near.h.position.pitch);
+      speech.say(`À frente: ${near.h.label}.`);
+    }
+  }, 350);
+}
+
+// ---------------------------------------------------------------- cartão (estilo ThingLink)
+function isYouTube(url) {
+  return /^(https?:)?\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(url);
+}
+function youTubeEmbed(url) {
+  const id = url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/)?.[1];
+  return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+}
+
+function openCard(h) {
+  const card = h.card ?? { title: h.label };
+  const dlg = $('#cartao');
+  $('#cartao-titulo').textContent = card.title;
+  const text = $('#cartao-texto');
+  text.replaceChildren();
+  for (const para of (card.text ?? '').split(/\n{2,}/).filter(Boolean)) {
+    const p = document.createElement('p');
+    p.textContent = para.trim();
+    text.append(p);
+  }
+  const media = $('#cartao-midia');
+  media.replaceChildren();
+  media.hidden = true;
+  if (card.video) {
+    media.hidden = false;
+    if (isYouTube(card.video) && youTubeEmbed(card.video)) {
+      const f = document.createElement('iframe');
+      f.src = youTubeEmbed(card.video);
+      f.title = `Vídeo: ${card.title}`;
+      f.allow = 'accelerometer; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      f.loading = 'lazy';
+      media.append(f);
+    } else {
+      const v = document.createElement('video');
+      v.src = card.video;
+      v.controls = true;
+      v.preload = 'metadata';
+      media.append(v);
+    }
+  } else if (card.image) {
+    media.hidden = false;
+    const img = document.createElement('img');
+    img.src = card.image;
+    img.alt = card.imageAlt ?? '';
+    img.loading = 'lazy';
+    media.append(img);
+  }
+  if (card.audio) {
+    const a = document.createElement('audio');
+    a.src = card.audio;
+    a.controls = true;
+    text.append(a);
+  }
+  const link = $('#cartao-link');
+  link.replaceChildren();
+  link.hidden = !card.link;
+  if (card.link) {
+    const a = document.createElement('a');
+    a.href = card.link.href;
+    a.textContent = card.link.label;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    link.append(a);
+  }
+  dlg.showModal();
+  if (state.audioMode) speech.say(`${card.title}. ${card.text ?? ''}`);
+}
+
+// ---------------------------------------------------------------- cena: título, resumo, descrição
+function updateSceneUi(scene) {
+  document.title = `${scene.title} | ${state.tour.tour.title}`;
+  $('#cena-titulo').textContent = scene.title;
+  $('#cena-categoria').textContent = state.tour.categoryName.get(scene.category) ?? '';
+  $('#cena-resumo').textContent = scene.summary ?? '';
+  $('#cena-descricao').textContent = scene.a11y?.alt ?? scene.title;
+  for (const btn of document.querySelectorAll('#lista-cenas [data-scene]')) {
+    btn.toggleAttribute('aria-current', btn.dataset.scene === scene.id);
+  }
+  renderRouteNav();
+}
+
+function sceneDescriptionText(scene) {
+  const ad = scene.a11y?.audioDescription;
+  const parts = [scene.title];
+  if (ad?.text) parts.push(ad.text);
+  else if (scene.summary) parts.push(scene.summary);
+  const yaw = viewer ? currentYawDeg() : 0;
+  const hs = scene.hotspots ?? [];
+  const nav = hs.filter((h) => h.type === 'navigation');
+  const info = hs.filter((h) => h.type !== 'navigation');
+  if (info.length) parts.push(`${info.length} ${info.length === 1 ? 'ponto' : 'pontos'} de informação.`);
+  if (nav.length) {
+    const exits = nav
+      .slice(0, 8)
+      .map((h) => `${h.label}, ${directionWords(angleDiff(h.position.yaw, yaw))}`)
+      .join('; ');
+    parts.push(`Saídas: ${exits}.`);
+  }
+  if (!hs.length) parts.push('Sem pontos nesta cena. Abra o menu de cenas com a tecla M.');
+  return parts.join('. ').replace(/\.\./g, '.');
+}
+
+function describeScene() {
+  const text = sceneDescriptionText(state.scene);
+  announce(text);
+  speech.say(text);
+}
+
+// ---------------------------------------------------------------- menu de cenas
+function renderMenu() {
+  const { tour } = state;
+  const filtros = $('#filtros');
+  const all = [{ id: 'todas', name: 'Todas' }, ...tour.categories];
+  for (const c of all) {
+    const count = c.id === 'todas' ? null : tour.scenes.filter((s) => s.category === c.id && !s.hidden).length;
+    if (count === 0) continue;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.filter = c.id;
+    b.textContent = count === null ? c.name : `${c.name} (${count})`;
+    b.setAttribute('aria-pressed', String(c.id === state.filter));
+    b.addEventListener('click', () => {
+      state.filter = c.id;
+      for (const x of filtros.children) x.setAttribute('aria-pressed', String(x.dataset.filter === c.id));
+      filterMenu();
+    });
+    filtros.append(b);
+  }
+
+  const lista = $('#lista-cenas');
+  for (const s of tour.scenes) {
+    const li = document.createElement('li');
+    li.dataset.category = s.category;
+    li.dataset.hidden = s.hidden ? '1' : '';
+    li.dataset.search = `${s.title} ${tour.categoryName.get(s.category) ?? ''}`
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase();
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cena-item';
+    b.dataset.scene = s.id;
+    const thumb = s.media.thumb
+      ? `<img src="${s.media.thumb}" alt="" loading="lazy" />`
+      : `<span class="cena-item__sem-foto" aria-hidden="true">360°</span>`;
+    b.innerHTML = `${thumb}<span class="cena-item__texto"><span class="cena-item__titulo"></span><span class="cena-item__cat"></span></span>`;
+    b.querySelector('.cena-item__titulo').textContent = s.title;
+    b.querySelector('.cena-item__cat').textContent = tour.categoryName.get(s.category) ?? '';
+    b.addEventListener('click', () => {
+      state.route = null;
+      $('#menu-cenas').close();
+      goTo(s.id, { fromNavigation: true });
+    });
+    li.append(b);
+    lista.append(li);
+  }
+
+  const rotas = tour.routes ?? [];
+  if (rotas.length) {
+    $('#roteiros').hidden = false;
+    const ul = $('#roteiros-lista');
+    for (const r of rotas) {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'roteiro-item';
+      b.innerHTML = '<b></b><span></span>';
+      b.querySelector('b').textContent = r.title;
+      b.querySelector('span').textContent = `${r.scenes.length} paradas${r.description ? `. ${r.description}` : ''}`;
+      b.addEventListener('click', () => startRoute(r.id));
+      li.append(b);
+      ul.append(li);
+    }
+  }
+  $('#busca-cena').addEventListener('input', filterMenu);
+  filterMenu();
+}
+
+function filterMenu() {
+  const q = $('#busca-cena')
+    .value.normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .trim();
+  let visible = 0;
+  for (const li of $('#lista-cenas').children) {
+    const matchCat = state.filter === 'todas' || li.dataset.category === state.filter;
+    // Cenas internas (pontos de trilha, salas dentro de outros ambientes) só aparecem na busca ou no filtro.
+    const hiddenOk = !li.dataset.hidden || q || state.filter !== 'todas';
+    const show = matchCat && hiddenOk && (!q || li.dataset.search.includes(q));
+    li.hidden = !show;
+    if (show) visible += 1;
+  }
+  announce(`${visible} cenas`);
+}
+
+// ---------------------------------------------------------------- roteiros
+function startRoute(routeId, index = 0) {
+  const route = (state.tour.routes ?? []).find((r) => r.id === routeId);
+  if (!route) return;
+  state.route = { route, index };
+  if ($('#menu-cenas').open) $('#menu-cenas').close();
+  openPanel(true);
+  goTo(route.scenes[index], { fromNavigation: true });
+}
+
+function renderRouteNav() {
+  const box = $('#roteiro-nav');
+  const r = state.route;
+  if (!r || r.route.scenes[r.index] !== state.scene?.id) {
+    // Saiu do roteiro navegando por conta própria.
+    if (r && state.scene && r.route.scenes.includes(state.scene.id)) {
+      r.index = r.route.scenes.indexOf(state.scene.id);
+    } else {
+      state.route = null;
+      box.hidden = true;
+      return;
+    }
+  }
+  const { route, index } = state.route;
+  box.hidden = false;
+  box.innerHTML = `<p class="roteiro__titulo"></p><div class="roteiro__botoes">
+      <button type="button" class="btn btn--sec" data-dir="-1">Anterior</button>
+      <button type="button" class="btn" data-dir="1">Próxima parada</button>
+    </div>`;
+  box.querySelector('.roteiro__titulo').textContent = `Roteiro "${route.title}": parada ${index + 1} de ${route.scenes.length}`;
+  const [prev, next] = box.querySelectorAll('button');
+  prev.disabled = index === 0;
+  if (index === route.scenes.length - 1) next.textContent = 'Encerrar roteiro';
+  for (const b of [prev, next]) {
+    b.addEventListener('click', () => {
+      const dir = Number(b.dataset.dir);
+      const ni = index + dir;
+      if (ni >= route.scenes.length) {
+        state.route = null;
+        box.hidden = true;
+        announce('Roteiro concluído.');
+        return;
+      }
+      startRoute(route.id, ni);
+    });
+  }
+}
+
+// ---------------------------------------------------------------- painel, modos e atalhos
+function openPanel(open) {
+  const panel = $('#painel-pontos');
+  panel.hidden = !open;
+  $('#btn-pontos').setAttribute('aria-expanded', String(open));
+  $('#btn-pontos').classList.toggle('is-on', open);
+}
+
+function setAudioMode(on) {
+  state.audioMode = on;
+  setPressed($('#btn-audio'), on);
+  document.body.classList.toggle('modo-audio', on);
+  if (on) {
+    openPanel(true);
+    describeScene();
+    $('#pontos-lista button')?.focus({ preventScroll: true });
+  } else {
+    speech.stop();
+    announce('Modo áudio desligado.');
+  }
+}
+
+function setupControls() {
+  $('#voltar-inicio').href = tourHomeUrl(state.tour.tour.id);
+  $('#btn-menu').addEventListener('click', () => {
+    $('#menu-cenas').showModal();
+    $('#busca-cena').focus();
+  });
+  $('#btn-pontos').addEventListener('click', () => openPanel($('#painel-pontos').hidden));
+  $('#fechar-pontos').addEventListener('click', () => {
+    openPanel(false);
+    $('#btn-pontos').focus();
+  });
+  $('#btn-audio').addEventListener('click', () => setAudioMode(!state.audioMode));
+  $('#btn-descrever').addEventListener('click', describeScene);
+  $('#btn-rotulos').addEventListener('click', (e) => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    setPressed(e.currentTarget, on);
+    document.body.classList.toggle('mostrar-rotulos', on);
+  });
+
+  for (const dlg of document.querySelectorAll('dialog')) {
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+    });
+    dlg.addEventListener('close', () => {
+      if (dlg.id === 'cartao') {
+        dlg.querySelectorAll('video, audio').forEach((m) => m.pause());
+        $('#cartao-midia').replaceChildren();
+        if (state.audioMode) speech.stop();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('dialog[open]') && e.key !== '?') return;
+    const actions = {
+      m: () => $('#btn-menu').click(),
+      p: () => $('#btn-pontos').click(),
+      a: () => $('#btn-audio').click(),
+      n: () => $('#btn-rotulos').click(),
+      d: describeScene,
+      v: () => !$('#btn-vr').hidden && $('#btn-vr').click(),
+      '?': () => $('#ajuda').showModal(),
+    };
+    const fn = actions[e.key.toLowerCase()];
+    if (fn) {
+      e.preventDefault();
+      fn();
+    }
+  });
+}
+
+// ---------------------------------------------------------------- realidade virtual
+async function setupVr() {
+  if (!navigator.xr?.isSessionSupported) return;
+  let supported = false;
+  try {
+    supported = await navigator.xr.isSessionSupported('immersive-vr');
+  } catch {
+    supported = false;
+  }
+  if (!supported) return;
+  const btn = $('#btn-vr');
+  btn.hidden = false;
+  // Carrega o módulo de VR antes do clique: o navegador só abre a sessão imersiva
+  // se o pedido vier logo depois do toque do usuário.
+  const vrModule = import('./vr.js');
+  const vr = await vrModule;
+  await vr.prepare({
+    root: $('#vr-root'),
+    tour: state.tour,
+    getScene: () => state.scene,
+    onNavigate: (id) => goTo(id, { fromNavigation: true }),
+    onExit: () => {
+      document.body.classList.remove('em-vr');
+    },
+  });
+  btn.addEventListener('click', () => {
+    document.body.classList.add('em-vr');
+    vr.enter(state.scene).catch((err) => {
+      console.error(err);
+      document.body.classList.remove('em-vr');
+      showError('Não foi possível iniciar a realidade virtual neste aparelho.');
+    });
+  });
+}
+
+// ---------------------------------------------------------------- início
+async function main() {
+  initAnalytics();
+  try {
+    state.tour = await loadTour(tourId);
+  } catch (err) {
+    showError(err.message);
+    $('#cena-titulo').textContent = 'Tour não encontrado';
+    return;
+  }
+  setupControls();
+  renderMenu();
+  const requested = params.get('scene');
+  const start = state.tour.byId.has(requested) ? requested : state.tour.tour.startScene;
+  if (params.get('route')) startRoute(params.get('route'));
+  else await goTo(start);
+  if (state.audioMode) setAudioMode(true);
+  if (params.get('menu') === '1') $('#btn-menu').click();
+  setupVr();
+}
+
+main();

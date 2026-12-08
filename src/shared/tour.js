@@ -1,0 +1,59 @@
+/** Carregamento e consultas sobre um tour.json. */
+
+const BASE = import.meta.env.BASE_URL;
+
+export const tourUrl = (id) => `${BASE}tours/${encodeURIComponent(id)}/tour.json`;
+export const playerUrl = (tourId, params = {}) => {
+  const q = new URLSearchParams({ tour: tourId, ...params });
+  return `${BASE}player/?${q}`;
+};
+export const tourHomeUrl = (tourId) => `${BASE}tours/${encodeURIComponent(tourId)}/`;
+
+export async function loadTour(id) {
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Identificador de tour inválido.');
+  const res = await fetch(tourUrl(id));
+  if (!res.ok) throw new Error(`Não foi possível carregar o tour (${res.status}).`);
+  const tour = await res.json();
+  if (tour.format !== 'imersalab-tour') throw new Error('Arquivo não é um tour do ImersaLab.');
+  return indexTour(tour);
+}
+
+export function indexTour(tour) {
+  const byId = new Map(tour.scenes.map((s) => [s.id, s]));
+  const categoryName = new Map(tour.categories.map((c) => [c.id, c.name]));
+  return { ...tour, byId, categoryName };
+}
+
+/**
+ * Escolhe a versão da imagem: a leve em celulares, com "economia de dados"
+ * ou quando a placa de vídeo não aceita texturas grandes.
+ */
+let maxTexture;
+export function pickSrc(media) {
+  if (!media.srcLow) return media.src;
+  if (maxTexture === undefined) {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl');
+      maxTexture = gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : 4096;
+    } catch {
+      maxTexture = 4096;
+    }
+  }
+  const saveData = navigator.connection?.saveData;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  return saveData || coarse || maxTexture < 8192 ? media.srcLow : media.src;
+}
+
+/** Diferença de ângulo em graus, normalizada para -180..180. */
+export function angleDiff(a, b) {
+  return ((((a - b) % 360) + 540) % 360) - 180;
+}
+
+/** Direção relativa em palavras, para a voz e o leitor de tela. */
+export function directionWords(relYaw) {
+  const a = Math.abs(relYaw);
+  if (a <= 20) return 'à sua frente';
+  if (a >= 150) return 'atrás de você';
+  const side = relYaw > 0 ? 'direita' : 'esquerda';
+  return a < 70 ? `à frente, à ${side}` : a < 110 ? `à sua ${side}` : `atrás, à ${side}`;
+}

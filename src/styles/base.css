@@ -1,0 +1,130 @@
+:root {
+  --azul: #1e3a8a;
+  --azul-escuro: #0f1f4d;
+  --laranja: #f97316;
+  --laranja-escuro: #c2410c;
+  --tinta: #0f172a;
+  --cinza: #475569;
+  --claro: #f8fafc;
+  --borda: #e2e8f0;
+  --raio: 14px;
+  --sombra: 0 10px 30px rgb(15 23 42 / 0.25);
+  --foco: 3px solid var(--laranja);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--tinta);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+a {
+  color: var(--azul);
+}
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 1000;
+  background: var(--laranja);
+  color: #000;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--laranja);
+  color: #1a0d00;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #fb8a3c;
+}
+.btn--sec {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+.btn--sec:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: rgb(127 127 127 / 0.18);
+}
+.link-btn {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
