@@ -141,6 +141,10 @@ export const speech = {
     });
   },
   /** Toca uma gravação (por exemplo, audiodescrição gravada ou gerada no ElevenLabs). Se falhar, usa a voz sintética. */
+  /** Voz sintética ou gravação tocando agora (o som ambiente baixa enquanto isso). */
+  get speaking() {
+    return Boolean(player && !player.paused) || (this.available && speechSynthesis.speaking);
+  },
   play(url, fallbackText) {
     this.stop();
     const my = token;
