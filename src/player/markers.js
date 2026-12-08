@@ -4,6 +4,7 @@
  * Informação: azul, com "i".
  */
 import { icon, hasIcon } from '../shared/icons.js';
+import { thumbUrl } from '../shared/tour.js';
 
 const FALLBACK = { navigation: 'arrow-up-right', info: 'info', media: 'camera', sound: 'volume-2', 'sensory-bridge': 'hand-heart' };
 
@@ -28,12 +29,23 @@ export function iconHtml(name, size = 22) {
   return `<span class="hs__letra">${escapeHtml(name)}</span>`;
 }
 
+/** Capa do destino de um ponto de navegação (ou a imagem do cartão de informação), se houver. */
+export function hotspotPreview(h, tour) {
+  if (h.type === 'navigation') return tour?.byId?.get(h.target)?.media?.thumb ?? null;
+  return h.card?.image ?? null;
+}
+
 export function hotspotMarker(h, tour) {
   const label = escapeHtml(h.label);
+  const prev = hotspotPreview(h, tour);
+  // A prévia só é baixada quando a pessoa passa o mouse ou foca o ponto (data-src -> src).
+  const prevHtml = prev
+    ? `<span class="hs__prev" aria-hidden="true"><img alt="" data-src="${escapeHtml(thumbUrl(prev, 400))}" /></span>`
+    : '';
   return {
     id: h.id,
     position: { yaw: `${h.position.yaw}deg`, pitch: `${h.position.pitch}deg` },
-    html: `<span class="hs hs--${h.type}"><span class="hs__dot">${iconHtml(hotspotIconName(h, tour))}</span><span class="hs__label">${label}</span></span>`,
+    html: `<span class="hs hs--${h.type}${prev ? ' hs--com-prev' : ''}"><span class="hs__dot">${iconHtml(hotspotIconName(h, tour))}</span>${prevHtml}<span class="hs__label">${label}</span></span>`,
     size: { width: 44, height: 44 },
     anchor: 'center center',
     className: 'hs-marker',
