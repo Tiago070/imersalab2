@@ -19,18 +19,24 @@ licença. No tour.json isso aparece como `"src": "sintetico:<paisagem>"` e
 | abelhas | zumbido de abelhas e pássaros | Apicultura |
 | campo | vento, pássaros e insetos | setores de produção, Equoterapia, campo de futebol |
 | patio | vento leve e pássaros | pátios, entrada, blocos vistos de fora, quadra |
-| interior | ar da sala e ar-condicionado | salas, corredores, biblioteca, auditórios, alojamentos, refeitório, ginásio, academia |
-| laboratorio | interior com zumbido de geladeiras e equipamentos | laboratórios de ciências e do CIPPI |
-| computadores | interior com ventoinhas | laboratórios de informática, robótica, Fábrica de Software |
+| interior | ar da sala e fundo musical suave (acordes lentos e notas soltas) | salas, corredores, biblioteca, auditórios, alojamentos |
+| laboratorio | interior com zumbido de equipamentos e fundo musical "de ciência" | laboratórios de ciências e do CIPPI |
+| computadores | ventoinhas e um arpejo eletrônico suave | laboratórios de informática, robótica, Fábrica de Software |
+| quadra | apito, bola quicando, tênis rangendo e um ritmo leve | quadra e ginásio |
+| academia | anilhas e barras de ferro batendo e um ritmo mais agitado | academia de musculação |
+| esporte | campo aberto com apito ao longe | campo de futebol e atletismo |
+| refeitorio | pratos e talheres | refeitório |
 
 ## Limitações
 
 - **Animais:** galinhas, porcos, bois, ovelhas e cavalos não foram sintetizados, porque
   soariam falsos. Avicultura, Suinocultura, Bovinocultura, Ovinocultura e Equoterapia
   usam só a paisagem de campo.
-- **Lugares com gente ou máquinas:** refeitório, ginásio, academia, Agroindústria,
-  Fábrica de Ração e Mecanização Agrícola têm sons característicos (conversa, bola,
-  motores) que só uma gravação traz. Hoje usam uma paisagem neutra.
+- **Vozes e máquinas:** conversa de pessoas e motores (Agroindústria, Fábrica de Ração,
+  Mecanização Agrícola) não foram sintetizados. Refeitório, quadra e academia têm só
+  sons de objetos (talheres, bola, apito, pesos).
+- **Fundo musical:** é gerado na hora, com acordes e notas aleatórias, e fica abaixo
+  do volume da voz. Enquanto a audiodescrição fala, todo o som cai para cerca de 20%.
 - **Pássaros genéricos:** os cantos são assobios sintéticos, não espécies do cerrado.
 - **Óculos de realidade virtual:** o som continua tocando no modo VR, mas o botão para
   ligar fica só na tela normal.
