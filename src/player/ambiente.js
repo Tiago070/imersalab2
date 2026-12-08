@@ -11,6 +11,8 @@
  * enquanto a voz da audiodescrição fala.
  */
 
+import { speech } from "./senses.js";
+
 // ganho: acerto de volume para as paisagens soarem com intensidade parecida (medido em RMS).
 export const PAISAGENS = {
   alto: { ganho: 1.4, vento: 1, rajadas: 0.8, passaros: 0.12 },
@@ -681,10 +683,10 @@ function trocar(scene) {
 /** Baixa o som enquanto o aparelho fala (audiodescrição, anúncios). */
 function vigiarVoz() {
   clearInterval(ducking);
-  if (!ligado || !("speechSynthesis" in window)) return;
+  if (!ligado) return;
   let falando = false;
   ducking = setInterval(() => {
-    const agora = speechSynthesis.speaking;
+    const agora = speech.speaking;
     if (agora === falando) return;
     falando = agora;
     master.gain.setTargetAtTime(agora ? 0.22 : 1, ctx.currentTime, 0.25);
