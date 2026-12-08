@@ -528,6 +528,12 @@ dialog::backdrop {
 .psv-navbar {
   background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6));
 }
+.psv-container {
+  background: radial-gradient(#1e293b, #020617);
+}
 .psv-loader-container {
   color: #fff;
+}
+.psv-loader {
+  color: #fdba74;
 }
