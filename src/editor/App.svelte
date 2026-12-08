@@ -9,6 +9,8 @@
     abrirDoSite, abrirArquivo, abrirNovo, guardarFoto, publicar,
   } from './estado.svelte.js';
   import { verificarToken, guardarToken, esquecerToken, REPO } from '../shared/github.js';
+  import { lerConfigR2, guardarConfigR2, esquecerConfigR2, testarR2, PADRAO as R2_PADRAO } from '../shared/r2.js';
+  import { enviarFotosNovas, contarFotosNovas } from './fotos.js';
   import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA } from './modelo.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
@@ -32,6 +34,12 @@
   let conectando = $state(false);
   let publicando = $state(false);
   let linkPr = $state(null); // { url, numero, novo }
+  let dialogoR2;
+  let r2 = $state(lerConfigR2());
+  let formR2 = $state({ conta: '', chaveId: '', segredo: '', bucket: R2_PADRAO.bucket, publica: R2_PADRAO.publica });
+  let erroR2 = $state('');
+  let testandoR2 = $state(false);
+  const fotosNovas = $derived(ed.tour ? contarFotosNovas(ed.tour) : 0);
 
   const cena = $derived(cenaAtual());
   const ponto = $derived(pontoAtual());
@@ -60,6 +68,7 @@
 
   function avisar(texto) {
     mensagem = texto;
+    linkPr = null;
     clearTimeout(avisar.t);
     avisar.t = setTimeout(() => (mensagem = ''), 6000);
   }
@@ -221,19 +230,60 @@
       avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar: o teste do GitHub recusaria o tour.`);
       return;
     }
-    const locais = ed.tour.scenes.filter((s) => s.media.src?.startsWith('local:') || s.media.thumb?.startsWith('local:') || s.hotspots.some((h) => h.card?.image?.startsWith('local:')));
-    if (locais.length) {
-      avisar(`${locais.length} cena(s) têm fotos novas que ainda não estão no R2 (${locais.map((s) => s.title).join(', ')}). Exporte o pacote .zip e rode o envio, ou troque por uma URL, antes de publicar.`);
+    if (fotosNovas && !r2) {
+      avisar(`Há ${fotosNovas} foto(s) nova(s) só neste navegador. Conecte o R2 (menu GitHub > Fotos: conectar ao R2) para enviá-las junto com a publicação.`);
       return;
     }
     publicando = true;
     linkPr = null;
     try {
+      if (fotosNovas) await enviarFotos();
       const r = await publicar(async (t) => confirm(t));
       if (!r) return;
       linkPr = r;
       mensagem = '';
       ed.aviso = '';
+    } catch (err) {
+      avisar(err.message);
+    } finally {
+      publicando = false;
+    }
+  }
+
+  // ------------------------------------------------------------ R2 (fotos)
+  async function conectarR2(e) {
+    e.preventDefault();
+    erroR2 = '';
+    testandoR2 = true;
+    const c = { ...$state.snapshot(formR2) };
+    for (const k of Object.keys(c)) c[k] = String(c[k]).trim();
+    try {
+      await testarR2(c);
+      guardarConfigR2(c);
+      r2 = lerConfigR2();
+      formR2.segredo = '';
+      dialogoR2.close();
+      avisar('R2 conectado: o envio de teste funcionou. A chave ficou guardada só neste navegador.');
+    } catch (err) {
+      erroR2 = err.message;
+    } finally {
+      testandoR2 = false;
+    }
+  }
+  function desconectarR2() {
+    if (!confirm('Esquecer a chave do R2 neste navegador?')) return;
+    esquecerConfigR2();
+    r2 = null;
+    avisar('Chave do R2 removida deste navegador. Para revogar de vez, apague o token no painel da Cloudflare.');
+  }
+  async function enviarFotos() {
+    const n = await enviarFotosNovas(ed.tour, r2, (t) => (mensagem = t));
+    avisar(`${n} arquivo(s) enviado(s) ao R2. O tour já aponta para os endereços públicos.`);
+  }
+  async function enviarFotosAgora() {
+    try {
+      publicando = true;
+      await enviarFotos();
     } catch (err) {
       avisar(err.message);
     } finally {
@@ -312,6 +362,12 @@
               <button type="button" onclick={() => abrir(abrirDoSite, t.id)}>Abrir {t.nome} publicado</button>
             {/each}
             <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">Ver PRs abertos</a>
+            {#if r2}
+              <button type="button" onclick={enviarFotosAgora} disabled={publicando || !fotosNovas}>Fotos: enviar {fotosNovas} nova(s) ao R2</button>
+              <button type="button" onclick={desconectarR2}>Fotos: desconectar R2</button>
+            {:else}
+              <button type="button" onclick={() => dialogoR2.showModal()}>Fotos: conectar ao R2…</button>
+            {/if}
             <button type="button" onclick={desconectar}>Desconectar deste navegador</button>
           </div>
         </details>
@@ -475,6 +531,47 @@
       <div class="linha linha--botoes">
         <button type="submit" class="btn btn--primario" disabled={conectando || !tokenDigitado}>{conectando ? 'Verificando…' : 'Conectar'}</button>
         <button type="button" class="btn" onclick={() => dialogoGithub.close()}>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog bind:this={dialogoR2} class="ed-dialogo" aria-labelledby="r2-titulo">
+    <form onsubmit={conectarR2}>
+      <h2 id="r2-titulo">Conectar ao R2 (fotos)</h2>
+      <p>Com uma chave do R2, o editor gera as versões menores e a capa das fotos novas e envia ao bucket na hora de publicar. A chave fica só neste navegador.</p>
+      <ol>
+        <li>No painel da Cloudflare: <b>R2 › Manage API tokens › Create API token</b> (token de conta ou de usuário).</li>
+        <li>Permissão <b>Object Read &amp; Write</b>, <b>Apply to specific buckets only</b> › <b>{formR2.bucket}</b>, com prazo (TTL).</li>
+        <li>Copie o <b>Access Key ID</b> e o <b>Secret Access Key</b> (só aparecem uma vez) e o <b>Account ID</b> (está no endereço do painel e na página do R2).</li>
+        <li>O CORS do bucket precisa liberar PUT e DELETE para este site (veja o README).</li>
+      </ol>
+      <div class="campo">
+        <label for="r2-conta">Account ID</label>
+        <input id="r2-conta" bind:value={formR2.conta} required autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="campo">
+        <label for="r2-id">Access Key ID</label>
+        <input id="r2-id" bind:value={formR2.chaveId} required autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="campo">
+        <label for="r2-segredo">Secret Access Key</label>
+        <input id="r2-segredo" type="password" bind:value={formR2.segredo} required autocomplete="off" spellcheck="false" />
+      </div>
+      <details>
+        <summary>Bucket e endereço público</summary>
+        <div class="campo">
+          <label for="r2-bucket">Bucket</label>
+          <input id="r2-bucket" bind:value={formR2.bucket} required />
+        </div>
+        <div class="campo">
+          <label for="r2-publica">URL pública</label>
+          <input id="r2-publica" type="url" bind:value={formR2.publica} required />
+        </div>
+      </details>
+      {#if erroR2}<p class="nota nota--alerta" role="alert">{erroR2}</p>{/if}
+      <div class="linha linha--botoes">
+        <button type="submit" class="btn btn--primario" disabled={testandoR2}>{testandoR2 ? 'Testando…' : 'Testar e conectar'}</button>
+        <button type="button" class="btn" onclick={() => dialogoR2.close()}>Cancelar</button>
       </div>
     </form>
   </dialog>

@@ -103,7 +103,21 @@ npm run validate                           # falha enquanto houver "local:" no t
 
 O link escondido não é proteção: a proteção é o token. Sem ele, o editor só mexe numa cópia local.
 
-Ainda não faz: upload direto ao R2 (precisa de login para não abrir upload público), roteiros, linha do tempo, vídeo 360° e rascunho de audiodescrição por IA. Esses campos são preservados ao importar e exportar.
+**Fotos novas direto ao R2:** no menu GitHub, "Fotos: conectar ao R2" pede o Account ID e a chave de um token R2 com *Object Read & Write* só no bucket `imersalab-midia` (criado em *R2 › Manage API tokens*). O editor testa a chave (grava e apaga um arquivo em `_editor/`) e a guarda só no navegador. Ao publicar, as fotos `local:` são enviadas antes do PR, com as mesmas versões do `migrar-r2.mjs` geradas no navegador: original, 4096 px e capa 640x400. Cada foto ganha um nome novo (`360-<código>.jpg`), então nada antigo é sobrescrito e o cache não mostra a foto velha. O bucket precisa deste CORS (*R2 › imersalab-midia › Settings › CORS policy*):
+
+```json
+[
+  {
+    "AllowedOrigins": ["https://tiago070.github.io", "http://localhost:5173", "http://localhost:4173"],
+    "AllowedMethods": ["GET", "HEAD", "PUT", "DELETE"],
+    "AllowedHeaders": ["authorization", "content-type", "cache-control", "x-amz-date", "x-amz-content-sha256"],
+    "ExposeHeaders": ["ETag"],
+    "MaxAgeSeconds": 3600
+  }
+]
+```
+
+Ainda não faz: roteiros, linha do tempo, vídeo 360° e rascunho de audiodescrição por IA. Esses campos são preservados ao importar e exportar.
 
 ## Imagens no Cloudflare R2
 
