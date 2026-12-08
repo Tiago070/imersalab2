@@ -1,7 +1,7 @@
 ﻿# ImersaLab
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![License](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE-CC-BY-4.0)
+[![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](../LICENSE-CC-BY-NC-4.0)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -124,7 +124,7 @@ imersalab/
 ├── manifest.json             # Configuração PWA
 ├── package.json              # Ferramentas de frontend / metadados
 ├── README.md                 # Documentação do projeto
-└── LICENSE / LICENSE-CC-BY-4.0
+└── LICENSE / LICENSE-CC-BY-NC-4.0
 ```
 
 ---
@@ -208,11 +208,11 @@ docker compose exec php-app bash -lc 'vendor/bin/phpunit --testdox tests'
 ## 📄 Licença
 
 - **MIT License** para o código-fonte.
-- **Creative Commons Attribution 4.0 International (CC BY 4.0)** para conteúdo e material criativo.
+- **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** para conteúdo e material criativo (até dezembro de 2026, CC BY 4.0).
 
 Arquivos de licença:
 - [LICENSE](LICENSE)
-- [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)
+- [LICENSE-CC-BY-NC-4.0](../LICENSE-CC-BY-NC-4.0)
 
 ---
 
