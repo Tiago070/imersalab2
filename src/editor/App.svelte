@@ -11,7 +11,9 @@
   import { verificarToken, guardarToken, esquecerToken, REPO } from '../shared/github.js';
   import { lerConfigR2, guardarConfigR2, esquecerConfigR2, testarR2, PADRAO as R2_PADRAO } from '../shared/r2.js';
   import { enviarFotosNovas, contarFotosNovas } from './fotos.js';
-  import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA } from './modelo.js';
+  import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
+  import { thumbUrl } from '../shared/tour.js';
+  import { lerTourDoGithub } from '../shared/github.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
   import { salvarRascunho } from '../shared/rascunho.js';
@@ -39,6 +41,18 @@
   let formR2 = $state({ conta: '', chaveId: '', segredo: '', bucket: R2_PADRAO.bucket, publica: R2_PADRAO.publica });
   let erroR2 = $state('');
   let testandoR2 = $state(false);
+  let corpoPainel = $state();
+  let listaCenas = $state();
+  let trilha = $state([]); // cenas visitadas com "Ir para", para o Voltar
+  // Outro tour aberto (ou rascunho descartado): a trilha do Voltar não vale mais.
+  $effect(() => {
+    ed.tour;
+    trilha = [];
+  });
+  let dialogoPublicar = $state();
+  let mudancas = $state(null); // resultado de compararTours
+  let descricaoMudanca = $state('');
+  let carregandoMudancas = $state(false);
   const fotosNovas = $derived(ed.tour ? contarFotosNovas(ed.tour) : 0);
 
   const cena = $derived(cenaAtual());
@@ -46,6 +60,27 @@
   const cenasFiltradas = $derived(
     (ed.tour?.scenes ?? []).filter((s) => !busca || `${s.title} ${s.id}`.toLowerCase().includes(busca.toLowerCase())),
   );
+  const gruposCenas = $derived.by(() => {
+    const grupos = (ed.tour?.categories ?? []).map((c) => ({ id: c.id, nome: c.name, cenas: [] }));
+    const porId = new Map(grupos.map((g) => [g.id, g]));
+    const sobra = { id: '', nome: 'Sem categoria', cenas: [] };
+    for (const s of cenasFiltradas) (porId.get(s.category) ?? sobra).cenas.push(s);
+    return [...grupos, sobra].filter((g) => g.cenas.length);
+  });
+  const capaPequena = (s) => (s.media?.thumb && !s.media.thumb.startsWith('local:') ? thumbUrl(s.media.thumb, 120) : null);
+
+  // Painel volta ao topo ao trocar o que está sendo editado; lista de cenas rola até a atual.
+  $effect(() => {
+    void ed.aba;
+    void ed.pontoId;
+    void ed.cenaId;
+    if (corpoPainel) corpoPainel.scrollTop = 0;
+  });
+  $effect(() => {
+    const id = ed.cenaId;
+    if (!id || !listaCenas) return;
+    queueMicrotask(() => listaCenas.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' }));
+  });
 
   onMount(iniciar);
 
@@ -86,6 +121,33 @@
     const h = cena?.hotspots.find((x) => x.id === id);
     h && (h.a11y ??= {});
   }
+  /** Abre outra cena guardando a atual para o "Voltar". */
+  function irPara(id) {
+    if (!id || id === ed.cenaId) return;
+    if (ed.cenaId) trilha = [...trilha, ed.cenaId].slice(-20);
+    selecionarCena(id);
+  }
+  function voltar() {
+    const anterior = trilha.at(-1);
+    trilha = trilha.slice(0, -1);
+    if (anterior) selecionarCena(anterior);
+  }
+  function abrirDestinoDoPonto(id) {
+    const h = cena?.hotspots.find((x) => x.id === id);
+    if (h?.type === 'navigation' && h.target) irPara(h.target);
+    else selecionarPonto(id);
+  }
+  function criarVolta() {
+    const destino = ed.tour.scenes.find((s) => s.id === ponto.target);
+    if (!destino) return;
+    const origem = cena;
+    const p = pontoDeVolta(origem, ponto, destino);
+    destino.hotspots.push(p);
+    irPara(destino.id);
+    selecionarPonto(p.id);
+    avisar(`Ponto de volta criado em "${destino.title}". Ajuste a posição arrastando o ponto até a passagem para "${origem.title}".`);
+  }
+
   function irParaErro(e) {
     if (e.cena) selecionarCena(e.cena);
     else ed.aba = 'tour';
@@ -129,7 +191,9 @@
   function moverCena(s, delta) {
     const lista = ed.tour.scenes;
     const i = lista.indexOf(s);
-    const j = i + delta;
+    // Troca com a cena vizinha da mesma categoria (a lista aparece agrupada).
+    let j = i + delta;
+    while (j >= 0 && j < lista.length && lista[j].category !== s.category) j += delta;
     if (j < 0 || j >= lista.length) return;
     [lista[i], lista[j]] = [lista[j], lista[i]];
   }
@@ -234,11 +298,33 @@
       avisar(`Há ${fotosNovas} foto(s) nova(s) só neste navegador. Conecte o R2 (menu GitHub > Fotos: conectar ao R2) para enviá-las junto com a publicação.`);
       return;
     }
+    // Primeiro mostra o que vai mudar em relação ao que está no ar.
+    carregandoMudancas = true;
+    try {
+      const publicado = await lerTourDoGithub(ed.tour.tour.id, 'main');
+      mudancas = publicado ? compararTours(publicado.tour, $state.snapshot(ed.tour)) : { novo: true, total: 1, tour: [], novas: [], removidas: [], alteradas: [] };
+      if (mudancas.total === 0 && !fotosNovas) {
+        avisar('Nada para publicar: o rascunho está igual ao tour que está no ar.');
+        return;
+      }
+      descricaoMudanca = '';
+      dialogoPublicar.showModal();
+    } catch (err) {
+      avisar(err.message);
+    } finally {
+      carregandoMudancas = false;
+    }
+  }
+
+  async function confirmarPublicacao(e) {
+    e.preventDefault();
+    dialogoPublicar.close();
     publicando = true;
     linkPr = null;
     try {
       if (fotosNovas) await enviarFotos();
-      const r = await publicar(async (t) => confirm(t));
+      const resumo = [descricaoMudanca.trim(), mudancas && !mudancas.novo ? `Mudanças:\n${resumoEmTexto(mudancas)}` : 'Tour novo.'].filter(Boolean).join('\n\n');
+      const r = await publicar(async (t) => confirm(t), resumo);
       if (!r) return;
       linkPr = r;
       mensagem = '';
@@ -247,6 +333,17 @@
       avisar(err.message);
     } finally {
       publicando = false;
+    }
+  }
+
+  async function descartarRascunho() {
+    const id = ed.tour.tour.id;
+    if (!confirm(`Descartar o rascunho e abrir de novo o tour "${id}" como está publicado? As mudanças não publicadas se perdem.`)) return;
+    try {
+      await abrirDoSite(id);
+      trilha = [];
+    } catch (err) {
+      avisar(err.message);
     }
   }
 
@@ -306,6 +403,13 @@
     } else if (mod && e.key.toLowerCase() === 'y') {
       e.preventDefault();
       refazer();
+    } else if (ponto && e.key.startsWith('Arrow') && !mod) {
+      // Setas: ajuste fino do ponto selecionado (Shift = passos maiores).
+      e.preventDefault();
+      const passo = e.shiftKey ? 5 : 0.5;
+      const d = { ArrowLeft: [-passo, 0], ArrowRight: [passo, 0], ArrowUp: [0, passo], ArrowDown: [0, -passo] }[e.key];
+      ponto.position.yaw = normalizarYaw(ponto.position.yaw + d[0]);
+      ponto.position.pitch = arred(Math.max(-90, Math.min(90, ponto.position.pitch + d[1])));
     } else if ((e.key === 'Delete' || e.key === 'Backspace') && ponto && ed.aba === 'ponto') {
       e.preventDefault();
       excluirPonto();
@@ -348,16 +452,18 @@
       </div>
       <p class="ed-topo__salvo" aria-live="polite">{ed.salvoEm ? `Salvo no navegador às ${horario(ed.salvoEm)}` : ''}</p>
 
+      {#if ed.tour.scenes.length}
       <button type="button" class="btn ed-topo__status" class:tem-erro={resultado.erros.length} aria-expanded={verProblemas} aria-controls="problemas"
         onclick={() => (verProblemas = !verProblemas)}>
         {resultado.erros.length ? `${resultado.erros.length} problema(s)` : 'Tour válido'}
         <span class="ed-topo__nota" title="Itens de acessibilidade preenchidos">Acessibilidade {nota}/100</span>
       </button>
+      {/if}
       {#if ed.github}
         <details class="menu-suspenso">
           <summary class="btn">GitHub</summary>
           <div class="menu-suspenso__lista">
-            <button type="button" onclick={publicarNoGithub} disabled={publicando}>{publicando ? 'Publicando…' : 'Publicar (abre um PR)'}</button>
+            <button type="button" onclick={publicarNoGithub} disabled={publicando || carregandoMudancas}>{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando com o publicado…' : 'Publicar (abre um PR)'}</button>
             {#each TOURS_DO_SITE as t (t.id)}
               <button type="button" onclick={() => abrir(abrirDoSite, t.id)}>Abrir {t.nome} publicado</button>
             {/each}
@@ -368,13 +474,14 @@
             {:else}
               <button type="button" onclick={() => dialogoR2.showModal()}>Fotos: conectar ao R2…</button>
             {/if}
+            <button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>
             <button type="button" onclick={desconectar}>Desconectar deste navegador</button>
           </div>
         </details>
       {:else}
         <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
       {/if}
-      <button type="button" class="btn" onclick={preVisualizar} disabled={!ed.tour.scenes.length}>Pré-visualizar</button>
+      <button type="button" class="btn" onclick={preVisualizar} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>
       <details class="menu-suspenso menu-suspenso--direita">
         <summary class="btn btn--primario">Exportar</summary>
         <div class="menu-suspenso__lista">
@@ -429,25 +536,36 @@
         <span class="sr-only">Buscar cena</span>
         <input type="search" bind:value={busca} placeholder="Buscar cena…" />
       </label>
-      <ol class="ed-cenas__lista">
-        {#each cenasFiltradas as s (s)}
-          <li class:ativo={s.id === ed.cenaId}>
-            <button type="button" class="ed-cenas__item" aria-current={s.id === ed.cenaId ? 'true' : undefined} onclick={() => selecionarCena(s.id)}>
-              <span class="ed-cenas__icone" aria-hidden="true">{@html iconHtml(s.icon || 'camera', 16)}</span>
-              <span class="ed-cenas__titulo">{s.title}</span>
-              <small>
-                {s.hotspots.length} ponto(s){s.id === ed.tour.tour.startScene ? ' · inicial' : ''}{s.media.src?.startsWith('local:') ? ' · foto nova' : ''}{!s.media.src ? ' · sem foto' : ''}
-              </small>
-            </button>
-            {#if !busca}
-              <span class="ed-cenas__ordem">
-                <button type="button" onclick={() => moverCena(s, -1)} aria-label="Subir {s.title}" title="Subir">▲</button>
-                <button type="button" onclick={() => moverCena(s, 1)} aria-label="Descer {s.title}" title="Descer">▼</button>
-              </span>
-            {/if}
-          </li>
+      <div class="ed-cenas__lista" bind:this={listaCenas}>
+        {#each gruposCenas as g (g.id)}
+          <details class="ed-cenas__grupo" open>
+            <summary>{g.nome} <span>{g.cenas.length}</span></summary>
+            <ol>
+              {#each g.cenas as s (s)}
+                <li class:ativo={s.id === ed.cenaId}>
+                  <button type="button" class="ed-cenas__item" aria-current={s.id === ed.cenaId ? 'true' : undefined} onclick={() => irPara(s.id)}>
+                    {#if capaPequena(s)}
+                      <img class="ed-cenas__capa" src={capaPequena(s)} alt="" loading="lazy" />
+                    {:else}
+                      <span class="ed-cenas__capa ed-cenas__capa--icone" aria-hidden="true">{@html iconHtml(s.icon || 'camera', 16)}</span>
+                    {/if}
+                    <span class="ed-cenas__titulo">{s.title}</span>
+                    <small>
+                      {s.hotspots.length} ponto(s){s.id === ed.tour.tour.startScene ? ' · inicial' : ''}{s.hidden ? ' · interna' : ''}{s.media.src?.startsWith('local:') ? ' · foto nova' : ''}{!s.media.src ? ' · sem foto' : ''}
+                    </small>
+                  </button>
+                  {#if !busca}
+                    <span class="ed-cenas__ordem">
+                      <button type="button" onclick={() => moverCena(s, -1)} aria-label="Subir {s.title}" title="Subir">▲</button>
+                      <button type="button" onclick={() => moverCena(s, 1)} aria-label="Descer {s.title}" title="Descer">▼</button>
+                    </span>
+                  {/if}
+                </li>
+              {/each}
+            </ol>
+          </details>
         {/each}
-      </ol>
+      </div>
       <div class="ed-cenas__acoes">
         <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()}>+ Cenas a partir de fotos…</button>
         <button type="button" class="btn btn--pequeno" onclick={adicionarCena}>+ Cena vazia</button>
@@ -458,6 +576,9 @@
     <main class="ed-palco">
       {#if cena}
         <div class="ed-palco__barra" role="toolbar" aria-label="Ferramentas da cena">
+          {#if trilha.length}
+            <button type="button" class="btn btn--pequeno" onclick={voltar} title="Voltar à cena anterior">← {ed.tour.scenes.find((s) => s.id === trilha.at(-1))?.title ?? 'Voltar'}</button>
+          {/if}
           <button type="button" class="btn btn--pequeno" aria-pressed={ed.posicionando === 'navigation'} onclick={() => comecarPonto('navigation')}>+ Ponto de navegação</button>
           <button type="button" class="btn btn--pequeno" aria-pressed={ed.posicionando === 'info'} onclick={() => comecarPonto('info')}>+ Ponto de informação</button>
           <button type="button" class="btn btn--pequeno" aria-pressed={rotulos} onclick={() => (rotulos = !rotulos)}>Nomes</button>
@@ -472,6 +593,7 @@
           onclicar={aoClicarNaFoto}
           onselecionar={selecionarPonto}
           onmover={aoMoverPonto}
+          onabrir={abrirDestinoDoPonto}
         />
       {:else}
         <div class="ed-palco__vazio">
@@ -489,7 +611,7 @@
         <button type="button" role="tab" aria-selected={ed.aba === 'cena'} disabled={!cena} onclick={() => (ed.aba = 'cena')}>Cena</button>
         <button type="button" role="tab" aria-selected={ed.aba === 'ponto'} disabled={!ponto} onclick={() => (ed.aba = 'ponto')}>Ponto</button>
       </div>
-      <div class="ed-painel__corpo" role="tabpanel">
+      <div class="ed-painel__corpo" role="tabpanel" bind:this={corpoPainel}>
         {#if ed.aba === 'tour'}
           <h2>Dados do tour</h2>
           <FormTour tour={ed.tour} />
@@ -500,7 +622,7 @@
           </h2>
           <button type="button" class="link" onclick={() => (ed.aba = 'cena')}>← Voltar para a cena "{cena.title}"</button>
           {#key ponto.id}
-            <FormPonto {ponto} {cena} tour={ed.tour} vista={() => viewer.vista()} olharPara={(p) => viewer.olharPara(p)} onremover={excluirPonto} onduplicar={duplicarPonto} />
+            <FormPonto {ponto} {cena} tour={ed.tour} vista={() => viewer.vista()} olharPara={(p) => viewer.olharPara(p)} onremover={excluirPonto} onduplicar={duplicarPonto} onirpara={irPara} oncriarvolta={criarVolta} />
           {/key}
         {:else if cena}
           <h2>{cena.title}</h2>
@@ -531,6 +653,33 @@
       <div class="linha linha--botoes">
         <button type="submit" class="btn btn--primario" disabled={conectando || !tokenDigitado}>{conectando ? 'Verificando…' : 'Conectar'}</button>
         <button type="button" class="btn" onclick={() => dialogoGithub.close()}>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog bind:this={dialogoPublicar} class="ed-dialogo" aria-labelledby="pub-titulo">
+    <form onsubmit={confirmarPublicacao}>
+      <h2 id="pub-titulo">Publicar mudanças</h2>
+      {#if mudancas?.novo}
+        <p>Este tour ainda não existe no repositório: será publicado inteiro.</p>
+      {:else if mudancas}
+        <p>Em relação ao tour que está no ar:</p>
+        <ul class="ed-mudancas">
+          {#if mudancas.tour.length}<li><b>Tour:</b> {mudancas.tour.join(', ')}</li>{/if}
+          {#each mudancas.novas as t (t)}<li><b>Cena nova:</b> {t}</li>{/each}
+          {#each mudancas.removidas as t (t)}<li><b>Cena removida:</b> {t}</li>{/each}
+          {#each mudancas.alteradas as x (x.titulo)}<li><b>{x.titulo}:</b> {x.itens.join('; ')}</li>{/each}
+        </ul>
+      {/if}
+      {#if fotosNovas}<p class="nota">{fotosNovas} foto(s) nova(s) serão enviadas ao R2 antes.</p>{/if}
+      <div class="campo">
+        <label for="pub-desc">O que você mudou (vai no PR, opcional)</label>
+        <textarea id="pub-desc" rows="3" bind:value={descricaoMudanca} placeholder="Ex.: reposicionei os pontos do Bloco E e corrigi o texto da biblioteca"></textarea>
+      </div>
+      <p class="nota">O site só muda quando você integrar o PR.</p>
+      <div class="linha linha--botoes">
+        <button type="submit" class="btn btn--primario">Publicar</button>
+        <button type="button" class="btn" onclick={() => dialogoPublicar.close()}>Cancelar</button>
       </div>
     </form>
   </dialog>

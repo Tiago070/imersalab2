@@ -103,7 +103,8 @@ export async function iniciar() {
     } else if (pedido && /^[a-z0-9-]+$/.test(pedido)) {
       await abrirDoSite(pedido);
     } else {
-      abrirTour(novoTour());
+      // Sem rascunho: abre o tour de exemplo (o uso mais comum é editar o Campus Ceres).
+      await abrirDoSite('campus-ceres');
     }
   } catch (err) {
     console.error(err);
@@ -141,7 +142,7 @@ async function resumoHash(tour) {
  * Publica pelo GitHub (abre ou atualiza um PR).
  * confirmar(texto) é chamado quando a main mudou depois que o rascunho foi aberto.
  */
-export async function publicar(confirmar) {
+export async function publicar(confirmar, resumo = '') {
   const tour = limpar($state.snapshot(ed.tour));
   const id = tour.tour.id;
   const base = lerBase();
@@ -160,7 +161,7 @@ export async function publicar(confirmar) {
     const ok = await confirmar(`Este rascunho não foi aberto da versão publicada de "${id}". Publicar substitui o tour.json inteiro. Continuar?`);
     if (!ok) return null;
   }
-  const r = await publicarTour(tour);
+  const r = await publicarTour(tour, { resumo });
   gravarBase({ id, sha: atual, publicado: await resumoHash(tour) });
   return r;
 }

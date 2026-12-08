@@ -61,25 +61,32 @@ try {
   );
 
   await page.goto(`${BASE}editor/`);
+  // Sem rascunho, o editor já abre o Campus Ceres; para começar do zero: Abrir > Novo tour em branco.
+  await page.waitForFunction(() => document.querySelectorAll('.ed-cenas__lista li').length > 20, null, { timeout: 20000 });
+  ok('sem rascunho, o editor abre o tour do Campus Ceres');
+  await page.click('summary:has-text("Abrir")');
+  await page.click('text=Novo tour em branco');
   await page.waitForSelector('text=Comece adicionando cenas');
-  ok('editor abre em branco');
+  ok('novo tour em branco');
 
   await page.setInputFiles('input[type=file][multiple]', [
     { name: 'biblioteca_central.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(fotos[0], 'base64') },
     { name: 'laboratorio-de-quimica.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(fotos[1], 'base64') },
   ]);
   await page.waitForFunction(() => document.querySelectorAll('.ed-cenas__lista li').length === 2);
-  assert.equal(await page.textContent('.ed-cenas__lista li:first-child .ed-cenas__titulo'), 'Biblioteca central');
+  assert.equal(await page.textContent('.ed-cenas__lista li:first-of-type .ed-cenas__titulo'), 'Biblioteca central');
   ok('duas cenas criadas a partir de fotos, com título vindo do nome do arquivo');
 
-  await page.click('.ed-cenas__lista li:first-child .ed-cenas__item');
+  await page.click('.ed-cenas__lista li:first-of-type .ed-cenas__item');
   await page.waitForSelector('.psv-canvas', { timeout: 20000 });
   await page.waitForTimeout(800);
   await page.click('text=+ Ponto de navegação');
   const caixa = await page.locator('.ed-viewer__psv').boundingBox();
   await page.mouse.click(caixa.x + caixa.width * 0.7, caixa.y + caixa.height * 0.55);
   await page.waitForSelector('.hs-marker.is-sel');
-  await page.selectOption('#p-destino', 'laboratorio-de-quimica');
+  await page.locator('.escolha input[type=search]').fill('quimica');
+  await page.locator('.escolha__item', { hasText: 'Laboratorio de quimica' }).click();
+  await page.waitForSelector('.escolha__atual:has-text("Laboratorio de quimica")');
   assert.equal(await page.inputValue('#p-rotulo'), 'Laboratorio de quimica');
   const yaw1 = Number(await page.inputValue('#p-yaw'));
   assert.ok(yaw1 > 5, `o ponto deveria ficar à direita do centro (yaw ${yaw1})`);
@@ -147,6 +154,14 @@ try {
   await page.locator('.hs-marker', { hasText: 'Refeitório' }).first().click();
   await page.waitForFunction(() => document.querySelector('#p-rotulo')?.value === 'Refeitório');
   await page.screenshot({ path: '/tmp/editor-ceres.png' });
+  const cenaAtual = () => page.evaluate(() => document.querySelector('.ed-cenas__lista [aria-current="true"] .ed-cenas__titulo')?.textContent);
+  const tituloAntes = await cenaAtual();
+  await page.getByRole('button', { name: /^Ir para "Refeitório/ }).click();
+  await page.waitForFunction((t) => document.querySelector('.ed-cenas__lista [aria-current="true"] .ed-cenas__titulo')?.textContent !== t, tituloAntes);
+  assert.equal(await cenaAtual(), 'Refeitório');
+  await page.click(`.ed-palco__barra button:has-text("${tituloAntes}")`);
+  await page.waitForFunction((t) => document.querySelector('.ed-cenas__lista [aria-current="true"] .ed-cenas__titulo')?.textContent === t, tituloAntes);
+  ok('"Ir para" abre a cena de destino e "Voltar" retorna');
 
   // GitHub (API simulada): conectar, publicar abre PR com o tour.json, botão Editar aparece no player
   const ceresTxt = readFileSync(new URL('../../public/tours/campus-ceres/tour.json', import.meta.url), 'utf8');
@@ -170,6 +185,7 @@ try {
       chamadas.push('CONTEUDO ' + Buffer.from(JSON.parse(req.postData()).content, 'base64').toString('utf8'));
       return json({ content: { sha: 'novo' } });
     }
+    if (u.pathname.endsWith('/pulls') && req.method() === 'POST') chamadas.push('PR ' + JSON.parse(req.postData()).body);
     if (u.pathname.endsWith('/pulls') && req.method() === 'POST') return json({ html_url: 'https://github.com/Tiago070/imersalab2/pull/99', number: 99 }, 201);
     return json({ message: 'não simulado' }, 404);
   });
@@ -185,11 +201,17 @@ try {
   await page.waitForTimeout(700);
   await page.click('summary:has-text("GitHub")');
   await page.click('text=Publicar (abre um PR)');
+  await page.waitForSelector('#pub-titulo', { state: 'visible', timeout: 15000 });
+  await page.fill('#pub-desc', 'Teste automático');
+  await page.click('.ed-dialogo[open] button[type=submit]');
   await page.waitForSelector('.ed-aviso--ok a[href$="/pull/99"]');
   const conteudo = chamadas.find((c) => c.startsWith('CONTEUDO ')).slice(9);
   assert.ok(conteudo.includes('Vista aérea do Campus Ceres (editada)'));
   assert.ok(chamadas.some((c) => c.startsWith('POST') && c.endsWith('/git/refs')), 'deveria criar uma branch');
-  ok('conectado ao GitHub, publicar cria branch e abre PR com o tour.json editado');
+  const corpoPr = chamadas.find((c) => c.startsWith('PR '));
+  assert.ok(corpoPr.includes('Teste automático'), 'a descrição digitada deveria ir no PR');
+  assert.ok(/Vista a[ée]rea/.test(corpoPr), `o PR deveria listar a cena alterada: ${corpoPr}`);
+  ok('conectado ao GitHub, publicar mostra o resumo, cria branch e abre PR com o tour.json e a descrição');
 
   // R2 (simulado): conectar testa PUT+DELETE; publicar envia a foto nova e a capa antes do PR
   const r2 = [];
@@ -214,6 +236,9 @@ try {
   await page.waitForTimeout(700);
   await page.click('summary:has-text("GitHub")');
   await page.click('text=Publicar (abre um PR)');
+  await page.waitForSelector('#pub-titulo', { state: 'visible', timeout: 15000 });
+  await page.fill('#pub-desc', 'Teste automático');
+  await page.click('.ed-dialogo[open] button[type=submit]');
   try {
     await page.waitForFunction(() => document.querySelector('.ed-aviso--ok') && !document.body.textContent.includes('Publicando…'), null, { timeout: 20000 });
   } catch (e) {
