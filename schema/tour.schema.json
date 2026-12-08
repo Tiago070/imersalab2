@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tiago070/imersalab2/schema/tour.schema.json",
+  "title": "ImersaLab tour",
+  "description": "Formato aberto de um tour 360° do ImersaLab: cenas, pontos (hotspots), camadas de acessibilidade e roteiros. Ângulos em graus: yaw de -180 a 180 (0 = centro da imagem equirretangular, positivo para a direita) e pitch de -90 a 90 (positivo para cima).",
+  "type": "object",
+  "required": ["format", "version", "tour", "categories", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "imersalab-tour" },
+    "version": { "type": "string", "pattern": "^1\\.\\d+$" },
+    "tour": {
+      "type": "object",
+      "required": ["id", "title", "institution", "lang", "startScene"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "institution": { "type": "string", "minLength": 1 },
+        "lang": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+        "startScene": { "$ref": "#/$defs/slug" },
+        "logo": { "$ref": "#/$defs/url" },
+        "credits": { "type": "array", "items": { "type": "string" } },
+        "contentLicense": { "type": "string" },
+        "contact": { "type": "string" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "name": { "type": "string", "minLength": 1 },
+          "icon": { "type": "string" }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/scene" }
+    },
+    "routes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/route" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "url": { "type": "string", "minLength": 1 },
+    "yaw": { "type": "number", "minimum": -180, "maximum": 180 },
+    "pitch": { "type": "number", "minimum": -90, "maximum": 90 },
+    "position": {
+      "type": "object",
+      "required": ["yaw", "pitch"],
+      "additionalProperties": false,
+      "properties": {
+        "yaw": { "$ref": "#/$defs/yaw" },
+        "pitch": { "$ref": "#/$defs/pitch" }
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["type", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["photo360", "video360"] },
+        "src": { "$ref": "#/$defs/url", "description": "Versão principal (até 8K)." },
+        "srcLow": { "$ref": "#/$defs/url", "description": "Versão para celulares, no máximo 4096 px de largura." },
+        "thumb": { "$ref": "#/$defs/url" },
+        "capturedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "audioDescription": {
+      "type": "object",
+      "required": ["text", "reviewed", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "audio": { "$ref": "#/$defs/url" },
+        "reviewed": { "type": "boolean", "description": "true somente depois que uma pessoa revisou o texto." },
+        "source": { "enum": ["human", "ai"] }
+      }
+    },
+    "sceneA11y": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "alt": { "type": "string" },
+        "audioDescription": { "$ref": "#/$defs/audioDescription" },
+        "captions": { "$ref": "#/$defs/url" }
+      }
+    },
+    "haptic": {
+      "type": "string",
+      "pattern": "^(edge|event|level-[0-5])$"
+    },
+    "card": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "image": { "$ref": "#/$defs/url" },
+        "imageAlt": { "type": "string" },
+        "video": { "$ref": "#/$defs/url" },
+        "audio": { "$ref": "#/$defs/url" },
+        "link": {
+          "type": "object",
+          "required": ["href", "label"],
+          "additionalProperties": false,
+          "properties": {
+            "href": { "type": "string" },
+            "label": { "type": "string" }
+          }
+        }
+      }
+    },
+    "hotspot": {
+      "type": "object",
+      "required": ["id", "type", "position", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "type": { "enum": ["navigation", "info", "media", "sound", "sensory-bridge"] },
+        "position": { "$ref": "#/$defs/position" },
+        "label": { "type": "string", "minLength": 1 },
+        "target": { "$ref": "#/$defs/slug", "description": "Cena de destino (obrigatório quando type = navigation)." },
+        "card": { "$ref": "#/$defs/card" },
+        "a11y": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "description": { "type": "string" },
+            "haptic": { "$ref": "#/$defs/haptic" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "navigation" } } },
+          "then": { "required": ["target"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["info", "media", "sensory-bridge"] } } },
+          "then": { "required": ["card"] }
+        }
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "required": ["id", "title", "category", "media"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/slug" },
+        "summary": { "type": "string" },
+        "media": { "$ref": "#/$defs/media" },
+        "initialView": { "$ref": "#/$defs/position" },
+        "a11y": { "$ref": "#/$defs/sceneA11y" },
+        "ambientSound": {
+          "type": "object",
+          "required": ["src", "recordedOnSite"],
+          "additionalProperties": false,
+          "properties": {
+            "src": { "$ref": "#/$defs/url" },
+            "volume": { "type": "number", "minimum": 0, "maximum": 1 },
+            "recordedOnSite": { "type": "boolean", "description": "false = som ilustrativo, e o player avisa o visitante." }
+          }
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date", "media"],
+            "additionalProperties": false,
+            "properties": {
+              "date": { "type": "string", "format": "date" },
+              "label": { "type": "string" },
+              "media": { "$ref": "#/$defs/media" }
+            }
+          }
+        },
+        "hotspots": { "type": "array", "items": { "$ref": "#/$defs/hotspot" } },
+        "hidden": { "type": "boolean", "description": "Cena fora do menu (alcançável só por pontos de navegação)." }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["id", "title", "scenes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "scenes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slug" } },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["scene", "question"],
+            "additionalProperties": false,
+            "properties": {
+              "scene": { "$ref": "#/$defs/slug" },
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "answer": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

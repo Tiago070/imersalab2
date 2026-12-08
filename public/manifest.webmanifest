@@ -1,0 +1,11 @@
+{
+  "name": "ImersaLab – Tours 360°",
+  "short_name": "ImersaLab",
+  "lang": "pt-BR",
+  "start_url": "./tours/campus-ceres/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1f4d",
+  "theme_color": "#1E3A8A",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
