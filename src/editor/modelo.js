@@ -271,3 +271,82 @@ export function prepararParaEdicao(tour) {
   }
   return tour;
 }
+
+// ------------------------------------------------------------------ resumo das mudanças
+
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const NOMES_CAMPOS = {
+  title: 'título',
+  category: 'categoria',
+  summary: 'resumo',
+  icon: 'ícone',
+  media: 'foto',
+  initialView: 'vista inicial',
+  a11y: 'acessibilidade/audiodescrição',
+  ambientSound: 'som ambiente',
+  versions: 'linha do tempo',
+  hidden: 'visibilidade no menu',
+};
+
+/**
+ * O que mudou de um tour para outro, em termos que a pessoa reconhece (cenas e pontos).
+ * @returns {{ tour: string[], novas: string[], removidas: string[], alteradas: Array<{titulo: string, itens: string[]}>, total: number }}
+ */
+export function compararTours(antes, depois) {
+  const a = limpar(structuredClone(antes));
+  const d = limpar(structuredClone(depois));
+  const r = { tour: [], novas: [], removidas: [], alteradas: [], total: 0 };
+  for (const k of new Set([...Object.keys(a.tour ?? {}), ...Object.keys(d.tour ?? {})])) {
+    if (!igual(a.tour?.[k], d.tour?.[k])) r.tour.push(k === 'startScene' ? 'cena inicial' : k === 'title' ? 'título do tour' : k);
+  }
+  if (!igual(a.categories, d.categories)) r.tour.push('categorias');
+  if (!igual(a.routes, d.routes)) r.tour.push('roteiros');
+  const porId = (t) => new Map(t.scenes.map((s) => [s.id, s]));
+  const ma = porId(a);
+  const md = porId(d);
+  for (const [id, s] of md) if (!ma.has(id)) r.novas.push(s.title);
+  for (const [id, s] of ma) if (!md.has(id)) r.removidas.push(s.title);
+  for (const [id, sd] of md) {
+    const sa = ma.get(id);
+    if (!sa || igual(sa, sd)) continue;
+    const itens = [];
+    for (const k of new Set([...Object.keys(sa), ...Object.keys(sd)])) {
+      if (k === 'hotspots' || igual(sa[k], sd[k])) continue;
+      itens.push(NOMES_CAMPOS[k] ?? k);
+    }
+    const ha = new Map((sa.hotspots ?? []).map((h) => [h.id, h]));
+    const hd = new Map((sd.hotspots ?? []).map((h) => [h.id, h]));
+    for (const [hid, h] of hd) {
+      if (!ha.has(hid)) itens.push(`ponto novo "${h.label}"`);
+      else if (!igual(ha.get(hid), h)) {
+        const so = igual({ ...ha.get(hid), position: 0 }, { ...h, position: 0 });
+        itens.push(so ? `ponto "${h.label}" reposicionado` : `ponto "${h.label}" alterado`);
+      }
+    }
+    for (const [hid, h] of ha) if (!hd.has(hid)) itens.push(`ponto "${h.label}" removido`);
+    if (!igual(sa.hotspots?.map((h) => h.id), sd.hotspots?.map((h) => h.id)) && !itens.some((i) => i.startsWith('ponto'))) itens.push('ordem dos pontos');
+    r.alteradas.push({ titulo: sd.title, itens });
+  }
+  r.total = r.tour.length + r.novas.length + r.removidas.length + r.alteradas.length;
+  return r;
+}
+
+/** Resumo em texto (Markdown) para o PR. */
+export function resumoEmTexto(c) {
+  const linhas = [];
+  if (c.tour.length) linhas.push(`- Tour: ${c.tour.join(', ')}`);
+  for (const t of c.novas) linhas.push(`- Cena nova: ${t}`);
+  for (const t of c.removidas) linhas.push(`- Cena removida: ${t}`);
+  for (const x of c.alteradas) linhas.push(`- ${x.titulo}: ${x.itens.join('; ')}`);
+  return linhas.join('\n');
+}
+
+/** Ponto de volta: na cena de destino, um ponto que leva de volta à cena de origem (atrás de quem chega). */
+export function pontoDeVolta(origem, ponto, destino) {
+  const p = novoPonto(destino, { tipo: 'navigation', yaw: normalizarYaw(ponto.position.yaw + 180), pitch: -10, destino: origem.id });
+  p.id = idLivre(`ir-${origem.id}`, (destino.hotspots ?? []).map((h) => h.id));
+  p.label = origem.title;
+  return p;
+}
+
+export const temPontoPara = (cena, alvoId) => (cena?.hotspots ?? []).some((h) => h.type === 'navigation' && h.target === alvoId);

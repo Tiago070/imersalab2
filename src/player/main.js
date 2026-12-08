@@ -8,7 +8,6 @@ import '../styles/player.css';
 
 import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl } from '../shared/tour.js';
 import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
-import { temToken } from '../shared/github.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
 import { ambiente } from './ambiente.js';
@@ -804,25 +803,6 @@ function setAudioMode(on) {
   }
 }
 
-/**
- * "Editar esta cena": só aparece no navegador de quem conectou o editor ao GitHub (tem o token).
- * Visitantes nunca veem o botão.
- */
-function setupEditar() {
-  if (params.get('rascunho') || !temToken()) return;
-  const a = document.createElement('a');
-  a.className = 'tbtn tbtn--editar';
-  a.title = 'Editar esta cena no editor';
-  a.innerHTML = `${icon('wrench', { size: 20 })}<span>Editar</span>`;
-  a.href = `${import.meta.env.BASE_URL}editor/`;
-  a.addEventListener('click', () => {
-    const q = new URLSearchParams({ tour: state.tour.tour.id });
-    if (state.scene) q.set('scene', state.scene.id);
-    a.href = `${import.meta.env.BASE_URL}editor/?${q}`;
-  });
-  $('.topbar__actions').prepend(a);
-}
-
 // Resumo longo fica em 4 linhas, com "Ler mais", para os pontos aparecerem sem rolar (principalmente no celular).
 function ajustarResumo() {
   const p = $('#cena-resumo');
@@ -863,7 +843,6 @@ function setupControls() {
     $('#resumo-mais').textContent = abrir ? 'Ler menos' : 'Ler mais';
   });
   setupDicaInicial();
-  setupEditar();
   $('#voltar-inicio').href = params.get('rascunho') ? `${import.meta.env.BASE_URL}editor/` : tourHomeUrl(state.tour.tour.id);
   $('#btn-menu').addEventListener('click', () => {
     state.showMenuTab?.('ambientes');
