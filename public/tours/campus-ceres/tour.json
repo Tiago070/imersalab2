@@ -79,7 +79,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campus-ceres-aereo/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Vista aérea do Campus Ceres, IF Goiano – Campus Ceres"
+        "alt": "Vista aérea do Campus Ceres ao amanhecer, com prédios de telhado vermelho entre árvores, um rio ao fundo e plantações ao redor.",
+        "audioDescription": {
+          "text": "Foto aérea feita por drone ao amanhecer. No horizonte, o sol nasce sobre morros baixos e uma faixa de neblina cobre parte da paisagem. Um rio faz curvas no meio de uma mata fechada. Mais perto, ficam os prédios do campus: telhados de cerâmica vermelha e coberturas metálicas brancas, ligados por caminhos e canteiros gramados. Na entrada principal há uma pequena rotatória circular. De um lado aparecem o campo de futebol com pista de terra, a piscina e o ginásio de cobertura arredondada. Em volta de tudo, estradas de terra vermelha, pastagens e áreas de plantio.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -489,7 +494,7 @@
         }
       ],
       "icon": "drone",
-      "summary": "Visão aérea do Campus Ceres capturada por drone. Explore a vista panorâmica e inicie o tour 360° a partir daqui acessando o menu de ambientes no canto superior esquerdo.",
+      "summary": "Vista aérea do IF Goiano, Campus Ceres, às margens da rodovia GO-154, a cerca de 170 km de Goiânia. O campus ocupa 193 hectares e nasceu como Escola Agrotécnica Federal de Ceres, inaugurada em 1994; desde 2008 faz parte do Instituto Federal Goiano. Use o menu de ambientes para começar o tour.",
       "initialView": {
         "yaw": -6.1,
         "pitch": -44.5
@@ -506,7 +511,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c-fundos/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco C (fundos), IF Goiano – Campus Ceres"
+        "alt": "Corredor interno do Bloco C com armários de aço verdes dos dois lados e portas de madeira dos laboratórios.",
+        "audioDescription": {
+          "text": "Corredor interno longo e bem iluminado. O piso é claro e brilhante. Dos dois lados, fileiras de armários de aço verdes, com portas pequenas numeradas, cobrem a parte de baixo das paredes. Acima dos armários, a parede é de tijolo aparente. Entre as fileiras ficam portas de madeira escura que dão acesso aos laboratórios, com avisos de papel colados. No fim do corredor, uma luz forte vem da saída.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -591,7 +601,7 @@
         }
       ],
       "icon": "C",
-      "summary": "Estrutura predial que abriga laboratórios e espaços de pesquisa."
+      "summary": "Corredor dos fundos do Bloco C, onde ficam os laboratórios de informática usados pelos cursos técnicos e pelo Bacharelado em Sistemas de Informação. Ao longo do corredor estão os armários individuais dos estudantes dos cursos técnicos."
     },
     {
       "id": "bau-ciencia",
@@ -604,7 +614,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bau-ciencia/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Baú da Ciência, IF Goiano – Campus Ceres"
+        "alt": "Interior do Baú da Ciência, um compartimento estreito de paredes metálicas com bancadas, microscópios e computadores.",
+        "audioDescription": {
+          "text": "Interior estreito e comprido, com paredes metálicas brancas, teto e piso verdes. Numa bancada escura ficam dois microscópios e uma caixa de madeira com amostras. Na parede verde, um desenho de moléculas feito com círculos e linhas e, numa prateleira, um notebook aberto. Ao lado, um cartaz verde diz Informática no Baú da Ciência. Do outro lado, um jovem de camiseta preta trabalha sentado numa bancada com equipamentos eletrônicos. Ao fundo, pela porta aberta, entra luz do dia e algumas pessoas conversam de pé.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -632,7 +647,7 @@
         }
       ],
       "icon": "atom",
-      "summary": "Espaço itinerante para divulgação científica e experimentação em ciências."
+      "summary": "O Baú da Ciência é um projeto de extensão de divulgação científica e tecnológica. Leva experimentos, demonstrações e exposições itinerantes a escolas e comunidades, aproximando o público do ambiente acadêmico."
     },
     {
       "id": "refeitorio",
@@ -645,7 +660,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/refeitorio/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Refeitório, IF Goiano – Campus Ceres"
+        "alt": "Salão do refeitório com teto de madeira em arcos e muitas mesas brancas compridas.",
+        "audioDescription": {
+          "text": "Salão amplo e claro. O teto é de madeira escura, formado por arcos sustentados por vigas brancas curvas, com luminárias compridas. O piso é de cerâmica marrom. Dezenas de mesas brancas compridas, com bancos presos à estrutura, ficam enfileiradas pelo salão. As paredes têm janelões com venezianas verdes e ventiladores. Numa parede, um quadro grande mostra pães e frutas sobre uma mesa. Ao fundo, um balcão de distribuição de comida com vidros e azulejos brancos.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -685,7 +705,7 @@
         }
       ],
       "icon": "utensils",
-      "summary": "Espaço para refeições e convivência da comunidade acadêmica com cardápio diversificado."
+      "summary": "Restaurante estudantil do campus. Serve café da manhã, almoço, jantar e lanche noturno, com cardápio preparado sob supervisão de nutricionista."
     },
     {
       "id": "auditorio-multifuncional",
@@ -698,7 +718,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-multifuncional/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Auditório Multifuncional, IF Goiano – Campus Ceres"
+        "alt": "Acesso ao Auditório Multifuncional, com via asfaltada, gramado e palmeiras em frente ao prédio.",
+        "audioDescription": {
+          "text": "Área externa em dia de sol, com céu azul e nuvens brancas. Uma via asfaltada, dividida ao meio por um canteiro estreito pintado de amarelo, leva até um prédio de fachada bege com entrada central. Dos dois lados da via há gramados verdes com palmeiras e árvores. Ao fundo, à direita do prédio, aparece outra construção branca e baixa.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -743,7 +768,7 @@
         }
       ],
       "icon": "presentation",
-      "summary": "Espaço versátil para palestras, seminários, apresentações e eventos acadêmicos."
+      "summary": "Acesso ao Auditório Multifuncional, com capacidade para 750 pessoas sentadas. Recebe eventos técnico-científicos, formaturas e colações de grau."
     },
     {
       "id": "guarita",
@@ -756,7 +781,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/guarita/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Guarita, IF Goiano – Campus Ceres"
+        "alt": "Portão de entrada do campus, com arco verde e o letreiro Instituto Federal Goiano, ao lado da guarita.",
+        "audioDescription": {
+          "text": "Entrada do campus vista da estrada. Um portal verde em forma de arco traz o letreiro Instituto Federal Goiano e, nas colunas, Campus Ceres. Ao lado do portal fica a guarita, uma pequena construção branca e verde com telhado de cerâmica vermelha, e muros baixos pintados de vermelho. Uma estrada asfaltada passa em frente, ladeada por capim, árvores e um poste de luz. O céu está nublado e, ao longe, aparecem pastagens e morros.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -790,7 +820,8 @@
           "target": "vila-dos-servidores"
         }
       ],
-      "icon": "shield"
+      "icon": "shield",
+      "summary": "Portão de entrada do campus, na rodovia GO-154, Km 03, zona rural de Ceres. A guarita controla o acesso de pessoas e veículos."
     },
     {
       "id": "vila-dos-servidores",
@@ -803,7 +834,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/vila-dos-servidores/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Vila dos Servidores, IF Goiano – Campus Ceres"
+        "alt": "Rua de bloquetes na Vila dos Servidores, com casas térreas de telhado vermelho e uma árvore grande ao centro.",
+        "audioDescription": {
+          "text": "Rua larga calçada com bloquetes sextavados de cor terrosa, em dia de céu carregado de nuvens. Em volta, casas térreas de paredes claras e telhados de cerâmica vermelha, com gramados, arbustos e calçadas estreitas. No centro, uma árvore grande de copa larga faz sombra sobre uma das casas. Há postes de luz, fios elétricos e, nas pontas da rua, contêineres de lixo verdes.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -839,7 +875,8 @@
           }
         }
       ],
-      "icon": "house"
+      "icon": "house",
+      "summary": "Vila de casas térreas dentro do campus. Na região ficam também casas usadas como alojamento estudantil feminino."
     },
     {
       "id": "centro-vivencias",
@@ -852,7 +889,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/centro-vivencias/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Centro de Vivências, IF Goiano – Campus Ceres"
+        "alt": "Salão do Centro de Vivências, com paredes de tijolo aparente, cobertura metálica curva e carteiras verdes em degraus.",
+        "audioDescription": {
+          "text": "Salão coberto com paredes de tijolo aparente e cobertura metálica branca em curva, apoiada em treliças. O piso é de lajotas vermelhas e desce em degraus largos, como uma arquibancada baixa. Sobre os degraus, dezenas de carteiras escolares verde-água ficam voltadas para uma tela de projeção branca, montada na parede do fundo. Há janelas largas nas laterais, aparelhos de ar-condicionado e luminárias compridas.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -867,7 +909,7 @@
         }
       ],
       "icon": "armchair",
-      "summary": "Espaço para realização de eventos, atividades culturais e de integração da comunidade acadêmica."
+      "summary": "Centro de Vivências, salão coberto com carteiras em degraus para eventos, atividades culturais e de integração da comunidade acadêmica. Fica próximo aos Alojamentos Masculinos."
     },
     {
       "id": "quiosques",
@@ -880,7 +922,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Quiosques, IF Goiano – Campus Ceres"
+        "alt": "Dois quiosques com cobertura de telha e mesas de concreto, sobre gramado, perto dos ônibus estacionados.",
+        "audioDescription": {
+          "text": "Área de lazer ao ar livre em dia de sol forte. Dois quiosques de estrutura de madeira e telhado de cerâmica, abertos dos lados, abrigam mesas e bancos de concreto. Caminhos cimentados ligam os quiosques e cortam um gramado em declive com árvores. Ao fundo aparecem prédios brancos, um poste com transformador e, de um lado, ônibus escolares estacionados.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -955,7 +1002,7 @@
         }
       ],
       "icon": "tent",
-      "summary": "Espaços de convivência espalhados pelo campus."
+      "summary": "Área de quiosques próxima ao Bloco E e aos alojamentos. Ali ficam a lavanderia que atende os estudantes residentes e os vestiários feminino e masculino, usados depois das aulas práticas de campo e das atividades esportivas."
     },
     {
       "id": "biblioteca",
@@ -968,7 +1015,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Biblioteca, IF Goiano – Campus Ceres"
+        "alt": "Pátio entre os dois prédios da biblioteca, com piso de pedra, palmeiras e janelas escuras.",
+        "audioDescription": {
+          "text": "Pátio de piso de pedra irregular, entre duas alas de um prédio bege de um pavimento, com janelas largas de vidro escuro. Palmeiras finas projetam sombras longas no chão. Entre as duas alas há uma abertura por onde se vê um campo gramado, traves e árvores. O céu está azul com nuvens brancas grandes.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1013,7 +1065,7 @@
         }
       ],
       "icon": "library",
-      "summary": "Centro de recursos informacionais com salão de estudos e acervo de livros, revistas e acesso a bases de dados para pesquisa."
+      "summary": "Biblioteca do campus, com cerca de 800 m², salão de estudos e acervo de livros que atende os cursos do campus."
     },
     {
       "id": "bloco-a",
@@ -1026,7 +1078,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-a/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco A, IF Goiano – Campus Ceres"
+        "alt": "Praça em frente ao Bloco A, com canteiro circular florido, mastros de bandeira e prédios de tijolo aparente.",
+        "audioDescription": {
+          "text": "Praça calçada com bloquetes sextavados de cor terrosa, em dia de sol. No centro, um canteiro circular com arbustos verdes e flores vermelhas, cercado por meio-fio pintado de branco, e três mastros de bandeira sem bandeiras. Dos dois lados, prédios térreos de tijolo aparente e telhado de cerâmica vermelha. Num deles, um pórtico verde traz o letreiro Instituto Federal Goiano. Ao fundo, árvores grandes, uma caixa-d'água alta e um galpão de cobertura arredondada.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1116,7 +1173,7 @@
         }
       ],
       "icon": "A",
-      "summary": "Estrutura predial dos setores administrativos do campus."
+      "summary": "Praça em frente ao Bloco A, prédio dos setores administrativos do campus. É um dos pontos de chegada de quem entra pelo portão principal."
     },
     {
       "id": "campo-futebol-atletismo",
@@ -1129,7 +1186,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campo-futebol-atletismo/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Campo de Futebol e Atletismo, IF Goiano – Campus Ceres"
+        "alt": "Gramado do campo de futebol, com fileira de eucaliptos ao fundo e céu azul.",
+        "audioDescription": {
+          "text": "Gramado amplo e plano, de grama verde bem aparada, sob sol forte e céu azul. De um lado, uma fileira de eucaliptos altos e uma trave de futebol. Ao longe, em volta do campo, aparecem árvores, a cobertura arredondada do ginásio, telhados vermelhos e torres de iluminação.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1209,7 +1271,7 @@
         }
       ],
       "icon": "goal",
-      "summary": "Espaço para prática de futebol, corrida e provas de atletismo."
+      "summary": "Campo de futebol e pista de atletismo, parte do complexo esportivo do Campus Ceres, que reúne também ginásio, quadra coberta, piscina e academia."
     },
     {
       "id": "quiosques-piscina",
@@ -1222,7 +1284,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques-piscina/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Quiosques da Piscina, IF Goiano – Campus Ceres"
+        "alt": "Quiosques de telhado vermelho entre árvores e gramado, com a piscina ao fundo.",
+        "audioDescription": {
+          "text": "Área de lazer arborizada em dia de sol forte. Dois caminhos cimentados atravessam um gramado em declive e levam a quiosques abertos, de estrutura de madeira e telhado de cerâmica vermelha, com mesas e bancos de concreto embaixo. Ao fundo, entre as árvores, aparece a água azul da piscina e uma cobertura metálica grande em arco.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1290,7 +1357,8 @@
           }
         }
       ],
-      "icon": "tent"
+      "icon": "tent",
+      "summary": "Área de lazer com quiosques ao lado da piscina, entre o complexo esportivo e o setor de Mecanização Agrícola."
     },
     {
       "id": "agroindustria",
@@ -1303,7 +1371,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/agroindustria/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Agroindústria, IF Goiano – Campus Ceres"
+        "alt": "Pátio de bloquetes da Agroindústria, com um prédio amarelo, uma casa de máquinas e uma pequena construção ao centro.",
+        "audioDescription": {
+          "text": "Pátio aberto calçado com bloquetes sextavados de cor terrosa, sob céu azul com nuvens. De um lado, um prédio térreo amarelo-claro com janelas basculantes e uma porta de entrada. Do outro, uma pequena construção aberta, de telhado metálico, abriga máquinas e tubulações, ligada por canos a outra construção pequena, de paredes verde-claras. Ao fundo, cerca de arame, postes de luz e árvores.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1352,7 +1425,8 @@
           }
         }
       ],
-      "icon": "factory"
+      "icon": "factory",
+      "summary": "A Agroindústria prepara alimentos para o refeitório e é usada em aulas e atividades de extensão ligadas ao processamento de alimentos."
     },
     {
       "id": "equoterapia",
@@ -1365,7 +1439,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/equoterapia/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Equoterapia, IF Goiano – Campus Ceres"
+        "alt": "Entrada do Centro de Equoterapia, com picadeiro coberto de telhado vermelho e caminho entre árvores.",
+        "audioDescription": {
+          "text": "Área rural sombreada por árvores grandes, com piso de bloquetes cobertos de terra vermelha. De um lado fica um picadeiro coberto, uma construção baixa e arredondada com telhado de cerâmica vermelha, mureta pintada de verde-claro e laterais abertas. Em frente a ele, uma motocicleta vermelha estacionada e cercas de madeira. Do outro lado, um caminho segue entre cercas e arbustos até um portão com placa.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1425,7 +1504,7 @@
         }
       ],
       "icon": "heart-handshake",
-      "summary": "Projeto institucional que utiliza equinos como ferramenta terapêutica e educacional.",
+      "summary": "O Centro de Equoterapia funciona em parceria com a Prefeitura de Ceres e atende crianças e jovens com deficiência, trabalhando pela reabilitação e inclusão social. Também é espaço de aprendizado e estágio para estudantes da área da saúde.",
       "initialView": {
         "yaw": -168.8,
         "pitch": -0.5
@@ -1442,7 +1521,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-racao/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Fábrica de Ração, IF Goiano – Campus Ceres"
+        "alt": "Terreno gramado em frente à Fábrica de Ração, com um coqueiro, galpões e silo metálico.",
+        "audioDescription": {
+          "text": "Terreno aberto de grama baixa e terra vermelha, em dia de sol com nuvens. No centro, um coqueiro alto. De um lado, um galpão de paredes amarelas e telhado de cerâmica e, ao lado dele, uma construção branca com um silo metálico. Do outro lado, uma estrada de terra vermelha, um poste com transformador e uma mata densa ao fundo. Uma cerca de arame com porteira separa um pasto.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1502,7 +1586,7 @@
         }
       ],
       "icon": "wheat",
-      "summary": "Instalação para produção de ração animal com equipamentos adequados.",
+      "summary": "A Fábrica de Ração produz a ração usada nos setores de criação animal do campus e apoia aulas dos cursos de Ciências Agrárias.",
       "initialView": {
         "yaw": -138.5,
         "pitch": 17.6
@@ -1519,7 +1603,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/salao-cippi/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Salão CIPPI, IF Goiano – Campus Ceres"
+        "alt": "Salão interno do CIPPI, com pé-direito alto, cobertura metálica em arcos e mezanino com portas de laboratórios.",
+        "audioDescription": {
+          "text": "Salão amplo de pé-direito alto, com piso de cimento liso e cobertura metálica clara sustentada por treliças em arco, com luminárias redondas penduradas. No fundo, um grande portão aberto deixa entrar luz do dia. Nas laterais, portas e janelas de salas no térreo e, acima delas, um mezanino com guarda-corpo de metal. Junto às paredes ficam bancadas, cadeiras plásticas brancas empilhadas, estantes de metal laranja e um vaso com galhos de flores cor-de-rosa.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1627,7 +1716,8 @@
       "initialView": {
         "yaw": 174.7,
         "pitch": 4.3
-      }
+      },
+      "summary": "Salão central do prédio do CIPPI, que reúne laboratórios e grupos de pesquisa e pós-graduação do campus, como LabTI, LIMBIO, LABAM, CEBIO, GPSaCA, Fábrica de Software e ProfEPT."
     },
     {
       "id": "bloco-f",
@@ -1640,7 +1730,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-f/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco F, IF Goiano – Campus Ceres"
+        "alt": "Área externa do Bloco F, com prédios de tijolo aparente, caminhos de bloquetes e um gramado amplo.",
+        "audioDescription": {
+          "text": "Área externa entre prédios térreos de tijolo aparente, sob céu com nuvens carregadas. Os prédios têm varandas cobertas e janelas em sequência. Caminhos de bloquetes e de tijolos cortam o terreno, com arbustos e um pé de flores laranja. De um lado se abre um gramado verde amplo, com um quiosque de telhado vermelho ao fundo e uma mata baixa no horizonte.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1675,7 +1770,7 @@
         }
       ],
       "icon": "F",
-      "summary": "Estrutura predial com salas de aula e espaços para atividades práticas e laboratoriais.",
+      "summary": "Área externa do Bloco F, um dos prédios de salas de aula do campus, ao lado do Bloco G e do pátio que os liga.",
       "initialView": {
         "yaw": -134.8,
         "pitch": -6.6
@@ -1692,7 +1787,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/avicultura/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Avicultura, IF Goiano – Campus Ceres"
+        "alt": "Terreno gramado do setor de Avicultura, com galpões baixos de telhado vermelho e árvores.",
+        "audioDescription": {
+          "text": "Terreno amplo de grama baixa com folhas secas espalhadas, sob céu azul com muitas nuvens. Em volta, construções térreas de paredes claras e telhados de cerâmica: galpões compridos e baixos, com laterais abertas teladas, e casas pequenas de serviço. Uma árvore grande de copa larga faz sombra de um lado. Ao fundo, eucaliptos altos e outras árvores.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1742,7 +1842,7 @@
         }
       ],
       "icon": "bird",
-      "summary": "Setor dedicado à criação de aves e ovinos, com objetivo educacional e de pesquisa.",
+      "summary": "O setor de Avicultura faz parte dos Laboratórios Educativos de Produção do campus, onde acontecem aulas práticas, pesquisa e extensão dos cursos de Ciências Agrárias.",
       "initialView": {
         "yaw": 157.4,
         "pitch": -5.1
@@ -1759,7 +1859,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bovinocultura/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bovinocultura, IF Goiano – Campus Ceres"
+        "alt": "Pátio de terra vermelha do setor de Bovinocultura, com currais cobertos, uma construção de serviço e árvores.",
+        "audioDescription": {
+          "text": "Pátio de bloquetes cobertos de terra vermelha, com árvores que fazem sombra no chão. Ao fundo, currais cobertos com telhado de cerâmica e cercas de madeira, e uma pequena casa branca. De um lado, uma construção de serviço com varanda e telhado de duas águas. Há postes de luz, um canteiro com flores vermelhas e, mais longe, pastos verdes cercados.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1797,7 +1902,7 @@
         }
       ],
       "icon": "milk",
-      "summary": "Setor para criação e manejo de bovinos com foco em pesquisa e ensino."
+      "summary": "O setor de Bovinocultura faz parte dos Laboratórios Educativos de Produção do campus, com atividades de ensino, pesquisa e extensão no manejo de bovinos."
     },
     {
       "id": "bloco-d",
@@ -1810,7 +1915,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-d/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco D, IF Goiano – Campus Ceres"
+        "alt": "Rua interna entre os dois prédios do Bloco D, de tijolo aparente, com portas verdes e marquises curvas.",
+        "audioDescription": {
+          "text": "Rua estreita de bloquetes entre dois prédios compridos e térreos de tijolo aparente, em dia de céu azul. Os prédios têm portas verdes e janelas pequenas no alto das paredes, com calçadas cimentadas na frente. Nas pontas, marquises curvas de cobertura clara avançam sobre a passagem. Entre os prédios, a rua segue reta até um grupo de árvores ao fundo. De um lado há gramado e jardim.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1892,7 +2002,7 @@
         }
       ],
       "icon": "D",
-      "summary": "Bloco com salas de aula e espaços de apoio para atividades educacionais."
+      "summary": "O Bloco D é formado por dois prédios com 7 salas de aula cada, todas climatizadas, com cerca de 56 m², carteiras, quadro de vidro, computador e projetor. Ali ficam também coordenações de curso e a supervisão pedagógica."
     },
     {
       "id": "mirante",
@@ -1905,7 +2015,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mirante/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Mirante, IF Goiano – Campus Ceres"
+        "alt": "Passarela coberta do Mirante, com telhado de telhas vermelhas sobre vigas de madeira e jardins dos dois lados.",
+        "audioDescription": {
+          "text": "Passarela coberta com telhas de cerâmica alaranjadas apoiadas em vigas e pilares de madeira escura. O piso é de tijolos vermelhos e, num trecho, desce em degraus largos, com um banco de concreto. A luz do sol passa por frestas e desenha manchas no chão. Dos dois lados, jardins com arbustos, palmeiras pequenas e árvores. Ao redor aparecem prédios de tijolo aparente e um caminho cimentado que segue entre a vegetação, com uma placa informativa.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -1964,7 +2079,7 @@
         }
       ],
       "icon": "binoculars",
-      "summary": "Área de lazer com vista para a mata do campus e o rio verde."
+      "summary": "O Mirante é uma passarela coberta e área de convivência entre os Blocos B, C e D, cercada por jardins."
     },
     {
       "id": "bloco-b",
@@ -1977,7 +2092,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-b/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco B, IF Goiano – Campus Ceres"
+        "alt": "Pátio do Bloco B, com piso de bloquetes, árvore grande, bancos de concreto e jardins floridos.",
+        "audioDescription": {
+          "text": "Pátio aberto em dia de sol, com piso de bloquetes de cor terrosa. No centro, um poste alto de iluminação e uma árvore grande de copa densa, com um banco embaixo. De um lado, um prédio térreo com paredes de azulejo claro, ar-condicionado e canteiro de flores amarelas. Do outro, um prédio comprido de tijolo aparente com painéis verdes sob a janela e bancos de concreto em frente. Na ponta, um arbusto de flores cor-de-rosa.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2052,7 +2172,7 @@
         }
       ],
       "icon": "B",
-      "summary": "Estrutura predial de apoio acadêmico e administrativo do campus."
+      "summary": "O Bloco B reúne a sala dos professores, a galeria de diretores-gerais, a estante de troféus, o setor de Tecnologia da Informação, o NAPNE, coordenações, apoio pedagógico e sala de reuniões. Em frente, um pátio com mesas, bancos e canteiros floridos."
     },
     {
       "id": "patio-central",
@@ -2065,7 +2185,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-central/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Pátio Central, IF Goiano – Campus Ceres"
+        "alt": "Pátio Central, área aberta de bloquetes com degraus curvos nas laterais e prédios de telhado vermelho ao redor.",
+        "audioDescription": {
+          "text": "Grande área aberta de bloquetes de cor terrosa, sob céu azul e sol forte. Nas laterais, degraus largos e curvos formam uma espécie de pequena arena. Um poste alto de iluminação fica no meio. Ao redor, prédios térreos de tijolo aparente e telhados de cerâmica vermelha, com varandas cobertas, gramados, palmeiras e árvores.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2120,7 +2245,7 @@
         }
       ],
       "icon": "trees",
-      "summary": "Espaço verde e aberto para integração e convivência entre os estudantes."
+      "summary": "Pátio Central, área aberta de convivência que liga o refeitório, o Bloco B e o Bloco E."
     },
     {
       "id": "pivo-central",
@@ -2133,7 +2258,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/pivo-central/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Pivô Central, IF Goiano – Campus Ceres"
+        "alt": "Lavoura de milho irrigada por pivô central, com a estrutura metálica do pivô e um grupo de visitantes.",
+        "audioDescription": {
+          "text": "Área de lavoura aberta sob céu azul com nuvens grandes. Plantações altas de milho cercam um terreno de capim e terra vermelha. Ao centro, a estrutura metálica do pivô central: uma torre com um braço longo de tubos que se estende sobre a plantação. Perto dela, uma pequena caixa de controle num poste. Do outro lado, um grupo de pessoas de pé observa a lavoura.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2163,7 +2293,7 @@
         }
       ],
       "icon": "droplets",
-      "summary": "Sistema de irrigação automatizado para pesquisa e prática em irrigação agrícola."
+      "summary": "O pivô central é um sistema de irrigação que gira em torno de um ponto fixo e distribui água em círculo sobre a lavoura. É usado em aulas e pesquisas de irrigação."
     },
     {
       "id": "trilha-curumim",
@@ -2176,7 +2306,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-curumim/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Curumim, IF Goiano – Campus Ceres"
+        "alt": "Trilha de terra entre árvores na Trilha Curumim, com chão coberto de folhas secas.",
+        "audioDescription": {
+          "text": "Trilha estreita de terra vermelha dentro de uma mata, com o chão coberto de folhas secas. Árvores de troncos finos e muitos arbustos fecham os dois lados, e as copas formam uma cobertura verde com aberturas por onde passa a luz do céu. A trilha se divide em dois caminhos que seguem para dentro da mata.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2223,7 +2358,8 @@
           }
         }
       ],
-      "icon": "footprints"
+      "icon": "footprints",
+      "summary": "A Trilha Curumim tem cerca de 230 metros e foi pensada para crianças. Começa na área da Apicultura e do Centro Agroecológico, assim como a Trilha Ecológica."
     },
     {
       "id": "alojamentos-masc",
@@ -2236,7 +2372,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-masc/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Alojamentos Masculinos, IF Goiano – Campus Ceres"
+        "alt": "Área externa dos Alojamentos Masculinos, com prédios brancos térreos, gramado e caminhos com faixa amarela.",
+        "audioDescription": {
+          "text": "Área externa em dia de sol, com céu azul. De um lado, um prédio comprido e térreo de paredes brancas, com janelas e uma entrada de vidro. Do outro, um prédio branco com uma fachada mais alta, amarelo-clara, com uma janela em arco. Entre eles, gramado com palmeiras baixas e canteiros. Calçadas cimentadas com faixa amarela no chão ligam os prédios, e uma canaleta de drenagem acompanha o caminho de bloquetes. Ao fundo, árvores e um poste de luz.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2321,7 +2462,7 @@
         }
       ],
       "icon": "bed-double",
-      "summary": "Espaço residencial para estudantes que necessitam de hospedagem no campus."
+      "summary": "Residência Estudantil Masculina. A ala dos cursos técnicos tem 14 apartamentos para até 8 estudantes cada, com sala de jogos, sala de TV e lavanderia. A ala dos cursos superiores tem 2 apartamentos e uma ampla sala de estudos."
     },
     {
       "id": "bloco-e",
@@ -2334,7 +2475,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-e/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco E, IF Goiano – Campus Ceres"
+        "alt": "Varanda do pavimento superior do Bloco E, com pilares cor de pêssego, guarda-corpos brancos e vista para outros prédios.",
+        "audioDescription": {
+          "text": "Varanda coberta do pavimento superior de um prédio de dois andares, com piso claro, pilares largos cor de pêssego e guarda-corpos de tubos brancos. De um lado, a varanda contorna um vão aberto e se vê, embaixo, um prédio vermelho com cobertura verde e jardins. Do outro, portas de madeira e janelas das salas se alinham ao longo do corredor.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2434,7 +2580,7 @@
         }
       ],
       "icon": "E",
-      "summary": "Bloco com salas de aula, laboratórios e um miniauditório."
+      "summary": "O Bloco E tem dois pavimentos. Reúne salas de aula, o Laboratório de Práticas Pedagógicas, o Laboratório de Dispositivos Móveis, o Laboratório de Inteligência Artificial e um miniauditório."
     },
     {
       "id": "patio-bloco-e",
@@ -2447,7 +2593,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-bloco-e/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Pátio do Bloco E, IF Goiano – Campus Ceres"
+        "alt": "Pátio do Bloco E sob uma árvore grande, com banco circular de concreto e escadaria ao fundo.",
+        "audioDescription": {
+          "text": "Pátio de bloquetes sombreado por uma árvore grande, de tronco grosso coberto por uma trepadeira. Em volta do tronco há um canteiro com banco de concreto em curva. De um lado, o prédio do Bloco E, de dois andares, cor de pêssego, com varandas e guarda-corpos brancos. Ao fundo, uma escadaria larga sobe entre arbustos aparados, ao lado de uma caixa-d'água azul, e caminhos cimentados cortam o gramado.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2521,7 +2672,8 @@
           "target": "lab-dispositivos-moveis"
         }
       ],
-      "icon": "sofa"
+      "icon": "sofa",
+      "summary": "Pátio arborizado ao lado do Bloco E, com acesso ao refeitório, às salas de aula e aos laboratórios do bloco."
     },
     {
       "id": "quadra",
@@ -2534,7 +2686,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quadra/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Quadra, IF Goiano – Campus Ceres"
+        "alt": "Quadra poliesportiva coberta, com cobertura metálica em arco e piso pintado de verde e vermelho.",
+        "audioDescription": {
+          "text": "Quadra poliesportiva coberta por uma estrutura metálica em arco, apoiada em pilares e treliças escuras. O piso é pintado de verde e vermelho, com linhas brancas e amarelas de demarcação. Nas pontas ficam as traves e tabelas de basquete. As laterais são abertas e mostram gramado, árvores, quiosques e prédios de telhado vermelho ao redor.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2589,7 +2746,7 @@
         }
       ],
       "icon": "volleyball",
-      "summary": "Quadra esportiva coberta para prática de voleibol, basquete e outros esportes."
+      "summary": "Quadra poliesportiva coberta do complexo esportivo, usada em aulas de Educação Física, treinos e jogos."
     },
     {
       "id": "ginasio",
@@ -2602,7 +2759,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ginasio/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Ginásio, IF Goiano – Campus Ceres"
+        "alt": "Interior do ginásio, com cobertura metálica em arco, piso de quadra verde e vermelho e arquibancadas nas laterais.",
+        "audioDescription": {
+          "text": "Ginásio amplo coberto por uma estrutura metálica em arco, com refletores acesos no alto. O piso da quadra é pintado de verde e vermelho, com linhas de demarcação, e tem marcas de desgaste. Nas pontas ficam as traves de futsal e, numa delas, colchonetes azuis apoiados na parede. Nas laterais, arquibancadas baixas de concreto pintadas de verde e algumas cadeiras plásticas brancas. Uma faixa de aberturas no alto das paredes deixa entrar luz.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2617,7 +2779,7 @@
         }
       ],
       "icon": "trophy",
-      "summary": "Espaço coberto para prática de esportes coletivos, eventos e atividades recreativas."
+      "summary": "Ginásio de esportes do campus, com quadra e arquibancadas, usado em aulas, competições e eventos."
     },
     {
       "id": "mecanizacao-agricola",
@@ -2630,7 +2792,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mecanizacao-agricola/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Mecanização Agrícola, IF Goiano – Campus Ceres"
+        "alt": "Galpão da Mecanização Agrícola, com cobertura metálica em arco sobre chão de terra, caminhão, tratores e implementos.",
+        "audioDescription": {
+          "text": "Galpão grande e aberto dos lados, com cobertura metálica em arco sobre chão de terra vermelha. De um lado, um caminhão branco com baú decorado com desenhos coloridos e uma caminhonete. No meio, uma pequena construção de alvenaria, implementos agrícolas vermelhos e uma plantadeira verde. Do outro lado, um trator vermelho e uma van branca estacionados. Pelas laterais abertas se vê uma lavoura verde e árvores.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2670,7 +2837,7 @@
         }
       ],
       "icon": "tractor",
-      "summary": "Setor com máquinas e implementos agrícolas para ensino e pesquisa em mecanização."
+      "summary": "O setor de Mecanização Agrícola guarda tratores, implementos e veículos usados nas aulas, pesquisas e atividades produtivas dos cursos de Ciências Agrárias."
     },
     {
       "id": "area-experimental",
@@ -2683,7 +2850,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/area-experimental/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Área Experimental (vista aérea), IF Goiano – Campus Ceres"
+        "alt": "Vista do alto da Área Experimental, com estufas brancas, canteiros de terra vermelha e plantações em fileiras.",
+        "audioDescription": {
+          "text": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. O chão é de terra vermelha, dividido em canteiros e talhões. Há estufas cobertas de plástico branco, em forma de túnel, uma estufa sem cobertura com bancadas de mudas, caixas-d'água e reservatórios. Em volta, plantações em fileiras, um pomar de árvores baixas e pastos. Ao fundo, prédios brancos e uma linha de morros no horizonte.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2767,7 +2939,8 @@
           "target": "salao-cippi"
         }
       ],
-      "icon": "sprout"
+      "icon": "sprout",
+      "summary": "Área Experimental vista do alto, com estufas, canteiros e lavouras usados em aulas práticas e pesquisas dos cursos de Ciências Agrárias."
     },
     {
       "id": "lab-robotica",
@@ -2780,7 +2953,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-robotica/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Robótica, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Robótica, com computadores nas bancadas, impressora 3D e uma mesa com kits de robótica e peças impressas.",
+        "audioDescription": {
+          "text": "Sala de aula clara, com piso cinza e cortinas rosa nas janelas. Ao longo das paredes, bancadas brancas com computadores e cadeiras estofadas verdes. No fundo, uma tela de projeção mostra uma imagem colorida, e ao lado há um banner e um quadro com um brasão. Em primeiro plano, uma mesa comprida em forma de L reúne kits de robótica, uma caixa amarela com componentes, pequenos robôs e peças coloridas feitas em impressora 3D. Na ponta da mesa, uma impressora 3D de estrutura preta e, mais atrás, um armário de vidro.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2810,7 +2988,7 @@
         }
       ],
       "icon": "bot",
-      "summary": "Atua no âmbito do Núcleo de Estudos e Pesquisa em Tecnologia da Informação (NEPeTI), com capacitação, pesquisa e inovação em Tecnologias Emergentes como Impressão 3D, Realidade Virtual e Robótica"
+      "summary": "O Laboratório de Robótica surgiu de projetos de fomento do Núcleo de Estudos e Pesquisa em Tecnologia da Informação (NEPeTI). Trabalha com impressão e modelagem 3D, realidade virtual e aumentada, robótica, internet das coisas e inteligência artificial. Foi a base do projeto que deu origem a este tour."
     },
     {
       "id": "bloco-g",
@@ -2823,7 +3001,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-g/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco G, IF Goiano – Campus Ceres"
+        "alt": "Gramado amplo em frente ao Bloco G, prédio comprido de tijolo aparente com varanda e pilares.",
+        "audioDescription": {
+          "text": "Gramado verde e amplo sob um céu cheio de nuvens. Dois caminhos de tijolos partem de um piso de bloquetes e cortam o gramado. Um deles leva ao Bloco G, prédio comprido e térreo de tijolo aparente, com telhado de cerâmica e varanda sustentada por pilares. O outro segue até um prédio com painéis verdes nas janelas. Ao fundo, árvores e um quiosque de telhado vermelho.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2868,7 +3051,7 @@
         }
       ],
       "icon": "G",
-      "summary": "Bloco de laboratórios e espaços de pesquisa."
+      "summary": "Gramado em frente ao Bloco G, prédio de salas de aula ao lado do Bloco F."
     },
     {
       "id": "viveiro",
@@ -2881,7 +3064,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/viveiro/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Viveiro, IF Goiano – Campus Ceres"
+        "alt": "Área arborizada do Viveiro, com árvores jovens, mudas e uma pequena construção de tijolos entre a vegetação.",
+        "audioDescription": {
+          "text": "Área de vegetação densa em dia de sol. Árvores jovens de troncos finos e claros, arbustos e mudas crescem sobre um chão de grama e folhas secas. No meio da vegetação, um caminho de terra vermelha leva a uma pequena construção de tijolos e paredes claras, parcialmente escondida pelas folhas.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2925,7 +3113,8 @@
           "target": "agroindustria"
         }
       ],
-      "icon": "leafy-green"
+      "icon": "leafy-green",
+      "summary": "O Viveiro produz mudas e fica no início da Trilha Ecológica, perto do Bloco A e da Agroindústria."
     },
     {
       "id": "trilha-1",
@@ -2938,7 +3127,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-1/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 1, IF Goiano – Campus Ceres"
+        "alt": "Primeiro ponto da Trilha Ecológica, um caminho de terra sob um bambuzal, ao lado de um curso d'água.",
+        "audioDescription": {
+          "text": "Caminho estreito de terra que passa sob um bambuzal denso. Os bambus altos e finos se curvam por cima e formam um túnel verde, com o chão coberto de folhas secas de bambu. A luz do sol atravessa as folhas e desenha manchas claras no chão. Por entre os bambus aparece a água de um rio ou córrego, e uma cerca baixa de estacas acompanha a margem.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -2973,7 +3167,7 @@
         }
       ],
       "icon": "1",
-      "summary": "Caminho planejado para educação ambiental e contato com o ecossistema local.",
+      "summary": "Primeiro ponto da Trilha Ecológica, também chamada Trilha Ver o Rio, com cerca de 1.300 metros. O percurso passa por mata ciliar, mata de galeria e cerrado, às margens do Córrego Azul e do Rio Verde. Este trecho atravessa um bambuzal.",
       "initialView": {
         "yaw": -92.7,
         "pitch": -28.5
@@ -2990,7 +3184,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/suinocultura/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Suinocultura, IF Goiano – Campus Ceres"
+        "alt": "Gramado do setor de Suinocultura, com um galpão coberto aberto, cercas e casas de telhado vermelho ao fundo.",
+        "audioDescription": {
+          "text": "Terreno gramado em dia de sol forte e céu azul com nuvens. De um lado, um galpão de alvenaria com telhado de cerâmica e laterais abertas, apoiado em pilares brancos, com baias baixas por dentro. Um caminho de terra vermelha passa ao lado. Cercas de arame com mourões dividem os pastos e, ao fundo, aparecem uma casa de telhado vermelho, árvores e postes de luz.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3040,7 +3239,7 @@
         }
       ],
       "icon": "paw-print",
-      "summary": "Setor especializado em criação de suínos com metodologias modernas de produção."
+      "summary": "O setor de Suinocultura faz parte dos Laboratórios Educativos de Produção do campus, com atividades de ensino, pesquisa e extensão na criação de suínos."
     },
     {
       "id": "cae",
@@ -3053,7 +3252,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cae/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de CAE e Bloco Administrativo, IF Goiano – Campus Ceres"
+        "alt": "Estacionamento em frente ao prédio da CAE, com vagas pintadas de amarelo, carros sob coberturas verdes e prédio de tijolo.",
+        "audioDescription": {
+          "text": "Estacionamento de bloquetes sextavados, com vagas demarcadas por faixas amarelas, sob céu azul com muitas nuvens pequenas. No centro, um prédio térreo de tijolo aparente com janelas, aparelhos de ar-condicionado e uma porta de entrada. Dos dois lados, carros estacionados sob coberturas de lona verde e mais carros nas vagas abertas. Ao redor, árvores e outros prédios de telhado vermelho.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3134,7 +3338,7 @@
         }
       ],
       "icon": "users",
-      "summary": "Coordenação de Assistência Estudantil, responsável por políticas e ações de apoio aos discentes."
+      "summary": "Estacionamento em frente à Coordenação de Assistência Estudantil (CAE) e ao Núcleo de Atenção à Saúde (NAS). A CAE cuida da permanência dos estudantes, dos alojamentos e dos auxílios; o NAS oferece atendimento médico, de enfermagem, odontológico e psicológico. Ao lado fica o Bloco Administrativo."
     },
     {
       "id": "academia-musculacao",
@@ -3147,7 +3351,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Academia de Musculação, IF Goiano – Campus Ceres"
+        "alt": "Academia de musculação com esteiras, bicicletas ergométricas, aparelhos de musculação e uma parede de espelho.",
+        "audioDescription": {
+          "text": "Salão de academia com teto de madeira escura, paredes brancas e piso de cimento esverdeado. Há esteiras, bicicletas ergométricas, aparelhos de musculação com pesos e bancos de supino estofados de preto. Numa parede, um espelho comprido reflete o ambiente e, embaixo dele, halteres enfileirados no chão. Um pilar branco fica no meio da sala e luminárias tubulares iluminam o espaço.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3172,7 +3381,7 @@
         }
       ],
       "icon": "dumbbell",
-      "summary": "Espaço equipado com máquinas e pesos para prática de musculação e treinamento resistido."
+      "summary": "Academia de musculação do complexo esportivo, com esteiras, bicicletas ergométricas e aparelhos de musculação."
     },
     {
       "id": "bloco-c",
@@ -3185,7 +3394,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Bloco C (frente), IF Goiano – Campus Ceres"
+        "alt": "Corredor do Bloco C, com parede de tijolo aparente, quadros e placas de um lado e armários verdes do outro.",
+        "audioDescription": {
+          "text": "Corredor interno com piso claro e brilhante e teto branco. De um lado, uma parede de tijolo aparente com placas comemorativas, quadros emoldurados com fotos e textos e um extintor de incêndio vermelho. Do outro, uma longa fileira de armários de aço verdes. O corredor se estende até uma saída iluminada ao fundo.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3243,7 +3457,7 @@
         }
       ],
       "icon": "C",
-      "summary": "Estrutura predial que abriga laboratórios e espaços de pesquisa."
+      "summary": "O Bloco C concentra laboratórios: seis de informática e os de Química, Física, Matemática, Geomática e Línguas. No corredor ficam os armários individuais dos estudantes dos cursos técnicos."
     },
     {
       "id": "lab-programacao",
@@ -3256,7 +3470,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-programacao/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Programação de Computadores, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Programação, com fileiras de computadores em bancadas de granito, quadros brancos e piso decorado.",
+        "audioDescription": {
+          "text": "Sala comprida com dezenas de computadores de monitor preto. Uma bancada central de granito, com computadores dos dois lados, atravessa a sala, e outras bancadas acompanham as paredes, com cadeiras estofadas verdes. Nas paredes das pontas, de tijolo aparente, ficam quadros brancos e telas de projeção enroladas. Um projetor está preso ao teto. O piso de cerâmica tem desenhos geométricos em cinza e branco, e há uma porta de madeira e janelas pequenas no alto.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3285,7 +3504,8 @@
           }
         }
       ],
-      "icon": "code"
+      "icon": "code",
+      "summary": "Laboratório de Programação de Computadores (Lab. 4), com 72,60 m² e 41 computadores com Linux Mint, projetor e quadro branco."
     },
     {
       "id": "lab-manutencao-redes",
@@ -3298,7 +3518,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-manutencao-redes/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Manutenção e Redes de Computadores, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Manutenção e Redes, com computadores ao longo das paredes, mesas redondas e racks de equipamentos.",
+        "audioDescription": {
+          "text": "Sala ampla e clara, com piso de cerâmica bege e teto branco com luminárias compridas. Ao longo das paredes, bancadas com computadores e cadeiras estofadas verdes. No meio, uma mesa comprida e duas mesas redondas brancas, também com cadeiras verdes. Há estantes metálicas com equipamentos de rede e gabinetes empilhados, um armário de aço, quadros brancos nas paredes das pontas, ventilador e aparelhos de ar-condicionado.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3325,7 +3550,8 @@
           }
         }
       ],
-      "icon": "network"
+      "icon": "network",
+      "summary": "Laboratório de Manutenção e Redes de Computadores, com 84 m², 20 computadores de uso regular e cerca de 40 máquinas de configurações variadas para aulas de montagem, manutenção e redes."
     },
     {
       "id": "lab-analise-sistemas",
@@ -3338,7 +3564,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-analise-sistemas/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Análise de Sistemas, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Análise de Sistemas, com fileiras de bancadas brancas e computadores, quadros brancos e projetor no teto.",
+        "audioDescription": {
+          "text": "Sala de aula com fileiras de bancadas brancas de bordas de madeira, cada uma com vários computadores de monitor preto e cadeiras estofadas verdes. As fileiras deixam um corredor no meio. As paredes são brancas, com faixa verde e revestimento bege na parte de baixo. Nas duas pontas há quadros brancos e telas de projeção enroladas, e um projetor pende do teto. De um lado, janelas com grades verdes; do outro, uma porta de madeira.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3367,7 +3598,8 @@
           }
         }
       ],
-      "icon": "file-code-2"
+      "icon": "file-code-2",
+      "summary": "Laboratório de Análise de Sistemas (Lab. 3), com 120 m² e 31 computadores com Linux Mint, projetor e tela de projeção."
     },
     {
       "id": "lab-banco-dados",
@@ -3380,7 +3612,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-banco-dados/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Banco de Dados, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Banco de Dados, com bancadas de computadores dos dois lados e um rack de rede com cabos azuis no centro.",
+        "audioDescription": {
+          "text": "Sala de aula com bancadas brancas e computadores enfileirados dos dois lados, com cadeiras estofadas verdes. No centro, encostado na parede, um rack de rede preto com porta de vidro mostra muitos cabos azuis e uma placa que diz Laboratório 02. Acima dele, um ventilador de parede e luzes de emergência. Janelas com grades verdes ocupam uma das paredes.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3413,7 +3650,8 @@
       "initialView": {
         "yaw": -176.2,
         "pitch": -28.9
-      }
+      },
+      "summary": "Laboratório de Banco de Dados (Lab. 2), com 66,04 m² e 31 computadores com Linux Mint, projetor e tela de projeção."
     },
     {
       "id": "lab-fisica",
@@ -3426,7 +3664,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-fisica/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Física, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Física, com uma mesa branca comprida no centro, bancada com pia e quadros brancos nas paredes.",
+        "audioDescription": {
+          "text": "Sala retangular com uma mesa branca muito comprida no centro, cercada por cadeiras escolares. Ao longo de uma parede, uma bancada com armários brancos, pia e materiais de experimentos. Do outro lado, mesas com computadores e uma impressora. Nas paredes das pontas há quadros brancos e telas de projeção enroladas; um projetor pende do teto e uma televisão fica no fundo. Há cartazes de astronomia, um mural de cortiça, dois extintores de incêndio e uma porta de madeira.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3453,7 +3696,8 @@
           }
         }
       ],
-      "icon": "atom"
+      "icon": "atom",
+      "summary": "Laboratório de Física, usado pelo grupo LaFís no ensino de Física e em práticas sobre fenômenos físicos."
     },
     {
       "id": "lab-informatica",
@@ -3466,7 +3710,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-informatica/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Informática, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Informática, com bancadas brancas em fileiras, computadores e janelas com grades verdes.",
+        "audioDescription": {
+          "text": "Sala de aula com piso de granitina cinza e várias fileiras de bancadas brancas com bordas de madeira, cada uma com computadores de monitor preto e cadeiras estofadas verdes. As paredes são brancas com faixa verde e revestimento bege embaixo. De um lado, uma sequência de janelas com grades verdes. Nas pontas, quadros brancos e telas de projeção, com projetores presos ao teto. Há uma porta de madeira com um mural amarelo ao lado.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3496,7 +3745,7 @@
         }
       ],
       "icon": "monitor",
-      "summary": "Espaço equipado com computadores de alta performance para ensino de programação, desenvolvimento de software e pesquisa em tecnologia."
+      "summary": "Laboratório de Informática (Lab. 1), com 66,04 m² e 31 computadores com Linux Mint, projetor e tela de projeção. Atende aulas dos cursos técnicos e de Sistemas de Informação."
     },
     {
       "id": "auditorio-interior",
@@ -3509,7 +3758,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-interior/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Auditório Multifuncional (interior), IF Goiano – Campus Ceres"
+        "alt": "Interior do Auditório Multifuncional, com centenas de poltronas, palco decorado e letras iluminadas de verde.",
+        "audioDescription": {
+          "text": "Auditório grande e iluminado, com teto curvo branco e muitas luzes embutidas. Centenas de poltronas pretas ficam em dois blocos, separados por um corredor central de piso claro, onde algumas pessoas caminham. Em primeiro plano, perto do palco, letras grandes brancas formam as palavras IF Goiano e estão iluminadas por luz verde, entre vasos de plantas. No palco, uma mesa de honra com toalha preta, a marca do Instituto Federal Goiano e balões dourados com o número 30. Nas paredes laterais, telas de projeção acesas.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3548,7 +3802,8 @@
           }
         }
       ],
-      "icon": "presentation"
+      "icon": "presentation",
+      "summary": "Interior do Auditório Multifuncional, com capacidade para 750 pessoas sentadas. Recebe os grandes eventos técnico-científicos e as solenidades de formatura e colação de grau do campus."
     },
     {
       "id": "alojamentos-fem",
@@ -3561,7 +3816,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-fem/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Alojamentos Femininos, IF Goiano – Campus Ceres"
+        "alt": "Área dos Alojamentos Femininos, com casas térreas, uma delas cor-de-rosa, entre duas ruas asfaltadas e gramado.",
+        "audioDescription": {
+          "text": "Terreno gramado entre duas ruas asfaltadas com meio-fio branco, sob céu carregado de nuvens escuras. Ao fundo, casas térreas de telhado de cerâmica; a mais próxima tem paredes pintadas de cor-de-rosa e branco. As ruas são ladeadas por árvores de copa larga, e à margem delas há pastos e morros ao longe. Postes e fios elétricos acompanham a rua.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3630,7 +3890,7 @@
         }
       ],
       "icon": "bed-double",
-      "summary": "Espaço residencial para estudantes que necessitam de hospedagem no campus."
+      "summary": "Alojamentos Femininos dos cursos técnicos, formados por casas próximas à Vila dos Servidores."
     },
     {
       "id": "biblioteca-salao-estudos",
@@ -3643,7 +3903,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-salao-estudos/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Biblioteca: salão de estudos, IF Goiano – Campus Ceres"
+        "alt": "Salão de estudos da biblioteca, com mesas de madeira para grupos, computadores e cortinas claras.",
+        "audioDescription": {
+          "text": "Salão claro, de paredes cor de creme e piso cerâmico branco e brilhante. Mesas de madeira com cadeiras pretas, para estudo em grupo, ficam espalhadas pela sala. De um lado, uma passagem larga mostra outro salão com baias individuais de estudo. Do outro, um corredor leva a uma área com computadores e um balcão de atendimento. Há cortinas verticais claras nas janelas, aparelhos de ar-condicionado, um extintor de incêndio e um mural com avisos.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3674,7 +3939,8 @@
       "initialView": {
         "yaw": 79.7,
         "pitch": -27.5
-      }
+      },
+      "summary": "Salão de estudos da biblioteca, com mesas para estudo em grupo, baias individuais e computadores."
     },
     {
       "id": "biblioteca-acervo",
@@ -3687,7 +3953,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-acervo/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Biblioteca: acervo de livros, IF Goiano – Campus Ceres"
+        "alt": "Acervo da biblioteca, com fileiras de estantes de aço verdes e beges cheias de livros.",
+        "audioDescription": {
+          "text": "Salão amplo e muito claro, com piso branco e teto com luminárias compridas. Fileiras de estantes de aço, com laterais verdes e prateleiras beges, se estendem pela sala e estão cheias de livros de várias cores. Corredores estreitos separam as estantes. No fundo, uma parede de janelas com persianas claras deixa entrar luz.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3713,7 +3984,8 @@
           }
         }
       ],
-      "icon": "book-open"
+      "icon": "book-open",
+      "summary": "Acervo de livros da biblioteca, que tem cerca de 800 m² e atende todos os cursos do campus."
     },
     {
       "id": "apicultura",
@@ -3726,7 +3998,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/apicultura/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Apicultura e Centro Agroecológico, IF Goiano – Campus Ceres"
+        "alt": "Área arborizada da Apicultura e do Centro Agroecológico, com chão de terra vermelha, árvores e construções ao fundo.",
+        "audioDescription": {
+          "text": "Área aberta de chão de terra vermelha e grama, sombreada por árvores de troncos finos e claros. A luz do sol atravessa as copas. Caminhos de terra se abrem entre as árvores. Ao fundo, por entre a vegetação, aparecem construções baixas de telhado de cerâmica e uma mata mais fechada.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3785,7 +4062,8 @@
           }
         }
       ],
-      "icon": "hexagon"
+      "icon": "hexagon",
+      "summary": "Apicultura e Centro Agroecológico, usados em aulas e atividades de extensão. Daqui partem a Trilha Curumim e a Trilha Ecológica."
     },
     {
       "id": "fabrica-software",
@@ -3798,7 +4076,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-software/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Fábrica de Software, IF Goiano – Campus Ceres"
+        "alt": "Fábrica de Software, sala colorida com parede amarela, estações de trabalho com vários monitores e pufes coloridos.",
+        "audioDescription": {
+          "text": "Sala de trabalho moderna e colorida, com piso branco. Numa parede amarela, o letreiro Fábrica de Software em letras de estilo pixelado, uma lâmpada desenhada com ícones e engrenagens coloridas. No centro, estações de trabalho de madeira escura com vários monitores; dois jovens trabalham em computadores. Há uma mesa oval de reuniões, um tapete de borracha colorido no chão, pufes quadrados vermelho, amarelo, verde e azul e uma mesinha feita de carretel. Numa parede cinza, um desenho de árvore com ícones e armários decorados com personagens de videogame.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3813,7 +4096,7 @@
         }
       ],
       "icon": "code",
-      "summary": "Centro de desenvolvimento de soluções de software com metodologias ágeis, simulando ambientes corporativos de produção."
+      "summary": "A Fábrica de Software desenvolve sistemas com estudantes de informática, em um ambiente que simula uma empresa de tecnologia, com metodologias ágeis. Funciona no prédio do CIPPI."
     },
     {
       "id": "copa-cippi",
@@ -3826,7 +4109,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/copa-cippi/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Copa CIPPI, IF Goiano – Campus Ceres"
+        "alt": "Copa do CIPPI, com cozinha de bancada de granito, geladeira, mesa oval escura e cadeiras pretas.",
+        "audioDescription": {
+          "text": "Sala clara de paredes brancas e piso de granitina. De um lado, uma cozinha pequena com bancada de granito, micro-ondas, fritadeira elétrica, pia e geladeira branca. No centro, uma mesa oval de madeira escura com cadeiras pretas e alguns objetos em cima, como uma garrafa e um pote. Encostadas nas paredes, longarinas de cadeiras pretas. Janelas altas com grades deixam entrar luz.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3840,7 +4128,8 @@
           "target": "salao-cippi"
         }
       ],
-      "icon": "coffee"
+      "icon": "coffee",
+      "summary": "Copa do prédio do CIPPI, espaço de apoio e convivência para pesquisadores e estudantes."
     },
     {
       "id": "gpsaca",
@@ -3853,7 +4142,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/gpsaca/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de GPSaCA, IF Goiano – Campus Ceres"
+        "alt": "Sala do GPSaCA, com mesas de trabalho em curva, computadores, bandeiras de vários países e pessoas trabalhando.",
+        "audioDescription": {
+          "text": "Sala ampla e clara, de piso branco, onde várias pessoas trabalham em computadores. Mesas de madeira escura em formato curvo formam estações com monitores. Uma mesa redonda reúne jovens com notebooks. Sobre um armário, bandeiras de vários países, entre elas Espanha, França, Brasil e Uruguai, e ao lado um esqueleto humano de modelo anatômico. Nas paredes, quadros brancos, um calendário grande, quadros com fotos e uma televisão.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3868,7 +4162,7 @@
         }
       ],
       "icon": "leaf",
-      "summary": "Grupo de Pesquisa sobre Sáude da Criança e do Adolescente atuando em pesquisa e extensão no campo da saúde."
+      "summary": "Sala do GPSaCA, Grupo de Pesquisa em Saúde da Criança e do Adolescente, que atua em pesquisa e extensão na área da saúde. Funciona no prédio do CIPPI."
     },
     {
       "id": "cebio",
@@ -3881,7 +4175,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cebio/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de CEBIO, IF Goiano – Campus Ceres"
+        "alt": "Laboratório do CEBIO, com um biorreator de aço inoxidável, bancadas com pias e salas envidraçadas.",
+        "audioDescription": {
+          "text": "Laboratório amplo de paredes brancas e azulejos, com pé-direito alto. No centro, junto à parede, um biorreator de aço inoxidável, um equipamento com tanque cilíndrico, tubos e válvulas. Ao lado, bancadas de granito com pias. Grandes janelas de vidro deixam ver outras salas de laboratório com bancadas. Por uma porta aberta, três pessoas de jaleco branco e touca conversam. Perto da parede, uma longarina de cadeiras pretas.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3896,7 +4195,7 @@
         }
       ],
       "icon": "dna",
-      "summary": "Centro de Excelência em Bioinsumos dedicado à pesquisa e inovação sustentável."
+      "summary": "Laboratório ligado ao CEBIO, Centro de Excelência em Bioinsumos, rede coordenada pelo IF Goiano com apoio da FAPEG para pesquisar e levar ao produtor tecnologias de controle biológico e promoção de crescimento de plantas. O Campus Ceres sedia uma de suas unidades de transferência de tecnologia."
     },
     {
       "id": "auditorio-cippi",
@@ -3909,7 +4208,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-cippi/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Auditório CIPPI, IF Goiano – Campus Ceres"
+        "alt": "Auditório do CIPPI, com fileiras de poltronas pretas, piso claro e uma porta de madeira ao fundo.",
+        "audioDescription": {
+          "text": "Auditório de paredes cinza-claras e piso cerâmico claro e brilhante, iluminado por luzes embutidas no teto. Fileiras de poltronas pretas estão organizadas em blocos, com corredores entre eles, voltadas para uma área livre na frente. Ao fundo, no centro, uma porta dupla de madeira. Há aparelhos de ar-condicionado nas paredes e, num canto, caixas de som.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3927,7 +4231,8 @@
       "initialView": {
         "yaw": 171.6,
         "pitch": -17.6
-      }
+      },
+      "summary": "Auditório do prédio do CIPPI, usado em defesas, palestras e eventos de pesquisa e pós-graduação."
     },
     {
       "id": "profept",
@@ -3940,7 +4245,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/profept/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de ProfEPT, IF Goiano – Campus Ceres"
+        "alt": "Sala do ProfEPT, com mesas de trabalho, mesas redondas, armários de madeira e televisões na parede.",
+        "audioDescription": {
+          "text": "Sala ampla de paredes brancas e piso claro. Há mesas de trabalho de madeira com cadeiras de escritório pretas, mesas redondas para reuniões e cadeiras plásticas brancas empilhadas. Nas paredes, quadros brancos, duas televisões, um mural verde com fotos e armários de madeira escura. Janelas com persianas claras deixam entrar luz.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -3954,7 +4264,8 @@
           "target": "salao-cippi"
         }
       ],
-      "icon": "graduation-cap"
+      "icon": "graduation-cap",
+      "summary": "Sala do ProfEPT, programa de Mestrado Profissional em Educação Profissional e Tecnológica em rede nacional. Funciona no prédio do CIPPI."
     },
     {
       "id": "labti",
@@ -3967,7 +4278,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de LabTI, IF Goiano – Campus Ceres"
+        "alt": "LabTI, laboratório com bancada de granito em curva, computadores, geladeira e bancadas com equipamentos.",
+        "audioDescription": {
+          "text": "Laboratório de paredes brancas e azulejos, com piso claro. Em primeiro plano, uma bancada de granito em curva com computadores e cadeiras pretas. Ao fundo, bancadas com pia e pequenos equipamentos, uma geladeira e um freezer, armários e uma estante com caixas. Na parede, um quadro branco com anotações, murais de cortiça e portas de madeira que levam a outras salas.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4012,7 +4328,7 @@
         }
       ],
       "icon": "cpu",
-      "summary": "Laboratório de Tecnologias de Irrigação com infraestrutura para pesquisa e desenvolvimento."
+      "summary": "LabTI, Laboratório de Tecnologias de Irrigação, no prédio do CIPPI. Reúne salas de automação agrícola, irrigação e plantação vertical para pesquisa e desenvolvimento."
     },
     {
       "id": "limbio",
@@ -4025,7 +4341,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/limbio/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de LIMBIO, IF Goiano – Campus Ceres"
+        "alt": "LIMBIO, laboratório com bancadas de granito, equipamentos, salas de vidro e um pesquisador trabalhando numa mesa.",
+        "audioDescription": {
+          "text": "Laboratório amplo e claro, de paredes brancas com azulejos. Bancadas de granito acompanham as paredes, com equipamentos de laboratório, frascos e materiais. No meio, duas salas pequenas com paredes de vidro. Um jovem trabalha sentado numa mesa de madeira escura. Mais ao fundo, estufas e geladeiras brancas e, num canto, uma pessoa de jaleco branco junto a uma bancada. Perto da porta, um pequeno freezer azul com a marca CEBIO.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4040,7 +4361,7 @@
         }
       ],
       "icon": "microscope",
-      "summary": "Laboratório de Interações Microbianas e Biotecnologia para análises microbiológicas e pesquisa em ciências biológicas."
+      "summary": "LIMBIO, Laboratório de Interações Microbianas e Biotecnologia, usado em análises microbiológicas e pesquisas em ciências biológicas. Funciona no prédio do CIPPI."
     },
     {
       "id": "labam",
@@ -4053,7 +4374,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labam/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de LABAM, IF Goiano – Campus Ceres"
+        "alt": "LABAM, laboratório com bancadas de granito, geladeiras, computadores e equipamentos de análise.",
+        "audioDescription": {
+          "text": "Laboratório amplo e claro, com piso cerâmico, paredes brancas e azulejos. Bancadas de granito contornam a sala e a parte da frente, com equipamentos de análise, computadores e uma impressora. Há duas geladeiras brancas lado a lado, um freezer, um armário de madeira escura e cadeiras pretas de rodinha. Nas pontas, divisórias de vidro separam áreas com pias e outras bancadas. Janelas pequenas no alto deixam ver o exterior.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4068,7 +4394,7 @@
         }
       ],
       "icon": "flask-conical",
-      "summary": "Laboratório de Análises Biogeoquímicas e Ambientais para estudos ambientais e pesquisa aplicada."
+      "summary": "LABAM, Laboratório de Análises Biogeoquímicas e Ambientais, voltado a estudos ambientais e pesquisa aplicada. Funciona no prédio do CIPPI."
     },
     {
       "id": "patio-blocos-f-g",
@@ -4081,7 +4407,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-blocos-f-g/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Pátio dos Blocos F e G, IF Goiano – Campus Ceres"
+        "alt": "Pátio entre os Blocos F e G, com caminhos de tijolos, gramados, palmeiras e prédios de tijolo aparente.",
+        "audioDescription": {
+          "text": "Pátio ajardinado sob céu azul com nuvens grandes. Caminhos de tijolos se cruzam entre gramados verdes, com palmeiras e postes de luz. De um lado, prédios térreos de tijolo aparente e telhado de cerâmica, com portas verdes e canteiros de flores. Do outro, um estacionamento com carros e um prédio branco moderno, com uma caixa-d'água ao fundo.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4135,7 +4466,8 @@
           "target": "avicultura"
         }
       ],
-      "icon": "sofa"
+      "icon": "sofa",
+      "summary": "Pátio ajardinado que liga os Blocos F e G ao estacionamento e ao prédio do CIPPI."
     },
     {
       "id": "ovinocultura",
@@ -4148,7 +4480,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ovinocultura/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Ovinocultura, IF Goiano – Campus Ceres"
+        "alt": "Setor de Ovinocultura, com ovinos pastando num piquete cercado, galpão comprido de telhado vermelho e árvores.",
+        "audioDescription": {
+          "text": "Terreno de capim baixo e terra, em dia de sol com muitas nuvens. De um lado, um galpão comprido e baixo, de telhado de cerâmica vermelha e laterais abertas, com baias por dentro. Em frente a ele, num piquete cercado com mourões de madeira, alguns ovinos de pelagem escura pastam. Do outro lado, árvores grandes fazem sombra e, ao longe, aparecem outras construções do campus.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4208,7 +4545,7 @@
         }
       ],
       "icon": "paw-print",
-      "summary": "Setor dedicado à criação de aves e ovinos, com objetivo educacional e de pesquisa."
+      "summary": "O setor de Ovinocultura faz parte dos Laboratórios Educativos de Produção do campus, com atividades de ensino, pesquisa e extensão na criação de ovinos."
     },
     {
       "id": "sala-bloco-d",
@@ -4221,7 +4558,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-d/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Sala de Aula: Bloco D, IF Goiano – Campus Ceres"
+        "alt": "Sala de aula do Bloco D, com carteiras verdes, quadro de vidro, tela de projeção e janelas com venezianas verdes.",
+        "audioDescription": {
+          "text": "Sala de aula clara, de paredes brancas e piso de granitina. Carteiras escolares com assento verde e prancheta branca estão enfileiradas, voltadas para a parede da frente. Nessa parede, um quadro de vidro e uma tela de projeção branca. Um projetor está preso ao teto, ao lado de um aparelho de ar-condicionado. Uma parede tem janelas com venezianas verdes, e uma porta aberta, ao fundo, deixa entrar a luz de fora. Perto do quadro fica a mesa do professor.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4236,7 +4578,7 @@
         }
       ],
       "icon": "school",
-      "summary": "Sala de aula equipada com tecnologia audiovisual moderna para aulas teóricas e apresentações."
+      "summary": "Sala de aula do Bloco D, climatizada, com cerca de 56 m², carteiras, quadro de vidro, computador e projetor."
     },
     {
       "id": "sala-professores",
@@ -4249,7 +4591,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-professores/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Sala dos Professores, IF Goiano – Campus Ceres"
+        "alt": "Sala dos Professores, com baias de trabalho separadas por divisórias de vidro e alumínio.",
+        "audioDescription": {
+          "text": "Sala ampla dividida em baias individuais de trabalho, com divisórias de painel branco, alumínio e vidro na parte de cima. Dentro das baias, mesas, cadeiras e objetos pessoais. Um corredor central passa entre elas. Nas paredes há janelas com cortinas claras, um quadro de avisos amarelo e aparelhos de ar-condicionado.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4263,7 +4610,8 @@
           "target": "bloco-b"
         }
       ],
-      "icon": "users"
+      "icon": "users",
+      "summary": "Sala dos Professores, no Bloco B, com baias individuais de trabalho para os docentes."
     },
     {
       "id": "alojamento-masc-corredor",
@@ -4276,7 +4624,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-corredor/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Alojamento Masculino (Ensino Médio): corredor, IF Goiano – Campus Ceres"
+        "alt": "Corredor de entrada do Alojamento Masculino do Ensino Médio, com paredes de azulejo, bancos e extintor.",
+        "audioDescription": {
+          "text": "Hall de entrada com piso cerâmico vermelho e paredes revestidas de azulejos claros em diagonal. De um lado, uma porta de vidro aberta mostra a área externa iluminada pelo sol. No meio, começa um corredor comprido e escuro, com bancos de madeira. Há um extintor vermelho, avisos de papel colados na parede, uma longarina de cadeiras pretas, um quadro de cortiça, uma geladeira branca e uma televisão presa no alto.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4301,7 +4654,8 @@
         }
       ],
       "icon": "door-open",
-      "hidden": true
+      "hidden": true,
+      "summary": "Entrada da Residência Estudantil Masculina dos cursos técnicos, que reúne 14 apartamentos, sala de jogos, sala de TV e lavanderia."
     },
     {
       "id": "exposicao-30-anos",
@@ -4314,7 +4668,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/exposicao-30-anos/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Exposição 30 anos, IF Goiano – Campus Ceres"
+        "alt": "Exposição dos 30 anos do Campus Ceres no miniauditório, com painéis de fotos em estruturas metálicas pretas.",
+        "audioDescription": {
+          "text": "Sala ampla e clara, de piso de granitina e paredes brancas, montada como exposição. Estruturas metálicas pretas, em forma de painéis, sustentam fotos antigas e recentes do campus presas por fios. Junto à parede, quadros emoldurados estão apoiados no chão. Perto da entrada, uma mesa coberta com toalha preta tem folhas de papel e duas cadeiras. Um rapaz observa as fotos. Há um quadro branco, janelas com cortinas e uma porta aberta para a varanda.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4328,7 +4687,8 @@
           "target": "bloco-e"
         }
       ],
-      "icon": "landmark"
+      "icon": "landmark",
+      "summary": "Exposição de fotos sobre os 30 anos do Campus Ceres, inaugurado em 1994, montada no miniauditório do Bloco E."
     },
     {
       "id": "lab-dispositivos-moveis",
@@ -4341,7 +4701,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-dispositivos-moveis/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Dispositivos Móveis, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Dispositivos Móveis, com mesas de madeira em semicírculo, notebooks brancos e cadeiras pretas.",
+        "audioDescription": {
+          "text": "Sala grande e clara, com teto em duas abóbadas e piso de granitina. Várias mesas de madeira escura em formato de semicírculo estão espalhadas pela sala, cada uma com notebooks brancos e cadeiras pretas em volta. No centro, a mesa do professor com um projetor. Na parede da frente, um quadro branco comprido. Postes finos de metal descem do teto até as mesas, levando energia. Há janelas largas com persianas, portas de madeira, armários e aparelhos de ar-condicionado.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4378,7 +4743,8 @@
           }
         }
       ],
-      "icon": "smartphone"
+      "icon": "smartphone",
+      "summary": "Laboratório de Dispositivos Móveis, com cerca de 120 m², 46 notebooks, 12 tablets, projetor e quadro branco, organizado em mesas de trabalho em grupo."
     },
     {
       "id": "lab-pedagogia",
@@ -4391,7 +4757,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-pedagogia/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Práticas Pedagógicas, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Práticas Pedagógicas, com mesa central de granito e bancadas cheias de maquetes e materiais didáticos.",
+        "audioDescription": {
+          "text": "Sala clara com uma mesa de granito muito comprida no centro. Na parede do fundo, o letreiro azul Laboratório de Práticas Pedagógicas, acima de janelas com persianas. Ao longo das paredes, bancadas cheias de maquetes, jogos e materiais didáticos coloridos, como uma maquete sobre herbivoria. Num canto, uma escultura de um animal preto com penas em leque, feita de material reciclado. Há quadros brancos nas pontas, desenhos de alunos numa parede, cadeiras plásticas brancas e uma porta de madeira.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4419,7 +4790,7 @@
         }
       ],
       "icon": "graduation-cap",
-      "summary": "Ambiente para desenvolvimento de metodologias educacionais, pesquisa em ensino e preparação de materiais didáticos."
+      "summary": "Laboratório de Práticas Pedagógicas, usado por estudantes dos cursos técnicos e das licenciaturas para produzir materiais didáticos e desenvolver atividades de ensino."
     },
     {
       "id": "sala-bloco-e",
@@ -4432,7 +4803,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-e/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Sala de Aula: Bloco E, IF Goiano – Campus Ceres"
+        "alt": "Sala de aula do Bloco E, com carteiras verdes, quadro branco, cartazes na parede e projetor no teto.",
+        "audioDescription": {
+          "text": "Sala de aula clara, de paredes brancas e piso de granitina. Dezenas de carteiras escolares com assento verde e prancheta branca estão espalhadas pela sala. Na parede da frente, um quadro branco e a mesa do professor; um projetor está preso ao teto. Em outra parede, cartazes de papel feitos pelos alunos e um mosaico de pequenas fotos em preto e branco. Há janelas com cortinas claras e aparelhos de ar-condicionado.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4447,7 +4823,7 @@
         }
       ],
       "icon": "school",
-      "summary": "Sala de aula equipada com tecnologia audiovisual moderna para aulas teóricas e apresentações."
+      "summary": "Sala de aula do Bloco E, com carteiras, quadro branco e projetor."
     },
     {
       "id": "lab-inteligencia-artificial",
@@ -4460,7 +4836,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-inteligencia-artificial/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Inteligência Artificial, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Inteligência Artificial, com computadores em bancadas de granito ao longo das paredes e um quadro branco.",
+        "audioDescription": {
+          "text": "Sala clara, de paredes brancas e piso de granitina. Bancadas de granito cinza com computadores de monitor preto e cadeiras pretas contornam a sala. Na parede da frente, um quadro branco grande. Há uma porta de madeira, uma caixa de som presa à parede, janelas com persianas claras, um projetor no teto e aparelhos de ar-condicionado.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4487,7 +4868,8 @@
           }
         }
       ],
-      "icon": "brain-circuit"
+      "icon": "brain-circuit",
+      "summary": "Laboratório de Inteligência Artificial, com 41 computadores com Linux Mint, projetor e quadro branco."
     },
     {
       "id": "trilha-2",
@@ -4500,7 +4882,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-2/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 2, IF Goiano – Campus Ceres"
+        "alt": "Segundo ponto da Trilha Ecológica, caminho de terra entre touceiras altas de bambu.",
+        "audioDescription": {
+          "text": "Trilha de terra coberta de folhas secas de bambu, que passa entre touceiras altas e densas de bambu verde. Os bambus se curvam no alto e formam um arco sobre o caminho, filtrando a luz do sol. De um lado, por entre os bambus, aparece o brilho da água de um curso d'água. Uma cerca baixa de estacas acompanha um trecho do caminho.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4539,7 +4926,8 @@
         "yaw": -11.2,
         "pitch": -7.7
       },
-      "hidden": true
+      "hidden": true,
+      "summary": "Segundo ponto da Trilha Ecológica, ainda dentro do bambuzal, próximo ao curso d'água."
     },
     {
       "id": "piscicultura",
@@ -4552,7 +4940,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscicultura/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Piscicultura, IF Goiano – Campus Ceres"
+        "alt": "Tanque de piscicultura com água barrenta, cercado por estradas de terra vermelha e vegetação.",
+        "audioDescription": {
+          "text": "Grande tanque de água barrenta, de margens cobertas por capim alto, sob céu azul e sol forte. Duas estradas de terra vermelha, com marcas de pneus, contornam o tanque. Em volta, arbustos, árvores e algumas flores amarelas. Ao fundo, na outra margem, uma mata. De um lado aparecem um poste de luz e uma construção de telhado vermelho.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4580,7 +4973,8 @@
           }
         }
       ],
-      "icon": "fish"
+      "icon": "fish",
+      "summary": "Tanque do setor de Piscicultura, usado em aulas e pesquisas sobre criação de peixes. Fica perto da Suinocultura."
     },
     {
       "id": "academia-musculacao-fundos",
@@ -4593,7 +4987,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao-fundos/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Academia de Musculação (fundos), IF Goiano – Campus Ceres"
+        "alt": "Fundos da academia de musculação, com aparelhos de musculação, parede de tijolo aparente e teto de madeira.",
+        "audioDescription": {
+          "text": "Outra parte da academia, com teto de madeira escura e piso de cimento esverdeado. Uma parede de tijolo aparente divide o espaço, com uma passagem larga para a sala da frente. Em volta, aparelhos de musculação brancos com assentos pretos, suportes de anilhas, um espelho, ventiladores de parede e janelas que deixam entrar a luz do dia.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4608,7 +5007,8 @@
         }
       ],
       "icon": "dumbbell",
-      "hidden": true
+      "hidden": true,
+      "summary": "Fundos da academia de musculação, com mais aparelhos de treino."
     },
     {
       "id": "lab-quimica",
@@ -4621,7 +5021,12 @@
         "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-quimica/360-4k.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Laboratório de Química, IF Goiano – Campus Ceres"
+        "alt": "Laboratório de Química, com bancadas de granito, armários de vidrarias, chuveiro de emergência e quadro branco.",
+        "audioDescription": {
+          "text": "Laboratório de paredes brancas com revestimento bege embaixo e piso de granitina escura. De um lado, uma bancada comprida de granito com banquetas de madeira, frascos, suportes e tubulações de gás; um estudante de jaleco branco trabalha nela. Na parede, armários de madeira com portas de vidro guardam vidrarias. No centro, um quadro branco grande. Do outro lado, uma porta de madeira, extintores de incêndio, um chuveiro de emergência com lava-olhos e uma bancada branca com pia e reagentes.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4649,7 +5054,7 @@
         }
       ],
       "icon": "test-tube",
-      "summary": "Espaço de análise e experimentos químicos com equipamentos especializados e área de segurança adequada."
+      "summary": "Laboratório de Química, usado em aulas práticas pelos estudantes do ensino médio técnico e da Licenciatura em Ciências Biológicas. Tem chuveiro de emergência e lava-olhos."
     },
     {
       "id": "trilha-8",
@@ -4662,7 +5067,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-8/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 8, IF Goiano – Campus Ceres"
+        "alt": "Oitavo ponto da Trilha Ecológica, caminho de terra vermelha em mata de cerrado, com placas de identificação de árvores.",
+        "audioDescription": {
+          "text": "Trilha estreita de terra vermelha que atravessa uma mata de cerrado, com árvores de troncos finos e tortuosos e o chão coberto de folhas secas e galhos. A luz do dia passa pelas copas. Perto do caminho, pequenas placas brancas presas em estacas e nos troncos identificam as árvores.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4691,7 +5101,8 @@
         "yaw": 1.7,
         "pitch": -2.8
       },
-      "hidden": true
+      "hidden": true,
+      "summary": "Oitavo ponto da Trilha Ecológica, já perto da Apicultura, com placas que identificam as árvores do cerrado."
     },
     {
       "id": "labti-plantacao-vertical",
@@ -4704,7 +5115,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-plantacao-vertical/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de LabTI: Plantação Vertical, IF Goiano – Campus Ceres"
+        "alt": "Plantação vertical do LabTI, com prateleiras de mudas iluminadas por painéis de LED roxos, azuis e vermelhos.",
+        "audioDescription": {
+          "text": "Sala pequena tomada por uma luz roxa. Duas estruturas metálicas de prateleiras sustentam painéis de LED que emitem luz azul, vermelha e roxa sobre as plantas. Numa delas, bandejas com pequenos discos de substrato para germinação. Na outra, vasos pretos com mudas de folhas verdes e arroxeadas em dois níveis. No chão, um reservatório redondo preto e, nos cantos, banquinhos de madeira.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4719,7 +5135,8 @@
         }
       ],
       "icon": "sprout",
-      "hidden": true
+      "hidden": true,
+      "summary": "Sala de plantação vertical do LabTI, onde mudas crescem em prateleiras sob luz de LED."
     },
     {
       "id": "labti-automacao-agricola",
@@ -4732,7 +5149,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-automacao-agricola/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de LabTI: Automação Agrícola, IF Goiano – Campus Ceres"
+        "alt": "Sala de automação agrícola do LabTI, com armário de componentes eletrônicos, computadores e banners do laboratório.",
+        "audioDescription": {
+          "text": "Sala de paredes brancas e piso claro. Um armário de madeira escura com prateleiras abertas guarda placas eletrônicas, fios, sensores e caixas de componentes; em cima dele, dois monitores. Uma bancada comprida escura, junto à janela com cortinas claras, tem computadores e um notebook. Nas paredes, banners azuis e verdes com a marca LabTI. Há mesas de escritório com cadeiras pretas e uma porta de madeira.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4747,7 +5169,8 @@
         }
       ],
       "icon": "cpu",
-      "hidden": true
+      "hidden": true,
+      "summary": "Sala de automação agrícola do LabTI, com computadores e componentes eletrônicos para projetos de sensores e controle."
     },
     {
       "id": "labti-irrigacao",
@@ -4760,7 +5183,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-irrigacao/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de LabTI: Irrigação, IF Goiano – Campus Ceres"
+        "alt": "Sala de irrigação do LabTI, com armários de madeira escura, bancada com pia e peças de tubulação e conexões.",
+        "audioDescription": {
+          "text": "Sala de paredes brancas e azulejos, com piso de granitina. No centro, um conjunto alto de armários de madeira escura com portas numeradas por etiquetas. De um lado, uma bancada de granito com pia, caixas e um rolo de material preto. Do outro, junto à janela, uma bancada com conexões, registros, filtros e tubos de irrigação azuis e pretos, e banquetas de madeira. No chão, um trecho de tubulação montado. Há também uma porta de madeira e um armário menor.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4775,7 +5203,8 @@
         }
       ],
       "icon": "droplets",
-      "hidden": true
+      "hidden": true,
+      "summary": "Sala de irrigação do LabTI, com peças, tubos e conexões usados em pesquisas de sistemas de irrigação."
     },
     {
       "id": "alojamento-masc-quarto",
@@ -4788,7 +5217,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-quarto/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Alojamento Masculino (Ensino Médio): quarto, IF Goiano – Campus Ceres"
+        "alt": "Quarto do Alojamento Masculino do Ensino Médio, com beliches de metal branco, armários verdes e toalhas penduradas.",
+        "audioDescription": {
+          "text": "Quarto amplo de paredes brancas com a parte de baixo pintada de verde-escuro e piso de granitina. Há beliches e camas de metal branco, algumas com colchão e outras só com o estrado de madeira. De um lado, um conjunto de armários de aço verdes, com malas em cima. Ao lado, um cabideiro de madeira com toalhas penduradas. As janelas ficam no alto, com venezianas verdes, e há duas passagens para outras partes do alojamento, além de um quadro de avisos.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4813,7 +5247,8 @@
         }
       ],
       "icon": "bed-double",
-      "hidden": true
+      "hidden": true,
+      "summary": "Quarto da Residência Estudantil Masculina dos cursos técnicos, com capacidade para até 8 estudantes."
     },
     {
       "id": "trilha-3",
@@ -4826,7 +5261,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-3/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 3, IF Goiano – Campus Ceres"
+        "alt": "Terceiro ponto da Trilha Ecológica, trilha de terra batida entre árvores finas, com folhas secas no chão.",
+        "audioDescription": {
+          "text": "Trilha larga de terra batida e clara, que sobe levemente entre árvores de troncos finos. O chão em volta é coberto de folhas secas e plantas baixas. As copas das árvores formam uma cobertura verde, com claros por onde passa a luz do sol. Mais à frente, a trilha se divide e segue para dentro da mata.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4865,7 +5305,8 @@
         "yaw": -177.6,
         "pitch": -0.7
       },
-      "hidden": true
+      "hidden": true,
+      "summary": "Terceiro ponto da Trilha Ecológica, em trecho de mata."
     },
     {
       "id": "trilha-7",
@@ -4878,7 +5319,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-7/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 7, IF Goiano – Campus Ceres"
+        "alt": "Sétimo ponto da Trilha Ecológica, clareira com banco de madeira e caminhos de terra entre arbustos do cerrado.",
+        "audioDescription": {
+          "text": "Clareira no fim da tarde, com céu azul-claro e vegetação em sombra. No centro, um banco comprido de madeira, levemente curvo, convida ao descanso. Dois caminhos de terra vermelha partem da clareira entre capim alto, arbustos e árvores baixas do cerrado. Ao fundo, a copa de algumas árvores ainda recebe a luz dourada do sol.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4923,7 +5369,8 @@
         }
       ],
       "icon": "7",
-      "hidden": true
+      "hidden": true,
+      "summary": "Sétimo ponto da Trilha Ecológica, uma clareira com banco para descanso."
     },
     {
       "id": "alojamento-masc-sala-estudo",
@@ -4936,7 +5383,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-sala-estudo/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Alojamento Masculino (Ensino Médio): sala de estudos, IF Goiano – Campus Ceres"
+        "alt": "Sala de estudos do Alojamento Masculino, com bancada comprida de concreto, tomadas e paredes brancas e verdes.",
+        "audioDescription": {
+          "text": "Sala de paredes brancas com a parte de baixo pintada de verde-escuro e piso de granitina. Ao longo de uma parede, uma bancada comprida de concreto, com tomadas e pontos de rede logo acima. As janelas ficam no alto, com caixilhos verdes. Uma porta verde aberta leva a um corredor e, mais adiante, a um quarto com camas, onde uma pessoa passa.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -4974,7 +5426,8 @@
         }
       ],
       "icon": "lamp-desk",
-      "hidden": true
+      "hidden": true,
+      "summary": "Sala de estudos da Residência Estudantil Masculina, com bancada, tomadas e pontos de internet cabeada."
     },
     {
       "id": "trilha-4",
@@ -4987,7 +5440,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 4, IF Goiano – Campus Ceres"
+        "alt": "Quarto ponto da Trilha Ecológica, bifurcação de trilhas de terra vermelha dentro de uma mata.",
+        "audioDescription": {
+          "text": "Trilha de terra vermelha que se divide em dois caminhos dentro de uma mata de árvores de troncos finos, arbustos e cipós. O chão tem folhas secas e pequenos galhos. As copas fecham o alto e a luz do sol aparece no fundo, entre as folhas. De um lado, um tronco mais grosso se destaca perto do caminho.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -5036,7 +5494,8 @@
         "yaw": 0,
         "pitch": 0
       },
-      "hidden": true
+      "hidden": true,
+      "summary": "Quarto ponto da Trilha Ecológica, onde a trilha se divide e há um atalho."
     },
     {
       "id": "trilha-4-atalho",
@@ -5049,7 +5508,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4-atalho/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: atalho do ponto 4, IF Goiano – Campus Ceres"
+        "alt": "Atalho do quarto ponto da Trilha Ecológica, caminho de terra vermelha que sobe entre árvores finas.",
+        "audioDescription": {
+          "text": "Caminho estreito de terra vermelha que sobe em linha reta por dentro de uma mata, entre árvores altas de troncos finos e claros. O chão tem folhas secas e pequenas plantas. A luz do sol entra por entre as copas e ilumina o fim do caminho. De um lado, outro trecho de trilha faz uma curva e se afasta.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -5084,7 +5548,8 @@
         }
       ],
       "icon": "footprints",
-      "hidden": true
+      "hidden": true,
+      "summary": "Atalho que sai do quarto ponto da Trilha Ecológica e encurta o percurso até o sétimo ponto."
     },
     {
       "id": "trilha-6",
@@ -5097,7 +5562,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-6/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 6, IF Goiano – Campus Ceres"
+        "alt": "Sexto ponto da Trilha Ecológica, trecho de mata fechada com cipós, árvores grandes e luz do sol entre as folhas.",
+        "audioDescription": {
+          "text": "Trecho de mata mais fechada, com árvores de vários tamanhos e um tronco grosso e escuro em destaque. Cipós grossos se curvam perto do chão e sobem pelos troncos. O chão de terra vermelha é coberto de folhas secas. A luz do sol atravessa a mata em faixas claras e ilumina parte da trilha.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -5132,7 +5602,8 @@
         }
       ],
       "icon": "6",
-      "hidden": true
+      "hidden": true,
+      "summary": "Sexto ponto da Trilha Ecológica, em trecho de mata mais fechada."
     },
     {
       "id": "trilha-5",
@@ -5145,7 +5616,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-5/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Trilha Ecológica: ponto 5, IF Goiano – Campus Ceres"
+        "alt": "Quinto ponto da Trilha Ecológica, trilha de terra entre árvores de troncos tortuosos e folhas secas no chão.",
+        "audioDescription": {
+          "text": "Trilha de terra vermelha que faz curvas por dentro de uma mata de árvores de troncos finos e tortuosos, uma delas bem arqueada sobre o caminho. O chão é coberto de folhas secas, com algumas plantas novas de folhas verdes. As copas formam uma cobertura verde com muitos claros de luz.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": [
         {
@@ -5170,14 +5646,15 @@
         }
       ],
       "icon": "5",
-      "hidden": true
+      "hidden": true,
+      "summary": "Quinto ponto da Trilha Ecológica, em trecho de mata."
     },
     {
       "id": "piscina",
       "title": "Piscina",
       "icon": "waves",
       "category": "nucleo-esportivo",
-      "summary": "Instalação aquática para aulas de natação, treinamento e atividades recreativas.",
+      "summary": "Piscina do complexo esportivo vista do alto, com os quiosques e o setor de Mecanização Agrícola ao redor.",
       "media": {
         "type": "photo360",
         "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscina/360.jpg",
@@ -5185,7 +5662,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscina/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Piscina, IF Goiano – Campus Ceres"
+        "alt": "Vista aérea da piscina, com a água azul em primeiro plano, quiosques, galpões e pastos ao redor.",
+        "audioDescription": {
+          "text": "Vista do alto, feita por drone, sobre a piscina. Em primeiro plano, a água azul-clara com faixas pretas de raia no fundo e a borda de cerâmica alaranjada. Em volta, pequenas construções de telhado vermelho, um gramado com palmeiras jovens e caminhos de terra. Mais adiante, quiosques redondos de telhado de cerâmica, dois galpões de cobertura metálica arredondada, árvores e, ao longe, pastos verdes e morros.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": []
     },
@@ -5194,7 +5676,7 @@
       "title": "Fruticultura",
       "icon": "apple",
       "category": "setores-de-producao",
-      "summary": "Área de cultivo de frutas para ensino, pesquisa e produção experimental.",
+      "summary": "Área de Fruticultura, ao lado da Área Experimental, com pomares e estufas usados em aulas e pesquisas.",
       "media": {
         "type": "photo360",
         "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/360.jpg",
@@ -5202,7 +5684,12 @@
         "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/capa.jpg"
       },
       "a11y": {
-        "alt": "Foto 360° de Fruticultura, IF Goiano – Campus Ceres"
+        "alt": "Vista do alto da área de Fruticultura e da Área Experimental, com pomar em fileiras, estufas e canteiros de terra vermelha.",
+        "audioDescription": {
+          "text": "Vista do alto, feita de cima de um telhado claro, sobre uma área de cultivo em dia de céu azul. De um lado, um pomar de árvores baixas plantadas em fileiras regulares e, do outro, talhões de frutíferas e outras culturas. No meio, chão de terra vermelha com canteiros, estufas de plástico branco em forma de túnel, uma estufa aberta com bancadas de mudas, caixas-d'água e reservatórios. Ao fundo, prédios brancos e morros no horizonte.",
+          "reviewed": false,
+          "source": "ai"
+        }
       },
       "hotspots": []
     }
