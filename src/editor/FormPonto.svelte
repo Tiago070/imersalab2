@@ -1,10 +1,11 @@
 <script>
   import CampoIcone from './CampoIcone.svelte';
   import CampoMidia from './CampoMidia.svelte';
-  import { ajustarTipo, slugify, idLivre } from './modelo.js';
+  import EscolhaCena from './EscolhaCena.svelte';
+  import { ajustarTipo, slugify, idLivre, temPontoPara } from './modelo.js';
   import { ed } from './estado.svelte.js';
 
-  let { ponto, cena, tour, vista, olharPara, onremover, onduplicar } = $props();
+  let { ponto, cena, tour, vista, olharPara, onremover, onduplicar, onirpara, oncriarvolta } = $props();
 
   const TIPOS = [
     ['navigation', 'Navegação (leva a outra cena)'],
@@ -23,14 +24,15 @@
   ];
 
   const temCartao = $derived(['info', 'media', 'sensory-bridge'].includes(ponto.type) || !!ponto.card);
-  const destinos = $derived(tour.scenes.filter((s) => s.id !== cena.id));
+  const cenaDestino = $derived(tour.scenes.find((s) => s.id === ponto.target));
+  const faltaVolta = $derived(ponto.type === 'navigation' && cenaDestino && !temPontoPara(cenaDestino, cena.id));
 
   function trocarTipo(e) {
     ponto.type = e.currentTarget.value;
     ajustarTipo(ponto);
   }
-  function escolherDestino(e) {
-    ponto.target = e.currentTarget.value;
+  function escolherDestino(id) {
+    ponto.target = id;
     const s = tour.scenes.find((x) => x.id === ponto.target);
     if (s && (!ponto.label || ponto.label === 'Ir para…')) ponto.label = s.title;
   }
@@ -65,13 +67,18 @@
   </div>
 
   {#if ponto.type === 'navigation'}
-    <div class="campo">
-      <label for="p-destino">Cena de destino</label>
-      <select id="p-destino" value={ponto.target ?? ''} onchange={escolherDestino}>
-        <option value="" disabled>Escolha…</option>
-        {#each destinos as s (s.id)}<option value={s.id}>{s.title}</option>{/each}
-      </select>
-    </div>
+    <EscolhaCena {tour} valor={ponto.target} excluir={cena.id} onescolher={escolherDestino} />
+    {#if cenaDestino}
+      <div class="linha linha--botoes">
+        <button type="button" class="btn btn--pequeno" onclick={() => onirpara(cenaDestino.id)} title="Também: duplo clique no ponto">Ir para "{cenaDestino.title}" →</button>
+      </div>
+      {#if faltaVolta}
+        <p class="nota nota--alerta">
+          Em "{cenaDestino.title}" não há ponto que volte para cá.
+          <button type="button" class="link" onclick={oncriarvolta}>Criar o ponto de volta</button>
+        </p>
+      {/if}
+    {/if}
   {/if}
 
   <fieldset class="grupo">
@@ -90,7 +97,7 @@
       <button type="button" class="btn btn--pequeno" onclick={trazerParaVista}>Mover para o centro da vista</button>
       <button type="button" class="btn btn--pequeno" onclick={() => olharPara(ponto.position)}>Olhar para o ponto</button>
     </div>
-    <small>Dica: arraste o ponto na foto para ajustar.</small>
+    <small>Arraste o ponto na foto, ou use as setas do teclado (Shift move mais).</small>
   </fieldset>
 
   <CampoIcone bind:valor={ponto.icon} ajuda={ponto.type === 'navigation' ? 'Vazio = usa o ícone da cena de destino.' : ''} />
@@ -137,8 +144,8 @@
     <button type="button" class="link" onclick={() => (ponto.card = { title: ponto.label, text: '' })}>+ Adicionar cartão a este ponto</button>
   {/if}
 
-  <fieldset class="grupo">
-    <legend>Acessibilidade</legend>
+  <details class="grupo">
+    <summary>Acessibilidade {ponto.a11y?.description ? '(preenchida)' : '(sem descrição)'}</summary>
     <div class="campo">
       <label for="p-desc">Descrição para o modo áudio e leitores de tela</label>
       <textarea id="p-desc" rows="3" bind:value={ponto.a11y.description} placeholder="O que a pessoa encontra ao ativar este ponto"></textarea>
@@ -149,7 +156,7 @@
         {#each HAPTICOS as [v, t] (v)}<option value={v}>{t}</option>{/each}
       </select>
     </div>
-  </fieldset>
+  </details>
 
   <details class="grupo">
     <summary>Avançado</summary>
