@@ -528,13 +528,18 @@ function renderMenu() {
   }
 
   const lista = $('#lista-cenas');
+  const norm = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const irPara = (id) => {
+    state.route = null;
+    $('#menu-cenas').close();
+    goTo(id, { fromNavigation: true });
+  };
+  const grupos = agruparCenasInternas(tour);
   for (const s of tour.scenes) {
+    if (grupos.parentOf.has(s.id)) continue; // aparece dentro do ambiente principal
     const li = document.createElement('li');
     li.dataset.category = s.category;
-    li.dataset.search = `${s.title} ${tour.categoryName.get(s.category) ?? ''}`
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .toLowerCase();
+    li.dataset.search = norm(`${s.title} ${tour.categoryName.get(s.category) ?? ''}`);
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'cena-item';
@@ -545,12 +550,44 @@ function renderMenu() {
     b.innerHTML = `${thumb}<span class="cena-item__texto"><span class="cena-item__titulo"></span><span class="cena-item__cat"></span></span>`;
     b.querySelector('.cena-item__titulo').textContent = s.title;
     b.querySelector('.cena-item__cat').textContent = tour.categoryName.get(s.category) ?? '';
-    b.addEventListener('click', () => {
-      state.route = null;
-      $('#menu-cenas').close();
-      goTo(s.id, { fromNavigation: true });
-    });
+    b.addEventListener('click', () => irPara(s.id));
     li.append(b);
+
+    // Pontos da trilha e salas internas ficam agrupados embaixo do ambiente principal.
+    const filhos = grupos.children.get(s.id) ?? [];
+    if (filhos.length) {
+      li.classList.add('cena-grupo');
+      const sub = document.createElement('ul');
+      sub.className = 'cena-grupo__lista';
+      sub.id = `grupo-${s.id}`;
+      sub.hidden = true;
+      const abrir = document.createElement('button');
+      abrir.type = 'button';
+      abrir.className = 'cena-grupo__abrir';
+      abrir.setAttribute('aria-expanded', 'false');
+      abrir.setAttribute('aria-controls', sub.id);
+      const rotulo = s.category === 'trilha-ecologica' ? 'pontos' : 'espaços';
+      abrir.innerHTML = `${icon('chevron-down', { size: 16 })}<span></span>`;
+      abrir.querySelector('span').textContent = `Mais ${filhos.length} ${filhos.length === 1 ? rotulo.slice(0, -1) : rotulo} aqui dentro`;
+      abrir.addEventListener('click', () => {
+        const aberto = abrir.getAttribute('aria-expanded') !== 'true';
+        abrir.setAttribute('aria-expanded', String(aberto));
+        filterMenu();
+      });
+      for (const f of filhos) {
+        const fli = document.createElement('li');
+        fli.dataset.search = norm(`${f.title} ${s.title}`);
+        const fb = document.createElement('button');
+        fb.type = 'button';
+        fb.className = 'cena-subitem';
+        fb.dataset.scene = f.id;
+        fb.textContent = f.title.replace(`${s.title}: `, '').replace(/^Trilha Ecológica: /, '');
+        fb.addEventListener('click', () => irPara(f.id));
+        fli.append(fb);
+        sub.append(fli);
+      }
+      li.append(abrir, sub);
+    }
     lista.append(li);
   }
 
@@ -613,12 +650,75 @@ function filterMenu() {
   let visible = 0;
   for (const li of $('#lista-cenas').children) {
     const matchCat = state.filter === 'todas' || li.dataset.category === state.filter;
-    const show = matchCat && (!q || li.dataset.search.includes(q));
+    const sub = li.querySelector('.cena-grupo__lista');
+    let filhosAchados = 0;
+    if (sub) {
+      const aberto = li.querySelector('.cena-grupo__abrir').getAttribute('aria-expanded') === 'true';
+      for (const fli of sub.children) {
+        const achou = q && fli.dataset.search.includes(q);
+        fli.hidden = q ? !achou : false;
+        if (achou) filhosAchados += 1;
+      }
+      // Na busca, os espaços internos que combinam aparecem mesmo com o grupo fechado.
+      sub.hidden = q ? filhosAchados === 0 : !aberto;
+      if (!sub.hidden) visible += q ? filhosAchados : sub.children.length;
+    }
+    const show = matchCat && (!q || li.dataset.search.includes(q) || filhosAchados > 0);
     li.hidden = !show;
     if (show) visible += 1;
   }
   $('#menu-vazio').hidden = visible > 0;
   announce(`${visible} ambientes`);
+}
+
+// Liga cada cena interna (marcada como hidden) ao ambiente principal mais próximo, seguindo os
+// pontos de navegação de trás para frente e preferindo um ambiente da mesma área.
+export function agruparCenasInternas(tour) {
+  const byId = new Map(tour.scenes.map((s) => [s.id, s]));
+  const entradas = new Map();
+  for (const s of tour.scenes)
+    for (const h of s.hotspots ?? []) {
+      if (!h.target || !byId.has(h.target)) continue;
+      if (!entradas.has(h.target)) entradas.set(h.target, []);
+      entradas.get(h.target).push(s.id);
+    }
+  const parentOf = new Map();
+  for (const s of tour.scenes) {
+    if (!s.hidden) continue;
+    const vistos = new Set([s.id]);
+    let fila = [s.id];
+    let mesmaArea = null;
+    let qualquer = null;
+    while (fila.length && !mesmaArea) {
+      const prox = [];
+      for (const id of fila)
+        for (const de of entradas.get(id) ?? []) {
+          if (vistos.has(de)) continue;
+          vistos.add(de);
+          const c = byId.get(de);
+          if (c.hidden) prox.push(de);
+          else if (de !== tour.tour.startScene) {
+            if (c.category === s.category) mesmaArea ??= de;
+            else qualquer ??= de;
+          }
+        }
+      fila = prox;
+    }
+    const pai = mesmaArea ?? qualquer;
+    if (pai) parentOf.set(s.id, pai);
+  }
+  const children = new Map();
+  for (const s of tour.scenes) {
+    const pai = parentOf.get(s.id);
+    if (!pai) continue;
+    if (!children.has(pai)) children.set(pai, []);
+    children.get(pai).push(s);
+  }
+  // Ordem natural: ponto 2, 3, 4, atalho do ponto 4, 5...
+  const num = (s) => Number(s.title.match(/(\d+)\s*$/)?.[1] ?? s.title.match(/(\d+)/)?.[1] ?? 0);
+  for (const lista of children.values())
+    lista.sort((a, b) => num(a) - num(b) || a.title.length - b.title.length || a.title.localeCompare(b.title, 'pt'));
+  return { parentOf, children };
 }
 
 // ---------------------------------------------------------------- roteiros

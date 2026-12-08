@@ -174,6 +174,22 @@ try {
   await page.waitForFunction(() => !document.querySelector('#menu-cenas').open);
   ok('escolher cena no menu fecha o menu');
 
+  // Pontos da trilha e salas internas agrupados embaixo do ambiente principal
+  await page.keyboard.press('m');
+  await page.waitForSelector('#menu-cenas[open]');
+  await page.fill('#busca-cena', '');
+  await page.dispatchEvent('#busca-cena', 'input');
+  const grupo = page.locator('.cena-grupo:has([data-scene="trilha-1"]) .cena-grupo__abrir');
+  await grupo.click();
+  const pontos = await page.locator('#grupo-trilha-1 li:not([hidden]) button').allTextContents();
+  assert.equal(pontos[0], 'ponto 2', 'pontos da trilha fora de ordem');
+  assert.ok(pontos.length >= 6, 'grupo da trilha com poucos pontos');
+  await page.fill('#busca-cena', 'irrigacao');
+  const sala = await page.locator('#lista-cenas [data-scene="labti-irrigacao"]').isVisible();
+  assert.ok(sala, 'busca deveria mostrar a sala interna do LabTI');
+  ok(`ambientes internos agrupados (${pontos.length} pontos na trilha) e achados pela busca`);
+  await page.keyboard.press('Escape');
+
   // Abas do menu: roteiros ocupam um painel próprio e a lista de ambientes continua inteira
   await page.keyboard.press('m');
   await page.waitForSelector('#menu-cenas[open]');

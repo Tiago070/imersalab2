@@ -401,7 +401,7 @@ const PAGE = 6;
 function showMenu() {
   openPanel((p) => {
     const cats = ctx.tour.categories
-      .map((c) => ({ ...c, n: ctx.tour.scenes.filter((s) => s.category === c.id).length }))
+      .map((c) => ({ ...c, n: ctx.tour.scenes.filter((s) => s.category === c.id && !s.hidden).length }))
       .filter((c) => c.n > 0);
     add(p, textPlane({ width: 2.3, height: 0.24, title: 'Escolha uma área do tour', align: 'center', bg: 'rgba(15,23,42,0.85)', size: 46, maxLines: 1 }), 0, 0.95);
     cats.forEach((c, i) => {
@@ -419,7 +419,7 @@ function showMenu() {
 function showScenes(catId, page) {
   openPanel((p) => {
     const cat = ctx.tour.categories.find((c) => c.id === catId);
-    const scenes = ctx.tour.scenes.filter((s) => s.category === catId);
+    const scenes = ctx.tour.scenes.filter((s) => s.category === catId && !s.hidden);
     const pages = Math.ceil(scenes.length / PAGE);
     const title = pages > 1 ? `${cat.name} (${page + 1}/${pages})` : cat.name;
     add(p, textPlane({ width: 2.3, height: 0.24, title, align: 'center', bg: 'rgba(15,23,42,0.85)', size: 50, maxLines: 1 }), 0, 0.95);

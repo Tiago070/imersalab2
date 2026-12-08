@@ -802,6 +802,74 @@ dialog *,
   border: 2px solid var(--laranja);
   background: rgb(249 115 22 / 0.16);
 }
+.cena-grupo {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+/* Grupo aberto ocupa a linha inteira, com os espaços internos lado a lado. */
+.cena-grupo:has(.cena-grupo__lista:not([hidden])) {
+  grid-column: 1 / -1;
+}
+.cena-grupo:has(.cena-grupo__lista:not([hidden])) > .cena-item {
+  max-width: 420px;
+}
+.cena-grupo__abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: start;
+  min-height: 36px;
+  padding: 0.2rem 0.75rem 0.2rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fdba74;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cena-grupo__abrir:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.cena-grupo__abrir svg {
+  transition: transform 0.2s ease;
+}
+.cena-grupo__abrir[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.cena-grupo__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  padding: 0 0 0 0.75rem;
+  border-left: 2px solid rgb(249 115 22 / 0.5);
+  list-style: none;
+}
+.cena-grupo__lista[hidden] {
+  display: none;
+}
+.cena-subitem {
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+.cena-subitem:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.cena-subitem[aria-current] {
+  border-color: var(--laranja);
+  background: rgb(249 115 22 / 0.2);
+}
 .cena-item img,
 .cena-item__sem-foto {
   flex: none;
