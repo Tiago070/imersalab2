@@ -5,7 +5,8 @@
 import { salvarRascunho, lerRascunho, salvarArquivo, lerArquivo, PREFIXO_LOCAL, ehLocal } from '../shared/rascunho.js';
 import { tourUrl } from '../shared/tour.js';
 import { novoTour, prepararParaEdicao, limpar } from './modelo.js';
-import { temToken, lerTourDoGithub, shaNaMain, publicarTour } from '../shared/github.js';
+import { temToken, lerTourDoGithub, lerTourPorSha, shaNaMain, publicarTour } from '../shared/github.js';
+import { mesclar3 } from './mesclar.js';
 
 export const ed = $state({
   tour: null,
@@ -143,7 +144,7 @@ async function resumoHash(tour) {
  * confirmar(texto) é chamado quando a main mudou depois que o rascunho foi aberto.
  */
 export async function publicar(confirmar, resumo = '') {
-  const tour = limpar($state.snapshot(ed.tour));
+  let tour = limpar($state.snapshot(ed.tour));
   const id = tour.tour.id;
   const base = lerBase();
   const atual = await shaNaMain(id);
@@ -154,8 +155,22 @@ export async function publicar(confirmar, resumo = '') {
     if ((await resumoHash(r.tour)) === base.publicado) mainMudou = false;
   }
   if (mainMudou) {
-    const ok = await confirmar('O tour publicado mudou no GitHub depois que você abriu este rascunho (outro PR foi integrado). Publicar agora pode desfazer essas mudanças. Abra o PR e confira a diferença antes do merge. Continuar?');
-    if (!ok) return null;
+    // Mescla: o que mudou só na main (ex.: a licença ou pontos de outro PR) é mantido;
+    // o rascunho só leva o que ele próprio alterou desde que foi aberto.
+    const [antes, agora] = await Promise.all([lerTourPorSha(base.sha), lerTourDoGithub(id, 'main')]);
+    if (antes && agora) {
+      const { valor, conflitos } = mesclar3(limpar(antes), tour, limpar(agora.tour));
+      if (conflitos.length) {
+        const lista = conflitos.slice(0, 8).join('\n• ');
+        const ok = await confirmar(`O tour publicado mudou depois que você abriu este rascunho. Juntei as duas versões, mas estes campos foram alterados nos dois lados e vai valer o seu rascunho:\n• ${lista}${conflitos.length > 8 ? `\n(e mais ${conflitos.length - 8})` : ''}\n\nContinuar?`);
+        if (!ok) return null;
+      }
+      tour = valor;
+      ed.tour = prepararParaEdicao(structuredClone(valor));
+    } else {
+      const ok = await confirmar('O tour publicado mudou no GitHub depois que você abriu este rascunho, e não consegui ler a versão de origem para juntar as mudanças. Publicar agora pode desfazer o que mudou na main. Continuar?');
+      if (!ok) return null;
+    }
   }
   if (atual && base?.id !== id) {
     const ok = await confirmar(`Este rascunho não foi aberto da versão publicada de "${id}". Publicar substitui o tour.json inteiro. Continuar?`);
