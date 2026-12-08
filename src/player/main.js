@@ -503,7 +503,15 @@ function setupSound() {
 function renderMenu() {
   const { tour } = state;
   const filtros = $('#filtros');
+  const seletor = $('#filtro-area'); // versão compacta (celular) dos mesmos filtros
   const all = [{ id: 'todas', name: 'Todas' }, ...tour.categories];
+  const aplicarFiltro = (id) => {
+    state.filter = id;
+    for (const x of filtros.children) x.setAttribute('aria-pressed', String(x.dataset.filter === id));
+    seletor.value = id;
+    filterMenu();
+  };
+  seletor.addEventListener('change', () => aplicarFiltro(seletor.value));
   for (const c of all) {
     const count = c.id === 'todas' ? null : tour.scenes.filter((s) => s.category === c.id && !s.hidden).length;
     if (count === 0) continue;
@@ -514,12 +522,9 @@ function renderMenu() {
     b.innerHTML = `${c.icon ? icon(c.icon, { size: 16 }) : ''}<span></span>`;
     b.querySelector('span').textContent = count === null ? c.name : `${c.name} (${count})`;
     b.setAttribute('aria-pressed', String(c.id === state.filter));
-    b.addEventListener('click', () => {
-      state.filter = c.id;
-      for (const x of filtros.children) x.setAttribute('aria-pressed', String(x.dataset.filter === c.id));
-      filterMenu();
-    });
+    b.addEventListener('click', () => aplicarFiltro(c.id));
     filtros.append(b);
+    seletor.add(new Option(b.querySelector('span').textContent, c.id, false, c.id === state.filter));
   }
 
   const lista = $('#lista-cenas');
@@ -551,24 +556,53 @@ function renderMenu() {
   }
 
   const rotas = tour.routes ?? [];
+  $('#conta-ambientes').textContent = String(tour.scenes.filter((s) => !s.hidden).length);
   if (rotas.length) {
-    $('#roteiros').hidden = false;
+    $('#aba-roteiros').hidden = false;
+    $('#conta-roteiros').textContent = String(rotas.length);
     const ul = $('#roteiros-lista');
     for (const r of rotas) {
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'roteiro-item';
-      b.innerHTML = '<b></b><span></span>';
+      b.innerHTML = `<span class="roteiro-item__num">${r.scenes.length}<small> paradas</small></span><span class="roteiro-item__texto"><b></b><span></span></span>`;
       b.querySelector('b').textContent = r.title;
-      b.querySelector('span').textContent = `${r.scenes.length} paradas${r.description ? `. ${r.description}` : ''}`;
+      b.querySelector('.roteiro-item__texto span').textContent = r.description ?? '';
       b.addEventListener('click', () => startRoute(r.id));
       li.append(b);
       ul.append(li);
     }
   }
   $('#busca-cena').addEventListener('input', filterMenu);
+  setupMenuTabs();
   filterMenu();
+}
+
+// Abas "Ambientes" e "Roteiros guiados": cada uma ocupa o painel inteiro, sem dividir a rolagem.
+function setupMenuTabs() {
+  const abas = [$('#aba-ambientes'), $('#aba-roteiros')].filter((a) => !a.hidden);
+  const escolher = (aba, foco = false) => {
+    for (const a of abas) {
+      const sel = a === aba;
+      a.setAttribute('aria-selected', String(sel));
+      a.tabIndex = sel ? 0 : -1;
+      $(`#${a.getAttribute('aria-controls')}`).hidden = !sel;
+    }
+    if (foco) aba.focus();
+  };
+  for (const a of abas) {
+    a.addEventListener('click', () => escolher(a));
+    a.addEventListener('keydown', (e) => {
+      const i = abas.indexOf(a);
+      const alvo = { ArrowRight: abas[(i + 1) % abas.length], ArrowLeft: abas[(i - 1 + abas.length) % abas.length], Home: abas[0], End: abas.at(-1) }[e.key];
+      if (alvo) {
+        e.preventDefault();
+        escolher(alvo, true);
+      }
+    });
+  }
+  state.showMenuTab = (qual) => escolher(qual === 'roteiros' && abas[1] ? abas[1] : abas[0]);
 }
 
 function filterMenu() {
@@ -586,7 +620,8 @@ function filterMenu() {
     li.hidden = !show;
     if (show) visible += 1;
   }
-  announce(`${visible} cenas`);
+  $('#menu-vazio').hidden = visible > 0;
+  announce(`${visible} ambientes`);
 }
 
 // ---------------------------------------------------------------- roteiros
@@ -662,6 +697,7 @@ function setAudioMode(on) {
 function setupControls() {
   $('#voltar-inicio').href = params.get('rascunho') ? `${import.meta.env.BASE_URL}editor/` : tourHomeUrl(state.tour.tour.id);
   $('#btn-menu').addEventListener('click', () => {
+    state.showMenuTab?.('ambientes');
     $('#menu-cenas').showModal();
     $('#busca-cena').focus();
   });

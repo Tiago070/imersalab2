@@ -174,6 +174,25 @@ try {
   await page.waitForFunction(() => !document.querySelector('#menu-cenas').open);
   ok('escolher cena no menu fecha o menu');
 
+  // Abas do menu: roteiros ocupam um painel próprio e a lista de ambientes continua inteira
+  await page.keyboard.press('m');
+  await page.waitForSelector('#menu-cenas[open]');
+  await page.fill('#busca-cena', '');
+  await page.focus('#aba-ambientes');
+  await page.keyboard.press('ArrowRight');
+  const abas = await page.evaluate(() => ({
+    roteirosVisivel: !document.querySelector('#roteiros').hidden,
+    ambientesVisivel: !document.querySelector('#painel-ambientes').hidden,
+    foco: document.activeElement.id,
+    itens: document.querySelectorAll('#roteiros-lista .roteiro-item').length,
+  }));
+  assert.ok(abas.roteirosVisivel && !abas.ambientesVisivel, 'seta para a direita deveria abrir a aba Roteiros');
+  assert.equal(abas.foco, 'aba-roteiros');
+  assert.ok(abas.itens >= 3, 'aba Roteiros sem roteiros');
+  await page.locator('#roteiros-lista .roteiro-item').first().click();
+  await page.waitForSelector('#roteiro-nav:not([hidden])');
+  ok(`menu com abas: ${abas.itens} roteiros na aba própria, teclado (setas) e início de roteiro`);
+
   // Roteiro
   await page.goto(`${BASE}player/?tour=campus-ceres&route=trilha-ecologica`);
   await page.waitForSelector('#roteiro-nav:not([hidden])', { timeout: 20000 });
