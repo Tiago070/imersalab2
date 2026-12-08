@@ -191,6 +191,42 @@ try {
   assert.ok(chamadas.some((c) => c.startsWith('POST') && c.endsWith('/git/refs')), 'deveria criar uma branch');
   ok('conectado ao GitHub, publicar cria branch e abre PR com o tour.json editado');
 
+  // R2 (simulado): conectar testa PUT+DELETE; publicar envia a foto nova e a capa antes do PR
+  const r2 = [];
+  await ctx.route('https://conta-teste.r2.cloudflarestorage.com/**', (route) => {
+    const req = route.request();
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'PUT, DELETE' };
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    r2.push(`${req.method()} ${new URL(req.url()).pathname} ${(req.headers().authorization ?? '').slice(0, 16)}`);
+    return route.fulfill({ status: 200, body: '', headers: cors });
+  });
+  await page.click('summary:has-text("GitHub")');
+  await page.click('text=Fotos: conectar ao R2');
+  await page.fill('#r2-conta', 'conta-teste');
+  await page.fill('#r2-id', 'chave');
+  await page.fill('#r2-segredo', 'segredo');
+  await page.click('#r2-titulo ~ .linha button[type=submit], .ed-dialogo[open] button[type=submit]');
+  await page.waitForSelector('text=R2 conectado');
+  assert.ok(r2.some((x) => x.startsWith('PUT /imersalab-midia/_editor/teste-') && x.endsWith('AWS4-HMAC-SHA256')), 'teste de envio assinado');
+  assert.ok(r2.some((x) => x.startsWith('DELETE /imersalab-midia/_editor/teste-')), 'teste deveria apagar o arquivo');
+  await page.setInputFiles('input[type=file][multiple]', [{ name: 'sala-nova.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(fotos[1], 'base64') }]);
+  await page.waitForSelector('.ed-cenas__lista li.ativo:has-text("Sala nova")');
+  await page.waitForTimeout(700);
+  await page.click('summary:has-text("GitHub")');
+  await page.click('text=Publicar (abre um PR)');
+  try {
+    await page.waitForFunction(() => document.querySelector('.ed-aviso--ok') && !document.body.textContent.includes('Publicando…'), null, { timeout: 20000 });
+  } catch (e) {
+    console.log('AVISO:', await page.locator('.ed-aviso').textContent().catch(() => '-'), r2, chamadas.filter((c) => !c.startsWith('CONTEUDO')).slice(-6));
+    throw e;
+  }
+  const ultimo = chamadas.filter((c) => c.startsWith('CONTEUDO ')).at(-1).slice(9);
+  const sala = JSON.parse(ultimo).scenes.find((x) => x.id === 'sala-nova');
+  assert.match(sala.media.src, /^https:\/\/pub-[a-z0-9]+\.r2\.dev\/campus-ceres\/cenas\/sala-nova\/360-[0-9a-f]{10}\.jpg$/);
+  assert.match(sala.media.thumb, /\/capa-[0-9a-f]{10}\.jpg$/);
+  assert.ok(!ultimo.includes('local:'), 'tour publicado não pode ter local:');
+  ok(`R2: conectar testa a chave; publicar envia ${r2.filter((x) => x.includes('/cenas/')).length} arquivo(s) e o PR leva as URLs públicas`);
+
   const player = await ctx.newPage();
   await player.goto(`${BASE}player/?tour=campus-ceres`);
   await player.waitForSelector('.tbtn--editar');

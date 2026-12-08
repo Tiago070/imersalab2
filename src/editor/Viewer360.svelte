@@ -135,7 +135,7 @@
 </script>
 
 <div class="ed-viewer" class:mostrar-rotulos={rotulos} class:posicionando={posicionando !== null}>
-  <div class="ed-viewer__psv" bind:this={caixa} aria-label="Cena em 360°. Use a lista de pontos no painel para editar pelo teclado."></div>
+  <div class="ed-viewer__psv" bind:this={caixa} role="region" aria-label="Cena em 360°. Use a lista de pontos no painel para editar pelo teclado."></div>
   {#if erroFoto}
     <p class="ed-viewer__vazio">{erroFoto}</p>
   {/if}
