@@ -74,8 +74,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1909056801857340260/bf6c1939860896b7b25ed2971baad0a3/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597674/campus-ceres-aereo-preview_edovrn.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campus-ceres-aereo/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campus-ceres-aereo/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campus-ceres-aereo/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Vista aérea do Campus Ceres, IF Goiano – Campus Ceres"
@@ -482,7 +483,7 @@
           "card": {
             "title": "Realidade Virtual como Ferramenta de Divulgação de Ambientes Educacionais, Científicos e Tecnológicos",
             "text": "Aprovado no edital Nº 02 de 27 de março de 2024 - Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI) do Instituto Federal de Educação, Ciência e Tecnologia Goiano (IF Goiano), o presente projeto objetiva utilizar a Realidade Virtual (RV) para divulgação da educação, ciência e tecnologia ao registrar imagens 360° de espaços do Campus Ceres do IF Goiano, após isso tratar essas imagens em um software de tour virtual. A visualização pode ser melhor compreendida utilizando de um óculos de RV com o intuito de permitir que pessoas possam conhecer a unidade sem se deslocar presencialmente. Desta forma, a ferramenta se mostra com grande potencial para fortalecer os objetivos da Educação Profissional, Ciemtífica e Tecnológica e cumpre seu papel de divulgação dos ambientes do Campus Ceres.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1909056801857340260/c3e40280076c50072e7722f1d3893d1b/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campus-ceres-aereo/info-40.jpg",
             "imageAlt": "Foto ilustrativa: Realidade Virtual como Ferramenta de Divulgação de Ambientes Educacionais, Científicos e Tecnológicos"
           }
         }
@@ -500,8 +501,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1967336804537336485/f3e6c023c4f318d08f197e73b99b674b/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597672/bloco-c-preview_kk8p3i.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c-fundos/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c-fundos/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c-fundos/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco C (fundos), IF Goiano – Campus Ceres"
@@ -597,8 +599,9 @@
       "category": "projetos-institucionais",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1988379118336475622/6b03a2697cabd18b5cef232298822ff7/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597670/bau-ciencia-preview_rlxf1b.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bau-ciencia/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bau-ciencia/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bau-ciencia/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Baú da Ciência, IF Goiano – Campus Ceres"
@@ -637,8 +640,9 @@
       "category": "assistencia-estudantil",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965477549760840357/f38eb49f5bf2c28537c14374d020c094/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597683/refeitorio-preview_h13by7.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/refeitorio/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/refeitorio/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/refeitorio/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Refeitório, IF Goiano – Campus Ceres"
@@ -675,7 +679,7 @@
           "card": {
             "title": "Restaurante Estudantil",
             "text": "São servidas refeições diárias, sendo café da manhã, almoço e jantar, além de lanche noturno, todos preparadas sob supervisão de nutricionista",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965477549760840357/142c5c5894a58d50b91dfed433ec5c9d/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/refeitorio/info-3.jpg",
             "imageAlt": "Foto ilustrativa: Restaurante Estudantil"
           }
         }
@@ -689,8 +693,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965232486803833509/5678c386b268669c6822cc5441631255/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597668/auditorio-multifuncional-preview_holucm.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-multifuncional/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-multifuncional/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-multifuncional/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Auditório Multifuncional, IF Goiano – Campus Ceres"
@@ -746,7 +751,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643381488583524/54295df68b899249cf61bd1482373f3d/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/guarita/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/guarita/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/guarita/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Guarita, IF Goiano – Campus Ceres"
@@ -791,7 +798,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643663635219300/be0f565a7053c43d0eb2af3ec149ac53/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/vila-dos-servidores/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/vila-dos-servidores/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/vila-dos-servidores/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Vila dos Servidores, IF Goiano – Campus Ceres"
@@ -838,8 +847,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824821288502116/fb3358833fbe0453357858d62e1ba89b/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1778528506/centro-vivencias_qt36se.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/centro-vivencias/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/centro-vivencias/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/centro-vivencias/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Centro de Vivências, IF Goiano – Campus Ceres"
@@ -865,8 +875,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319757138133860/499f8dd8ad435d68716dd47e5a708321/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597688/quiosques-preview_bhrv9s.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Quiosques, IF Goiano – Campus Ceres"
@@ -923,7 +934,7 @@
           "card": {
             "title": "Lavanderia",
             "text": "Destinada a atender estudantes residentes que deixam suas roupas e pegam limpas, perfumadas e passadas de acordo com dias e quantitativos definidos",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319757138133860/bf241a1a1d29761d644d94d714ae0f8e/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Lavanderia"
           }
         },
@@ -938,7 +949,7 @@
           "card": {
             "title": "Vestiários Feminino e Masculino",
             "text": "Utilizado para atender estudantes após aulas práticas no campo ou no complexo esportivo",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319757138133860/b3a4412b69b4c580b0fbf3709fe2125f/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques/info-6.jpg",
             "imageAlt": "Foto ilustrativa: Vestiários Feminino e Masculino"
           }
         }
@@ -952,8 +963,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965236366358872741/8ca6e1b49f29dad251c21a198e5bc425/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597672/biblioteca-preview_bf1gfi.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Biblioteca, IF Goiano – Campus Ceres"
@@ -1009,8 +1021,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824801000653668/c431959771275bdbbec1fa35f926a741/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597671/bloco-a-preview_uhys4o.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-a/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-a/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-a/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco A, IF Goiano – Campus Ceres"
@@ -1097,7 +1110,7 @@
           "card": {
             "title": "Bloco A",
             "text": "Bloco dos setores administrativos do Campus Ceres do IF Goiano",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824801000653668/8bb0f57393f03b2a7cd455e69dd48229/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-a/info-8.jpg",
             "imageAlt": "Foto ilustrativa: Bloco A"
           }
         }
@@ -1111,8 +1124,9 @@
       "category": "nucleo-esportivo",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964320013808567140/5b767435389dd9aa221a6d7d7d4132b1/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597680/campo-futebol-atletismo-preview_uzwwpb.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campo-futebol-atletismo/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campo-futebol-atletismo/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campo-futebol-atletismo/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Campo de Futebol e Atletismo, IF Goiano – Campus Ceres"
@@ -1189,7 +1203,7 @@
           "card": {
             "title": "Campo de futebol e atletismo",
             "text": "Parte do complexo esportivo do Campus Ceres, seguramente o maior entre as IES da região, congrega campo de futebol e pista de atletismo.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964320013808567140/56a95314063a8810c18a2ebdc7922c88/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/campo-futebol-atletismo/info-7.jpg",
             "imageAlt": "Foto ilustrativa: Campo de futebol e atletismo"
           }
         }
@@ -1203,7 +1217,9 @@
       "category": "nucleo-esportivo",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319987829048164/8063aa597ac95e1c86774c424c8d574f/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques-piscina/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques-piscina/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques-piscina/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Quiosques da Piscina, IF Goiano – Campus Ceres"
@@ -1269,7 +1285,7 @@
           "label": "Área de lazer",
           "card": {
             "title": "Área de lazer",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319987829048164/d099f0e7db6d3fa6c4b1ccf22efed406/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quiosques-piscina/info-6.jpg",
             "imageAlt": "Foto ilustrativa: Área de lazer"
           }
         }
@@ -1282,7 +1298,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643611562935140/322ab29df27830ff65ac26c634490c80/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/agroindustria/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/agroindustria/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/agroindustria/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Agroindústria, IF Goiano – Campus Ceres"
@@ -1329,7 +1347,7 @@
           "card": {
             "title": "Agroindústria",
             "text": "Destinado a preparação de alimentos para o refeitório, além de atividades de ensino e extensão",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643611562935140/ba268a4d437423b322cc9cd1364176c3/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/agroindustria/info-4.jpg",
             "imageAlt": "Foto ilustrativa: Agroindústria"
           }
         }
@@ -1342,8 +1360,9 @@
       "category": "projetos-institucionais",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643676960523108/055b62809ba2c1d1ba03c569ca254926/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597677/equoterapia-preview_tnptzn.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/equoterapia/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/equoterapia/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/equoterapia/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Equoterapia, IF Goiano – Campus Ceres"
@@ -1400,7 +1419,7 @@
           "card": {
             "title": "Centro de Equoterapia do Campus Ceres",
             "text": "Em parceria com a Prefeitura Municipal de Ceres, atende a crianças e jovens portadores de necessidades especiais, trabalhando em prol de sua reabilitação e inserção social. Também um ambiente propício ao aprendizado e estágio para estudantes do campus e de outros cursos envolvidos com a área da saúde.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643676960523108/0689b9090d086cf4c759ad0959c1676b/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/equoterapia/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Centro de Equoterapia do Campus Ceres"
           }
         }
@@ -1418,8 +1437,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643765724578660/6b9064f5734b535001c23103b74bf5f9/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597676/fabrica-racao-preview_n7m54l.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-racao/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-racao/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-racao/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Fábrica de Ração, IF Goiano – Campus Ceres"
@@ -1476,7 +1496,7 @@
           "card": {
             "title": "Fábrica de ração",
             "text": "Utilizada na fabricação de ração para os demais setores produtivos do Campus Ceres além de atividades dos cursos de Ciências Agrárias",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643765724578660/200672db16d7f8779ac3958069afedd6/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-racao/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Fábrica de ração"
           }
         }
@@ -1494,7 +1514,9 @@
       "category": "cippi",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965232472077632165/2d69663b133616d59299c07c9e33170d/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/salao-cippi/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/salao-cippi/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/salao-cippi/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Salão CIPPI, IF Goiano – Campus Ceres"
@@ -1613,8 +1635,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643883223810916/e0c94ac6c8f3b3e9bac4d81c3a9bbc7a/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597673/bloco-f-preview_j8tdo6.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-f/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-f/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-f/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco F, IF Goiano – Campus Ceres"
@@ -1664,8 +1687,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643722183508836/fb46beda9268fbc7f28ebe3abe248d07/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597669/avicultura-ovinocultura-preview_kd0pno.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/avicultura/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/avicultura/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/avicultura/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Avicultura, IF Goiano – Campus Ceres"
@@ -1712,7 +1736,7 @@
           "card": {
             "title": "Setor de Avicultura",
             "text": "Compreende parte do complexo de Laboratórios Educativos de Produção do Campus Ceres com atividades de ensino, pesquisa e extensão",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643722183508836/8faa30d00ac30cfcf935b07d23f98da8/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/avicultura/info-4.jpg",
             "imageAlt": "Foto ilustrativa: Setor de Avicultura"
           }
         }
@@ -1730,8 +1754,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1960785015155458916/6f18b070f790b832cdb97b1a3fde414f/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597674/bovinocultura-preview_vmvps3.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bovinocultura/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bovinocultura/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bovinocultura/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bovinocultura, IF Goiano – Campus Ceres"
@@ -1780,8 +1805,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962612854095872868/84f946b11ff1062df73b116ade8c4966/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597673/bloco-d-preview_tiyvhh.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-d/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-d/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-d/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco D, IF Goiano – Campus Ceres"
@@ -1860,7 +1886,7 @@
           "card": {
             "title": "Bloco D",
             "text": "Bloco de 14 salas de aula com carteiras, quadro de vidro, ar-condicionado, computador e projetor",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962612854095872868/5b40219e0085702d3398e9a0a7ebc657/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-d/info-7.jpg",
             "imageAlt": "Foto ilustrativa: Bloco D"
           }
         }
@@ -1874,8 +1900,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962615356707046244/691e4e759e289273c68bc20cf8c30cee/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597687/mirante-preview_rjqs7n.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mirante/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mirante/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mirante/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Mirante, IF Goiano – Campus Ceres"
@@ -1931,7 +1958,7 @@
           "label": "Área de lazer",
           "card": {
             "title": "Área de lazer",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962615356707046244/1a6aaad2a391b0827f5550fad36b3c43/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mirante/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Área de lazer"
           }
         }
@@ -1945,8 +1972,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962615606431712100/e95e3c24bc645c6d6c4d0bcc4bdf7c86/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597671/bloco-b-preview_nm3yu3.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-b/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-b/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-b/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco B, IF Goiano – Campus Ceres"
@@ -2003,7 +2031,7 @@
           "card": {
             "title": "Área de lazer",
             "text": "Pátio com mesas e bancos para descanso e estudos com canteiros de flores variadas",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962615606431712100/dcf6659bd23833f9598c3620703f5cde/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-b/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Área de lazer"
           }
         },
@@ -2018,7 +2046,7 @@
           "card": {
             "title": "Bloco B",
             "text": "Abrange a sala dos professores, no corredor, a galeria de diretores-gerais e a estante de troféus, o Suporte em Tecnologia da Informação (STI), sala de convivência dos servidores, o NAPNE, Salas de coordenações e apoio pedagógico, além de sala de reuniões e espaço de estudos externo.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962615606431712100/5b19dd56536e77dc5750e5dc1ab8b91d/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-b/info-6.jpg",
             "imageAlt": "Foto ilustrativa: Bloco B"
           }
         }
@@ -2032,8 +2060,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319897596986212/88b61f65954a438b7d86283465cae428/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597684/patio-central-preview_o9o2xx.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-central/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-central/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-central/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Pátio Central, IF Goiano – Campus Ceres"
@@ -2099,8 +2128,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962615132806710116/a1e962aa334b39848101156e2a23bceb/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597681/pivo-central-preview_nexnn7.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/pivo-central/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/pivo-central/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/pivo-central/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Pivô Central, IF Goiano – Campus Ceres"
@@ -2127,7 +2157,7 @@
           "card": {
             "title": "Pivô Central",
             "text": "Sistema de irrigação agrícola que gira em torno de um ponto fixo, distribuindo água de forma circular sobre a plantação",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962615132806710116/48c95e25604073b62a8529bcd8e0a471/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/pivo-central/info-2.jpg",
             "imageAlt": "Foto ilustrativa: Pivô Central"
           }
         }
@@ -2141,7 +2171,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962613907675677540/71905bbdbd46b32ab9e4f26c20a50db8/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-curumim/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-curumim/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-curumim/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Curumim, IF Goiano – Campus Ceres"
@@ -2199,8 +2231,9 @@
       "category": "assistencia-estudantil",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319957114159972/132b5b4d37b7091553598749ce9e5d84/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597667/alojamentos-masc-preview_usvihn.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-masc/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-masc/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-masc/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Alojamentos Masculinos, IF Goiano – Campus Ceres"
@@ -2267,7 +2300,7 @@
           "card": {
             "title": "Residência Estudantil Masculina dos cursos técnicos",
             "text": "Conta com 14 apartamentos com capacidade para até 8 pessoas por quarto com banheiro e sala de estudos, também conta com ambientes coletivos como sala de jogos, sala de TV e lavanderia, todos com estrutura e mobiliário para atender os estudantes",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319957114159972/2d6c61e8c9348f422ae73337d668d86f/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-masc/info-6.jpg",
             "imageAlt": "Foto ilustrativa: Residência Estudantil Masculina dos cursos técnicos"
           }
         },
@@ -2282,7 +2315,7 @@
           "card": {
             "title": "Residência Estudantil Masculina dos cursos superiores",
             "text": "Conta com 2 apartamentos com capacidade para até 14 estudantes por quarto com banheiro e lavanderia, além de uma ampla sala de estudos no pavimento superior, todos com estrutura e mobiliário para atender os estudantes",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319957114159972/b1b64df1fda2f4bc582af3549911c71c/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-masc/info-7.jpg",
             "imageAlt": "Foto ilustrativa: Residência Estudantil Masculina dos cursos superiores"
           }
         }
@@ -2296,8 +2329,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319730940511076/e888d3a57a0cb7151e41224758c4e767/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597673/bloco-e-preview_jkxhjy.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-e/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-e/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-e/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco E, IF Goiano – Campus Ceres"
@@ -2394,7 +2428,7 @@
           "card": {
             "title": "Bloco E",
             "text": "Conta com 3 laboratórios e 1 miniauditório no térreo e 6 salas de aula no subsolo",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319730940511076/8e610f0b9f8150334a87a557db820bf6/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-e/info-9.jpg",
             "imageAlt": "Foto ilustrativa: Bloco E"
           }
         }
@@ -2408,7 +2442,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319913535341412/652b3f86269d783cd3d6c5e11f32b2e3/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-bloco-e/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-bloco-e/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-bloco-e/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Pátio do Bloco E, IF Goiano – Campus Ceres"
@@ -2493,8 +2529,9 @@
       "category": "nucleo-esportivo",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319928748082020/98ae974e04de7a4d97ee3a6981ccd168/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597681/quadra-preview_ffmfa5.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quadra/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quadra/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/quadra/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Quadra, IF Goiano – Campus Ceres"
@@ -2560,8 +2597,9 @@
       "category": "nucleo-esportivo",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319942954189668/e783ebf2076e91161ead916350aae7e6/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597676/ginasio-preview_nvaepu.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ginasio/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ginasio/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ginasio/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Ginásio, IF Goiano – Campus Ceres"
@@ -2587,8 +2625,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319743875744612/e7724bde20ebba5371e01c1b9a5d07ea/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597677/mecanizacao-agricola-preview_ehf8i8.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mecanizacao-agricola/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mecanizacao-agricola/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mecanizacao-agricola/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Mecanização Agrícola, IF Goiano – Campus Ceres"
@@ -2625,7 +2664,7 @@
           "card": {
             "title": "Setor de Mecanização Agrícola",
             "text": "Onde ficam veículos agrícolas destinados às atividades de ensino, pesquisa e extensão dos cursos de ciências agrárias e às atividades produtivas do Campus Ceres",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319743875744612/9ec69dda8703d966b7ea196bf9690613/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/mecanizacao-agricola/info-3.jpg",
             "imageAlt": "Foto ilustrativa: Setor de Mecanização Agrícola"
           }
         }
@@ -2639,7 +2678,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965472019835257509/adc0d1bbecfa5055a4e1a07b2ddfc746/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/area-experimental/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/area-experimental/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/area-experimental/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Área Experimental (vista aérea), IF Goiano – Campus Ceres"
@@ -2734,8 +2775,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963667810043298278/49aae16cb91b53bbb307aa8e01be5966/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1773334751/lab-robotica-preview_vhlgyp.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-robotica/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-robotica/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-robotica/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Robótica, IF Goiano – Campus Ceres"
@@ -2762,7 +2804,7 @@
           "card": {
             "title": "Laboratório de Robótica",
             "text": "Aqui foi o \"QG\" para o desenvolvimento deste projeto. O Laboratório de Robótica surgiu de projetos de fomento externo aprovados no âmbito do Núcleo de Estudos e Pesquisa em Tecnologia da Informação (NEPeTI) do IF Goiano - Campus Ceres, trabalhamos com capacitação, pesquisa e inovação, prototipagem e desenvolvimento tecnológico. As atividades contemplam Tecnologias Emergentes como Impressão 3D, Modelagem 3D, Realidade Virtual e Aumentada, Robótica, Internet das Coisas e Inteligência Artificial.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963667810043298278/cb773f3787fe8f5358af54781a55a4b6/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-robotica/info-2.jpg",
             "imageAlt": "Foto ilustrativa: Laboratório de Robótica"
           }
         }
@@ -2776,8 +2818,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643598053081956/615ea768e87315678af01f922ea182f8/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597674/bloco-g-preview_zf96ws.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-g/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-g/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-g/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco G, IF Goiano – Campus Ceres"
@@ -2833,7 +2876,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644362913776484/30a21311f6bfa86b1b07872da6767bd0/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/viveiro/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/viveiro/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/viveiro/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Viveiro, IF Goiano – Campus Ceres"
@@ -2888,8 +2933,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644198379619172/94dc5d1397de850cb12761243261d3c6/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597684/trilha-ecologica-preview_ajs77i.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-1/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-1/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-1/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 1, IF Goiano – Campus Ceres"
@@ -2939,8 +2985,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973402131499058020/deafe15d495609b56d5bed48f4c570be/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597684/suinocultura-preview_zh9df7.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/suinocultura/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/suinocultura/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/suinocultura/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Suinocultura, IF Goiano – Campus Ceres"
@@ -2987,7 +3034,7 @@
           "card": {
             "title": "Setor de Suinocultura",
             "text": "Compreende parte do complexo de Laboratórios Educativos de Produção do Campus Ceres com atividades de ensino, pesquisa e extensão",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973402131499058020/b3d836cd0fefe4dacaf20b7e39ec264e/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/suinocultura/info-4.jpg",
             "imageAlt": "Foto ilustrativa: Setor de Suinocultura"
           }
         }
@@ -3001,8 +3048,9 @@
       "category": "assistencia-estudantil",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1967336803010609829/c824dd14eda55bcb1d5bd1f1d0fbe15d/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597674/cae-preview_cdhg8r.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cae/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cae/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cae/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de CAE e Bloco Administrativo, IF Goiano – Campus Ceres"
@@ -3094,8 +3142,9 @@
       "category": "nucleo-esportivo",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973825142853206884/17e2a2099ac43edabc0da7632a759507/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1778528544/academia_rsdwyc.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Academia de Musculação, IF Goiano – Campus Ceres"
@@ -3131,8 +3180,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973402146082653028/0ac50d031f96c818c01b360275e57d21/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597672/bloco-c-preview_kk8p3i.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/bloco-c/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Bloco C (frente), IF Goiano – Campus Ceres"
@@ -3201,7 +3251,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668348906504678/f0f1596bda9dc6b8f3f0dd391a255d93/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-programacao/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-programacao/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-programacao/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Programação de Computadores, IF Goiano – Campus Ceres"
@@ -3228,7 +3280,7 @@
           "card": {
             "title": "Laboratório de Programação de Computadores (Lab. 4)",
             "text": "Área de 72,60m² portando 41 computadores Dell Intel(R) Core(TM) i5-3470 CPU @ 3,20 GHzx4, Memória RAM – 8,00 GB, Sistema Operacional Linux Mint, 1 TB de Disco, Gráficos AMD@Caicos, Monitor Dell P2314H de 19”, projetor multimídia instalado no teto da sala, tela de projeção, dois ventiladores de parede e dois aparelhos de condicionador de ar.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668348906504678/ef0b42235f3270eb048caebeb620c1d3/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-programacao/info-2.jpg",
             "imageAlt": "Foto ilustrativa: Laboratório de Programação de Computadores (Lab. 4)"
           }
         }
@@ -3241,7 +3293,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668332120900070/fd08be8c911e7fd56023d0b48d407729/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-manutencao-redes/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-manutencao-redes/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-manutencao-redes/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Manutenção e Redes de Computadores, IF Goiano – Campus Ceres"
@@ -3279,7 +3333,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668342338224614/5231795af3de4b0d54cae8c8551fb552/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-analise-sistemas/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-analise-sistemas/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-analise-sistemas/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Análise de Sistemas, IF Goiano – Campus Ceres"
@@ -3306,7 +3362,7 @@
           "card": {
             "title": "Laboratório de Análise de Sistemas (Lab. 3)",
             "text": "Área de 120m² portando 31 computadores HP – Intel Core i5-3470 CPU @ 3,20 GHzx4, Memória RAM – 8,00 GB, Sistema Operacional Linux Mint, Monitor 14'', projetor multimídia instalado no teto da sala, tela de projeção e ar condicionado.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668342338224614/502506ce191dbe4747ba21b3cc774ffd/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-analise-sistemas/info-2.jpg",
             "imageAlt": "Foto ilustrativa: Laboratório de Análise de Sistemas (Lab. 3)"
           }
         }
@@ -3319,7 +3375,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668318179033574/d01e8b78d4b848c8571a843d0fc60f81/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-banco-dados/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-banco-dados/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-banco-dados/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Banco de Dados, IF Goiano – Campus Ceres"
@@ -3346,7 +3404,7 @@
           "card": {
             "title": "Laboratório de Banco de Dados (Lab. 2)",
             "text": "Área de 66,04 m² portando 31 computadores Dell – Intel(R) Core(TM) i3-2100 CPU@3,10 GHz, Memória RAM – 8,00 GB, Sistema Operacional Linux Mint, Monitor 14'', projetor multimídia instalado no teto da sala, tela de projeção e condicionador de ar.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668318179033574/ca50f2ffb5548708a065fec0fe0dfab8/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-banco-dados/info-2.jpg",
             "imageAlt": "Foto ilustrativa: Laboratório de Banco de Dados (Lab. 2)"
           }
         }
@@ -3363,7 +3421,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668357748097510/720bb0f71b56df96b14bb526055b5482/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-fisica/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-fisica/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-fisica/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Física, IF Goiano – Campus Ceres"
@@ -3401,8 +3461,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668328333443558/637c63167a468e82429355d9ec5cd6d2/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1773334750/lab-informatica-preview_pfrzo4.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-informatica/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-informatica/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-informatica/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Informática, IF Goiano – Campus Ceres"
@@ -3429,7 +3490,7 @@
           "card": {
             "title": "Laboratório de Informática (Lab. 1)",
             "text": "Área de 66,04m² portando 31 computadores Dell com Intel(R) Core(TM) i3-2100 CPU@3,10 GHz, Memória RAM – 8,00 GB, Sistema Operacional Linux Mint, Monitor 14'', projetor multimídia instalado no teto da sala, tela de projeção e ar condicionado.",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668328333443558/3fa0afe9ca00a37e805b57aef7900e3b/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-informatica/info-2.jpg",
             "imageAlt": "Foto ilustrativa: Laboratório de Informática (Lab. 1)"
           }
         }
@@ -3443,7 +3504,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962613156119315300/dcce58296bf4b7a60b9cc81b30859cd9/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-interior/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-interior/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-interior/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Auditório Multifuncional (interior), IF Goiano – Campus Ceres"
@@ -3480,7 +3543,7 @@
           "card": {
             "title": "Auditório Multifuncional",
             "text": "Com capacidade de 750 pessoas sentadas, adequado para realização dos grandes eventos técnico-científicos e solenidades de formatura e colações de grau promovidas pelo Campus Ceres",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1962613156119315300/7b735d88a2fb5aa0569baba3bea93f85/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-interior/info-3.jpg",
             "imageAlt": "Foto ilustrativa: Auditório Multifuncional"
           }
         }
@@ -3493,8 +3556,9 @@
       "category": "assistencia-estudantil",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643690860446564/a405fa95b8066664672652676be10047/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597667/alojamentos-fem-preview_qlbqrj.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-fem/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-fem/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamentos-fem/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Alojamentos Femininos, IF Goiano – Campus Ceres"
@@ -3574,7 +3638,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668294917423590/d8bf7d8439ce7b8871b79bce3705963a/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-salao-estudos/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-salao-estudos/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-salao-estudos/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Biblioteca: salão de estudos, IF Goiano – Campus Ceres"
@@ -3616,7 +3682,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963675333114724838/f57e8a5d13fa1caed22cb1a86534d13f/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-acervo/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-acervo/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/biblioteca-acervo/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Biblioteca: acervo de livros, IF Goiano – Campus Ceres"
@@ -3653,7 +3721,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644485576196964/c0c572ffd4623209f648f66412484687/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/apicultura/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/apicultura/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/apicultura/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Apicultura e Centro Agroecológico, IF Goiano – Campus Ceres"
@@ -3710,7 +3780,7 @@
           "card": {
             "title": "Apicultura e Centro Agroecológico",
             "text": "Utilizado em atividades de ensino e extensão, também compreende entrada para a Trilha Curumim e a Trilha Ecológica",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644485576196964/97dc0cc2d4ec1841b143f9e38186fbbc/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/apicultura/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Apicultura e Centro Agroecológico"
           }
         }
@@ -3723,8 +3793,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965232475156251301/63176851f03a19578556defbdc5f77ef/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1773335513/fab-software-preview_s9jv81.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-software/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-software/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fabrica-software/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Fábrica de Software, IF Goiano – Campus Ceres"
@@ -3750,7 +3821,9 @@
       "category": "cippi",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965232446400103077/0407408463e03c75f8a5f3980e377d9d/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/copa-cippi/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/copa-cippi/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/copa-cippi/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Copa CIPPI, IF Goiano – Campus Ceres"
@@ -3775,8 +3848,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966645490627904356/96e105f55973373c273e551ca0cb66ab/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1773336142/gpsaca-preview_d3ofkk.png"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/gpsaca/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/gpsaca/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/gpsaca/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de GPSaCA, IF Goiano – Campus Ceres"
@@ -3802,8 +3876,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643650288943972/6ad17c20b4307145f07ccca32ac2c257/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1773336032/cebio-preview_lpxnfz.png"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cebio/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cebio/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/cebio/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de CEBIO, IF Goiano – Campus Ceres"
@@ -3829,7 +3904,9 @@
       "category": "cippi",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643760129377124/6f70e20862185d60950d742c76fd3a55/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-cippi/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-cippi/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/auditorio-cippi/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Auditório CIPPI, IF Goiano – Campus Ceres"
@@ -3858,7 +3935,9 @@
       "category": "cippi",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643624473002852/0e3ea2c4f32c9f4fa18940c6e04ab725/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/profept/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/profept/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/profept/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de ProfEPT, IF Goiano – Campus Ceres"
@@ -3883,8 +3962,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824234895442788/940860c869843621221991c0ea379162/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1773335735/labti-preview_gvvu4f.png"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de LabTI, IF Goiano – Campus Ceres"
@@ -3940,8 +4020,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824621396362084/a9154537148f8a57d12ac15daa32a402/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1779195201/Captura_de_tela_2026-05-19_095215_swocpu.png"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/limbio/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/limbio/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/limbio/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de LIMBIO, IF Goiano – Campus Ceres"
@@ -3967,8 +4048,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824199277413220/246e3240bae447d00ea1f831eec03a47/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1779195201/Captura_de_tela_2026-05-19_095142_zssfe5.png"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labam/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labam/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labam/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de LABAM, IF Goiano – Campus Ceres"
@@ -3994,7 +4076,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643706656195428/e4a846cc7976b877d131a041b2788809/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-blocos-f-g/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-blocos-f-g/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/patio-blocos-f-g/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Pátio dos Blocos F e G, IF Goiano – Campus Ceres"
@@ -4059,8 +4143,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643736628691812/87a585ec2cdf315eddf203820633a764/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597669/avicultura-ovinocultura-preview_kd0pno.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ovinocultura/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ovinocultura/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ovinocultura/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Ovinocultura, IF Goiano – Campus Ceres"
@@ -4117,7 +4202,7 @@
           "card": {
             "title": "Setor de Ovinocultura",
             "text": "Compreende parte do complexo de Laboratórios Educativos de Produção do Campus Ceres com atividades de ensino, pesquisa e extensão",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966643736628691812/9fbd5dc7151425e16e8c1b148276ef29/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/ovinocultura/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Setor de Ovinocultura"
           }
         }
@@ -4131,8 +4216,9 @@
       "category": "salas-de-aula",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668304585294310/81f419c23dacf055bafe165242e08c7a/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1778528543/sala-d_w5ef6o.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-d/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-d/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-d/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Sala de Aula: Bloco D, IF Goiano – Campus Ceres"
@@ -4158,7 +4244,9 @@
       "category": "blocos",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973402911874483044/2675ea2b9191ec6ce90151a2057796d8/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-professores/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-professores/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-professores/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Sala dos Professores, IF Goiano – Campus Ceres"
@@ -4183,7 +4271,9 @@
       "category": "assistencia-estudantil",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319845872829284/71a753d3650b2a1caa338efa0fc01344/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-corredor/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-corredor/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-corredor/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Alojamento Masculino (Ensino Médio): corredor, IF Goiano – Campus Ceres"
@@ -4219,7 +4309,9 @@
       "category": "espacos-comuns",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319830462956388/d00df86cc549eabef3e2750f7c5d3c7c/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/exposicao-30-anos/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/exposicao-30-anos/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/exposicao-30-anos/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Exposição 30 anos, IF Goiano – Campus Ceres"
@@ -4244,7 +4336,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1963668309563933158/49148b4c16ef3c5db57fb336373795f0/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-dispositivos-moveis/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-dispositivos-moveis/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-dispositivos-moveis/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Dispositivos Móveis, IF Goiano – Campus Ceres"
@@ -4292,8 +4386,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319882233250660/61dc5e530d86eeb43e9f13bcf594d87d/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1778528503/lab-praticas_fnlvb5.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-pedagogia/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-pedagogia/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-pedagogia/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Práticas Pedagógicas, IF Goiano – Campus Ceres"
@@ -4332,8 +4427,9 @@
       "category": "salas-de-aula",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964320041994290020/b0db63bcc543c81a42a7a4bb2b10bcc0/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1778528543/sala-e_u6ulsw.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-e/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-e/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/sala-bloco-e/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Sala de Aula: Bloco E, IF Goiano – Campus Ceres"
@@ -4359,7 +4455,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319571892503396/f4587842917c6fdde1005bf838953be6/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-inteligencia-artificial/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-inteligencia-artificial/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-inteligencia-artificial/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Inteligência Artificial, IF Goiano – Campus Ceres"
@@ -4397,7 +4495,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644346128171876/864cdf30e01a4a1358420999c0cafedb/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-2/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-2/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-2/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 2, IF Goiano – Campus Ceres"
@@ -4447,7 +4547,9 @@
       "category": "setores-de-producao",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973402117771101028/74c201030ebc03aea877e53621b310df/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscicultura/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscicultura/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscicultura/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Piscicultura, IF Goiano – Campus Ceres"
@@ -4473,7 +4575,7 @@
           "label": "Setor de Piscicultura",
           "card": {
             "title": "Setor de Piscicultura",
-            "image": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973402117771101028/6a62b165e02d04e4f1d3fd78445faca2/image.jpg",
+            "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscicultura/info-2.jpg",
             "imageAlt": "Foto ilustrativa: Setor de Piscicultura"
           }
         }
@@ -4486,7 +4588,9 @@
       "category": "nucleo-esportivo",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973825166005764964/a26b5c8d1a25e745475ffd748a336ebc/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao-fundos/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao-fundos/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/academia-musculacao-fundos/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Academia de Musculação (fundos), IF Goiano – Campus Ceres"
@@ -4512,8 +4616,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965232459503108773/3cec5bb1ef649c725fe6def93bccbda9/image360.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1778528503/lab-quimica_wajwg6.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-quimica/360.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-quimica/capa.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/lab-quimica/360-4k.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Laboratório de Química, IF Goiano – Campus Ceres"
@@ -4552,7 +4657,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644672969311076/3238909d4ba8a5f43b53b56eaea557f4/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-8/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-8/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-8/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 8, IF Goiano – Campus Ceres"
@@ -4592,7 +4699,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824834043380580/bd910507600685803650863981a7e71e/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-plantacao-vertical/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-plantacao-vertical/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-plantacao-vertical/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de LabTI: Plantação Vertical, IF Goiano – Campus Ceres"
@@ -4618,7 +4727,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824643697476452/3655b5afc6cdc80aa9e6cab1f9be6f12/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-automacao-agricola/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-automacao-agricola/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-automacao-agricola/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de LabTI: Automação Agrícola, IF Goiano – Campus Ceres"
@@ -4644,7 +4755,9 @@
       "category": "laboratorios",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1973824142289404772/778edf4cf8bc9af8bb003e379aca0ce3/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-irrigacao/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-irrigacao/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/labti-irrigacao/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de LabTI: Irrigação, IF Goiano – Campus Ceres"
@@ -4670,7 +4783,9 @@
       "category": "assistencia-estudantil",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1965232491539202725/617d41c6c3d6fb33e9277bfd699e5d4d/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-quarto/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-quarto/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-quarto/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Alojamento Masculino (Ensino Médio): quarto, IF Goiano – Campus Ceres"
@@ -4706,7 +4821,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644329363538788/16eee1f03ed26eac7a1c3d7c60d617fc/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-3/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-3/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-3/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 3, IF Goiano – Campus Ceres"
@@ -4756,7 +4873,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1978311043180397221/9b51ccfcee197725d4001e6ac251bfc2/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-7/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-7/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-7/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 7, IF Goiano – Campus Ceres"
@@ -4812,7 +4931,9 @@
       "category": "assistencia-estudantil",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1964319565991117668/78b6f0c7e7edd160495416968555beec/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-sala-estudo/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-sala-estudo/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/alojamento-masc-sala-estudo/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Alojamento Masculino (Ensino Médio): sala de estudos, IF Goiano – Campus Ceres"
@@ -4861,7 +4982,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1966644251060077412/56efb084fa545eb280685f459dc3cdcc/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 4, IF Goiano – Campus Ceres"
@@ -4921,7 +5044,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1978311073895285413/a1973c5114a5aac558550899356c8d3d/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4-atalho/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4-atalho/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-4-atalho/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: atalho do ponto 4, IF Goiano – Campus Ceres"
@@ -4967,7 +5092,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1978311076885824165/a82a76909daf4702451c0ff473a24aec/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-6/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-6/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-6/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 6, IF Goiano – Campus Ceres"
@@ -5013,7 +5140,9 @@
       "category": "trilha-ecologica",
       "media": {
         "type": "photo360",
-        "src": "https://thinglink-data-prod.s3.eu-west-1.amazonaws.com/scene/1978311156573405861/930cc96d9633abe69fe2547f42c4e458/image360.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-5/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-5/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/trilha-5/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Trilha Ecológica: ponto 5, IF Goiano – Campus Ceres"
@@ -5051,9 +5180,9 @@
       "summary": "Instalação aquática para aulas de natação, treinamento e atividades recreativas.",
       "media": {
         "type": "photo360",
-        "src": "https://res.cloudinary.com/duay00cii/image/upload/v1771597669/piscina-360_xrtrcy.jpg",
-        "srcLow": "https://res.cloudinary.com/duay00cii/image/upload/w_4096,q_auto/v1771597669/piscina-360_xrtrcy.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597679/piscina-preview_pk5utq.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscina/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscina/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/piscina/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Piscina, IF Goiano – Campus Ceres"
@@ -5068,9 +5197,9 @@
       "summary": "Área de cultivo de frutas para ensino, pesquisa e produção experimental.",
       "media": {
         "type": "photo360",
-        "src": "https://res.cloudinary.com/duay00cii/image/upload/v1771597657/fruticultura-360_bsrufg.jpg",
-        "srcLow": "https://res.cloudinary.com/duay00cii/image/upload/w_4096,q_auto/v1771597657/fruticultura-360_bsrufg.jpg",
-        "thumb": "https://res.cloudinary.com/duay00cii/image/upload/v1771597675/fruticultura-preview_glvwtg.jpg"
+        "src": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/360.jpg",
+        "srcLow": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/360-4k.jpg",
+        "thumb": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/fruticultura/capa.jpg"
       },
       "a11y": {
         "alt": "Foto 360° de Fruticultura, IF Goiano – Campus Ceres"
