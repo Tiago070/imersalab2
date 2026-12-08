@@ -99,9 +99,8 @@ npm run validate                           # falha enquanto houver "local:" no t
 - "Abrir … publicado" lê o `tour.json` direto da `main`;
 - "Publicar" cria a branch `editor/<tour>-<data>` (ou reaproveita a do PR do editor que estiver aberto), grava o `tour.json` e abre o PR. O site muda quando o PR é integrado, depois que o teste `build` passa;
 - se a `main` mudou depois que o rascunho foi aberto, o editor avisa antes de publicar;
-- no player aparece o botão "Editar", que leva à cena atual no editor. Ele só aparece no navegador que tem o token.
 
-O link escondido não é proteção: a proteção é o token. Sem ele, o editor só mexe numa cópia local.
+O editor não tem link em nenhuma página, nem no player: entra-se só pelo endereço direto. O link escondido não é proteção: a proteção é o token. Sem ele, o editor só mexe numa cópia local.
 
 **Fotos novas direto ao R2:** no menu GitHub, "Fotos: conectar ao R2" pede o Account ID e a chave de um token R2 com *Object Read & Write* só no bucket `imersalab-midia` (criado em *R2 › Manage API tokens*). O editor testa a chave (grava e apaga um arquivo em `_editor/`) e a guarda só no navegador. Ao publicar, as fotos `local:` são enviadas antes do PR, com as mesmas versões do `migrar-r2.mjs` geradas no navegador: original, 4096 px e capa 640x400. Cada foto ganha um nome novo (`360-<código>.jpg`), então nada antigo é sobrescrito e o cache não mostra a foto velha. O bucket precisa deste CORS (*R2 › imersalab-midia › Settings › CORS policy*):
 

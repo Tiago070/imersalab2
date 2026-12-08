@@ -229,16 +229,10 @@ try {
 
   const player = await ctx.newPage();
   await player.goto(`${BASE}player/?tour=campus-ceres`);
-  await player.waitForSelector('.tbtn--editar');
-  await player.click('.tbtn--editar');
-  await player.waitForURL(/editor\/\?tour=campus-ceres&scene=/);
+  await player.waitForFunction(() => document.querySelector('#cena-titulo').textContent !== 'Carregando…');
+  assert.equal(await player.locator('a[href*="editor"]').count(), 0, 'o player não deve ter link para o editor, nem com token');
   await player.close();
-  const anonimo = await browser.newPage();
-  await anonimo.goto(`${BASE}player/?tour=campus-ceres`);
-  await anonimo.waitForFunction(() => document.querySelector('#cena-titulo').textContent !== 'Carregando…');
-  assert.equal(await anonimo.locator('.tbtn--editar').count(), 0, 'visitante sem token não pode ver o botão Editar');
-  await anonimo.close();
-  ok('botão Editar aparece no player só para quem tem o token');
+  ok('player sem link para o editor, mesmo no navegador com token');
   await page.screenshot({ path: '/tmp/editor-gh.png' });
 
   // axe-core no editor
