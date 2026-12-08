@@ -11,7 +11,7 @@ export const tourHomeUrl = (tourId) => `${BASE}tours/${encodeURIComponent(tourId
 
 export async function loadTour(id) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Identificador de tour inválido.');
-  const res = await fetch(tourUrl(id));
+  const res = await fetch(tourUrl(id), { cache: 'no-cache' }); // revalida (ETag) para não usar um tour.json antigo
   if (!res.ok) throw new Error(`Não foi possível carregar o tour (${res.status}).`);
   const tour = await res.json();
   if (tour.format !== 'imersalab-tour') throw new Error('Arquivo não é um tour do ImersaLab.');
