@@ -380,6 +380,16 @@ function sceneDescriptionText(scene, { parts: asParts = false } = {}) {
   return join([head, body, ...tail]);
 }
 
+/** Botão "Ouvir descrição" e tecla D: se já está falando, para; senão, descreve. */
+function toggleDescription() {
+  if (speech.speaking) {
+    speech.stop();
+    announce('Descrição interrompida.');
+    return;
+  }
+  describeScene();
+}
+
 async function describeScene() {
   const scene = state.scene;
   announce(sceneDescriptionText(scene));
@@ -400,7 +410,9 @@ async function describeScene() {
   // A gravação já traz o título e a descrição; endereços relativos partem da pasta do tour.json.
   const url = new URL(ad.audio, new URL(`${import.meta.env.BASE_URL}tours/${tourId}/`, location.href)).href;
   if (!(await step(() => speech.play(url, `${head}. ${body}`)))) return;
-  speech.say(tail, { interrupt: false });
+  // As saídas dependem de para onde a pessoa está olhando, então vão na voz do aparelho,
+  // e só no modo áudio-guiado (quem só pediu a descrição ouve apenas a gravação).
+  if (state.audioMode) speech.say(tail, { interrupt: false });
 }
 
 // ---------------------------------------------------------------- ajustes da voz
@@ -783,9 +795,7 @@ function setAudioMode(on) {
   setPressed($('#btn-audio'), on);
   document.body.classList.toggle('modo-audio', on);
   if (on) {
-    openPanel(true);
     describeScene();
-    $('#pontos-lista button')?.focus({ preventScroll: true });
   } else {
     speech.stop();
     announce('Modo áudio desligado.');
@@ -805,9 +815,23 @@ function setupControls() {
     $('#btn-pontos').focus();
   });
   $('#btn-audio').addEventListener('click', () => setAudioMode(!state.audioMode));
-  $('#btn-descrever').addEventListener('click', describeScene);
+  $('#btn-descrever').addEventListener('click', toggleDescription);
   setupVoiceControls();
   setupSound();
+  // Painel de pontos: fecha com um clique fora dele (arrastar a vista 360° não conta como clique).
+  let down;
+  document.addEventListener('pointerdown', (e) => (down = { x: e.clientX, y: e.clientY }), true);
+  document.addEventListener(
+    'click',
+    (e) => {
+      const panel = $('#painel-pontos');
+      if (panel.hidden || !down) return;
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+      if (e.target.closest('#painel-pontos, #btn-pontos, dialog')) return;
+      openPanel(false);
+    },
+    true,
+  );
   // Nomes dos pontos: ligados por padrão; a escolha fica guardada no navegador.
   const setLabels = (on) => {
     setPressed($('#btn-rotulos'), on);
@@ -845,7 +869,7 @@ function setupControls() {
       a: () => $('#btn-audio').click(),
       n: () => $('#btn-rotulos').click(),
       s: () => $('#btn-som').click(),
-      d: describeScene,
+      d: toggleDescription,
       v: () => !$('#btn-vr').hidden && $('#btn-vr').click(),
       '?': () => $('#ajuda').showModal(),
     };
