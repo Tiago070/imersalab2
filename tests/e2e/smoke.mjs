@@ -174,6 +174,41 @@ try {
   await page.waitForFunction(() => !document.querySelector('#menu-cenas').open);
   ok('escolher cena no menu fecha o menu');
 
+  // Pontos da trilha e salas internas agrupados embaixo do ambiente principal
+  await page.keyboard.press('m');
+  await page.waitForSelector('#menu-cenas[open]');
+  await page.fill('#busca-cena', '');
+  await page.dispatchEvent('#busca-cena', 'input');
+  const grupo = page.locator('.cena-grupo:has([data-scene="trilha-1"]) .cena-grupo__abrir');
+  await grupo.click();
+  const pontos = await page.locator('#grupo-trilha-1 li:not([hidden]) button').allTextContents();
+  assert.equal(pontos[0], 'ponto 2', 'pontos da trilha fora de ordem');
+  assert.ok(pontos.length >= 6, 'grupo da trilha com poucos pontos');
+  await page.fill('#busca-cena', 'irrigacao');
+  const sala = await page.locator('#lista-cenas [data-scene="labti-irrigacao"]').isVisible();
+  assert.ok(sala, 'busca deveria mostrar a sala interna do LabTI');
+  ok(`ambientes internos agrupados (${pontos.length} pontos na trilha) e achados pela busca`);
+  await page.keyboard.press('Escape');
+
+  // Abas do menu: roteiros ocupam um painel próprio e a lista de ambientes continua inteira
+  await page.keyboard.press('m');
+  await page.waitForSelector('#menu-cenas[open]');
+  await page.fill('#busca-cena', '');
+  await page.focus('#aba-ambientes');
+  await page.keyboard.press('ArrowRight');
+  const abas = await page.evaluate(() => ({
+    roteirosVisivel: !document.querySelector('#roteiros').hidden,
+    ambientesVisivel: !document.querySelector('#painel-ambientes').hidden,
+    foco: document.activeElement.id,
+    itens: document.querySelectorAll('#roteiros-lista .roteiro-item').length,
+  }));
+  assert.ok(abas.roteirosVisivel && !abas.ambientesVisivel, 'seta para a direita deveria abrir a aba Roteiros');
+  assert.equal(abas.foco, 'aba-roteiros');
+  assert.ok(abas.itens >= 3, 'aba Roteiros sem roteiros');
+  await page.locator('#roteiros-lista .roteiro-item').first().click();
+  await page.waitForSelector('#roteiro-nav:not([hidden])');
+  ok(`menu com abas: ${abas.itens} roteiros na aba própria, teclado (setas) e início de roteiro`);
+
   // Roteiro
   await page.goto(`${BASE}player/?tour=campus-ceres&route=trilha-ecologica`);
   await page.waitForSelector('#roteiro-nav:not([hidden])', { timeout: 20000 });

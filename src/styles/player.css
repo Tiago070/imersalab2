@@ -548,11 +548,76 @@ dialog *,
   margin: 0;
   font-size: 1.3rem;
 }
+.menu__abas {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  flex: none;
+}
+.menu__aba {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #dbe3f0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.menu__aba:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.menu__aba[aria-selected='true'] {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+.menu__conta {
+  min-width: 1.6rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 0.78rem;
+}
+.menu__aba[aria-selected='true'] .menu__conta {
+  background: rgb(11 20 48 / 0.18);
+}
+/* Cada aba ocupa o resto do painel; só a lista rola. */
+.menu__painel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.menu__painel[hidden] {
+  display: none;
+}
+.menu__busca {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.menu__lupa {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: #aab6cc;
+  pointer-events: none;
+}
 .menu__busca input {
   width: 100%;
   min-height: 46px;
-  margin: 0.6rem 0;
-  padding: 0.5rem 1rem;
+  margin: 0.2rem 0 0.6rem;
+  padding: 0.5rem 1rem 0.5rem 2.6rem;
   border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.08);
@@ -567,13 +632,58 @@ dialog *,
   border-color: var(--laranja);
   box-shadow: 0 0 0 3px rgb(249 115 22 / 0.35);
 }
+/* Áreas quebram em linhas: nada de barra de rolagem lateral para achar uma categoria. */
 .menu__filtros {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-  scrollbar-width: thin;
+  padding-bottom: 0.2rem;
   flex: none;
+}
+.menu__area {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.menu__area select {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 12px;
+  background: #16224a;
+  color: #fff;
+  font: inherit;
+}
+.menu__area select:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 2px;
+}
+.menu__vazio,
+.menu__dica {
+  margin: 0.6rem 0 0;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+.menu__aba [data-icon] {
+  display: inline-flex;
+  flex: none;
+}
+/* Celular: as áreas viram uma lista de seleção, para a lista de ambientes ter espaço. */
+@media (max-width: 600px) {
+  .menu__extra {
+    display: none;
+  }
+  .menu__filtros {
+    display: none;
+  }
+  .menu__area {
+    display: flex;
+  }
 }
 .chip {
   display: inline-flex;
@@ -599,29 +709,28 @@ dialog *,
   border-color: var(--laranja);
   color: var(--tinta);
 }
-.menu__roteiros h3 {
-  margin: 0.6rem 0 0.4rem;
-  font-size: 0.95rem;
-  color: #fdba74;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 .menu__roteiros ul {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0.7rem 0 0;
+  padding: 0 0.2rem 0.5rem 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.55rem;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
 }
 .roteiro-item {
-  display: grid;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
   width: 100%;
   height: 100%;
-  padding: 0.6rem 0.85rem;
-  border: 1px solid rgb(249 115 22 / 0.45);
-  border-radius: 12px;
-  background: rgb(249 115 22 / 0.12);
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgb(249 115 22 / 0.4);
+  border-radius: 14px;
+  background: rgb(249 115 22 / 0.1);
   color: #fff;
   font: inherit;
   text-align: left;
@@ -629,14 +738,37 @@ dialog *,
 }
 .roteiro-item:hover {
   background: rgb(249 115 22 / 0.22);
+  border-color: var(--laranja);
 }
-.roteiro-item span {
-  font-size: 0.82rem;
+.roteiro-item__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: var(--laranja);
+  color: var(--tinta);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.roteiro-item__num small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.roteiro-item__texto {
+  display: grid;
+  gap: 0.15rem;
+}
+.roteiro-item__texto span {
+  font-size: 0.84rem;
   color: #dbe3f0;
 }
 .menu__lista {
   list-style: none;
-  margin: 0.7rem 0 0;
+  margin: 0.5rem 0 0;
   padding: 0 0.2rem 0.5rem 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -669,6 +801,74 @@ dialog *,
 .cena-item[aria-current] {
   border: 2px solid var(--laranja);
   background: rgb(249 115 22 / 0.16);
+}
+.cena-grupo {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+/* Grupo aberto ocupa a linha inteira, com os espaços internos lado a lado. */
+.cena-grupo:has(.cena-grupo__lista:not([hidden])) {
+  grid-column: 1 / -1;
+}
+.cena-grupo:has(.cena-grupo__lista:not([hidden])) > .cena-item {
+  max-width: 420px;
+}
+.cena-grupo__abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: start;
+  min-height: 36px;
+  padding: 0.2rem 0.75rem 0.2rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fdba74;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cena-grupo__abrir:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.cena-grupo__abrir svg {
+  transition: transform 0.2s ease;
+}
+.cena-grupo__abrir[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.cena-grupo__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  padding: 0 0 0 0.75rem;
+  border-left: 2px solid rgb(249 115 22 / 0.5);
+  list-style: none;
+}
+.cena-grupo__lista[hidden] {
+  display: none;
+}
+.cena-subitem {
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+.cena-subitem:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.cena-subitem[aria-current] {
+  border-color: var(--laranja);
+  background: rgb(249 115 22 / 0.2);
 }
 .cena-item img,
 .cena-item__sem-foto {
