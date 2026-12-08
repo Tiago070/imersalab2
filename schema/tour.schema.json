@@ -131,6 +131,7 @@
         "type": { "enum": ["navigation", "info", "media", "sound", "sensory-bridge"] },
         "position": { "$ref": "#/$defs/position" },
         "label": { "type": "string", "minLength": 1 },
+        "icon": { "type": "string", "pattern": "^([a-z0-9]+(-[a-z0-9]+)*|[A-Z0-9]{1,2})$", "description": "Ícone próprio do ponto; sem ele, um ponto de navegação usa o ícone da cena de destino. Nome de ícone (ex.: book-open) ou até 2 letras/números (ex.: A, B1) para um selo." },
         "target": { "$ref": "#/$defs/slug", "description": "Cena de destino (obrigatório quando type = navigation)." },
         "card": { "$ref": "#/$defs/card" },
         "a11y": {
@@ -162,6 +163,7 @@
         "title": { "type": "string", "minLength": 1 },
         "category": { "$ref": "#/$defs/slug" },
         "summary": { "type": "string" },
+        "icon": { "type": "string", "pattern": "^([a-z0-9]+(-[a-z0-9]+)*|[A-Z0-9]{1,2})$", "description": "Nome de ícone do player (ex.: book-open) ou até 2 letras/números (ex.: A, B1) para um selo." },
         "media": { "$ref": "#/$defs/media" },
         "initialView": { "$ref": "#/$defs/position" },
         "a11y": { "$ref": "#/$defs/sceneA11y" },

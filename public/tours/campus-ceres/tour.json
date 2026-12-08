@@ -18,43 +18,53 @@
   "categories": [
     {
       "id": "espacos-comuns",
-      "name": "Espaços Comuns"
+      "name": "Espaços Comuns",
+      "icon": "landmark"
     },
     {
       "id": "laboratorios",
-      "name": "Laboratórios"
+      "name": "Laboratórios",
+      "icon": "flask-conical"
     },
     {
       "id": "blocos",
-      "name": "Blocos"
+      "name": "Blocos",
+      "icon": "building-2"
     },
     {
       "id": "salas-de-aula",
-      "name": "Salas de Aula"
+      "name": "Salas de Aula",
+      "icon": "school"
     },
     {
       "id": "assistencia-estudantil",
-      "name": "Assistência Estudantil"
+      "name": "Assistência Estudantil",
+      "icon": "hand-heart"
     },
     {
       "id": "nucleo-esportivo",
-      "name": "Núcleo Esportivo"
+      "name": "Núcleo Esportivo",
+      "icon": "trophy"
     },
     {
       "id": "setores-de-producao",
-      "name": "Setores de Produção"
+      "name": "Setores de Produção",
+      "icon": "tractor"
     },
     {
       "id": "projetos-institucionais",
-      "name": "Projetos Institucionais"
+      "name": "Projetos Institucionais",
+      "icon": "sparkles"
     },
     {
       "id": "cippi",
-      "name": "CIPPI"
+      "name": "CIPPI",
+      "icon": "microscope"
     },
     {
       "id": "trilha-ecologica",
-      "name": "Trilha Ecológica"
+      "name": "Trilha Ecológica",
+      "icon": "trees"
     }
   ],
   "scenes": [
@@ -477,6 +487,7 @@
           }
         }
       ],
+      "icon": "drone",
       "summary": "Visão aérea do Campus Ceres capturada por drone. Explore a vista panorâmica e inicie o tour 360° a partir daqui acessando o menu de ambientes no canto superior esquerdo.",
       "initialView": {
         "yaw": -6.1,
@@ -577,6 +588,7 @@
           "target": "lab-informatica"
         }
       ],
+      "icon": "C",
       "summary": "Estrutura predial que abriga laboratórios e espaços de pesquisa."
     },
     {
@@ -616,6 +628,7 @@
           }
         }
       ],
+      "icon": "atom",
       "summary": "Espaço itinerante para divulgação científica e experimentação em ciências."
     },
     {
@@ -667,6 +680,7 @@
           }
         }
       ],
+      "icon": "utensils",
       "summary": "Espaço para refeições e convivência da comunidade acadêmica com cardápio diversificado."
     },
     {
@@ -723,6 +737,7 @@
           "target": "area-experimental"
         }
       ],
+      "icon": "presentation",
       "summary": "Espaço versátil para palestras, seminários, apresentações e eventos acadêmicos."
     },
     {
@@ -767,7 +782,8 @@
           "label": "Vila dos Servidores",
           "target": "vila-dos-servidores"
         }
-      ]
+      ],
+      "icon": "shield"
     },
     {
       "id": "vila-dos-servidores",
@@ -813,7 +829,8 @@
             "title": "Alojamentos Femininos dos cursos de graduação"
           }
         }
-      ]
+      ],
+      "icon": "house"
     },
     {
       "id": "centro-vivencias",
@@ -839,6 +856,7 @@
           "target": "alojamentos-masc"
         }
       ],
+      "icon": "armchair",
       "summary": "Espaço para realização de eventos, atividades culturais e de integração da comunidade acadêmica."
     },
     {
@@ -925,6 +943,7 @@
           }
         }
       ],
+      "icon": "tent",
       "summary": "Espaços de convivência espalhados pelo campus."
     },
     {
@@ -981,6 +1000,7 @@
           "target": "campo-futebol-atletismo"
         }
       ],
+      "icon": "library",
       "summary": "Centro de recursos informacionais com salão de estudos e acervo de livros, revistas e acesso a bases de dados para pesquisa."
     },
     {
@@ -1082,6 +1102,7 @@
           }
         }
       ],
+      "icon": "A",
       "summary": "Estrutura predial dos setores administrativos do campus."
     },
     {
@@ -1173,6 +1194,7 @@
           }
         }
       ],
+      "icon": "goal",
       "summary": "Espaço para prática de futebol, corrida e provas de atletismo."
     },
     {
@@ -1251,7 +1273,8 @@
             "imageAlt": "Foto ilustrativa: Área de lazer"
           }
         }
-      ]
+      ],
+      "icon": "tent"
     },
     {
       "id": "agroindustria",
@@ -1310,7 +1333,8 @@
             "imageAlt": "Foto ilustrativa: Agroindústria"
           }
         }
-      ]
+      ],
+      "icon": "factory"
     },
     {
       "id": "equoterapia",
@@ -1381,6 +1405,7 @@
           }
         }
       ],
+      "icon": "heart-handshake",
       "summary": "Projeto institucional que utiliza equinos como ferramenta terapêutica e educacional.",
       "initialView": {
         "yaw": -168.8,
@@ -1456,6 +1481,7 @@
           }
         }
       ],
+      "icon": "wheat",
       "summary": "Instalação para produção de ração animal com equipamentos adequados.",
       "initialView": {
         "yaw": -138.5,
@@ -1575,6 +1601,7 @@
           "target": "labam"
         }
       ],
+      "icon": "microscope",
       "initialView": {
         "yaw": 174.7,
         "pitch": 4.3
@@ -1624,6 +1651,7 @@
           "target": "patio-blocos-f-g"
         }
       ],
+      "icon": "F",
       "summary": "Estrutura predial com salas de aula e espaços para atividades práticas e laboratoriais.",
       "initialView": {
         "yaw": -134.8,
@@ -1689,6 +1717,7 @@
           }
         }
       ],
+      "icon": "bird",
       "summary": "Setor dedicado à criação de aves e ovinos, com objetivo educacional e de pesquisa.",
       "initialView": {
         "yaw": 157.4,
@@ -1742,6 +1771,7 @@
           }
         }
       ],
+      "icon": "milk",
       "summary": "Setor para criação e manejo de bovinos com foco em pesquisa e ensino."
     },
     {
@@ -1835,6 +1865,7 @@
           }
         }
       ],
+      "icon": "D",
       "summary": "Bloco com salas de aula e espaços de apoio para atividades educacionais."
     },
     {
@@ -1905,6 +1936,7 @@
           }
         }
       ],
+      "icon": "binoculars",
       "summary": "Área de lazer com vista para a mata do campus e o rio verde."
     },
     {
@@ -1991,6 +2023,7 @@
           }
         }
       ],
+      "icon": "B",
       "summary": "Estrutura predial de apoio acadêmico e administrativo do campus."
     },
     {
@@ -2057,6 +2090,7 @@
           "target": "campus-ceres-aereo"
         }
       ],
+      "icon": "trees",
       "summary": "Espaço verde e aberto para integração e convivência entre os estudantes."
     },
     {
@@ -2098,6 +2132,7 @@
           }
         }
       ],
+      "icon": "droplets",
       "summary": "Sistema de irrigação automatizado para pesquisa e prática em irrigação agrícola."
     },
     {
@@ -2155,7 +2190,8 @@
             "text": "Trilha de curta extensão"
           }
         }
-      ]
+      ],
+      "icon": "footprints"
     },
     {
       "id": "alojamentos-masc",
@@ -2251,6 +2287,7 @@
           }
         }
       ],
+      "icon": "bed-double",
       "summary": "Espaço residencial para estudantes que necessitam de hospedagem no campus."
     },
     {
@@ -2362,6 +2399,7 @@
           }
         }
       ],
+      "icon": "E",
       "summary": "Bloco com salas de aula, laboratórios e um miniauditório."
     },
     {
@@ -2446,7 +2484,8 @@
           "label": "Laboratório de Dispositivos Móveis",
           "target": "lab-dispositivos-moveis"
         }
-      ]
+      ],
+      "icon": "sofa"
     },
     {
       "id": "quadra",
@@ -2512,6 +2551,7 @@
           "target": "cae"
         }
       ],
+      "icon": "volleyball",
       "summary": "Quadra esportiva coberta para prática de voleibol, basquete e outros esportes."
     },
     {
@@ -2538,6 +2578,7 @@
           "target": "bloco-a"
         }
       ],
+      "icon": "trophy",
       "summary": "Espaço coberto para prática de esportes coletivos, eventos e atividades recreativas."
     },
     {
@@ -2589,6 +2630,7 @@
           }
         }
       ],
+      "icon": "tractor",
       "summary": "Setor com máquinas e implementos agrícolas para ensino e pesquisa em mecanização."
     },
     {
@@ -2683,7 +2725,8 @@
           "label": "Salão CIPPI",
           "target": "salao-cippi"
         }
-      ]
+      ],
+      "icon": "sprout"
     },
     {
       "id": "lab-robotica",
@@ -2724,6 +2767,7 @@
           }
         }
       ],
+      "icon": "bot",
       "summary": "Atua no âmbito do Núcleo de Estudos e Pesquisa em Tecnologia da Informação (NEPeTI), com capacitação, pesquisa e inovação em Tecnologias Emergentes como Impressão 3D, Realidade Virtual e Robótica"
     },
     {
@@ -2780,6 +2824,7 @@
           "target": "patio-blocos-f-g"
         }
       ],
+      "icon": "G",
       "summary": "Bloco de laboratórios e espaços de pesquisa."
     },
     {
@@ -2834,7 +2879,8 @@
           "label": "Agroindústria",
           "target": "agroindustria"
         }
-      ]
+      ],
+      "icon": "leafy-green"
     },
     {
       "id": "trilha-1",
@@ -2880,6 +2926,7 @@
           "target": "trilha-2"
         }
       ],
+      "icon": "1",
       "summary": "Caminho planejado para educação ambiental e contato com o ecossistema local.",
       "initialView": {
         "yaw": -92.7,
@@ -2945,6 +2992,7 @@
           }
         }
       ],
+      "icon": "paw-print",
       "summary": "Setor especializado em criação de suínos com metodologias modernas de produção."
     },
     {
@@ -3037,6 +3085,7 @@
           }
         }
       ],
+      "icon": "users",
       "summary": "Coordenação de Assistência Estudantil, responsável por políticas e ações de apoio aos discentes."
     },
     {
@@ -3073,6 +3122,7 @@
           "target": "academia-musculacao-fundos"
         }
       ],
+      "icon": "dumbbell",
       "summary": "Espaço equipado com máquinas e pesos para prática de musculação e treinamento resistido."
     },
     {
@@ -3142,6 +3192,7 @@
           }
         }
       ],
+      "icon": "C",
       "summary": "Estrutura predial que abriga laboratórios e espaços de pesquisa."
     },
     {
@@ -3181,7 +3232,8 @@
             "imageAlt": "Foto ilustrativa: Laboratório de Programação de Computadores (Lab. 4)"
           }
         }
-      ]
+      ],
+      "icon": "code"
     },
     {
       "id": "lab-manutencao-redes",
@@ -3218,7 +3270,8 @@
             "text": "Área de 84m² portando 20 computadores Dell Intel(R) Core(TM) i5-2400 CPU @ 3.10GHz, Memória 4,00 GB, Sistema Operacional 64 bits, Windows 10 Home Single Language, Monitor 10'', Monitor 14”, 40 computadores de diversas configurações, projetor multimídia instalado no teto da sala, dois ventiladores de parede e dois aparelhos de condicionador de ar."
           }
         }
-      ]
+      ],
+      "icon": "network"
     },
     {
       "id": "lab-analise-sistemas",
@@ -3257,7 +3310,8 @@
             "imageAlt": "Foto ilustrativa: Laboratório de Análise de Sistemas (Lab. 3)"
           }
         }
-      ]
+      ],
+      "icon": "file-code-2"
     },
     {
       "id": "lab-banco-dados",
@@ -3297,6 +3351,7 @@
           }
         }
       ],
+      "icon": "database",
       "initialView": {
         "yaw": -176.2,
         "pitch": -28.9
@@ -3337,7 +3392,8 @@
             "text": "Espaço para atividades do grupo LaFís, envolvendo o ensino da física e a realização de práticas de fenômenos físicos."
           }
         }
-      ]
+      ],
+      "icon": "atom"
     },
     {
       "id": "lab-informatica",
@@ -3378,6 +3434,7 @@
           }
         }
       ],
+      "icon": "monitor",
       "summary": "Espaço equipado com computadores de alta performance para ensino de programação, desenvolvimento de software e pesquisa em tecnologia."
     },
     {
@@ -3427,7 +3484,8 @@
             "imageAlt": "Foto ilustrativa: Auditório Multifuncional"
           }
         }
-      ]
+      ],
+      "icon": "presentation"
     },
     {
       "id": "alojamentos-fem",
@@ -3507,6 +3565,7 @@
           "target": "vila-dos-servidores"
         }
       ],
+      "icon": "bed-double",
       "summary": "Espaço residencial para estudantes que necessitam de hospedagem no campus."
     },
     {
@@ -3545,6 +3604,7 @@
           }
         }
       ],
+      "icon": "lamp-desk",
       "initialView": {
         "yaw": 79.7,
         "pitch": -27.5
@@ -3584,7 +3644,8 @@
             "title": "Acervo de livros"
           }
         }
-      ]
+      ],
+      "icon": "book-open"
     },
     {
       "id": "apicultura",
@@ -3653,7 +3714,8 @@
             "imageAlt": "Foto ilustrativa: Apicultura e Centro Agroecológico"
           }
         }
-      ]
+      ],
+      "icon": "hexagon"
     },
     {
       "id": "fabrica-software",
@@ -3679,6 +3741,7 @@
           "target": "salao-cippi"
         }
       ],
+      "icon": "code",
       "summary": "Centro de desenvolvimento de soluções de software com metodologias ágeis, simulando ambientes corporativos de produção."
     },
     {
@@ -3703,7 +3766,8 @@
           "label": "Salão CIPPI",
           "target": "salao-cippi"
         }
-      ]
+      ],
+      "icon": "coffee"
     },
     {
       "id": "gpsaca",
@@ -3729,6 +3793,7 @@
           "target": "salao-cippi"
         }
       ],
+      "icon": "leaf",
       "summary": "Grupo de Pesquisa sobre Sáude da Criança e do Adolescente atuando em pesquisa e extensão no campo da saúde."
     },
     {
@@ -3755,6 +3820,7 @@
           "target": "salao-cippi"
         }
       ],
+      "icon": "dna",
       "summary": "Centro de Excelência em Bioinsumos dedicado à pesquisa e inovação sustentável."
     },
     {
@@ -3780,6 +3846,7 @@
           "target": "salao-cippi"
         }
       ],
+      "icon": "presentation",
       "initialView": {
         "yaw": 171.6,
         "pitch": -17.6
@@ -3807,7 +3874,8 @@
           "label": "Salão CIPPI",
           "target": "salao-cippi"
         }
-      ]
+      ],
+      "icon": "graduation-cap"
     },
     {
       "id": "labti",
@@ -3863,6 +3931,7 @@
           "target": "salao-cippi"
         }
       ],
+      "icon": "cpu",
       "summary": "Laboratório de Tecnologias de Irrigação com infraestrutura para pesquisa e desenvolvimento."
     },
     {
@@ -3889,6 +3958,7 @@
           "target": "salao-cippi"
         }
       ],
+      "icon": "microscope",
       "summary": "Laboratório de Interações Microbianas e Biotecnologia para análises microbiológicas e pesquisa em ciências biológicas."
     },
     {
@@ -3915,6 +3985,7 @@
           "target": "salao-cippi"
         }
       ],
+      "icon": "flask-conical",
       "summary": "Laboratório de Análises Biogeoquímicas e Ambientais para estudos ambientais e pesquisa aplicada."
     },
     {
@@ -3979,7 +4050,8 @@
           "label": "Avicultura",
           "target": "avicultura"
         }
-      ]
+      ],
+      "icon": "sofa"
     },
     {
       "id": "ovinocultura",
@@ -4050,6 +4122,7 @@
           }
         }
       ],
+      "icon": "paw-print",
       "summary": "Setor dedicado à criação de aves e ovinos, com objetivo educacional e de pesquisa."
     },
     {
@@ -4076,6 +4149,7 @@
           "target": "bloco-d"
         }
       ],
+      "icon": "school",
       "summary": "Sala de aula equipada com tecnologia audiovisual moderna para aulas teóricas e apresentações."
     },
     {
@@ -4100,7 +4174,8 @@
           "label": "Bloco B",
           "target": "bloco-b"
         }
-      ]
+      ],
+      "icon": "users"
     },
     {
       "id": "alojamento-masc-corredor",
@@ -4135,6 +4210,7 @@
           "target": "alojamentos-masc"
         }
       ],
+      "icon": "door-open",
       "hidden": true
     },
     {
@@ -4159,7 +4235,8 @@
           "label": "Bloco E",
           "target": "bloco-e"
         }
-      ]
+      ],
+      "icon": "landmark"
     },
     {
       "id": "lab-dispositivos-moveis",
@@ -4206,7 +4283,8 @@
             "text": "Com uma área de 120m² portando 46 Notebooks Dell i15-5567 A40B, Dell Inspiron 15 Série 5000, Processador Core i7 7ª Geração, Memória 8G, HD 1 TB, Tela de 15'', Linux Mint, 12 Tablet Samsung Tela 9.7”, Câmera 8MP, Android 6.0, Sensor de Impressão Digital, Octa-Core, 32GB de memória interna, expansível 128GB com MicroSD, projetor multimídia, quadro-branco e dois aparelhos de condicionador de ar."
           }
         }
-      ]
+      ],
+      "icon": "smartphone"
     },
     {
       "id": "lab-pedagogia",
@@ -4245,6 +4323,7 @@
           }
         }
       ],
+      "icon": "graduation-cap",
       "summary": "Ambiente para desenvolvimento de metodologias educacionais, pesquisa em ensino e preparação de materiais didáticos."
     },
     {
@@ -4271,6 +4350,7 @@
           "target": "patio-bloco-e"
         }
       ],
+      "icon": "school",
       "summary": "Sala de aula equipada com tecnologia audiovisual moderna para aulas teóricas e apresentações."
     },
     {
@@ -4308,7 +4388,8 @@
             "text": "Área de 53,10m² portando 41 computadores Dell Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz, Memória: 8,00 GB, Sistema Operacional Linux Mint, Monitor 19'', projetor multimídia, quadro-branco e dois condicionadores de ar."
           }
         }
-      ]
+      ],
+      "icon": "brain-circuit"
     },
     {
       "id": "trilha-2",
@@ -4353,6 +4434,7 @@
           "target": "trilha-3"
         }
       ],
+      "icon": "2",
       "initialView": {
         "yaw": -11.2,
         "pitch": -7.7
@@ -4395,7 +4477,8 @@
             "imageAlt": "Foto ilustrativa: Setor de Piscicultura"
           }
         }
-      ]
+      ],
+      "icon": "fish"
     },
     {
       "id": "academia-musculacao-fundos",
@@ -4420,6 +4503,7 @@
           "target": "academia-musculacao"
         }
       ],
+      "icon": "dumbbell",
       "hidden": true
     },
     {
@@ -4459,6 +4543,7 @@
           }
         }
       ],
+      "icon": "test-tube",
       "summary": "Espaço de análise e experimentos químicos com equipamentos especializados e área de segurança adequada."
     },
     {
@@ -4494,6 +4579,7 @@
           "target": "trilha-7"
         }
       ],
+      "icon": "8",
       "initialView": {
         "yaw": 1.7,
         "pitch": -2.8
@@ -4523,6 +4609,7 @@
           "target": "labti"
         }
       ],
+      "icon": "sprout",
       "hidden": true
     },
     {
@@ -4548,6 +4635,7 @@
           "target": "labti"
         }
       ],
+      "icon": "cpu",
       "hidden": true
     },
     {
@@ -4573,6 +4661,7 @@
           "target": "labti"
         }
       ],
+      "icon": "droplets",
       "hidden": true
     },
     {
@@ -4608,6 +4697,7 @@
           "target": "alojamento-masc-sala-estudo"
         }
       ],
+      "icon": "bed-double",
       "hidden": true
     },
     {
@@ -4653,6 +4743,7 @@
           "target": "trilha-4"
         }
       ],
+      "icon": "3",
       "initialView": {
         "yaw": -177.6,
         "pitch": -0.7
@@ -4712,6 +4803,7 @@
           "target": "campus-ceres-aereo"
         }
       ],
+      "icon": "7",
       "hidden": true
     },
     {
@@ -4760,6 +4852,7 @@
           }
         }
       ],
+      "icon": "lamp-desk",
       "hidden": true
     },
     {
@@ -4815,6 +4908,7 @@
           "target": "trilha-4-atalho"
         }
       ],
+      "icon": "4",
       "initialView": {
         "yaw": 0,
         "pitch": 0
@@ -4864,6 +4958,7 @@
           "target": "campus-ceres-aereo"
         }
       ],
+      "icon": "footprints",
       "hidden": true
     },
     {
@@ -4909,6 +5004,7 @@
           "target": "campus-ceres-aereo"
         }
       ],
+      "icon": "6",
       "hidden": true
     },
     {
@@ -4944,11 +5040,13 @@
           "target": "trilha-6"
         }
       ],
+      "icon": "5",
       "hidden": true
     },
     {
       "id": "piscina",
       "title": "Piscina",
+      "icon": "waves",
       "category": "nucleo-esportivo",
       "summary": "Instalação aquática para aulas de natação, treinamento e atividades recreativas.",
       "media": {
@@ -4965,6 +5063,7 @@
     {
       "id": "fruticultura",
       "title": "Fruticultura",
+      "icon": "apple",
       "category": "setores-de-producao",
       "summary": "Área de cultivo de frutas para ensino, pesquisa e produção experimental.",
       "media": {
