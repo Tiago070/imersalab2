@@ -32,6 +32,8 @@ jobs:
       - name: Teste no navegador
         # O runner do GitHub já traz o Google Chrome em /usr/bin/google-chrome.
         run: npm run test:e2e
+      - name: Teste do editor no navegador
+        run: npm run test:editor
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

@@ -6,7 +6,8 @@ import '@photo-sphere-viewer/markers-plugin/index.css';
 import '../styles/base.css';
 import '../styles/player.css';
 
-import { loadTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl } from '../shared/tour.js';
+import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl } from '../shared/tour.js';
+import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
@@ -537,7 +538,7 @@ function setAudioMode(on) {
 }
 
 function setupControls() {
-  $('#voltar-inicio').href = tourHomeUrl(state.tour.tour.id);
+  $('#voltar-inicio').href = params.get('rascunho') ? `${import.meta.env.BASE_URL}editor/` : tourHomeUrl(state.tour.tour.id);
   $('#btn-menu').addEventListener('click', () => {
     $('#menu-cenas').showModal();
     $('#busca-cena').focus();
@@ -640,9 +641,10 @@ async function setupVr() {
 // ---------------------------------------------------------------- início
 async function main() {
   hydrateIcons();
-  initAnalytics();
+  if (!params.get('rascunho')) initAnalytics(); // a pré-visualização do editor não conta visita
   try {
-    state.tour = await loadTour(tourId);
+    // ?rascunho=1: pré-visualização do editor, lida do próprio navegador.
+    state.tour = params.get('rascunho') ? indexTour(await carregarRascunhoParaPlayer()) : await loadTour(tourId);
   } catch (err) {
     showError(err.message);
     $('#cena-titulo').textContent = 'Tour não encontrado';
