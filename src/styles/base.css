@@ -576,11 +576,31 @@ html {
   }
 }
 .rodape__marca {
+  position: relative;
   display: inline-block;
-  padding: 0.55rem 0.85rem;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgb(249 115 22 / 0.25);
+  padding: 1.1rem 1.6rem;
+  isolation: isolate;
+}
+/* Brilho branco atrás da logo que se espalha até o azul, no lugar do quadrado branco */
+.rodape__marca::before {
+  content: '';
+  position: absolute;
+  inset: -18px -34px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 52%, rgb(255 255 255 / 0.75) 64%, rgb(253 186 116 / 0.25) 82%, transparent 100%);
+  filter: blur(2px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rodape__marca::before {
+    animation: respirar 5s ease-in-out infinite;
+  }
+}
+@keyframes respirar {
+  50% {
+    transform: scale(1.06);
+    opacity: 0.92;
+  }
 }
 .rodape__marca img {
   height: 40px;
