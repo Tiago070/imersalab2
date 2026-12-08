@@ -87,7 +87,13 @@ function textPlane(opts) {
       size -= 2;
       g.font = `700 ${size}px system-ui, sans-serif`;
     }
-    const lines = wrap(g, opts.title, canvas.width - pad * 2).slice(0, opts.maxLines ?? 2);
+    let lines = wrap(g, opts.title, canvas.width - pad * 2).slice(0, opts.maxLines ?? 2);
+    // Sem corpo, o título precisa caber na altura da placa (fontes do Windows são mais altas).
+    while (!opts.body && size > 14 && lines.length * size * 1.25 > canvas.height - canvas.height * 0.16) {
+      size -= 2;
+      g.font = `700 ${size}px system-ui, sans-serif`;
+      lines = wrap(g, opts.title, canvas.width - pad * 2).slice(0, opts.maxLines ?? 2);
+    }
     if (!opts.body) y = (canvas.height - lines.length * size * 1.15) / 2;
     for (const l of lines) {
       g.fillText(l, x, y);
@@ -274,8 +280,8 @@ function loadScene(scene) {
     const isNav = h.type === 'navigation';
     const dot = iconDisc(h, isNav);
     dot.classList.add('clicavel');
-    const label = textPlane({ width: 2.4, height: 0.46, title: h.label, align: 'center', size: 40, maxLines: 2, bg: 'rgba(11,20,48,0.78)' });
-    label.setAttribute('position', '0 -0.62 0');
+    const label = textPlane({ width: 2.4, height: h.label.length > 20 ? 0.66 : 0.46, title: h.label, align: 'center', size: 40, maxLines: 2, bg: 'rgba(11,20,48,0.78)' });
+    label.setAttribute('position', `0 ${h.label.length > 20 ? -0.72 : -0.62} 0`);
 
     // Prévia: com a mira ou o laser em cima, o disco dá lugar à capa do ambiente.
     const prevUrl = hotspotPreview(h, ctx.tour);

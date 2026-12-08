@@ -230,7 +230,9 @@ function renderHotspotList(scene) {
     btn.type = 'button';
     btn.className = `ponto ponto--${h.type}`;
     btn.innerHTML = `<span class="ponto__icone" aria-hidden="true">${iconHtml(hotspotIconName(h, state.tour), 18)}</span><span class="ponto__texto"></span>`;
-    btn.querySelector('.ponto__texto').textContent = h.type === 'navigation' ? `Ir para: ${h.label}` : h.label;
+    // "Voltar à vista aérea" já diz a ação; não vira "Ir para: Voltar...".
+    const jaEAcao = /^(voltar|ir |entrar|sair|subir|descer)/i.test(h.label);
+    btn.querySelector('.ponto__texto').textContent = h.type === 'navigation' && !jaEAcao ? `Ir para: ${h.label}` : h.label;
     btn.addEventListener('focus', () => previewHotspot(h));
     btn.addEventListener('mouseenter', () => markers.showMarkerTooltip?.(h.id));
     btn.addEventListener('mouseleave', () => markers.hideMarkerTooltip?.(h.id));
@@ -760,12 +762,25 @@ function renderRouteNav() {
   }
   const { route, index } = state.route;
   box.hidden = false;
-  box.innerHTML = `<p class="roteiro__titulo"></p><div class="roteiro__botoes">
+  box.innerHTML = `<div class="roteiro__topo"><p class="roteiro__titulo"></p>
+      <button type="button" class="link-btn roteiro__sair">Sair do roteiro</button></div>
+      <div class="roteiro__barra" aria-hidden="true"><span></span></div>
+      <p class="roteiro__seguir"></p>
+      <div class="roteiro__botoes">
       <button type="button" class="btn btn--sec" data-dir="-1">Anterior</button>
       <button type="button" class="btn" data-dir="1">Próxima parada</button>
     </div>`;
   box.querySelector('.roteiro__titulo').textContent = `Roteiro "${route.title}": parada ${index + 1} de ${route.scenes.length}`;
-  const [prev, next] = box.querySelectorAll('button');
+  box.querySelector('.roteiro__barra span').style.width = `${((index + 1) / route.scenes.length) * 100}%`;
+  // Diz para onde a próxima parada leva, para a pessoa decidir se segue.
+  const proxima = state.tour.byId.get(route.scenes[index + 1]);
+  box.querySelector('.roteiro__seguir').textContent = proxima ? `A seguir: ${proxima.title}` : 'Última parada do roteiro.';
+  box.querySelector('.roteiro__sair').addEventListener('click', () => {
+    state.route = null;
+    box.hidden = true;
+    announce('Você saiu do roteiro. Continue explorando à vontade.');
+  });
+  const [prev, next] = box.querySelectorAll('.roteiro__botoes button');
   prev.disabled = index === 0;
   if (index === route.scenes.length - 1) next.textContent = 'Encerrar roteiro';
   for (const b of [prev, next]) {

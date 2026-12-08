@@ -139,6 +139,10 @@ try {
   const itens = await page.locator('#pontos-lista .ponto').count();
   assert.equal(itens, marcadores);
   ok('painel de pontos lista os mesmos pontos do panorama');
+  // Com 41 pontos, o resumo não pode ser espremido até sumir (flex + overflow hidden).
+  const alturaResumo = await page.locator('#cena-resumo').evaluate((el) => el.getBoundingClientRect().height);
+  assert.ok(alturaResumo > 40, `resumo da cena sumiu no painel (altura ${alturaResumo})`);
+  ok(`resumo da cena visível no painel (${Math.round(alturaResumo)} px)`);
 
   // Navegação por um ponto da lista
   const nav = page.locator('#pontos-lista .ponto--navigation').first();

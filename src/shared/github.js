@@ -75,6 +75,12 @@ export async function lerTourDoGithub(id, ref = 'main') {
   return { tour: JSON.parse(deBase64(b64)), sha: r.sha };
 }
 
+/** Conteúdo de uma versão antiga do tour.json, pelo sha do blob (base da mescla ao publicar). */
+export async function lerTourPorSha(sha) {
+  const r = await gh(`/repos/${REPO}/git/blobs/${sha}`, { aceitar404: true });
+  return r ? JSON.parse(deBase64(r.content)) : null;
+}
+
 /** PR aberto pelo editor para este tour, se houver (para atualizar em vez de abrir outro). */
 async function prAberto(id) {
   const prs = await gh(`/repos/${REPO}/pulls?state=open&per_page=100`);
