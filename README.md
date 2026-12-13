@@ -320,5 +320,5 @@ Outros documentos: [`docs/editor.md`](docs/editor.md) (uso interno do editor), [
 
 - **Código:** [MIT](LICENSE).
 - **Conteúdo dos tours** (fotos, textos e áudios): [CC BY-NC 4.0](LICENSE-CC-BY-NC-4.0), uso não comercial com crédito. Para uso comercial, entre em contato. O conteúdo publicado antes desta mudança sob CC BY 4.0 continua valendo nessa licença para quem já o obteve.
-- **Autoria:** ImersaLab criado e desenvolvido por **Tiago Cardoso Ferreira**. Tour do IF Goiano - Campus Ceres com orientação do **Prof. Adriano Honorato Braga**.
+- **Autoria:** ImersaLab criado e desenvolvido por **Tiago Cardoso Ferreira**. Tour do IF Goiano - Campus Ceres com orientação do **Prof. Adriano Honorato Braga**. O código foi desenvolvido com apoio de ferramentas de IA generativa.
 - **Como citar:** veja [`CITATION.cff`](CITATION.cff) (o GitHub mostra o botão "Cite this repository").
