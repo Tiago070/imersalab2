@@ -111,6 +111,7 @@ try {
   // ---------------------------------------------------------------- editor
   browser = await abrirNavegador();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await semTutorial(ctx);
   const page = await ctx.newPage();
   page.setDefaultTimeout(20000);
   const erros = [];

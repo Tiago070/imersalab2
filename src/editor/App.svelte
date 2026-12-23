@@ -308,6 +308,7 @@
   function publicarOuConectar() {
     if (noServidor()) publicarNoPainel();
     else if (ed.github) publicarNoGithub();
+    else if (PAINEL) avisar('Só o administrador publica. Seu rascunho continua salvo neste navegador.');
     else dialogoGithub.showModal();
   }
   /** Abre a tarefa de um item dos próximos passos (ver proximosPassos em modelo.js). */
