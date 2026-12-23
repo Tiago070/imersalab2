@@ -21,6 +21,7 @@
   import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
   import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
+  import { PAINEL, SAIR, sessao } from '../shared/painel.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
   import { iconHtml, hotspotIconName } from '../player/markers.js';
@@ -487,7 +488,10 @@
     <header class="ed-topo">
       {@render marca()}
       <p class="ed-topo__tour"></p>
-      {#if ed.github}
+      {#if PAINEL}
+        <span class="ed-topo__salvo">{sessao.nome || sessao.email}</span>
+        <a class="btn" href={SAIR}>Sair</a>
+      {:else if ed.github}
         <button type="button" class="btn" onclick={desconectar}>Desconectar do GitHub</button>
       {:else}
         <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
@@ -523,17 +527,19 @@
           <div class="menu-suspenso__lista">
             <button type="button" onclick={publicarNoGithub} disabled={publicando || carregandoMudancas}>{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando com o publicado…' : 'Publicar (abre um PR)'}</button>
             <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">Ver PRs abertos</a>
-            {#if r2}
+            {#if PAINEL}
+              <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s)</button>
+            {:else if r2}
               <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s) ao R2</button>
               <button type="button" onclick={desconectarR2}>Fotos e sons: desconectar R2</button>
             {:else}
               <button type="button" onclick={() => dialogoR2.showModal()}>Fotos e sons: conectar ao R2…</button>
             {/if}
             {#if ed.base?.sha}<button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>{/if}
-            <button type="button" onclick={desconectar}>Desconectar deste navegador</button>
+            {#if !PAINEL}<button type="button" onclick={desconectar}>Desconectar deste navegador</button>{/if}
           </div>
         </details>
-      {:else}
+      {:else if !PAINEL}
         <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
       {/if}
       <button type="button" class="btn" onclick={() => verNoPlayer(cena ? { scene: cena.id } : {})} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>

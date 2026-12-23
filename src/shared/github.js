@@ -2,7 +2,10 @@
  * Publicação pelo GitHub: o editor lê o tour da main e abre um pull request com as mudanças.
  * O token (fine-grained, só este repositório) fica no localStorage do navegador de quem edita;
  * nunca vai para o código nem para outro servidor além de api.github.com.
+ * No painel (painel.js) não há token no navegador: os pedidos passam pelo servidor, que tem o dele.
  */
+import { PAINEL, sessao, pedir } from './painel.js';
+
 export const REPO = 'Tiago070/imersalab2';
 const API = 'https://api.github.com';
 const CHAVE = 'imersalab-github-token';
@@ -14,11 +17,12 @@ export const lerToken = () => {
     return '';
   }
 };
-export const temToken = () => Boolean(lerToken());
+export const temToken = () => (PAINEL ? Boolean(sessao?.github) : Boolean(lerToken()));
 export const guardarToken = (t) => localStorage.setItem(CHAVE, t.trim());
 export const esquecerToken = () => localStorage.removeItem(CHAVE);
 
 async function gh(caminho, { metodo = 'GET', corpo, token = lerToken(), aceitar404 = false } = {}) {
+  if (PAINEL) return pedir(`/api/github${caminho.replace(`/repos/${REPO}`, '')}`, { metodo, corpo, aceitar404 });
   const res = await fetch(`${API}${caminho}`, {
     method: metodo,
     headers: {
