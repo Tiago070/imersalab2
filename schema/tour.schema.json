@@ -140,7 +140,7 @@
           "required": ["href", "label"],
           "additionalProperties": false,
           "properties": {
-            "href": { "type": "string" },
+            "href": { "type": "string", "pattern": "^(https?://|mailto:|tel:)", "description": "Site, e-mail (mailto:) ou telefone (tel:)." },
             "label": { "type": "string" }
           }
         }
