@@ -70,7 +70,7 @@ Registre data, aparelho e resultado no PR ou numa issue. Um item não verificado
 2. Texto a partir de 11 px e alvo de toque a partir de 24 px (44 px nos botões do player). O `test:ux` confere os mínimos.
 3. Erro diz o que houve em palavras comuns e oferece uma saída. Nada de código ou mensagem do navegador.
 4. Nada cobre o que a pessoa precisa ver ou tocar.
-5. A mesma coisa tem o mesmo nome em todas as telas, e a quantidade concorda com a palavra ("1 cena", "2 cenas").
+5. A mesma coisa tem o mesmo nome em todas as telas (para o visitante, sempre "ambiente"; "cena" é palavra do editor e do código), e a quantidade concorda com a palavra ("1 cena", "2 cenas").
 6. Funciona em claro e escuro, só com o teclado e em 360 px de largura.
 
 ### Teste com pessoas
@@ -97,8 +97,6 @@ A tarefa 4 testa uma dúvida em aberto: "Áudio" e "Som" lado a lado podem ser c
 
 Achados na revisão de 23/12/2026 que pedem decisão ou material, não só código:
 
-- O menu se chama "Cenas" no player, mas a página e a aba dizem "ambientes".
-- "Sentir", na página inicial, hoje só fala de óculos e modo conforto.
 - Na aba Tour do editor, "Identificador" e o nome do ícone em inglês ("landmark") não dizem nada para quem não programa.
 - Os pontos de informação sem texto nem imagem abrem um cartão vazio: `alojamentos-fem` (dois), `bloco-d` (banheiros), `biblioteca-acervo` e `vila-dos-servidores`.
 - No celular, a lista de cenas do editor fica depois de todo o formulário. O editor é feito para o computador.

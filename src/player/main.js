@@ -165,7 +165,7 @@ function createViewer(scene) {
 async function goTo(sceneId) {
   const scene = state.tour.byId.get(sceneId);
   if (!scene) {
-    showError(`A cena "${sceneId}" não existe neste tour.`);
+    showError(`O ambiente "${sceneId}" não existe neste tour.`);
     return;
   }
   hideError();
@@ -203,7 +203,7 @@ async function goTo(sceneId) {
     chime();
     describeScene();
   } else {
-    announce(`${scene.title}. ${scene.hotspots?.length ?? 0} pontos nesta cena.`);
+    announce(`${scene.title}. ${scene.hotspots?.length ?? 0} pontos neste ambiente.`);
   }
   ambiente.mudarCena(scene);
   updateSoundNotice();
@@ -253,7 +253,7 @@ function renderHotspotList(scene) {
   if (!hotspots.length) {
     const li = document.createElement('li');
     li.className = 'pontos__vazio';
-    li.textContent = 'Esta cena ainda não tem pontos. Use o menu de cenas para ir a outro ambiente.';
+    li.textContent = 'Este ambiente ainda não tem pontos. Use o menu Ambientes para ir a outro.';
     list.append(li);
     return;
   }
@@ -417,7 +417,7 @@ function sceneDescriptionText(scene, { parts: asParts = false } = {}) {
       .join('; ');
     tail.push(`Saídas: ${exits}.`);
   }
-  if (!hs.length) tail.push('Sem pontos nesta cena. Abra o menu de cenas com a tecla M.');
+  if (!hs.length) tail.push('Sem pontos neste ambiente. Abra o menu Ambientes com a tecla M.');
   const join = (arr) => arr.filter(Boolean).join('. ').replace(/\.\./g, '.');
   if (asParts) return { head, body, tail: join(tail) };
   return join([head, body, ...tail]);
@@ -443,7 +443,7 @@ function mostrarFala() {
   fala = setInterval(() => {
     if (speech.speaking || document.hidden) return;
     clearInterval(fala);
-    texto.textContent = 'Ouvir descrição da cena';
+    texto.textContent = 'Ouvir descrição do ambiente';
   }, 700);
 }
 
@@ -534,7 +534,7 @@ function updateSoundNotice() {
   }
   el.hidden = false;
   el.textContent = !info
-    ? 'Esta cena ainda não tem som ambiente.'
+    ? 'Este lugar ainda não tem som ambiente.'
     : info.ilustrativo
       ? `Som ilustrativo: ${info.nome}`
       : 'Som gravado no local';
@@ -1118,7 +1118,7 @@ async function main() {
   const start = state.tour.byId.has(requested) ? requested : state.tour.tour.startScene;
   if (params.get('route')) startRoute(params.get('route'));
   else await goTo(start);
-  if (requested && start !== requested && !params.get('route')) showError('Este ambiente não existe mais no tour. Você está na primeira cena.');
+  if (requested && start !== requested && !params.get('route')) showError('Este ambiente não existe mais no tour. Você está no primeiro ambiente.');
   if (state.audioMode) setAudioMode(true);
   if (params.get('menu') === '1') $('#btn-menu').click();
   setupVr();

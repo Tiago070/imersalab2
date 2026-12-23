@@ -96,7 +96,7 @@ try {
   assert.equal(await registros(), 0, 'quem não baixa o tour não pode ganhar service worker');
   assert.equal(await page.getAttribute('#manifesto', 'href'), '/imersalab2/tours/museu/manifest.webmanifest');
   assert.deepEqual(await violacoes(page), [], 'acessibilidade: ajuda com o download');
-  midia.atraso = 1500;
+  midia.atraso = 6000; // folga para cancelar antes de a foto chegar, mesmo com o computador ocupado
   await page.click('text=Baixar este tour');
   await page.waitForSelector('#offline-barra:not([hidden])[max]');
   await page.click('#offline-cancelar');
