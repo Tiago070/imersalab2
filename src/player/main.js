@@ -14,6 +14,7 @@ import { ambiente } from './ambiente.js';
 import { montarPainelOffline } from './painel-offline.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
 import { icon, hydrateIcons } from '../shared/icons.js';
+import { linkExterno } from '../shared/link.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -337,10 +338,11 @@ function openCard(h) {
   }
   const link = $('#cartao-link');
   link.replaceChildren();
-  link.hidden = !card.link;
-  if (card.link) {
+  const destino = linkExterno(card.link?.href);
+  link.hidden = !destino;
+  if (destino) {
     const a = document.createElement('a');
-    a.href = card.link.href;
+    a.href = destino;
     a.textContent = card.link.label;
     a.target = '_blank';
     a.rel = 'noopener';
