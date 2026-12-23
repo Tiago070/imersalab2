@@ -35,13 +35,16 @@ Antes de tudo, ligue a verificação em duas etapas nas contas da Cloudflare e d
    npm run painel:publicar
    ```
 
+   Na primeira publicação, o Wrangler pede um nome para a conta em `workers.dev`. Esse nome aparece nos dois endereços e vale para todos os Workers da conta.
+
    O bucket `imersalab-tours` precisa continuar privado: não ative endereço público nele. No fim aparecem os endereços, no formato `https://imersalab.<conta>.workers.dev` e `https://imersalab-painel.<conta>.workers.dev`. O do painel ainda responde "O login do painel ainda não foi configurado", e é o esperado.
 
 2. **Login**, no painel da Cloudflare, em Zero Trust (plano Free):
-   - em *Integrations › Identity providers*, confirme que *One-time PIN* está ativo;
+   - em *Integrations › Identity providers*, adicione *One-time PIN* se ele não estiver na lista (contas novas começam sem ele);
    - em *Access controls › Policies › Rule groups*, crie o grupo "ImersaLab: pessoas do painel" com o seu e-mail;
-   - em *Access controls › Applications*, crie uma aplicação *Self-hosted* para o endereço do painel, sem caminho, com uma política *Allow* que inclua esse grupo;
-   - copie o *Application Audience (AUD) Tag* da aplicação e o endereço da equipe (`https://<equipe>.cloudflareaccess.com`).
+   - em *Access controls › Policies*, crie uma política reutilizável *Allow* que inclua esse grupo;
+   - em *Access controls › Applications*, crie uma aplicação *Self-hosted* para o endereço do painel, sem caminho, com essa política. Em *Autenticação*, deixe só o *One-time PIN*;
+   - copie o *Application Audience (AUD) Tag*, que fica nas configurações adicionais da aplicação, e o endereço da equipe (`https://<equipe>.cloudflareaccess.com`).
 
 3. **Segredos.** Cada comando pede o valor, que não fica no histórico do terminal nem no repositório:
 
@@ -61,7 +64,7 @@ Antes de tudo, ligue a verificação em duas etapas nas contas da Cloudflare e d
    - `CF_GRUPO`: o ID do grupo criado no passo 2;
    - `CF_TOKEN`: o token.
 
-5. **Conferir:** abra o endereço, entre com o código recebido por e-mail aceite os termos e veja "Meus tours". Numa janela anônima, o endereço precisa pedir login.
+5. **Conferir:** abra o endereço, entre com o código recebido por e-mail, aceite os termos e veja "Meus tours". Numa janela anônima, o endereço precisa pedir login.
 
 6. **Limpar as chaves antigas:** no editor do site público, desconecte o GitHub e o R2, e apague esses dois tokens no GitHub e na Cloudflare.
 
