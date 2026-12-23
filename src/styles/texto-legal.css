@@ -1,0 +1,57 @@
+/* Termos de uso e aviso de privacidade. */
+.texto-legal {
+  background: var(--fundo-suave);
+  color: var(--texto);
+  line-height: 1.65;
+}
+.texto-legal header,
+.texto-legal main {
+  width: min(44rem, 100% - 2rem);
+  margin: 0 auto;
+}
+.texto-legal header {
+  padding: 1.25rem 0;
+}
+.texto-legal header a {
+  color: var(--tinta);
+  font-weight: 700;
+}
+.texto-legal main {
+  padding-bottom: 4rem;
+}
+.texto-legal h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+.texto-legal h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+.texto-legal main ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.texto-legal main li {
+  margin: 0.4rem 0;
+}
+.texto-legal main a {
+  text-decoration: underline;
+}
+.texto-legal table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.texto-legal caption {
+  padding-bottom: 0.4rem;
+  font-weight: 600;
+  text-align: left;
+}
+.texto-legal th,
+.texto-legal td {
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}

@@ -47,11 +47,12 @@ export async function lerCorpo(req, limite) {
 
 /**
  * Tabela de rotas: [método, padrão, quem, função]. No padrão, ":nome" casa um trecho e "*" casa o resto.
- * `quem` é obrigatório ('editor' = qualquer pessoa ativa, 'admin' = só o administrador), para nenhuma rota nascer aberta.
+ * `quem` é obrigatório, para nenhuma rota nascer aberta: 'pessoa' = cadastro ativo; 'editor' = também aceitou o termo;
+ * 'admin' = só o administrador, que também precisa ter aceitado.
  */
 export function criarRotas(lista) {
   const rotas = lista.map(([metodo, padrao, quem, fn]) => {
-    if (!['editor', 'admin'].includes(quem)) throw new Error(`Rota sem permissão definida: ${metodo} ${padrao}`);
+    if (!['pessoa', 'editor', 'admin'].includes(quem)) throw new Error(`Rota sem permissão definida: ${metodo} ${padrao}`);
     const re = new RegExp(`^${padrao.replace(/:(\w+)/g, '(?<$1>[^/]+)').replace(/\*$/, '(?<resto>.*)')}$`);
     return { metodo, re, quem, fn };
   });

@@ -271,3 +271,49 @@ body.painel {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Minha conta */
+.p-corpo--estreito {
+  width: min(680px, 100% - 2rem);
+}
+.p-pontos {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.p-pontos li {
+  margin: 0.4rem 0;
+}
+.painel .p-check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 1.25rem 0;
+}
+.p-check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+}
+.p-dados {
+  margin: 0;
+}
+.p-dados > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--borda);
+}
+.p-dados dt {
+  width: 9rem;
+  font-weight: 600;
+}
+.p-dados dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.p-corpo--estreito p a:not(.btn),
+.p-check a {
+  text-decoration: underline;
+}

@@ -10,6 +10,7 @@
 import { Falha, json, lerJson } from './http.js';
 import { anotar } from './pessoas.js';
 import { receberArquivo, enviarMidiaPublica } from './midia.js';
+import { limites, reservarEspaco } from './limites.js';
 import { ID, comOrigem, semOrigem } from './visita.js';
 import { checkIntegrity, IDS_RESERVADOS } from '../src/shared/integrity.js';
 import validarSchema from './gerado/validador.js';
@@ -64,6 +65,9 @@ export async function criar({ req, env, url, pessoa }) {
   if (typeof id !== 'string' || id.length > 60 || !ID.test(id)) throw new Falha(400, 'O endereço do tour só pode ter letras minúsculas sem acento, números e hífens (até 60).');
   const ocupado = () => new Falha(409, `Já existe um tour no endereço "${id}". Escolha outro.`);
   if (IDS_RESERVADOS.includes(id) || (await idsDoRepositorio(env, url)).has(id)) throw ocupado();
+  const max = limites(env).tours;
+  const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM tours WHERE dono = ?').bind(pessoa.id).first();
+  if (n >= max && pessoa.papel !== 'admin') throw new Falha(409, `Você chegou ao limite de ${max} tours. Exclua um que não usa mais ou fale com o administrador.`);
   const r = await env.DB.prepare('INSERT INTO tours (id, dono, titulo) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING').bind(id, pessoa.id, id).run();
   if (!r.meta.changes) throw ocupado();
   await anotar(env, pessoa, 'tour:criar', id);
@@ -147,6 +151,11 @@ async function limparSobras(env, id) {
   const { results } = await env.DB.prepare(`SELECT chave FROM arquivos WHERE tour = ? AND em < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 day')`).bind(id).all();
   const orfaos = results.map((r) => r.chave).filter((c) => !usadas.has(c));
   await apagarArquivos(env, orfaos);
+}
+/** Fotos enviadas e depois trocadas ocupam o limite da pessoa mesmo que ela nunca publique. */
+export async function limparToursRecentes(env) {
+  const { results } = await env.DB.prepare(`SELECT id FROM tours WHERE atualizado_em > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-3 days')`).all();
+  for (const { id } of results) await limparSobras(env, id);
 }
 async function apagarArquivos(env, chaves) {
   for (let i = 0; i < chaves.length; i += 100) {
@@ -288,12 +297,7 @@ export async function enviarMidia(ctx) {
   const t = await tourDaPessoa(ctx, params.id);
   const chave = `midia/${t.id}/${params.resto}`;
   const { dados, tipo } = await receberArquivo(req, `${t.id}/${params.resto}`);
-  await env.DB.prepare(
-    `INSERT INTO arquivos (chave, tour, bytes) VALUES (?1, ?2, ?3)
-     ON CONFLICT (chave) DO UPDATE SET bytes = ?3, em = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`,
-  )
-    .bind(chave, t.id, dados.byteLength)
-    .run();
+  await reservarEspaco(env, { chave, tour: t, bytes: dados.byteLength });
   await env.TOURS.put(chave, dados, { httpMetadata: { contentType: tipo } });
   return json({ url: `${url.origin}/${chave}` }, 201);
 }

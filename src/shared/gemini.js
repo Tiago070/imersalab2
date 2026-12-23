@@ -1,11 +1,13 @@
 /**
  * Rascunho de textos com a API do Gemini (versão gratuita), direto do navegador de quem edita.
  * A chave é da própria pessoa e fica só no localStorage dela; nunca vai no código nem no tour.json.
- * Quando houver servidor, basta trocar `chamar` por uma rota dele (ver docs/adr/0013).
+ * No painel (servidor/ia.js), a chave é do administrador e fica no servidor; o navegador manda só o local e as vistas.
  *
  * Na versão gratuita o Google pode usar o que é enviado para melhorar os produtos, com leitura por pessoas:
  * https://ai.google.dev/gemini-api/terms. Por isso o editor avisa e pede confirmação antes de cada envio.
  */
+
+import { PAINEL, pedir, sessao } from './painel.js';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const CHAVE = 'imersalab-gemini';
@@ -15,6 +17,7 @@ export const MODELOS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemin
 export const INTERVALO_MS = 4300;
 
 export function lerChaveIA() {
+  if (PAINEL) return sessao?.ia ? 'servidor' : '';
   try {
     return localStorage.getItem(CHAVE) || '';
   } catch {
@@ -77,6 +80,19 @@ async function chamar(caminho, chave, { corpo, sinal } = {}) {
     return { status: 0, dados: null };
   }
   return { status: res.status, dados: await res.json().catch(() => null) };
+}
+
+/** Pede os textos de uma cena, direto ao Google ou pelo servidor do painel. */
+async function pedirTextos(modelo, chave, contexto, imagens, sinal) {
+  if (!PAINEL) return chamar(`${modelo}:generateContent`, chave, { corpo: montarPedido(contexto, imagens), sinal });
+  try {
+    return await pedir('/api/ia', { metodo: 'POST', corpo: { modelo, contexto, imagens }, sinal });
+  } catch (err) {
+    if (sinal?.aborted) throw err;
+    // Sem status, foi a conexão: vale tentar de novo. Recusa do próprio servidor (limite, sessão) para o lote.
+    if (!err.status || err.status === 502) return { status: 0, dados: null };
+    throw new ErroIA('cota', err.message);
+  }
 }
 
 /** Confere a chave sem gastar a cota de textos. */
@@ -188,16 +204,15 @@ export function abrirSessaoIA(chave, { sinal, aviso = () => {}, intervalo = INTE
   const modelos = [...MODELOS];
   let ultimo = 0;
   return async function descrever(contexto, imagens) {
-    const corpo = montarPedido(contexto, imagens);
     let tentativas = 0;
     while (modelos.length) {
       const falta = ultimo + intervalo - Date.now();
       if (falta > 0) await esperar(falta, sinal);
       ultimo = Date.now();
-      const { status, dados } = await chamar(`${modelos[0]}:generateContent`, chave, { corpo, sinal });
+      const { status, dados } = await pedirTextos(modelos[0], chave, contexto, imagens, sinal);
       if (status === 200) return lerResposta(dados);
       const r = status ? interpretarErro(status, dados) : { acao: 'esperar', ms: 3000 };
-      if (r.acao === 'parar') throw r.erro;
+      if (r.acao === 'parar') throw PAINEL && r.erro.tipo === 'chave' ? new ErroIA('chave', 'O Google recusou a chave do ImersaLab. Avise o administrador.') : r.erro;
       if (r.acao === 'outro-modelo') {
         modelos.shift();
         tentativas = 0;

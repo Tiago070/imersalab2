@@ -210,7 +210,7 @@ export function corpoDaPagina(tour, { base, player }) {
           </div>
           ${(t.credits ?? []).length ? `<div><h2>Créditos</h2><ul>${t.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
         </div>
-        <div class="rodape__base"><span>${[licenca(t.contentLicense), `Feito com <a href="${esc(base)}">ImersaLab</a>, plataforma aberta de tours 360° acessíveis`].filter(Boolean).join(' · ')}</span></div>
+        <div class="rodape__base"><span>${[licenca(t.contentLicense), `Feito com <a href="${esc(base)}">ImersaLab</a>, plataforma aberta de tours 360° acessíveis`, `<a href="${esc(base)}privacidade/">Privacidade</a>`].filter(Boolean).join(' · ')}</span></div>
       </div>
     </footer>`;
 }

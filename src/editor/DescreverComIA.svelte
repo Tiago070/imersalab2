@@ -8,6 +8,7 @@
   import { vistasParaIA } from './fotos.js';
   import { textosQueFaltam, aplicarRascunhoIA, mudarTitulo, tituloDeCamera, slugify, idLivre, renomearCena } from './modelo.js';
   import { lerChaveIA, guardarChaveIA, testarChaveIA, abrirSessaoIA } from '../shared/gemini.js';
+  import { PAINEL } from '../shared/painel.js';
 
   let { onrevisar, onavisar } = $props();
 
@@ -34,6 +35,7 @@
   export function abrir(ids = null, { substituir: trocar = false } = {}) {
     const alvo = ed.tour.scenes.filter((s) => s.media.src && (ids ? ids.includes(s.id) : textosQueFaltam(s).includes('audiodescricao')));
     if (!alvo.length) return onavisar('Nenhuma cena com foto está sem audiodescrição.');
+    if (PAINEL && !lerChaveIA()) return onavisar('A IA ainda não foi ligada pelo administrador. Você pode escrever os textos à mão.');
     substituir = trocar;
     lista = alvo.map((s) => ({ id: s.id, nome: s.title, usar: true, estado: '', motivo: '' }));
     autorizado = false;

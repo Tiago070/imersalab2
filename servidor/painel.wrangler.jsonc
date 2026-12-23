@@ -26,6 +26,8 @@
   //   ACCESS_DOMINIO  https://<equipe>.cloudflareaccess.com
   //   ACCESS_AUD      Application Audience (AUD) da aplicação no Access
   //   ADMIN_EMAIL     e-mail do administrador geral
+  //   GEMINI_KEY      chave do Gemini, de um projeto sem faturamento
   //   GITHUB_TOKEN    token fine-grained só deste repositório (Contents e Pull requests)
+  "triggers": { "crons": ["17 7 * * *"] }, // limpeza diária, de madrugada no Brasil
   "observability": { "enabled": true }
 }

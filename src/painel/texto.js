@@ -1,5 +1,12 @@
 export const quando = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
 
+/** Tamanho em MB ou GB, do jeito que se escreve aqui. */
+export function tamanho(bytes) {
+  const mb = bytes / 1024 ** 2;
+  const [n, un] = mb >= 1024 ? [mb / 1024, 'GB'] : [mb, 'MB'];
+  return `${n.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ${un}`;
+}
+
 const ACOES = {
   'tour:criar': 'Criou o tour',
   'tour:publicar': 'Publicou',
@@ -16,6 +23,8 @@ const ACOES = {
   'pessoa:bloquear': 'Bloqueou',
   'pessoa:desbloquear': 'Liberou o acesso',
   'pessoa:excluir': 'Excluiu o cadastro',
+  'termo:aceitar': 'Aceitou os termos',
+  'conta:excluir': 'Excluiu a própria conta',
   'midia:enviar': 'Enviou arquivo',
   'github:put': 'Gravou no GitHub',
   'github:post': 'Abriu no GitHub',

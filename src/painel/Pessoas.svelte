@@ -1,5 +1,6 @@
 <script>
   import { pedir } from '../shared/painel.js';
+  import { tamanho } from './texto.js';
 
   let { pessoas, fazer } = $props();
   let nome = $state('');
@@ -62,12 +63,13 @@
 
 <section aria-labelledby="p-todas">
   <h2 id="p-todas">Pessoas</h2>
+  <p class="p-nota">Espaço usado por todos: {tamanho(pessoas.reduce((s, p) => s + p.bytes, 0))}.</p>
   <ul class="p-lista">
     {#each pessoas as p (p.id)}
       <li class="p-item">
         <div>
           <h3>{p.nome} {#if p.geral}<span class="p-selo">Administrador</span>{:else if !p.ativo}<span class="p-selo p-selo--erro">Sem acesso</span>{/if}</h3>
-          <p>{p.email} · {p.tours} {p.tours === 1 ? 'tour' : 'tours'}</p>
+          <p>{p.email} · {p.tours} {p.tours === 1 ? 'tour' : 'tours'} · {tamanho(p.bytes)}</p>
         </div>
         {#if !p.geral}
           <div class="p-acoes">
