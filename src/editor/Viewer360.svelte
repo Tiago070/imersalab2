@@ -2,7 +2,7 @@
   /**
    * A cena em 360° com os pontos, como o visitante verá.
    * Clique na foto (com "Adicionar ponto" ativo) para criar um ponto; arraste um ponto para movê-lo;
-   * clique num ponto para editá-lo.
+   * clique num ponto para editá-lo. Com `travado`, só dá para olhar em volta.
    */
   import { onMount } from 'svelte';
   import { Viewer } from '@photo-sphere-viewer/core';
@@ -12,7 +12,7 @@
   import { urlVisivel } from './estado.svelte.js';
   import { normalizarYaw, arred } from './modelo.js';
 
-  let { cena, tour, selecionado = null, posicionando = null, rotulos = true, onclicar, onselecionar, onmover, onabrir } = $props();
+  let { cena, tour, selecionado = null, posicionando = null, rotulos = true, travado = false, dica = '', onclicar, onselecionar, onmover, onabrir } = $props();
 
   let caixa;
   let viewer;
@@ -71,7 +71,7 @@
 
   function inicioArrasto(e) {
     const el = e.target.closest?.('.psv-marker');
-    if (!el || e.button > 0) return;
+    if (!el || e.button > 0 || travado) return;
     arrasto = { id: el.id.replace(/^psv-marker-/, ''), x: e.clientX, y: e.clientY, moveu: false, pos: null };
   }
   function moverArrasto(e) {
@@ -152,6 +152,6 @@
     <p class="ed-viewer__vazio">{erroFoto}</p>
   {/if}
   {#if posicionando}
-    <p class="ed-viewer__dica" role="status">Clique na foto onde o ponto deve ficar. <kbd>Esc</kbd> cancela.</p>
+    <p class="ed-viewer__dica" role="status">{dica || 'Clique na foto onde o ponto deve ficar.'} <kbd>Esc</kbd> cancela.</p>
   {/if}
 </div>

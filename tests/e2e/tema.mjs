@@ -2,7 +2,7 @@
 // contraste passa no axe-core em todas as telas do site e do editor.
 // Uso: npm run build && npm run test:tema   (CHROME_PATH para outro navegador; PRINTS=pasta guarda capturas)
 import assert from 'node:assert/strict';
-import { ok, servir, abrirNavegador, gerarFotos, isolarRede, violacoes } from './apoio.mjs';
+import { ok, servir, abrirNavegador, gerarFotos, isolarRede, semTutorial, violacoes } from './apoio.mjs';
 
 let site;
 let browser;
@@ -12,6 +12,7 @@ try {
   const BASE = site.base;
   browser = await abrirNavegador();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce', deviceScaleFactor: process.env.PRINTS ? 2 : 1 });
+  await semTutorial(ctx);
   const page = await ctx.newPage();
   page.setDefaultTimeout(20000);
   const erros = [];
@@ -149,8 +150,8 @@ try {
   await page.click('[role=tab]:has-text("Roteiros")');
   await conferir('editor, roteiros');
   await foto('editor-roteiros');
-  await page.click('summary:has-text("Exportar")');
-  await conferir('editor, menu Exportar');
+  await page.click('summary:has-text("Mais")');
+  await conferir('editor, menu Mais');
   await page.keyboard.press('Escape');
   await page.click('text=Conectar ao GitHub');
   await conferir('editor, diálogo');

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { unzipSync, strFromU8 } from 'fflate';
-import { ok, servir, abrirNavegador, gerarFotos, isolarRede, simularGithub, simularR2, violacoes } from './apoio.mjs';
+import { ok, servir, abrirNavegador, gerarFotos, isolarRede, semTutorial, simularGithub, simularR2, violacoes } from './apoio.mjs';
 
 const CERES = 'public/tours/campus-ceres/tour.json';
 let site;
@@ -15,6 +15,7 @@ try {
   const BASE = site.base;
   browser = await abrirNavegador();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  await semTutorial(ctx);
   const page = await ctx.newPage();
   page.setDefaultTimeout(15000);
   const erros = [];
@@ -94,7 +95,7 @@ try {
   ok('validação ao vivo: tour válido');
 
   // Desfazer remove o destino escolhido? Desfaz a última mudança registrada.
-  await page.click('.ed-cenas__tour');
+  await page.click('[role=tab]:has-text("Tour")');
   await page.waitForTimeout(600);
   await page.click('[aria-label=Desfazer]');
   await page.waitForTimeout(600);
@@ -112,8 +113,8 @@ try {
   ok('pré-visualização abre o rascunho no player, com o ponto');
 
   // Exportar pacote
-  await page.click('summary:has-text("Exportar")');
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('text=Pacote .zip')]);
+  await page.click('summary:has-text("Mais")');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('text=Exportar pacote .zip')]);
   const arquivos = unzipSync(readFileSync(await dl.path()));
   const nomes = Object.keys(arquivos).sort();
   assert.deepEqual(nomes, [
@@ -162,14 +163,13 @@ try {
 
   // GitHub simulado: conectar, publicar abre PR com o tour.json
   const github = await simularGithub(ctx, { [CERES]: ceresTxt });
-  await page.click('text=Conectar ao GitHub');
+  await page.click('#ver-publicar >> text=Publicar'); // sem conexão, publicar pede o token
   await page.fill('#gh-token', 'github_pat_teste');
   await page.click('.ed-dialogo[open] button[type=submit]');
-  await page.waitForSelector('summary:has-text("GitHub")');
+  await page.waitForSelector('text=Conectado ao GitHub');
   await page.fill('#c-titulo', 'Vista aérea do Campus Ceres (editada)');
   await page.waitForTimeout(700);
-  await page.click('summary:has-text("GitHub")');
-  await page.click('text=Publicar (abre um PR)');
+  await page.click('#ver-publicar >> text=Publicar');
   await page.waitForSelector('#pub-titulo', { state: 'visible', timeout: 15000 });
   await page.fill('#pub-desc', 'Teste automático');
   await page.click('.ed-dialogo[open] button[type=submit]');
@@ -184,7 +184,7 @@ try {
 
   // R2 (simulado): conectar testa PUT+DELETE; publicar envia a foto nova e a capa antes do PR
   const r2 = await simularR2(ctx);
-  await page.click('summary:has-text("GitHub")');
+  await page.click('summary:has-text("Mais")');
   await page.click('text=Fotos e sons: conectar ao R2');
   await page.fill('#r2-conta', 'conta-teste');
   await page.fill('#r2-id', 'chave');
@@ -195,8 +195,7 @@ try {
   await page.setInputFiles('input[type=file][multiple]', [{ name: 'sala-nova.jpg', mimeType: 'image/jpeg', buffer: fotos[1] }]);
   await page.waitForSelector('.ed-cenas__lista li.ativo:has-text("Sala nova")');
   await page.waitForTimeout(700);
-  await page.click('summary:has-text("GitHub")');
-  await page.click('text=Publicar (abre um PR)');
+  await page.click('#ver-publicar >> text=Publicar');
   await page.waitForSelector('#pub-titulo', { state: 'visible', timeout: 15000 });
   await page.fill('#pub-desc', 'Teste automático');
   await page.click('.ed-dialogo[open] button[type=submit]');

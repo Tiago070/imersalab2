@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ok, servir, abrirNavegador, gerarFotos, gerarWav, isolarRede, simularGithub, simularR2, violacoes } from './apoio.mjs';
+import { ok, servir, abrirNavegador, gerarFotos, gerarWav, isolarRede, semTutorial, simularGithub, simularR2, violacoes } from './apoio.mjs';
 
 const RAIZ = process.cwd();
 const TELAS = process.env.TELAS; // pasta para guardar capturas (opcional)
@@ -31,6 +31,7 @@ try {
   site = await servir(4181);
   navegador = await abrirNavegador();
   const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 } });
+  await semTutorial(ctx);
   const page = await ctx.newPage();
   page.setDefaultTimeout(20000);
   const erros = [];
@@ -122,6 +123,7 @@ try {
   await page.check('text=Gravado no próprio local');
   if (!(await page.locator('#c-ad').count())) await page.click('text=+ Escrever audiodescrição');
   await page.fill('#c-ad', 'Uma sala ampla, com luz natural.');
+  await page.click('#c-adextra summary');
   await page.setInputFiles('[aria-label^="Arquivo: Gravação da audiodescrição"]', wav('voz.wav', 330));
   await page.waitForSelector('audio[aria-label^="Ouvir: Gravação da audiodescrição"]');
   await semViolacoes(page, 'cena com sons');
@@ -186,7 +188,7 @@ try {
   await page.click('.ed-dialogo[open] button[type=submit]');
   await page.waitForSelector('text=Desconectar do GitHub');
   await page.click('[aria-label="Continuar Museu da Cidade"]');
-  await page.click('summary:has-text("GitHub")');
+  await page.click('summary:has-text("Mais")');
   await page.click('text=Fotos e sons: conectar ao R2');
   await page.fill('#r2-conta', 'conta-teste');
   await page.fill('#r2-id', 'chave');
@@ -194,8 +196,7 @@ try {
   await page.click('.ed-dialogo[open] button[type=submit]');
   await page.waitForSelector('text=R2 conectado');
   const publicar = async () => {
-    await page.click('summary:has-text("GitHub")');
-    await page.click('text=Publicar (abre um PR)');
+    await page.click('#ver-publicar >> text=Publicar');
     await page.waitForSelector('#pub-titulo', { state: 'visible' });
     await page.click('.ed-dialogo[open] button[type=submit]');
     await page.waitForSelector('.ed-aviso--ok', { timeout: 30000 });

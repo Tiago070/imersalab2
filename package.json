@@ -16,6 +16,7 @@
     "test:editor": "node tests/e2e/editor.mjs",
     "test:tema": "node tests/e2e/tema.mjs",
     "test:tour-novo": "node tests/e2e/tour-novo.mjs",
+    "test:guia": "node tests/e2e/guia.mjs",
     "test:offline": "node tests/e2e/offline.mjs",
     "test:painel": "node tests/e2e/painel.mjs"
   },

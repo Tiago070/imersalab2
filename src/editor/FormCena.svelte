@@ -3,10 +3,10 @@
   import CampoMidia from './CampoMidia.svelte';
   import CampoSom from './CampoSom.svelte';
   import { speech } from '../player/senses.js';
-  import { slugify, idLivre, renomearCena, pontosQueLevamA, retirarVozDesatualizada } from './modelo.js';
+  import { slugify, idLivre, renomearCena, pontosQueLevamA, mudarTitulo, mudarAudiodescricao } from './modelo.js';
   import { ed } from './estado.svelte.js';
 
-  let { cena, tour, vista, onremover, onselecionarPonto, onadicionarPonto } = $props();
+  let { cena, tour, vista, onremover, onselecionarPonto, onadicionarPonto, onia, onrevisar } = $props();
 
   const chegadas = $derived(pontosQueLevamA(tour, cena.id));
   const ehInicial = $derived(tour.tour.startScene === cena.id);
@@ -37,21 +37,14 @@
     cena.a11y.audioDescription ??= { text: '', reviewed: false, source: 'human' };
   }
   let vozRetirada = $state(null); // id da cena que acabou de perder a voz gerada
-  function alterarFala() {
-    if (retirarVozDesatualizada(cena)) vozRetirada = cena.id;
-  }
-  function alterarAd() {
-    // Texto mudou: precisa de nova revisão humana.
-    if (cena.a11y.audioDescription) cena.a11y.audioDescription.reviewed = false;
-    alterarFala();
-  }
+  const anotarVoz = (saiu) => saiu && (vozRetirada = cena.id);
   const tipoLabel = { navigation: 'navegação', info: 'informação', media: 'mídia', sound: 'som', 'sensory-bridge': 'ponte sensorial' };
 </script>
 
 <form class="form" onsubmit={(e) => e.preventDefault()} aria-label="Cena selecionada">
   <div class="campo">
     <label for="c-titulo">Título</label>
-    <input id="c-titulo" bind:value={cena.title} oninput={alterarFala} />
+    <input id="c-titulo" value={cena.title} oninput={(e) => anotarVoz(mudarTitulo(cena, e.currentTarget.value))} />
   </div>
 
   <div class="linha">
@@ -70,23 +63,52 @@
   </div>
 
   <fieldset class="grupo">
-    <legend>Foto 360°</legend>
-    <CampoMidia bind:valor={cena.media.src} rotulo="Foto equirretangular (2:1)" accept="image/jpeg" previa={false} onmudar={fotoTrocada}
-      ajuda="JPEG 2:1, de preferência 8K (8192 × 4096). Versões menores e a capa são geradas no envio ao R2." />
-    <CampoMidia bind:valor={cena.media.thumb} rotulo="Capa (opcional)" ajuda="Sem capa, o envio ao R2 recorta uma da própria foto, a partir da vista inicial." />
-    {#if cena.media.srcLow}
-      <p class="nota">Versão leve para celular: já gerada.</p>
-    {/if}
-    <div class="campo">
-      <span class="campo__rotulo">Vista inicial</span>
-      <p class="nota">
-        {cena.initialView ? `${cena.initialView.yaw}° na horizontal, ${cena.initialView.pitch}° na vertical` : 'Centro da foto'}
-      </p>
-      <div class="linha linha--botoes">
-        <button type="button" class="btn btn--pequeno" onclick={usarVistaAtual}>Usar a vista atual</button>
-        {#if cena.initialView}<button type="button" class="link" onclick={() => delete cena.initialView}>Voltar ao centro</button>{/if}
-      </div>
+    <legend>Acessibilidade</legend>
+    <div class="linha linha--botoes">
+      {#if cena.media.src && !cena.a11y.audioDescription?.text?.trim()}
+        <button type="button" class="btn btn--pequeno" onclick={onia}>Rascunhar com IA…</button>
+      {/if}
+      <button type="button" class="link" onclick={onrevisar}>Abrir na fila de revisão</button>
     </div>
+    <div class="campo">
+      <label for="c-alt">Texto alternativo (curto)</label>
+      <input id="c-alt" bind:value={cena.a11y.alt} placeholder="Foto 360° de…" />
+    </div>
+    {#if cena.a11y.audioDescription}
+      <div class="campo">
+        <label for="c-ad">Audiodescrição</label>
+        <textarea id="c-ad" rows="7" value={cena.a11y.audioDescription.text} oninput={(e) => anotarVoz(mudarAudiodescricao(cena, e.currentTarget.value))}
+          placeholder="Descreva o ambiente do geral para o particular: o que é, tamanho, luz, o que está à frente, à direita, à esquerda e atrás."></textarea>
+        <small>{(cena.a11y.audioDescription.text ?? '').length} caracteres · cerca de {Math.max(1, Math.round((cena.a11y.audioDescription.text ?? '').split(/\s+/).filter(Boolean).length / 2.5))} s de fala</small>
+      </div>
+      <label class="check">
+        <input type="checkbox" bind:checked={cena.a11y.audioDescription.reviewed} />
+        Revisado por uma pessoa
+      </label>
+      <div class="linha linha--botoes">
+        <button type="button" class="btn btn--pequeno" onclick={() => speech.say(cena.a11y.audioDescription.text)}>Ouvir com a voz do navegador</button>
+        <button type="button" class="link" onclick={() => speech.stop()}>Parar</button>
+      </div>
+      {#if vozRetirada === cena.id && !cena.a11y.audioDescription.audio}
+        <p class="nota" role="status">A voz gerada lia o texto antigo e foi retirada desta cena. Até ser gerada de novo, o player usa a voz do aparelho.</p>
+      {/if}
+      <details id="c-adextra">
+        <summary>Gravação e origem do texto</summary>
+        <div class="form">
+          <CampoMidia bind:valor={cena.a11y.audioDescription.audio} rotulo="Gravação da audiodescrição (opcional)" tipo="audio"
+            ajuda="Toca no lugar da voz do aparelho. Diga o título e a descrição. Se mudar o texto depois, grave de novo." />
+          <div class="campo">
+            <label for="c-adfonte">Origem do texto</label>
+            <select id="c-adfonte" bind:value={cena.a11y.audioDescription.source}>
+              <option value="human">Escrito por uma pessoa</option>
+              <option value="ai">Rascunho de IA</option>
+            </select>
+          </div>
+        </div>
+      </details>
+    {:else}
+      <button type="button" class="link" onclick={garantirAd}>+ Escrever audiodescrição</button>
+    {/if}
   </fieldset>
 
   <fieldset class="grupo">
@@ -117,45 +139,25 @@
     {/if}
   </fieldset>
 
-  <fieldset class="grupo">
-    <legend>Acessibilidade</legend>
-    <div class="campo">
-      <label for="c-alt">Texto alternativo (curto)</label>
-      <input id="c-alt" bind:value={cena.a11y.alt} placeholder="Foto 360° de…" />
-    </div>
-    {#if cena.a11y.audioDescription}
-      <div class="campo">
-        <label for="c-ad">Audiodescrição</label>
-        <textarea id="c-ad" rows="7" bind:value={cena.a11y.audioDescription.text} oninput={alterarAd}
-          placeholder="Descreva o ambiente do geral para o particular: o que é, tamanho, luz, o que está à frente, à direita, à esquerda e atrás."></textarea>
-        <small>{(cena.a11y.audioDescription.text ?? '').length} caracteres · cerca de {Math.max(1, Math.round((cena.a11y.audioDescription.text ?? '').split(/\s+/).filter(Boolean).length / 2.5))} s de fala</small>
-      </div>
-      <div class="linha">
-        <div class="campo">
-          <label for="c-adfonte">Origem do texto</label>
-          <select id="c-adfonte" bind:value={cena.a11y.audioDescription.source}>
-            <option value="human">Escrito por uma pessoa</option>
-            <option value="ai">Rascunho de IA</option>
-          </select>
-        </div>
-        <label class="check">
-          <input type="checkbox" bind:checked={cena.a11y.audioDescription.reviewed} />
-          Revisado por uma pessoa
-        </label>
-      </div>
-      <div class="linha linha--botoes">
-        <button type="button" class="btn btn--pequeno" onclick={() => speech.say(cena.a11y.audioDescription.text)}>Ouvir com a voz do navegador</button>
-        <button type="button" class="link" onclick={() => speech.stop()}>Parar</button>
-      </div>
-      {#if vozRetirada === cena.id && !cena.a11y.audioDescription.audio}
-        <p class="nota" role="status">A voz gerada lia o texto antigo e foi retirada desta cena. Até ser gerada de novo, o player usa a voz do aparelho.</p>
-      {/if}
-      <CampoMidia bind:valor={cena.a11y.audioDescription.audio} rotulo="Gravação da audiodescrição (opcional)" tipo="audio"
-        ajuda="Toca no lugar da voz do aparelho. Diga o título e a descrição. Se mudar o texto depois, grave de novo." />
-    {:else}
-      <button type="button" class="link" onclick={garantirAd}>+ Escrever audiodescrição</button>
+  <details class="grupo" id="cena-foto" open={!cena.media.src}>
+    <summary>Foto, capa e vista inicial</summary>
+    <CampoMidia bind:valor={cena.media.src} rotulo="Foto equirretangular (2:1)" accept="image/jpeg" previa={false} onmudar={fotoTrocada}
+      ajuda="JPEG 2:1, de preferência 8K (8192 × 4096). Versões menores e a capa são geradas no envio ao R2." />
+    <CampoMidia bind:valor={cena.media.thumb} rotulo="Capa (opcional)" ajuda="Sem capa, o envio ao R2 recorta uma da própria foto, a partir da vista inicial." />
+    {#if cena.media.srcLow}
+      <p class="nota">Versão leve para celular: já gerada.</p>
     {/if}
-  </fieldset>
+    <div class="campo">
+      <span class="campo__rotulo">Vista inicial</span>
+      <p class="nota">
+        {cena.initialView ? `${cena.initialView.yaw}° na horizontal, ${cena.initialView.pitch}° na vertical` : 'Centro da foto'}
+      </p>
+      <div class="linha linha--botoes">
+        <button type="button" class="btn btn--pequeno" onclick={usarVistaAtual}>Usar a vista atual</button>
+        {#if cena.initialView}<button type="button" class="link" onclick={() => delete cena.initialView}>Voltar ao centro</button>{/if}
+      </div>
+    </div>
+  </details>
 
   <CampoSom {cena} />
 

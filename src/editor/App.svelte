@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import BotaoTema from './BotaoTema.svelte';
   import Viewer360 from './Viewer360.svelte';
   import FormTour from './FormTour.svelte';
@@ -10,6 +10,9 @@
   import MeusTours from './MeusTours.svelte';
   import NovoTour from './NovoTour.svelte';
   import Passos from './Passos.svelte';
+  import FilaRevisao from './FilaRevisao.svelte';
+  import DescreverComIA from './DescreverComIA.svelte';
+  import Tutorial from './Tutorial.svelte';
   import Capa from './Capa.svelte';
   import {
     ed, cenaAtual, pontoAtual, iniciar, registrarMudanca, historico, desfazer, refazer,
@@ -17,8 +20,9 @@
   } from './estado.svelte.js';
   import { verificarToken, guardarToken, esquecerToken, REPO } from '../shared/github.js';
   import { lerConfigR2, guardarConfigR2, esquecerConfigR2, testarR2, PADRAO as R2_PADRAO } from '../shared/r2.js';
+  import { lerChaveIA, esquecerChaveIA } from '../shared/gemini.js';
   import { enviarArquivosNovos, contarArquivosNovos } from './fotos.js';
-  import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
+  import { novaCena, novoPonto, cenasIsoladas, semRevisaoHumana, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
   import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
   import { PAINEL, SAIR, sessao } from '../shared/painel.js';
@@ -39,6 +43,8 @@
   let inputArquivo;
   let inputFotos = $state();
   let novoTour;
+  let descreverIA = $state();
+  let tutorial = $state();
   let dialogoGithub;
   let tokenDigitado = $state('');
   let erroToken = $state('');
@@ -93,6 +99,12 @@
 
   onMount(iniciar);
 
+  // Na primeira vez, o tutorial da tela em que a pessoa está.
+  const tela = $derived(ed.carregando ? '' : !ed.tour ? 'inicio' : ed.revisando ? '' : 'editor');
+  $effect(() => {
+    if (tela && tutorial) tutorial.abrir(tela);
+  });
+
   // Salva e valida 400 ms depois da última mudança.
   let espera;
   $effect(() => {
@@ -123,7 +135,11 @@
     ed.cenaId = id;
     ed.pontoId = null;
     ed.aba = 'cena';
+    cancelarPosicionamento();
+  }
+  function cancelarPosicionamento() {
     ed.posicionando = null;
+    ed.destinoNovo = null;
   }
   function selecionarPonto(id) {
     ed.pontoId = id;
@@ -165,6 +181,7 @@
   }
 
   function irParaErro(e) {
+    ed.revisando = false;
     if (e.cena) selecionarCena(e.cena);
     else ed.aba = e.aba ?? 'tour';
     if (e.ponto) selecionarPonto(e.ponto);
@@ -215,12 +232,16 @@
 
   // ------------------------------------------------------------ pontos
   function comecarPonto(tipo) {
-    ed.posicionando = ed.posicionando === tipo ? null : tipo;
+    const desligar = ed.posicionando === tipo;
+    cancelarPosicionamento();
+    if (!desligar) ed.posicionando = tipo;
   }
   function criarPonto(yaw, pitch, tipo = ed.posicionando) {
-    const p = novoPonto(cena, { tipo, yaw, pitch });
+    const destino = tipo === 'navigation' ? ed.tour.scenes.find((s) => s.id === ed.destinoNovo) : null;
+    const p = novoPonto(cena, { tipo, yaw, pitch, destino: destino?.id });
+    if (destino) p.label = destino.title;
     cena.hotspots.push(p);
-    ed.posicionando = null;
+    cancelarPosicionamento();
     selecionarPonto(p.id);
   }
   function adicionarPontoNaVista(tipo) {
@@ -282,15 +303,58 @@
       avisar(`Não foi possível criar a imagem: ${err.message}`);
     }
   }
-  function irParaPasso(ir) {
-    if (ir.publicar) {
-      if (ed.github) publicarNoGithub();
-      else dialogoGithub.showModal();
-      return;
-    }
+  function publicarOuConectar() {
+    if (ed.github) publicarNoGithub();
+    else if (PAINEL) avisar('Só o administrador publica. Seu rascunho continua salvo neste navegador.');
+    else dialogoGithub.showModal();
+  }
+  /** Abre a tarefa de um item dos próximos passos (ver proximosPassos em modelo.js). */
+  async function irParaPasso(ir) {
+    if (ir.publicar) return publicarOuConectar();
+    if (ir.fotos) return inputFotos.click();
+    if (ir.descrever) return descreverIA.abrir();
+    if (ir.revisar) return revisar();
+    if (ir.ligar) return comecarLigacao(ir.ligar);
     if (ir.cena) selecionarCena(ir.cena);
-    if (ir.aba !== 'cena') ed.aba = ir.aba;
-    else if (!ed.tour.scenes.length) inputFotos.click();
+    ed.aba = ir.aba;
+    await tick();
+    const alvo = ir.foco === 'foto' ? corpoPainel?.querySelector('#cena-foto summary') : ir.foco && document.getElementById(ir.foco);
+    alvo?.scrollIntoView({ block: 'center' });
+    alvo?.focus();
+  }
+  /** Prepara o ponto que falta até uma cena sem caminho: só resta clicar na foto. */
+  function comecarLigacao(id) {
+    const isoladas = new Set(cenasIsoladas(ed.tour).map((s) => s.id));
+    const origem = cena && !isoladas.has(cena.id) ? cena.id : ed.tour.tour.startScene;
+    if (!origem || origem === id) return selecionarCena(id);
+    if (origem !== ed.cenaId) irPara(origem);
+    ed.pontoId = null;
+    ed.aba = 'cena';
+    ed.posicionando = 'navigation';
+    ed.destinoNovo = id;
+  }
+  const dicaDoPonto = $derived.by(() => {
+    const destino = ed.destinoNovo && ed.tour?.scenes.find((s) => s.id === ed.destinoNovo);
+    return destino ? `Clique na porta ou no caminho que leva a "${destino.title}". Se não for por aqui, abra a cena certa na lista e clique de novo no passo.` : '';
+  });
+
+  // ------------------------------------------------------------ textos
+  const aRevisar = $derived((ed.tour?.scenes ?? []).filter(semRevisaoHumana).length);
+  function revisar(cenaId) {
+    if (cenaId) ed.cenaId = cenaId;
+    ed.pontoId = null;
+    cancelarPosicionamento();
+    verProblemas = false;
+    ed.revisando = true;
+  }
+  function sairDaRevisao() {
+    ed.revisando = false;
+    ed.aba = 'cena';
+  }
+  function desconectarIA() {
+    if (!confirm('Esquecer a chave do Gemini neste navegador?')) return;
+    esquecerChaveIA();
+    avisar('Chave do Gemini removida deste navegador. Para revogar de vez, apague a chave no AI Studio.');
   }
   async function exportar(tipo) {
     const t = $state.snapshot(ed.tour);
@@ -337,7 +401,7 @@
       return;
     }
     if (arquivosNovos && !r2) {
-      avisar(`Há ${arquivosNovos} foto(s) ou som(ns) novo(s) só neste navegador. Conecte o R2 (menu GitHub > Fotos e sons: conectar ao R2) para enviá-los junto com a publicação.`);
+      avisar(`Há ${arquivosNovos} foto(s) ou som(ns) novo(s) só neste navegador. Conecte o R2 (menu Mais > Fotos e sons: conectar ao R2) para enviá-los junto com a publicação.`);
       return;
     }
     // Primeiro mostra o que vai mudar em relação ao que está no ar.
@@ -430,10 +494,10 @@
 
   // ------------------------------------------------------------ teclado
   function teclado(e) {
-    if (!ed.tour) return;
+    if (!ed.tour || document.querySelector('dialog[open]')) return;
     const campo = e.target.closest?.('input, textarea, select, [contenteditable]');
     if (e.key === 'Escape' && ed.posicionando) {
-      ed.posicionando = null;
+      cancelarPosicionamento();
       return;
     }
     if (campo) return; // dentro de campos, o desfazer é o do próprio campo
@@ -499,7 +563,7 @@
       <BotaoTema />
     </header>
     {#if ed.aviso || mensagem}{@render aviso()}{/if}
-    <MeusTours onnovo={(ids) => novoTour.abrir(ids)} onimportar={() => inputArquivo.click()} onavisar={avisar} />
+    <MeusTours onnovo={(ids) => novoTour.abrir(ids)} onimportar={() => inputArquivo.click()} onavisar={avisar} ontutorial={() => tutorial.abrir('inicio', { rever: true })} />
   </div>
 {:else}
   <div class="ed">
@@ -521,35 +585,36 @@
         <span class="ed-topo__nota" title="Itens de acessibilidade preenchidos">Acessibilidade {nota}/100</span>
       </button>
       {/if}
-      {#if ed.github}
-        <details class="menu-suspenso">
-          <summary class="btn">GitHub</summary>
+      <div class="ed-topo__fim" id="ver-publicar">
+        <button type="button" class="btn" onclick={() => verNoPlayer(cena ? { scene: cena.id } : {})} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>
+        <button type="button" class="btn btn--primario" onclick={publicarOuConectar} disabled={publicando || carregandoMudancas} title="Mostra o que mudou antes de abrir o pull request">{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando…' : 'Publicar'}</button>
+        <details class="menu-suspenso menu-suspenso--direita">
+          <summary class="btn">Mais</summary>
           <div class="menu-suspenso__lista">
-            <button type="button" onclick={publicarNoGithub} disabled={publicando || carregandoMudancas}>{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando com o publicado…' : 'Publicar (abre um PR)'}</button>
-            <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">Ver PRs abertos</a>
-            {#if PAINEL}
-              <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s)</button>
-            {:else if r2}
-              <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s) ao R2</button>
-              <button type="button" onclick={desconectarR2}>Fotos e sons: desconectar R2</button>
-            {:else}
-              <button type="button" onclick={() => dialogoR2.showModal()}>Fotos e sons: conectar ao R2…</button>
-            {/if}
+            <button type="button" onclick={() => tutorial.abrir('editor', { rever: true })} disabled={ed.revisando}>Ver o tutorial</button>
+            <p>Cópia do tour</p>
+            <button type="button" onclick={() => exportar('zip')}>Exportar pacote .zip (com as fotos novas)</button>
+            <button type="button" onclick={() => exportar('json')}>Exportar só o tour.json</button>
             {#if ed.base?.sha}<button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>{/if}
-            {#if !PAINEL}<button type="button" onclick={desconectar}>Desconectar deste navegador</button>{/if}
+            <p>{PAINEL ? 'GitHub e arquivos' : 'Conexões deste navegador'}</p>
+            {#if ed.github}
+              <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">GitHub: ver PRs abertos</a>
+              {#if PAINEL}
+                <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s)</button>
+              {:else if r2}
+                <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s) ao R2</button>
+                <button type="button" onclick={desconectarR2}>Fotos e sons: desconectar R2</button>
+              {:else}
+                <button type="button" onclick={() => dialogoR2.showModal()}>Fotos e sons: conectar ao R2…</button>
+              {/if}
+              {#if !PAINEL}<button type="button" onclick={desconectar}>GitHub: desconectar</button>{/if}
+            {:else if !PAINEL}
+              <button type="button" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub…</button>
+            {/if}
+            <button type="button" onclick={desconectarIA}>IA: esquecer a chave do Gemini</button>
           </div>
         </details>
-      {:else if !PAINEL}
-        <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
-      {/if}
-      <button type="button" class="btn" onclick={() => verNoPlayer(cena ? { scene: cena.id } : {})} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>
-      <details class="menu-suspenso menu-suspenso--direita">
-        <summary class="btn btn--primario">Exportar</summary>
-        <div class="menu-suspenso__lista">
-          <button type="button" onclick={() => exportar('json')}>Só o tour.json</button>
-          <button type="button" onclick={() => exportar('zip')}>Pacote .zip (tour.json + fotos novas)</button>
-        </div>
-      </details>
+      </div>
       <BotaoTema />
     </header>
 
@@ -586,9 +651,14 @@
       {@render aviso()}
     {/if}
 
+    {#if ed.revisando}
+      <FilaRevisao tour={ed.tour} onsair={sairDaRevisao} onia={(ids, o) => descreverIA.abrir(ids, o)} />
+    {:else}
     <nav class="ed-cenas" aria-label="Cenas do tour">
       <Passos tour={ed.tour} base={ed.base} onir={irParaPasso} />
-      <button type="button" class="ed-cenas__tour" class:ativo={ed.aba === 'tour'} onclick={() => (ed.aba = 'tour')}>Dados do tour e categorias</button>
+      {#if ed.tour.scenes.length}
+        <button type="button" class="ed-cenas__revisar" id="abrir-revisao" onclick={() => revisar()}>Revisar textos <span>{aRevisar ? `${aRevisar} a revisar` : 'tudo revisado'}</span></button>
+      {/if}
       <div class="ed-cenas__cab">
         <h2>Cenas ({ed.tour.scenes.length})</h2>
       </div>
@@ -622,9 +692,9 @@
           </details>
         {/each}
       </div>
-      <div class="ed-cenas__acoes">
+      <div class="ed-cenas__acoes" id="acoes-cenas">
         <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()} disabled={lendoFotos}>+ Cenas a partir de fotos…</button>
-        <button type="button" class="btn btn--pequeno" onclick={adicionarCena}>+ Cena vazia</button>
+        <button type="button" class="link" onclick={adicionarCena}>+ Cena sem foto</button>
         <input bind:this={inputFotos} type="file" accept="image/jpeg" multiple hidden onchange={adicionarCenasDeFotos} />
       </div>
     </nav>
@@ -646,6 +716,7 @@
           selecionado={ed.pontoId}
           posicionando={ed.posicionando}
           {rotulos}
+          dica={dicaDoPonto}
           onclicar={aoClicarNaFoto}
           onselecionar={selecionarPonto}
           onmover={aoMoverPonto}
@@ -690,16 +761,19 @@
         {:else if cena}
           <h2>{cena.title}</h2>
           {#key cena}
-            <FormCena {cena} tour={ed.tour} vista={() => viewer.vista()} onremover={excluirCena} onselecionarPonto={selecionarPonto} onadicionarPonto={adicionarPontoNaVista} />
+            <FormCena {cena} tour={ed.tour} vista={() => viewer.vista()} onremover={excluirCena} onselecionarPonto={selecionarPonto} onadicionarPonto={adicionarPontoNaVista} onia={() => descreverIA.abrir([cena.id])} onrevisar={() => revisar(cena.id)} />
           {/key}
         {/if}
       </div>
     </aside>
+    {/if}
   </div>
 {/if}
 
 {#if !ed.carregando}
   <NovoTour bind:this={novoTour} />
+  <DescreverComIA bind:this={descreverIA} onrevisar={revisar} onavisar={avisar} />
+  <Tutorial bind:this={tutorial} />
 
   <dialog bind:this={dialogoGithub} class="ed-dialogo" aria-labelledby="gh-titulo">
     <form onsubmit={conectar}>
