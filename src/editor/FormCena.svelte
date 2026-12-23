@@ -68,7 +68,7 @@
       {#if cena.media.src && !cena.a11y.audioDescription?.text?.trim()}
         <button type="button" class="btn btn--pequeno" onclick={onia}>Rascunhar com IA…</button>
       {/if}
-      <button type="button" class="link" onclick={onrevisar}>Abrir na fila de revisão</button>
+      <button type="button" class="btn btn--pequeno btn--suave" onclick={onrevisar}>Abrir na fila de revisão</button>
     </div>
     <div class="campo">
       <label for="c-alt">Texto alternativo (curto)</label>
@@ -87,7 +87,7 @@
       </label>
       <div class="linha linha--botoes">
         <button type="button" class="btn btn--pequeno" onclick={() => speech.say(cena.a11y.audioDescription.text)}>Ouvir com a voz do navegador</button>
-        <button type="button" class="link" onclick={() => speech.stop()}>Parar</button>
+        <button type="button" class="btn btn--pequeno" onclick={() => speech.stop()}>Parar</button>
       </div>
       {#if vozRetirada === cena.id && !cena.a11y.audioDescription.audio}
         <p class="nota" role="status">A voz gerada lia o texto antigo e foi retirada desta cena. Até ser gerada de novo, o player usa a voz do aparelho.</p>
@@ -107,7 +107,7 @@
         </div>
       </details>
     {:else}
-      <button type="button" class="link" onclick={garantirAd}>+ Escrever audiodescrição</button>
+      <button type="button" class="btn btn--pequeno btn--suave" onclick={garantirAd}>+ Escrever audiodescrição</button>
     {/if}
   </fieldset>
 
@@ -154,7 +154,7 @@
       </p>
       <div class="linha linha--botoes">
         <button type="button" class="btn btn--pequeno" onclick={usarVistaAtual}>Usar a vista atual</button>
-        {#if cena.initialView}<button type="button" class="link" onclick={() => delete cena.initialView}>Voltar ao centro</button>{/if}
+        {#if cena.initialView}<button type="button" class="btn btn--pequeno btn--suave" onclick={() => delete cena.initialView}>Voltar ao centro</button>{/if}
       </div>
     </div>
   </details>
@@ -167,7 +167,7 @@
       <label for="c-id">Identificador</label>
       <input id="c-id" value={cena.id} onchange={trocarId} />
       <small>Vai na URL (?scene=…). Ao trocar, os pontos que levam a esta cena são atualizados.</small>
-      <button type="button" class="link" onclick={gerarId}>Gerar a partir do título</button>
+      <button type="button" class="btn btn--pequeno btn--suave" onclick={gerarId}>Gerar a partir do título</button>
     </div>
     <label class="check">
       <input type="checkbox" bind:checked={cena.hidden} />

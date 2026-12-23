@@ -28,6 +28,8 @@ try {
   const conferir = async (onde) => {
     assert.equal(await tema(), 'escuro', `tema em ${onde}`);
     assert.deepEqual(await violacoes(page), [], `acessibilidade no modo escuro: ${onde}`);
+    const comoLink = await page.evaluate(() => [...document.querySelectorAll('.editor button')].filter((b) => getComputedStyle(b).textDecorationLine.includes('underline')).map((b) => b.textContent.trim()));
+    assert.deepEqual(comoLink, [], `botões com cara de link: ${onde}`);
     ok(`axe-core sem violações no modo escuro: ${onde}`);
   };
   const mostrarTudo = () => page.evaluate(() => document.querySelectorAll('.surge').forEach((el) => el.classList.add('visivel')));

@@ -577,7 +577,7 @@
 {#snippet aviso()}
       <p class="ed-aviso" role="status">
         {mensagem || ed.aviso}
-        <button type="button" class="link" onclick={() => { ed.aviso = ''; mensagem = ''; }} aria-label="Fechar aviso">Fechar</button>
+        <button type="button" class="btn btn--pequeno" onclick={() => { ed.aviso = ''; mensagem = ''; }} aria-label="Fechar aviso">Fechar</button>
       </p>
 {/snippet}
 
@@ -670,7 +670,7 @@
           <h2>Problemas que impedem publicar</h2>
           <ul>
             {#each resultado.erros as e (e.texto)}
-              <li><button type="button" class="link" onclick={() => irParaErro(e)}>{e.texto}</button></li>
+              <li><button type="button" class="ed-problemas__item" onclick={() => irParaErro(e)}>{e.texto}</button></li>
             {/each}
           </ul>
         {:else}
@@ -691,7 +691,7 @@
           <a href={linkPr.url} target="_blank" rel="noopener">#{linkPr.numero}</a>.
           Quando você integrar o PR (depois que o teste "build" passar), {ed.base?.sha ? 'o site é atualizado' : 'o tour entra no ar'} em <a href={tourHomeUrl(ed.tour.tour.id)} target="_blank" rel="noopener">{location.origin}{tourHomeUrl(ed.tour.tour.id)}</a>.
         </span>
-        <button type="button" class="link" onclick={() => (linkPr = null)} aria-label="Fechar aviso">Fechar</button>
+        <button type="button" class="btn btn--pequeno" onclick={() => (linkPr = null)} aria-label="Fechar aviso">Fechar</button>
       </p>
     {:else if publicadoNoPainel}
       <p class="ed-aviso ed-aviso--ok" role="status">
@@ -751,7 +751,7 @@
       </div>
       <div class="ed-cenas__acoes" id="acoes-cenas">
         <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()} disabled={lendoFotos}>+ Cenas a partir de fotos…</button>
-        <button type="button" class="link" onclick={adicionarCena}>+ Cena sem foto</button>
+        <button type="button" class="btn" onclick={adicionarCena}>+ Cena sem foto</button>
         <input bind:this={inputFotos} type="file" accept="image/jpeg" multiple hidden onchange={adicionarCenasDeFotos} />
       </div>
     </nav>
@@ -811,7 +811,7 @@
             <span class="ed-painel__icone hs--{ponto.type}" aria-hidden="true">{@html iconHtml(hotspotIconName(ponto, { tour: ed.tour.tour, byId: new Map(ed.tour.scenes.map((s) => [s.id, s])) }), 16)}</span>
             {ponto.label}
           </h2>
-          <button type="button" class="link" onclick={() => (ed.aba = 'cena')}>← Voltar para a cena "{cena.title}"</button>
+          <button type="button" class="btn btn--pequeno btn--suave btn--voltar" onclick={() => (ed.aba = 'cena')}>← Voltar para a cena</button>
           {#key ponto.id}
             <FormPonto {ponto} {cena} tour={ed.tour} vista={() => viewer.vista()} olharPara={(p) => viewer.olharPara(p)} onremover={excluirPonto} onduplicar={duplicarPonto} onirpara={irPara} oncriarvolta={criarVolta} />
           {/key}

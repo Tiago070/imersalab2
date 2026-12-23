@@ -42,7 +42,7 @@
 </script>
 
 {#if rota}
-  <button type="button" class="link" onclick={() => (abertoId = null)}>← Todos os roteiros</button>
+  <button type="button" class="btn btn--pequeno btn--suave btn--voltar" onclick={() => (abertoId = null)}>← Todos os roteiros</button>
   <form class="form" onsubmit={(e) => e.preventDefault()} aria-label="Roteiro">
     <div class="campo">
       <label for="r-titulo">Nome do roteiro</label>
@@ -61,7 +61,7 @@
             <li>
               <span class="paradas__num">{i + 1}</span>
               <Capa src={s?.media.thumb || s?.media.src} classe="paradas__capa" />
-              <button type="button" class="link paradas__nome" onclick={() => onirpara(id)} title="Abrir esta cena">{s?.title ?? id}</button>
+              <button type="button" class="paradas__nome" onclick={() => onirpara(id)} title="Abrir esta cena">{s?.title ?? id}</button>
               <button type="button" data-mover onclick={() => mover(i, -1)} disabled={i === 0} aria-label="Subir {s?.title ?? id}">▲</button>
               <button type="button" data-mover onclick={() => mover(i, 1)} disabled={i === rota.scenes.length - 1} aria-label="Descer {s?.title ?? id}">▼</button>
               <button type="button" onclick={() => removerParada(rota, id)} aria-label="Tirar {s?.title ?? id} do roteiro">✕</button>

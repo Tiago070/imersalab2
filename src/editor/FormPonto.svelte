@@ -65,9 +65,9 @@
         <button type="button" class="btn btn--pequeno" onclick={() => onirpara(cenaDestino.id)} title="Também: duplo clique no ponto">Ir para "{cenaDestino.title}" →</button>
       </div>
       {#if faltaVolta}
-        <p class="nota nota--alerta">
+        <p class="nota nota--alerta nota--acao">
           Em "{cenaDestino.title}" não há ponto que volte para cá.
-          <button type="button" class="link" onclick={oncriarvolta}>Criar o ponto de volta</button>
+          <button type="button" class="btn btn--pequeno" onclick={oncriarvolta}>Criar o ponto de volta</button>
         </p>
       {/if}
     {/if}
@@ -129,13 +129,13 @@
             <input id="p-llabel" bind:value={ponto.card.link.label} />
           </div>
         </div>
-        <button type="button" class="link" onclick={() => delete ponto.card.link}>Remover link</button>
+        <button type="button" class="btn btn--pequeno btn--perigo" onclick={() => delete ponto.card.link}>Remover link</button>
       {:else}
-        <button type="button" class="link" onclick={garantirLink}>+ Adicionar link</button>
+        <button type="button" class="btn btn--pequeno btn--suave" onclick={garantirLink}>+ Adicionar link</button>
       {/if}
     </fieldset>
   {:else if ponto.type === 'navigation' && !ponto.card}
-    <button type="button" class="link" onclick={() => (ponto.card = { title: ponto.label, text: '' })}>+ Adicionar cartão a este ponto</button>
+    <button type="button" class="btn btn--pequeno btn--suave" onclick={() => (ponto.card = { title: ponto.label, text: '' })}>+ Adicionar cartão a este ponto</button>
   {/if}
 
   <details class="grupo">

@@ -109,7 +109,7 @@
       <div class="linha--botoes">
         <button type="button" class="btn btn--primario btn--pequeno" onclick={() => ir(i + 1)}>{i + 1 < passos.length ? 'Próximo' : 'Entendi'}</button>
         {#if i > 0}<button type="button" class="btn btn--pequeno" onclick={() => ir(i - 1)}>Voltar</button>{/if}
-        <button type="button" class="link" onclick={pular}>Pular tutorial</button>
+        <button type="button" class="btn btn--pequeno btn--suave" onclick={pular}>Pular tutorial</button>
       </div>
     </div>
   {/if}

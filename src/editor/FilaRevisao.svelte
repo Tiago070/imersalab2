@@ -117,7 +117,7 @@
           {#if !semRevisaoHumana(cena)}<span class="selo selo--ok">Revisada</span>
           {:else if texto.trim()}<span class="selo selo--rascunho">{ad.source === 'ai' ? 'Rascunho de IA, falta revisar' : 'Falta revisar'}</span>
           {:else}<span class="selo selo--rascunho">Sem audiodescrição</span>{/if}
-          <button type="button" class="link" onclick={() => onia([cena.id], { substituir: Boolean(texto.trim()) })}>{texto.trim() ? 'Escrever de novo com IA…' : 'Rascunhar com IA…'}</button>
+          <button type="button" class="btn btn--pequeno btn--suave" onclick={() => onia([cena.id], { substituir: Boolean(texto.trim()) })}>{texto.trim() ? 'Escrever de novo com IA…' : 'Rascunhar com IA…'}</button>
         </p>
 
         {#if avisos}
@@ -142,7 +142,7 @@
         </div>
         <div class="linha linha--botoes">
           <button type="button" class="btn btn--pequeno" disabled={!texto.trim()} onclick={() => speech.say(texto)}>Ouvir</button>
-          <button type="button" class="link" onclick={() => speech.stop()}>Parar</button>
+          <button type="button" class="btn btn--pequeno" onclick={() => speech.stop()}>Parar</button>
         </div>
         {#if vozRetirada === cena.id && !ad?.audio}
           <p class="nota" role="status">A voz gerada lia o texto antigo e saiu desta cena. Até ser gerada de novo, o player usa a voz do aparelho.</p>
