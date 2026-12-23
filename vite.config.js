@@ -5,6 +5,7 @@ import { toursDoSite } from './scripts/vite-tours.mjs';
 import { playerOffline } from './scripts/vite-offline.mjs';
 
 // No GitHub Pages o site fica em https://tiago070.github.io/imersalab2/.
+// O painel (servidor/) é construído com VITE_PAINEL=1 e BASE_PATH=/; veja scripts/servidor.mjs.
 // Para outro endereço, defina BASE_PATH (por exemplo BASE_PATH=/ para um domínio próprio).
 const base = process.env.BASE_PATH ?? '/imersalab2/';
 

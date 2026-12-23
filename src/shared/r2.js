@@ -2,7 +2,10 @@
  * Envio de arquivos ao Cloudflare R2 direto do navegador, pela API compatível com S3 (assinatura AWS SigV4).
  * A chave (Access Key ID + Secret) é de um token R2 restrito ao bucket, guardada só no localStorage
  * de quem edita. Exige CORS do bucket liberando PUT e DELETE para a origem do editor.
+ * No painel (painel.js), o arquivo vai para o servidor, que grava no R2 sem expor chave nenhuma.
  */
+
+import { PAINEL, sessao, pedir } from './painel.js';
 
 const CHAVE = 'imersalab-r2';
 export const PADRAO = {
@@ -11,6 +14,7 @@ export const PADRAO = {
 };
 
 export function lerConfigR2() {
+  if (PAINEL) return sessao ? { servidor: true } : null;
   try {
     const c = JSON.parse(localStorage.getItem(CHAVE));
     return c?.conta && c?.chaveId && c?.segredo ? { ...PADRAO, ...c } : null;
@@ -84,6 +88,7 @@ async function requisicao(c, metodo, chave, corpo, extra = {}) {
 
 /** Envia um arquivo e devolve a URL pública. */
 export async function enviarR2(c, chave, blob, tipo = blob.type || 'image/jpeg') {
+  if (c.servidor) return (await pedir(`/api/midia/${chave}`, { metodo: 'PUT', arquivo: blob })).url;
   await requisicao(c, 'PUT', chave, blob, { 'content-type': tipo, 'cache-control': 'public,max-age=31536000,immutable' });
   return `${c.publica.replace(/\/$/, '')}/${chave}`;
 }
