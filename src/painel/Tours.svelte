@@ -57,9 +57,8 @@
 </section>
 
 <section aria-labelledby="t-todos">
-  <h2 id="t-todos">Todos os outros</h2>
-  <p class="p-nota">Tours feitos no painel. Os que moram no repositório, como o Campus Ceres, aparecem no editor.</p>
-  {#if !demais.length}<p class="p-vazio">Nenhum tour ainda.</p>{/if}
+  <h2 id="t-todos">Feitos no painel</h2>
+  {#if !demais.length}<p class="p-vazio">Ninguém criou um tour no painel ainda. Quando alguém criar, ele aparece aqui.</p>{/if}
   <ul class="p-lista">
     {#each demais as t (t.id)}
       <li class="p-item">

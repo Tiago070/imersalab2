@@ -1,7 +1,7 @@
 // Painel: login conferido no servidor, permissões e publicação sem chaves no navegador.
 // Uso: npm run painel:build && npm run test:painel   (CHROME_PATH para outro navegador)
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { ok, abrirNavegador, gerarFotos, isolarRede, semTutorial, violacoes } from './apoio.mjs';
 import { TERMO } from '../../src/shared/termo.js';
 import { simularAccess, simularApiGithub, subirPainel, AUD } from './apoio-painel.mjs';
@@ -11,14 +11,25 @@ const SEGREDO = 'segredo-do-github';
 const ceres = readFileSync('public/tours/campus-ceres/tour.json', 'utf8');
 const sha = 'a'.repeat(40);
 
+// Um segundo tour no repositório, sem página própria, para o teste de tirar do ar.
+const INDICE = 'dist-painel/tours/index.json';
+const indice = readFileSync(INDICE, 'utf8');
+const EXEMPLO = 'tour-de-exemplo';
+let prs = [];
+const pr = (numero, ref) => ({ number: numero, html_url: `https://github.com/Tiago070/imersalab2/pull/${numero}`, head: { ref, repo: { full_name: 'Tiago070/imersalab2' } } });
+
 let painel, access, github, browser;
 try {
+  writeFileSync(INDICE, JSON.stringify([...JSON.parse(indice).filter((t) => t.id === 'campus-ceres'), { id: EXEMPLO, title: 'Tour de exemplo', institution: 'Teste', scenes: 3, cover: '', paginaPropria: false }]));
   access = await simularAccess();
-  github = await simularApiGithub(({ metodo, url }) => {
+  github = await simularApiGithub(({ metodo, url, corpo }) => {
+    if (metodo === 'GET' && url.includes(`/contents/public/tours/${EXEMPLO}/tour.json`)) return [200, { sha }];
     if (metodo === 'GET' && url.includes('/contents/public/tours/campus-ceres/tour.json')) return [200, { sha, content: Buffer.from(ceres).toString('base64') }];
-    if (metodo === 'GET' && url.includes('/contents/public/tours?')) return [200, [{ type: 'dir', name: 'campus-ceres' }]];
+    if (metodo === 'GET' && url.includes('/contents/public/tours?')) return [200, [{ type: 'dir', name: 'campus-ceres' }, { type: 'dir', name: EXEMPLO }]];
     if (metodo === 'GET' && url.includes('/git/ref/heads/main')) return [200, { object: { sha } }];
-    if (metodo === 'GET' && url.includes('/pulls')) return [200, []];
+    if (metodo === 'GET' && url.includes('/pulls')) return [200, prs];
+    if (metodo === 'DELETE') return [200, {}];
+    if (metodo === 'POST' && url.includes('/pulls') && corpo.head.startsWith('retirar/')) return [201, (prs = [pr(92, corpo.head)])[0]];
     if (metodo === 'PUT') return [200, { content: { sha: 'b'.repeat(40) } }];
     if (metodo === 'POST' && url.includes('/pulls')) return [201, { number: 91, html_url: 'https://github.com/Tiago070/imersalab2/pull/91', head: { ref: 'editor/x' } }];
     if (metodo === 'POST') return [201, {}];
@@ -142,11 +153,44 @@ try {
   assert.ok(!(await page.content()).includes(SEGREDO));
   assert.deepEqual(erros, []);
   ok('o administrador publica o Campus Ceres com foto nova, sem chave nenhuma no navegador');
+
+  // ---------------------------------------------------------------- tirar do ar um tour do repositório
+  const retirar = (id) => status(`/api/repositorio/${id}/retirar`, { metodo: 'POST', corpo: {} });
+  const gravacoes = () => github.pedidos.filter((p) => p.metodo !== 'GET').length;
+  const semMudar = gravacoes();
+  assert.equal(await retirar('campus-ceres'), 409, 'o tour da página inicial não sai por aqui');
+  assert.equal(await retirar('nao-existe'), 404);
+  prs = [pr(50, `editor/${EXEMPLO}-20261223-1200`)];
+  assert.equal(await retirar(EXEMPLO), 409, 'uma edição em aberto traria o tour de volta');
+  assert.equal(gravacoes(), semMudar);
+  prs = [];
+  await page.goto(`${base}/painel/`);
+  await page.waitForSelector('h2:has-text("Publicados pelo GitHub")');
+  assert.equal(await page.locator('[aria-label="Tirar do ar: Tour Virtual do Campus Ceres"]').count(), 0);
+  await page.click('[aria-label="Tirar do ar: Tour de exemplo"]');
+  assert.deepEqual(await violacoes(page), []);
+  if (process.env.TELAS) await page.screenshot({ path: `${process.env.TELAS}/retirar.png` });
+  await page.click('dialog[open] button[type=submit]');
+  await page.waitForSelector('a[href$="/pull/92"]');
+  if (process.env.TELAS) await page.screenshot({ path: `${process.env.TELAS}/retirado.png` });
+  const [ramo, apagou, pedido] = github.pedidos.filter((p) => p.metodo !== 'GET').slice(-3);
+  assert.match(ramo.corpo.ref, new RegExp(`^refs/heads/retirar/${EXEMPLO}-\\d{8}-\\d{4}$`));
+  assert.equal(apagou.metodo, 'DELETE');
+  assert.ok(apagou.url.endsWith(`/contents/public/tours/${EXEMPLO}/tour.json`));
+  assert.equal(ramo.corpo.ref, `refs/heads/${apagou.corpo.branch}`);
+  assert.deepEqual([pedido.corpo.head, pedido.corpo.base], [apagou.corpo.branch, 'main']);
+  const antesDeRepetir = gravacoes();
+  assert.equal(await retirar(EXEMPLO), 200, 'pedir de novo devolve o mesmo PR');
+  assert.equal(gravacoes(), antesDeRepetir);
+  assert.deepEqual(await violacoes(page), []);
+  assert.deepEqual(erros, []);
+  ok('o administrador pede para tirar do ar um tour do repositório, por PR, e só o que pode sair');
 } catch (err) {
   console.error(err);
   if (painel) console.error(painel.saida().slice(-3000));
   process.exitCode = 1;
 } finally {
+  writeFileSync(INDICE, indice);
   await browser?.close();
   await painel?.parar();
   painel?.limpar();

@@ -9,6 +9,7 @@ import { eu, aceitou, aceitarTermo, resumoDaConta, baixarDados, excluirConta } f
 import { descrever } from './ia.js';
 import { apagarVencidos } from './limites.js';
 import { ponteGithub } from './github.js';
+import { listarRepositorio, retirarDoRepositorio } from './repositorio.js';
 import * as tours from './tours.js';
 import { CSP, responderTour, responderMidia } from './visita.js';
 
@@ -23,6 +24,8 @@ const achar = criarRotas([
   ['GET', '/api/github/*', 'admin', ponteGithub],
   ['PUT', '/api/github/*', 'admin', ponteGithub],
   ['POST', '/api/github/*', 'admin', ponteGithub],
+  ['GET', '/api/repositorio', 'admin', listarRepositorio],
+  ['POST', '/api/repositorio/:id/retirar', 'admin', retirarDoRepositorio],
 
   // "editor" abaixo quer dizer: o dono do tour ou o administrador (conferido em tourDaPessoa).
   ['GET', '/api/tours', 'editor', tours.listar],

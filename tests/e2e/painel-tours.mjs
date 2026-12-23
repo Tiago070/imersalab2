@@ -115,6 +115,8 @@ try {
     ['POST', '/api/acesso/sincronizar', {}],
     ['GET', '/api/registro'],
     ['GET', '/api/github/pulls'],
+    ['GET', '/api/repositorio'],
+    ['POST', '/api/repositorio/tour-de-exemplo/retirar', {}],
     ['PUT', '/api/github/contents/public/tours/campus-ceres/tour.json', { branch: 'editor/a', content: '' }],
   ];
   for (const [m, c, corpo] of soAdmin) await espera(403, ANA, m, c, corpo);
