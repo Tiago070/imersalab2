@@ -3,11 +3,11 @@ import '../styles/site.css';
 import { loadTour, playerUrl, thumbUrl } from '../shared/tour.js';
 import { initSite } from '../shared/site.js';
 import { icon } from '../shared/icons.js';
+import { contar } from '../shared/texto.js';
 
 const TOUR_ID = 'campus-ceres';
 const $ = (s) => document.querySelector(s);
 const link = (params = {}) => playerUrl(TOUR_ID, params);
-const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 initSite();
 for (const a of document.querySelectorAll('.js-iniciar')) a.href = a.dataset.modo ? link({ mode: a.dataset.modo }) : link();
@@ -40,7 +40,7 @@ async function main() {
       capa ? `<img src="${thumbUrl(capa.media.thumb, 560)}" alt="" loading="lazy" />` : ''
     }<span class="area__icone">${icon(c.icon, { size: 20 })}</span></span><span class="area__texto"><b></b><span></span></span>`;
     a.querySelector('b').textContent = c.name;
-    a.querySelector('.area__texto span').textContent = plural(cenas.length, 'ambiente', 'ambientes');
+    a.querySelector('.area__texto span').textContent = contar(cenas.length, 'ambiente', 'ambientes');
     li.append(a);
     ul.append(li);
   }

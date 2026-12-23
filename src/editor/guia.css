@@ -142,6 +142,11 @@
   padding: 2rem;
 }
 @media (max-width: 1000px) {
+  /* A linha do editor tem altura fixa para a foto; a fila leva foto e textos, então cresce com eles. */
+  .ed:has(> .fila) {
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: 'topo' 'prob' 'aviso' 'fila';
+  }
   .fila {
     grid-template: auto 45vh auto / minmax(0, 1fr);
   }

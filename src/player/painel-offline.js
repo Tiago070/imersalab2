@@ -35,7 +35,7 @@ export async function montarPainelOffline({ tour, dialogo }) {
       if (tamanho && !ficha && !controle) mostrar(`Baixe o tour para abrir neste aparelho mesmo sem sinal. São cerca de ${mb(tamanho)}: prefira uma rede Wi-Fi.`, { botao: 'Baixar este tour' });
       return;
     }
-    const pronto = `Baixado em ${data(ficha.feitoEm)} (${mb(ficha.bytes)}). Este tour abre sem internet, no mesmo endereço.${ficha.faltaram ? ` ${ficha.faltaram} imagem(ns) ou som(ns) não puderam ser baixados.` : ''} Vídeos precisam de internet.`;
+    const pronto = `Baixado em ${data(ficha.feitoEm)} (${mb(ficha.bytes)}). Este tour abre sem internet, no mesmo endereço.${ficha.faltaram ? ` Arquivos que não puderam ser baixados: ${ficha.faltaram}.` : ''} Vídeos precisam de internet.`;
     mostrar(pronto);
     if (navigator.onLine && (await mudouDesdeODownload(id)) && !controle) mostrar(`O tour mudou desde o download, em ${data(ficha.feitoEm)}.`, { botao: 'Atualizar o tour baixado' });
   }

@@ -40,10 +40,34 @@ function announce(text) {
   setTimeout(() => (el.textContent = text), 60);
 }
 
-function showError(message) {
+/** Aviso de erro na parte de baixo da tela; `repetir` mostra o botão "Tentar de novo". */
+function showError(message, repetir) {
   const el = $('#erro');
-  el.textContent = message;
+  $('#erro-texto').textContent = message;
+  $('#erro-repetir').hidden = !repetir;
+  $('#erro-repetir').onclick = () => {
+    hideError();
+    repetir();
+  };
   el.hidden = false;
+}
+
+function hideError() {
+  $('#erro').hidden = true;
+}
+
+/** O tour não abriu: no lugar de botões que não funcionam, diz o que houve e oferece uma saída. */
+function mostrarSemTour(err) {
+  document.body.classList.add('sem-tour-aberto');
+  const titulo = err.inexistente ? 'Tour não encontrado' : 'O tour não abriu';
+  $('#cena-titulo').textContent = titulo;
+  document.title = `${titulo} | ImersaLab`;
+  $('#sem-tour-texto').textContent = err.message;
+  $('#sem-tour-repetir').hidden = Boolean(err.inexistente);
+  $('#sem-tour-repetir').addEventListener('click', () => location.reload());
+  $('#sem-tour-inicio').href = import.meta.env.BASE_URL;
+  $('#voltar-inicio').href = import.meta.env.BASE_URL;
+  $('#sem-tour').hidden = false;
 }
 
 const toRad = (deg) => (deg * Math.PI) / 180;
@@ -96,6 +120,13 @@ function createViewer(scene) {
   markers = viewer.getPlugin(MarkersPlugin);
   markers.addEventListener('select-marker', ({ marker }) => activateHotspot(marker.data.hotspot));
   viewer.addEventListener('ready', hideLoadingCover, { once: true });
+  // A primeira foto falhou: o visualizador não chega a ficar pronto, então só recarregar resolve.
+  const primeiraFalhou = () => {
+    hideLoadingCover();
+    showError('Não foi possível carregar esta imagem 360°. Verifique sua conexão.', () => location.reload());
+  };
+  viewer.addEventListener('panorama-error', primeiraFalhou, { once: true });
+  viewer.addEventListener('ready', () => viewer.removeEventListener('panorama-error', primeiraFalhou), { once: true });
 
   // Prévia dos pontos: a capa só é baixada quando o mouse passa ou o teclado foca o ponto.
   const loadPreview = (e) => {
@@ -137,6 +168,7 @@ async function goTo(sceneId) {
     showError(`A cena "${sceneId}" não existe neste tour.`);
     return;
   }
+  hideError();
   state.scene = scene;
   updateSceneUi(scene);
   showLoadingCover(scene);
@@ -157,7 +189,7 @@ async function goTo(sceneId) {
       if (state.scene !== scene) return; // outra cena foi pedida no meio do carregamento
       hideLoadingCover();
       console.error(err);
-      showError('Não foi possível carregar esta imagem 360°. Verifique sua conexão.');
+      showError('Não foi possível carregar esta imagem 360°. Verifique sua conexão.', () => goTo(sceneId));
       return;
     }
     if (state.scene !== scene) return;
@@ -180,6 +212,7 @@ async function goTo(sceneId) {
 
 // Enquanto a foto 360° carrega, mostra a capa da cena desfocada (só se a espera passar de 250 ms).
 let coverTimer;
+let coverFrame;
 function showLoadingCover(scene) {
   const el = $('#capa-carregando');
   clearTimeout(coverTimer);
@@ -188,11 +221,12 @@ function showLoadingCover(scene) {
     el.style.backgroundImage = `url("${thumbUrl(scene.media.thumb, 640)}")`;
     el.querySelector('span').textContent = scene.title;
     el.hidden = false;
-    requestAnimationFrame(() => el.classList.add('visivel'));
+    coverFrame = requestAnimationFrame(() => el.classList.add('visivel'));
   }, 250);
 }
 function hideLoadingCover() {
   clearTimeout(coverTimer);
+  cancelAnimationFrame(coverFrame); // sem isto, a foto que chega neste instante deixa a capa presa na tela
   const el = $('#capa-carregando');
   el.classList.remove('visivel');
   setTimeout(() => !el.classList.contains('visivel') && (el.hidden = true), 400);
@@ -399,10 +433,25 @@ function toggleDescription() {
   describeScene();
 }
 
+/** Enquanto a voz fala, o botão do painel vira "Parar descrição". */
+let fala;
+function mostrarFala() {
+  const texto = $('#btn-descrever span:last-child');
+  texto.textContent = 'Parar descrição';
+  clearInterval(fala);
+  // A voz do aparelho não avisa quando é interrompida de fora, então confere de tempos em tempos.
+  fala = setInterval(() => {
+    if (speech.speaking || document.hidden) return;
+    clearInterval(fala);
+    texto.textContent = 'Ouvir descrição da cena';
+  }, 700);
+}
+
 async function describeScene() {
   if (document.hidden) return; // a cena terminou de carregar com a pessoa em outro aplicativo
   const scene = state.scene;
   announce(sceneDescriptionText(scene));
+  mostrarFala();
   const ad = scene.a11y?.audioDescription;
   if (!ad?.audio) {
     speech.say(sceneDescriptionText(scene));
@@ -783,7 +832,7 @@ function renderRouteNav() {
   const { route, index } = state.route;
   box.hidden = false;
   box.innerHTML = `<div class="roteiro__topo"><p class="roteiro__titulo"></p>
-      <button type="button" class="link-btn roteiro__sair">Sair do roteiro</button></div>
+      <button type="button" class="btn btn--sec btn--pequeno roteiro__sair">Sair do roteiro</button></div>
       <div class="roteiro__barra" aria-hidden="true"><span></span></div>
       <p class="roteiro__seguir"></p>
       <div class="roteiro__botoes">
@@ -945,6 +994,7 @@ function setupControls() {
   });
   $('#btn-audio').addEventListener('click', () => setAudioMode(!state.audioMode));
   $('#btn-descrever').addEventListener('click', toggleDescription);
+  $('#erro-fechar').addEventListener('click', hideError);
   setupVoiceControls();
   setupSound();
   setupPausa();
@@ -1059,8 +1109,7 @@ async function main() {
     // ?rascunho=<chave>: pré-visualização do editor, lida do próprio navegador.
     state.tour = params.get('rascunho') ? indexTour(await carregarRascunhoParaPlayer(params.get('rascunho'))) : await loadTour(tourId);
   } catch (err) {
-    showError(err.message);
-    $('#cena-titulo').textContent = 'Tour não encontrado';
+    mostrarSemTour(err);
     return;
   }
   setupControls();
@@ -1069,6 +1118,7 @@ async function main() {
   const start = state.tour.byId.has(requested) ? requested : state.tour.tour.startScene;
   if (params.get('route')) startRoute(params.get('route'));
   else await goTo(start);
+  if (requested && start !== requested && !params.get('route')) showError('Este ambiente não existe mais no tour. Você está na primeira cena.');
   if (state.audioMode) setAudioMode(true);
   if (params.get('menu') === '1') $('#btn-menu').click();
   setupVr();

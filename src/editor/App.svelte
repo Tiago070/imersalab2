@@ -21,6 +21,7 @@
   import { verificarToken, guardarToken, esquecerToken, REPO } from '../shared/github.js';
   import { lerConfigR2, guardarConfigR2, esquecerConfigR2, testarR2, PADRAO as R2_PADRAO } from '../shared/r2.js';
   import { lerChaveIA, esquecerChaveIA } from '../shared/gemini.js';
+  import { contar } from '../shared/texto.js';
   import { enviarArquivosNovos, contarArquivosNovos } from './fotos.js';
   import { novaCena, novoPonto, cenasIsoladas, semRevisaoHumana, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
   import { tourHomeUrl } from '../shared/tour.js';
@@ -60,6 +61,7 @@
   let testandoR2 = $state(false);
   let corpoPainel = $state();
   let listaCenas = $state();
+  let temChaveIA = $state(false);
   let trilha = $state([]); // cenas visitadas com "Ir para", para o Voltar
   // Outro tour aberto (ou rascunho descartado): a trilha do Voltar não vale mais.
   $effect(() => {
@@ -96,7 +98,14 @@
   $effect(() => {
     const id = ed.cenaId;
     if (!id || !listaCenas) return;
-    queueMicrotask(() => listaCenas.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' }));
+    // Rola só a lista: scrollIntoView levaria a página inteira junto no celular e no tablet, onde a lista fica no fim.
+    queueMicrotask(() => {
+      const item = listaCenas?.querySelector('[aria-current="true"]')?.getBoundingClientRect();
+      if (!item) return;
+      const caixa = listaCenas.getBoundingClientRect();
+      if (item.top < caixa.top) listaCenas.scrollTop += item.top - caixa.top;
+      else if (item.bottom > caixa.bottom) listaCenas.scrollTop += item.bottom - caixa.bottom;
+    });
   });
 
   onMount(iniciar);
@@ -121,8 +130,19 @@
   });
 
   /** Fecha o menu suspenso (details) em que o botão clicado está. */
+  /** O menu Mais fecha ao escolher um item, ao clicar fora dele e com Esc. */
   function fecharMenus(e) {
-    if (e.target.closest('.menu-suspenso__lista button')) e.target.closest('details').open = false;
+    const dentro = e.target.closest('.menu-suspenso');
+    for (const m of document.querySelectorAll('.menu-suspenso[open]')) {
+      if (m !== dentro || e.target.closest('.menu-suspenso__lista button, .menu-suspenso__lista a')) m.open = false;
+    }
+  }
+  function fecharMenuComEsc() {
+    const m = document.querySelector('.menu-suspenso[open]');
+    if (!m) return false;
+    m.open = false;
+    m.querySelector('summary').focus();
+    return true;
   }
 
   function avisar(texto) {
@@ -207,7 +227,7 @@
       const r = await criarCenas(ed.tour, files, (t) => (mensagem = t));
       // Ler fotos grandes demora: se a pessoa já abriu outra cena, não a tira de lá.
       if (r.ids.length && ed.cenaId === cenaAntes) selecionarCena(r.ids.at(-1));
-      avisar(`${r.ids.length} cena(s) criada(s). Revise os títulos e ligue as cenas com pontos de navegação. ${avisoDasFotos(r)}`);
+      avisar(`${contar(r.ids.length, 'cena criada', 'cenas criadas')}. Revise os títulos e ligue as cenas com pontos de navegação. ${avisoDasFotos(r)}`);
     } catch (err) {
       avisar(`Não foi possível adicionar as fotos: ${err.message}`);
     } finally {
@@ -216,7 +236,7 @@
   }
   function excluirCena() {
     const chegam = pontosQueLevamA(ed.tour, cena.id).length;
-    const txt = `Excluir a cena "${cena.title}"?` + (chegam ? ` ${chegam} ponto(s) de outras cenas que levam a ela também serão removidos.` : '');
+    const txt = `Excluir a cena "${cena.title}"?` + (chegam ? ` ${chegam === 1 ? 'Um ponto de outra cena que leva a ela também será removido' : `${chegam} pontos de outras cenas que levam a ela também serão removidos`}.` : '');
     if (!confirm(txt)) return;
     const i = ed.tour.scenes.indexOf(cena);
     removerCena(ed.tour, cena.id);
@@ -361,14 +381,14 @@
   }
   async function exportar(tipo) {
     const t = $state.snapshot(ed.tour);
-    if (resultado.erros.length && !confirm(`O tour tem ${resultado.erros.length} problema(s) e não vai passar no "npm run validate". Exportar mesmo assim?`)) return;
+    if (resultado.erros.length && !confirm(`O tour tem ${contar(resultado.erros.length, 'problema', 'problemas')} e ainda não pode ser publicado. Exportar mesmo assim?`)) return;
     if (tipo === 'json') {
       exportarJson(t);
       avisar('tour.json baixado. Coloque em public/tours/' + t.tour.id + '/.');
     } else {
       avisar('Montando o pacote…');
       const r = await exportarPacote(t);
-      avisar(`Pacote baixado com ${r.fotos} arquivo(s) novo(s)` + (r.faltando.length ? `; ${r.faltando.length} não estavam neste navegador.` : '.'));
+      avisar(`Pacote baixado com ${contar(r.fotos, 'arquivo novo', 'arquivos novos')}` + (r.faltando.length ? `; ${r.faltando.length} não estavam neste navegador.` : '.'));
     }
   }
 
@@ -400,11 +420,11 @@
     if (lendoFotos) return avisar('Espere o editor terminar de ler as fotos.');
     if (resultado.erros.length) {
       verProblemas = true;
-      avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar: o teste do GitHub recusaria o tour.`);
+      avisar(`Antes de publicar, corrija ${contar(resultado.erros.length, 'problema', 'problemas')}: o teste do GitHub recusaria o tour.`);
       return;
     }
     if (arquivosNovos && !r2) {
-      avisar(`Há ${arquivosNovos} foto(s) ou som(ns) novo(s) só neste navegador. Conecte o R2 (menu Mais > Fotos e sons: conectar ao R2) para enviá-los junto com a publicação.`);
+      avisar(`Há ${contar(arquivosNovos, 'arquivo novo', 'arquivos novos')} (fotos ou sons) só neste navegador. Conecte o R2 (menu Mais > Fotos e sons: conectar ao R2) para enviar junto com a publicação.`);
       return;
     }
     // Primeiro mostra o que vai mudar em relação ao que está no ar.
@@ -466,7 +486,7 @@
   function publicarNoPainel() {
     if (resultado.erros.length) {
       verProblemas = true;
-      return avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar.`);
+      return avisar(`Antes de publicar, corrija ${contar(resultado.erros.length, 'problema', 'problemas')}.`);
     }
     if (!confirm(`Publicar "${ed.tour.tour.title}"? As mudanças vão para o site${sessao.papel === 'admin' ? ' agora.' : '. Na primeira vez, o administrador precisa aprovar.'}`)) return;
     comServidor(async (confirmar, progresso) => {
@@ -515,7 +535,7 @@
   }
   async function enviarFotos() {
     const n = await enviarArquivosNovos(ed.tour, r2, (t) => (mensagem = t));
-    avisar(`${n} arquivo(s) enviado(s) ao R2. O tour já aponta para os endereços públicos.`);
+    avisar(`${contar(n, 'arquivo enviado', 'arquivos enviados')} ao R2. O tour já aponta para os endereços públicos.`);
   }
   async function enviarFotosAgora() {
     try {
@@ -531,6 +551,7 @@
   // ------------------------------------------------------------ teclado
   function teclado(e) {
     if (!ed.tour || document.querySelector('dialog[open]')) return;
+    if (e.key === 'Escape' && fecharMenuComEsc()) return;
     const campo = e.target.closest?.('input, textarea, select, [contenteditable]');
     if (e.key === 'Escape' && ed.posicionando) {
       cancelarPosicionamento();
@@ -618,15 +639,15 @@
       {#if ed.tour.scenes.length}
       <button type="button" class="btn ed-topo__status" class:tem-erro={resultado.erros.length} aria-expanded={verProblemas} aria-controls="problemas"
         onclick={() => (verProblemas = !verProblemas)}>
-        {resultado.erros.length ? `${resultado.erros.length} problema(s)` : 'Tour válido'}
+        {resultado.erros.length ? contar(resultado.erros.length, 'problema', 'problemas') : 'Tour válido'}
         <span class="ed-topo__nota" title="Itens de acessibilidade preenchidos">Acessibilidade {nota}/100</span>
       </button>
       {/if}
       <div class="ed-topo__fim" id="ver-publicar">
         <button type="button" class="btn" onclick={() => verNoPlayer(cena ? { scene: cena.id } : {})} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>
-        {#if noServidor()}<button type="button" class="btn" onclick={gravarNoPainel} disabled={publicando} title={arquivosNovos ? `Envia também ${arquivosNovos} arquivo(s) novo(s)` : 'Guarda o rascunho no servidor'}>Gravar</button>{/if}
+        {#if noServidor()}<button type="button" class="btn" onclick={gravarNoPainel} disabled={publicando} title={arquivosNovos ? `Envia também ${contar(arquivosNovos, 'arquivo novo', 'arquivos novos')}` : 'Guarda o rascunho no servidor'}>Gravar</button>{/if}
         <button type="button" class="btn btn--primario" onclick={publicarOuConectar} disabled={publicando || carregandoMudancas} title={noServidor() ? 'Grava e publica no site' : 'Mostra o que mudou antes de abrir o pull request'}>{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando…' : 'Publicar'}</button>
-        <details class="menu-suspenso menu-suspenso--direita">
+        <details class="menu-suspenso menu-suspenso--direita" ontoggle={() => (temChaveIA = Boolean(lerChaveIA()))}>
           <summary class="btn">Mais</summary>
           <div class="menu-suspenso__lista">
             <button type="button" onclick={() => tutorial.abrir('editor', { rever: true })} disabled={ed.revisando}>Ver o tutorial</button>
@@ -641,13 +662,13 @@
               {#if ed.github}
                 <p>Tour do repositório</p>
                 <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">GitHub: ver PRs abertos</a>
-                <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s)</button>
+                <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {contar(arquivosNovos, 'novo', 'novos')}</button>
               {/if}
             {:else if ed.github}
               <p>Conexões deste navegador</p>
               <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">GitHub: ver PRs abertos</a>
               {#if r2}
-                <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s) ao R2</button>
+                <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {contar(arquivosNovos, 'novo', 'novos')} ao R2</button>
                 <button type="button" onclick={desconectarR2}>Fotos e sons: desconectar R2</button>
               {:else}
                 <button type="button" onclick={() => dialogoR2.showModal()}>Fotos e sons: conectar ao R2…</button>
@@ -657,7 +678,7 @@
               <p>Conexões deste navegador</p>
               <button type="button" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub…</button>
             {/if}
-            {#if !PAINEL}<button type="button" onclick={desconectarIA}>IA: esquecer a chave do Gemini</button>{/if}
+            {#if !PAINEL && temChaveIA}<button type="button" onclick={desconectarIA}>IA: esquecer a chave do Gemini</button>{/if}
           </div>
         </details>
       </div>
@@ -674,13 +695,13 @@
             {/each}
           </ul>
         {:else}
-          <p>O tour passa no schema e nas regras de integridade.</p>
+          <p>Nada impede a publicação deste tour.</p>
         {/if}
         {#if resultado.avisos.length}
           <h2>Avisos</h2>
           <ul>{#each resultado.avisos as a (a)}<li>{a}</li>{/each}</ul>
         {/if}
-        <p class="nota">Acessibilidade: {resultado.acessibilidade.done} de {resultado.acessibilidade.total} itens (texto alternativo, audiodescrição revisada, descrição dos pontos, texto alternativo das imagens).</p>
+        <p class="nota">Acessibilidade: {resultado.acessibilidade.done} de {resultado.acessibilidade.total} itens prontos (texto alternativo, audiodescrição revisada, descrição dos pontos, texto alternativo das imagens).</p>
       </section>
     {/if}
 
@@ -734,7 +755,7 @@
                     <Capa src={s.media.thumb || s.media.src} largura={120} icone={s.icon || 'camera'} classe="ed-cenas__capa" />
                     <span class="ed-cenas__titulo">{s.title}</span>
                     <small>
-                      {s.hotspots.length} ponto(s){s.id === ed.tour.tour.startScene ? ' · inicial' : ''}{s.hidden ? ' · interna' : ''}{s.media.src?.startsWith('local:') ? ' · foto nova' : ''}{!s.media.src ? ' · sem foto' : ''}
+                      {contar(s.hotspots.length, 'ponto', 'pontos')}{s.id === ed.tour.tour.startScene ? ' · inicial' : ''}{s.hidden ? ' · interna' : ''}{s.media.src?.startsWith('local:') ? ' · foto nova' : ''}{!s.media.src ? ' · sem foto' : ''}
                     </small>
                   </button>
                   {#if !busca}
@@ -869,7 +890,7 @@
           {#each mudancas.alteradas as x (x.titulo)}<li><b>{x.titulo}:</b> {x.itens.join('; ')}</li>{/each}
         </ul>
       {/if}
-      {#if arquivosNovos}<p class="nota">{arquivosNovos} arquivo(s) novo(s) (fotos e sons) serão enviados ao R2 antes.</p>{/if}
+      {#if arquivosNovos}<p class="nota">Antes, {arquivosNovos === 1 ? 'vai' : 'vão'} para o R2 {contar(arquivosNovos, 'arquivo novo', 'arquivos novos')} (fotos e sons).</p>{/if}
       <div class="campo">
         <label for="pub-desc">O que você mudou (vai no PR, opcional)</label>
         <textarea id="pub-desc" rows="3" bind:value={descricaoMudanca} placeholder="Ex.: reposicionei os pontos do Bloco E e corrigi o texto da biblioteca"></textarea>

@@ -2,6 +2,7 @@
  * Regras do editor que não dependem da tela: criar, limpar, renomear e preparar a exportação.
  * JavaScript puro, testado em tests/editor.test.mjs.
  */
+import { contar } from '../shared/texto.js';
 
 const LOCAL = 'local:';
 const ehLocal = (v) => typeof v === 'string' && v.startsWith(LOCAL);
@@ -190,7 +191,7 @@ export function proximosPassos(tour, base = null, ondePublicar = 'Abre um pull r
   const roteiros = (tour.routes ?? []).filter((r) => r.scenes.length);
   const passo = (id, texto, feito, detalhe, ir) => ({ id, texto, feito, detalhe: feito ? '' : detalhe, ir });
   return [
-    passo('fotos', 'Adicionar as fotos 360°', n > 0 && !semFoto.length, semFoto.length ? `${semFoto.length} cena(s) sem foto` : 'Cada foto vira uma cena', n ? { aba: 'cena', cena: semFoto[0]?.id, foco: 'foto' } : { fotos: true }),
+    passo('fotos', 'Adicionar as fotos 360°', n > 0 && !semFoto.length, semFoto.length ? `${contar(semFoto.length, 'cena', 'cenas')} sem foto` : 'Cada foto vira uma cena', n ? { aba: 'cena', cena: semFoto[0]?.id, foco: 'foto' } : { fotos: true }),
     passo('ligar', 'Ligar as cenas com pontos', n > 0 && !isoladas.length, n ? `Sem caminho até: ${isoladas.slice(0, 3).map((s) => s.title).join(', ')}${isoladas.length > 3 ? '…' : ''}` : 'Depois das fotos', isoladas.length ? { ligar: isoladas[0].id } : n ? { aba: 'cena', cena: tour.tour.startScene || undefined } : { fotos: true }),
     passo('descrever', 'Escrever as descrições', n > 0 && !semAD.length, n ? `${semAD.length} sem audiodescrição; a IA pode rascunhar` : 'Depois das fotos', n ? { descrever: true } : { fotos: true }),
     passo('revisar', 'Revisar as descrições', n > 0 && !semRevisao.length, n ? `${semRevisao.length} sem revisão humana` : 'Depois das fotos', n ? { revisar: true } : { fotos: true }),

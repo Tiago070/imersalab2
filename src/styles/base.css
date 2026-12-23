@@ -287,21 +287,6 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--laranja) padding-box;
 }
-.link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
 /* ---------- Cabeçalho do site ---------- */
 .site-header {
   position: sticky;

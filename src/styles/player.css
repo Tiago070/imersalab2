@@ -98,7 +98,7 @@ body.player {
   background: rgb(15 23 42 / 0.6);
   color: #fff;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   backdrop-filter: blur(6px);
@@ -117,11 +117,12 @@ body.player {
 }
 @media (max-width: 560px) {
   .tbtn {
-    min-width: 44px;
-    padding: 0.3rem;
+    flex: 1;
+    min-width: 0;
+    padding: 0.3rem 0.1rem;
   }
   .tbtn span {
-    font-size: 0.62rem;
+    font-size: 0.6875rem;
   }
   .topbar {
     flex-wrap: wrap;
@@ -415,24 +416,41 @@ body.player {
   line-clamp: 4;
   overflow: hidden;
 }
-.painel__mais {
+.btn--pequeno {
   align-self: flex-start;
-  margin-bottom: 0.3rem;
-  font-size: 0.85rem;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border-width: 1px;
+  font-size: 0.9rem;
 }
-/* Dica da primeira visita, no centro da tela */
+.painel__acoes {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.painel__acoes .btn {
+  padding-inline: 0.8rem;
+}
+.painel__acoes .btn[hidden] {
+  display: none;
+}
+/* Dica da primeira visita: embaixo, para não cobrir os pontos do meio da foto */
 .dica-inicial {
   position: absolute;
   left: 50%;
-  top: 50%;
+  bottom: 4rem;
   z-index: 5;
   display: grid;
   gap: 0.2rem;
   margin: 0;
   padding: 0.8rem 1.2rem;
-  translate: -50% -50%;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  translate: -50%;
   border-radius: 14px;
-  background: rgb(11 20 48 / 0.82);
+  background: rgb(11 20 48 / 0.94);
   color: #fff;
   font-weight: 600;
   text-align: center;
@@ -561,7 +579,7 @@ body.player {
 }
 .roteiro__topo {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
 }
@@ -572,7 +590,7 @@ body.player {
 }
 .roteiro__sair {
   flex: none;
-  font-size: 0.8rem;
+  align-self: center;
 }
 .roteiro__barra {
   height: 4px;
@@ -889,9 +907,8 @@ dialog *,
   line-height: 1;
 }
 .roteiro-item__num small {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
 }
 .roteiro-item__texto {
   display: grid;
@@ -1120,7 +1137,41 @@ dialog *,
 }
 
 /* ---------- Erro, VR, PSV ---------- */
+.sem-tour {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 6rem 1.5rem 2rem;
+  background: radial-gradient(#1e293b, #020617);
+  color: #fff;
+  font-size: 1.1rem;
+  text-align: center;
+}
+.sem-tour[hidden],
+.sem-tour .btn[hidden],
+.erro[hidden],
+.erro .btn[hidden] {
+  display: none;
+}
+.sem-tour__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+body.sem-tour-aberto .topbar__actions {
+  display: none;
+}
 .erro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  width: max-content;
   position: fixed;
   z-index: 50;
   left: 50%;

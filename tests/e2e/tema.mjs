@@ -154,7 +154,8 @@ try {
   await foto('editor-roteiros');
   await page.click('summary:has-text("Mais")');
   await conferir('editor, menu Mais');
-  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape'); // fecha o menu
+  await page.click('summary:has-text("Mais")');
   await page.click('text=Conectar ao GitHub');
   await conferir('editor, diálogo');
 

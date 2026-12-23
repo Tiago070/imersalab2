@@ -999,9 +999,8 @@ a.modo:hover {
   line-height: 1;
 }
 .roteiro-card__num small {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
 }
 .roteiro-card__texto {
   display: grid;
@@ -1180,6 +1179,23 @@ a.modo:hover {
 .grade.roteiros {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 0.75rem;
+}
+
+/* Celular: áreas de duas em duas, em vez de uma foto por tela, e sem a lista de atalhos de um teclado que não está lá
+   (a Ajuda do tour continua trazendo os atalhos). */
+@media (max-width: 560px) {
+  .grade.areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .area__texto {
+    padding: 1.4rem 0.75rem 0.75rem;
+  }
+}
+@media (max-width: 700px) and (hover: none) and (pointer: coarse) {
+  .atalhos {
+    display: none;
+  }
 }
 
 /* ---------- Página de tour gerada do tour.json (src/shared/pagina-tour.js) ---------- */

@@ -111,7 +111,7 @@ try {
   midia.recusar = 2; // servidor ocupado: insiste sem incomodar a pessoa
   await page.click('text=Continuar o download');
   await esperarTexto('Baixado em');
-  await esperarTexto('1 imagem(ns) ou som(ns) não puderam');
+  await esperarTexto('Arquivos que não puderam ser baixados: 1');
   ok('download mostra o tamanho, pode ser interrompido e retomado, e avisa o que não veio');
 
   // ---------------------------------------------------------------- sem internet
@@ -149,7 +149,7 @@ try {
   await page.click('main a:has-text("Museu da Cidade")');
   await naCena('Entrada');
   await page.goto(`${SITE}player/?tour=outro`);
-  await page.waitForSelector('#erro:has-text("Verifique sua conexão")');
+  await page.waitForSelector('#sem-tour:has-text("Verifique sua conexão")');
   ok('a página do tour leva ao player, e as outras mostram os tours baixados');
 
   // ---------------------------------------------------------------- de volta à rede

@@ -59,6 +59,14 @@
       <p id="som-aviso" class="som-aviso" hidden></p>
       <p id="dica-inicial" class="dica-inicial" hidden><span>Arraste para olhar em volta</span><span>Toque nos círculos para entrar nos lugares</span></p>
 
+      <section id="sem-tour" class="sem-tour" role="alert" hidden>
+        <p id="sem-tour-texto"></p>
+        <div class="sem-tour__acoes">
+          <button type="button" class="btn" id="sem-tour-repetir">Tentar de novo</button>
+          <a class="btn btn--sec" id="sem-tour-inicio" href="#">Ir para a página inicial</a>
+        </div>
+      </section>
+
       <aside id="painel-pontos" class="painel" hidden aria-labelledby="painel-pontos-titulo">
         <button type="button" class="painel__alca" id="painel-alca" aria-label="Mudar o tamanho do painel (arraste para cima ou para baixo)"><span></span></button>
         <div class="painel__head">
@@ -66,8 +74,10 @@
           <button type="button" class="icon-btn" id="fechar-pontos" aria-label="Fechar painel de pontos"><span data-icon="x"></span></button>
         </div>
         <p class="painel__resumo" id="cena-resumo"></p>
-        <button type="button" class="link-btn painel__mais" id="resumo-mais" aria-expanded="false" aria-controls="cena-resumo" hidden>Ler mais</button>
-        <button type="button" class="link-btn" id="btn-descrever">Ouvir descrição da cena (D)</button>
+        <div class="painel__acoes">
+          <button type="button" class="btn btn--sec btn--pequeno painel__mais" id="resumo-mais" aria-expanded="false" aria-controls="cena-resumo" hidden>Ler mais</button>
+          <button type="button" class="btn btn--sec btn--pequeno" id="btn-descrever"><span data-icon="headphones" data-size="18"></span><span>Ouvir descrição da cena</span></button>
+        </div>
         <details class="voz" id="voz-ajustes">
           <summary>Voz da descrição</summary>
           <label class="voz__campo">
@@ -78,7 +88,7 @@
             <span>Velocidade <output id="voz-velocidade-valor" for="voz-velocidade">1,0×</output></span>
             <input type="range" id="voz-velocidade" min="0.7" max="1.5" step="0.05" value="1" />
           </label>
-          <button type="button" class="link-btn" id="voz-testar">Testar voz</button>
+          <button type="button" class="btn btn--sec btn--pequeno" id="voz-testar">Testar voz</button>
           <p class="voz__dica" id="voz-dica" hidden></p>
         </details>
         <div id="roteiro-nav" class="roteiro" hidden></div>
@@ -144,15 +154,19 @@
         <h3 id="offline-titulo">Usar sem internet</h3>
         <p id="offline-texto" role="status"></p>
         <progress id="offline-barra" aria-label="Progresso do download" hidden></progress>
-        <button type="button" class="link-btn" id="offline-baixar" hidden></button>
-        <button type="button" class="link-btn" id="offline-cancelar" hidden>Cancelar</button>
-        <button type="button" class="link-btn" id="offline-apagar" hidden>Apagar deste aparelho</button>
+        <button type="button" class="btn btn--sec btn--pequeno" id="offline-baixar" hidden></button>
+        <button type="button" class="btn btn--sec btn--pequeno" id="offline-cancelar" hidden>Cancelar</button>
+        <button type="button" class="btn btn--sec btn--pequeno" id="offline-apagar" hidden>Apagar deste aparelho</button>
       </section>
     </dialog>
 
     <div id="vr-root" class="vr-root" hidden></div>
     <div id="anuncio" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-    <div id="erro" class="erro" role="alert" hidden></div>
+    <div id="erro" class="erro" role="alert" hidden>
+      <span id="erro-texto"></span>
+      <button type="button" class="btn btn--sec btn--pequeno" id="erro-repetir" hidden>Tentar de novo</button>
+      <button type="button" class="btn btn--sec btn--pequeno" id="erro-fechar">Fechar</button>
+    </div>
 
     <script type="module" src="/src/player/main.js"></script>
   </body>

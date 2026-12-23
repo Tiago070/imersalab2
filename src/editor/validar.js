@@ -1,5 +1,6 @@
 /** Validação ao vivo: o mesmo schema e as mesmas regras do build (npm run validate). */
 import validarSchema from 'virtual:validador-do-tour'; // scripts/validador.mjs
+import { contar } from '../shared/texto.js';
 import { checkIntegrity, accessibilityScore } from '../shared/integrity.js';
 import { limpar, explicarErro, locaisNaoSuportados } from './modelo.js';
 
@@ -26,10 +27,10 @@ export function validar(tourEditado) {
   }
   const avisos = [];
   const locais = tour.scenes?.filter((s) => s.media?.src?.startsWith('local:')).length ?? 0;
-  if (locais) avisos.push(`${locais} cena(s) com foto nova só neste navegador: publique com o R2 conectado ou exporte o pacote .zip e rode o envio.`);
+  if (locais) avisos.push(`${contar(locais, 'cena', 'cenas')} com foto nova só neste navegador: publique com o R2 conectado ou exporte o pacote .zip e rode o envio.`);
   for (const c of locaisNaoSuportados(tour)) avisos.push(`Arquivo local em ${c} não é enviado pelo script; use uma URL.`);
   const semReview = tour.scenes?.filter((s) => s.a11y?.audioDescription?.text && !s.a11y.audioDescription.reviewed).length ?? 0;
-  if (semReview) avisos.push(`${semReview} audiodescrição(ões) ainda sem revisão humana.`);
+  if (semReview) avisos.push(`${contar(semReview, 'audiodescrição', 'audiodescrições')} ainda sem revisão humana.`);
   const acessibilidade = tour.scenes?.length ? accessibilityScore(tour) : { score: 0, done: 0, total: 0 };
   return { erros, avisos, acessibilidade };
 }
