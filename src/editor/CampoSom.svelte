@@ -39,6 +39,8 @@
   });
 </script>
 
+<svelte:document onvisibilitychange={() => document.hidden && parar()} />
+
 <details class="grupo" bind:open={aberto}>
   <summary>Som ambiente <small>{escolha === '' ? '(nenhum)' : paisagem ? '(gerado)' : '(gravação)'}</small></summary>
   <div class="campo">

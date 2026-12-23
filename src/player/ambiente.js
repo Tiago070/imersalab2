@@ -67,6 +67,7 @@ let ctx;
 let master;
 let atual; // { gain, parar }
 let ligado = false;
+let pausado = false; // a pessoa saiu da página
 let cena;
 let ducking;
 
@@ -665,7 +666,7 @@ function trocar(scene) {
     anterior.gain.gain.linearRampToValueAtTime(0, t + FADE);
     setTimeout(anterior.parar, FADE * 1000 + 100);
   }
-  if (!ligado || !som?.src) return;
+  if (!ligado || pausado || !som?.src) return;
   const g = ctx.createGain();
   g.gain.value = 0;
   g.connect(master);
@@ -734,6 +735,20 @@ export const ambiente = {
     if (on && ctx.state !== "running") await ctx.resume().catch(() => {});
     trocar(on ? cena : null);
     vigiarVoz();
+  },
+  /** Silencia quando a pessoa sai da página e volta a tocar quando ela retorna, sem mexer na escolha dela. */
+  pausar(on) {
+    pausado = on;
+    if (!ligado || !ctx) return;
+    if (on) {
+      // Para de vez em vez de só suspender: os sons agendados se acumulariam e tocariam juntos na volta.
+      atual?.parar();
+      atual = null;
+      ctx.suspend();
+    } else {
+      ctx.resume().catch(() => {});
+      trocar(cena);
+    }
   },
   mudarCena(scene) {
     cena = scene;

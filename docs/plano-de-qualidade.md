@@ -38,7 +38,7 @@ Os testes de publicação nunca tocam o GitHub nem o R2 de verdade, e os de IA n
 
 Antes de entregar um tour a uma instituição:
 
-1. **Celular Android e iPhone reais:** abrir a página e o tour, mover com o celular, som, vibração (experimental no iPhone).
+1. **Celular Android e iPhone reais:** abrir a página e o tour, mover com o celular, ligar o som, sair do navegador (o som precisa parar) e voltar.
 2. **Óculos (Meta Quest):** entrar em VR, trocar de cena, abrir o menu. No óculos e no celular, baixar o tour e repetir em modo avião.
 3. **Leitor de tela (NVDA ou TalkBack):** percorrer um roteiro inteiro sem olhar para a tela.
 4. **Publicação:** acompanhar o PR até o site atualizar e conferir a página no ar.

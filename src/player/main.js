@@ -9,7 +9,7 @@ import '../styles/player.css';
 import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl, arquivoDoTour } from '../shared/tour.js';
 import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
 import { initAnalytics } from '../shared/analytics.js';
-import { speech, sonar, chime, haptic } from './senses.js';
+import { speech, sonar, chime } from './senses.js';
 import { ambiente } from './ambiente.js';
 import { montarPainelOffline } from './painel-offline.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
@@ -131,13 +131,12 @@ function createViewer(scene) {
   });
 }
 
-async function goTo(sceneId, { fromNavigation = false } = {}) {
+async function goTo(sceneId) {
   const scene = state.tour.byId.get(sceneId);
   if (!scene) {
     showError(`A cena "${sceneId}" não existe neste tour.`);
     return;
   }
-  const previous = state.scene;
   state.scene = scene;
   updateSceneUi(scene);
   showLoadingCover(scene);
@@ -168,7 +167,6 @@ async function goTo(sceneId, { fromNavigation = false } = {}) {
   const url = new URL(location.href);
   url.searchParams.set('scene', scene.id);
   history.replaceState(null, '', url);
-  if (fromNavigation && previous) haptic('navigation');
   if (state.audioMode) {
     chime();
     describeScene();
@@ -208,10 +206,9 @@ function renderMarkers(scene) {
 // ---------------------------------------------------------------- pontos
 function activateHotspot(h) {
   if (h.type === 'navigation') {
-    goTo(h.target, { fromNavigation: true });
+    goTo(h.target);
     return;
   }
-  haptic('info');
   openCard(h);
 }
 
@@ -251,7 +248,6 @@ function previewHotspot(h) {
     sonar(rel, h.position.pitch);
     const desc = h.a11y?.description ? ` ${h.a11y.description}` : '';
     speech.say(`${h.type === 'navigation' ? 'Passagem para' : 'Informação:'} ${h.label}, ${directionWords(rel)}.${desc}`);
-    haptic(h.type === 'navigation' ? 'edge' : 'info');
   }
   const target = { yaw: toRad(h.position.yaw), pitch: toRad(Math.max(-30, Math.min(30, h.position.pitch))) };
   if (reduceMotion) viewer.rotate(target);
@@ -404,6 +400,7 @@ function toggleDescription() {
 }
 
 async function describeScene() {
+  if (document.hidden) return; // a cena terminou de carregar com a pessoa em outro aplicativo
   const scene = state.scene;
   announce(sceneDescriptionText(scene));
   const ad = scene.a11y?.audioDescription;
@@ -525,6 +522,19 @@ function setupSound() {
   }
 }
 
+/** Nada toca com a página fora da tela: outro aplicativo, outra aba ou celular bloqueado. */
+function setupPausa() {
+  document.addEventListener('visibilitychange', () => {
+    // Nos óculos, alguns navegadores escondem a página enquanto a sessão VR está aberta.
+    if (document.hidden && document.body.classList.contains('em-vr')) return;
+    ambiente.pausar(document.hidden);
+    if (document.hidden) {
+      speech.pausar();
+      document.querySelectorAll('#cartao video, #cartao audio').forEach((m) => m.pause());
+    } else speech.retomar();
+  });
+}
+
 // ---------------------------------------------------------------- menu de cenas
 function renderMenu() {
   const { tour } = state;
@@ -558,7 +568,7 @@ function renderMenu() {
   const irPara = (id) => {
     state.route = null;
     $('#menu-cenas').close();
-    goTo(id, { fromNavigation: true });
+    goTo(id);
   };
   const grupos = agruparCenasInternas(tour);
   for (const s of tour.scenes) {
@@ -754,7 +764,7 @@ function startRoute(routeId, index = 0) {
   state.route = { route, index };
   if ($('#menu-cenas').open) $('#menu-cenas').close();
   openPanel(true);
-  goTo(route.scenes[index], { fromNavigation: true });
+  goTo(route.scenes[index]);
 }
 
 function renderRouteNav() {
@@ -937,6 +947,7 @@ function setupControls() {
   $('#btn-descrever').addEventListener('click', toggleDescription);
   setupVoiceControls();
   setupSound();
+  setupPausa();
   // Painel de pontos: fecha com um clique fora dele (arrastar a vista 360° não conta como clique).
   let down;
   document.addEventListener('pointerdown', (e) => (down = { x: e.clientX, y: e.clientY }), true);
@@ -1017,7 +1028,7 @@ async function setupVr() {
     root: $('#vr-root'),
     tour: state.tour,
     getScene: () => state.scene,
-    onNavigate: (id) => goTo(id, { fromNavigation: true }),
+    onNavigate: (id) => goTo(id),
     onExit: () => {
       document.body.classList.remove('em-vr');
     },
