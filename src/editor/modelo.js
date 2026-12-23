@@ -51,10 +51,13 @@ export function novaCena(tour, { titulo = 'Nova cena', src = '' } = {}) {
     title: titulo,
     category: tour.categories[0]?.id ?? 'geral',
     media: { type: 'photo360', src },
-    a11y: { alt: `Foto 360° de ${titulo}` },
+    a11y: { alt: altPadrao(titulo) },
     hotspots: [],
   };
 }
+
+/** Texto alternativo provisório, que só repete o título. */
+const altPadrao = (titulo) => `Foto 360° de ${titulo}`;
 
 export function novoPonto(cena, { tipo = 'navigation', yaw = 0, pitch = 0, destino = '' } = {}) {
   const base = tipo === 'navigation' ? 'ir-para' : 'info';
@@ -175,7 +178,8 @@ export function cenasIsoladas(tour) {
 
 /**
  * O que falta para o tour ficar pronto, na ordem em que faz sentido fazer.
- * `ir` diz ao editor para onde levar a pessoa: uma aba e, se houver, a cena.
+ * `ir` diz ao editor que tarefa abrir: uma aba (com cena e campo), escolher fotos, ligar uma cena,
+ * escrever descrições, revisar ou publicar.
  */
 export function proximosPassos(tour, base = null) {
   const n = tour.scenes.length;
@@ -186,13 +190,78 @@ export function proximosPassos(tour, base = null) {
   const roteiros = (tour.routes ?? []).filter((r) => r.scenes.length);
   const passo = (id, texto, feito, detalhe, ir) => ({ id, texto, feito, detalhe: feito ? '' : detalhe, ir });
   return [
-    passo('fotos', 'Adicionar as fotos 360°', n > 0 && !semFoto.length, semFoto.length ? `${semFoto.length} cena(s) sem foto` : 'Cada foto vira uma cena', { aba: 'cena', cena: semFoto[0]?.id }),
-    passo('ligar', 'Ligar as cenas com pontos', n > 0 && !isoladas.length, n ? `Sem caminho até: ${isoladas.slice(0, 3).map((s) => s.title).join(', ')}${isoladas.length > 3 ? '…' : ''}` : 'Depois das fotos', { aba: 'cena', cena: tour.tour.startScene || undefined }),
-    passo('descrever', 'Descrever e revisar as cenas', n > 0 && !semAD.length && !semRevisao.length, semAD.length ? `${semAD.length} sem audiodescrição` : n ? `${semRevisao.length} sem revisão humana` : 'Depois das fotos', { aba: 'cena', cena: (semAD[0] ?? semRevisao[0])?.id }),
-    passo('pagina', 'Personalizar a página do tour', Boolean(tour.tour.page?.intro?.trim()), 'Frase de abertura, logo e cores', { aba: 'pagina' }),
+    passo('fotos', 'Adicionar as fotos 360°', n > 0 && !semFoto.length, semFoto.length ? `${semFoto.length} cena(s) sem foto` : 'Cada foto vira uma cena', n ? { aba: 'cena', cena: semFoto[0]?.id, foco: 'foto' } : { fotos: true }),
+    passo('ligar', 'Ligar as cenas com pontos', n > 0 && !isoladas.length, n ? `Sem caminho até: ${isoladas.slice(0, 3).map((s) => s.title).join(', ')}${isoladas.length > 3 ? '…' : ''}` : 'Depois das fotos', isoladas.length ? { ligar: isoladas[0].id } : n ? { aba: 'cena', cena: tour.tour.startScene || undefined } : { fotos: true }),
+    passo('descrever', 'Escrever as descrições', n > 0 && !semAD.length, n ? `${semAD.length} sem audiodescrição; a IA pode rascunhar` : 'Depois das fotos', n ? { descrever: true } : { fotos: true }),
+    passo('revisar', 'Revisar as descrições', n > 0 && !semRevisao.length, n ? `${semRevisao.length} sem revisão humana` : 'Depois das fotos', n ? { revisar: true } : { fotos: true }),
+    passo('pagina', 'Personalizar a página do tour', Boolean(tour.tour.page?.intro?.trim()), 'Frase de abertura, logo e cores', { aba: 'pagina', foco: 'pg-intro' }),
     passo('roteiro', 'Montar um roteiro (opcional)', roteiros.length > 0, 'Um percurso guiado, parada por parada', { aba: 'roteiros' }),
-    passo('publicar', 'Publicar', Boolean(base?.sha || base?.publicado), 'Pelo menu GitHub', { publicar: true }),
+    passo('publicar', 'Publicar', Boolean(base?.sha || base?.publicado), 'Abre um pull request no GitHub', { publicar: true }),
   ];
+}
+
+// ------------------------------------------------------------------ textos e revisão
+
+/** Muda o título de uma cena; o texto alternativo provisório acompanha e a voz com o título antigo sai. */
+export function mudarTitulo(cena, titulo) {
+  if (cena.a11y?.alt === altPadrao(cena.title)) cena.a11y.alt = altPadrao(titulo);
+  cena.title = titulo;
+  return retirarVozDesatualizada(cena);
+}
+
+/** Muda a audiodescrição: precisa de nova revisão humana, e a voz com o texto antigo sai. */
+export function mudarAudiodescricao(cena, texto) {
+  cena.a11y ??= {};
+  cena.a11y.audioDescription ??= { text: '', reviewed: false, source: 'human' };
+  cena.a11y.audioDescription.text = texto;
+  cena.a11y.audioDescription.reviewed = false;
+  return retirarVozDesatualizada(cena);
+}
+
+export const semRevisaoHumana = (cena) => !cena.a11y?.audioDescription?.reviewed;
+
+/** A próxima cena sem revisão depois da atual, dando a volta na lista; null se só restar a atual ou nenhuma. */
+export function proximaSemRevisao(cenas, atualId) {
+  const i = cenas.findIndex((s) => s.id === atualId);
+  const ordem = [...cenas.slice(i + 1), ...cenas.slice(0, Math.max(i, 0))];
+  return ordem.find(semRevisaoHumana) ?? null;
+}
+
+const PALAVRAS_DE_CAMERA = /^(\d+|(img|dsc[a-z]?|dscn|pano|gs|gsa[a-z]|gopr|r|sam|pxl|mvimg|insta|vid)\d*|image|imagem|foto|photo|pic|cena|nova|whatsapp|at|am|pm|mp|equirectangular|copia|copy|[a-f0-9]{8,})$/i;
+
+/** Título que veio do arquivo da câmera ("IMG 1234", "Foto 3") e não diz que lugar é. */
+export const tituloDeCamera = (titulo) => {
+  const palavras = String(titulo ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-zA-Z0-9]+/).filter(Boolean);
+  return palavras.every((p) => PALAVRAS_DE_CAMERA.test(p));
+};
+
+/** Que textos da cena ainda estão em branco (o alternativo provisório conta como em branco). */
+export function textosQueFaltam(cena) {
+  const falta = [];
+  if (!cena.summary?.trim()) falta.push('resumo');
+  if (!cena.a11y?.alt?.trim() || cena.a11y.alt === altPadrao(cena.title)) falta.push('alt');
+  if (!cena.a11y?.audioDescription?.text?.trim()) falta.push('audiodescricao');
+  return falta;
+}
+
+/**
+ * Põe na cena o rascunho da IA { resumo, alt, audiodescricao }. Só preenche o que está em branco;
+ * com `substituir`, troca também a audiodescrição e o texto alternativo, nunca o resumo já escrito.
+ * O que a IA escreve entra sempre como não revisado. Devolve os campos preenchidos.
+ */
+export function aplicarRascunhoIA(cena, r, { substituir = false } = {}) {
+  const alvo = new Set(textosQueFaltam(cena));
+  if (substituir) ['alt', 'audiodescricao'].forEach((c) => alvo.add(c));
+  const feitos = [...alvo].filter((c) => r[c]?.trim());
+  if (!feitos.length) return feitos;
+  if (feitos.includes('resumo')) cena.summary = r.resumo.trim();
+  cena.a11y ??= {};
+  if (feitos.includes('alt')) cena.a11y.alt = r.alt.trim();
+  if (feitos.includes('audiodescricao')) {
+    mudarAudiodescricao(cena, r.audiodescricao.trim());
+    cena.a11y.audioDescription.source = 'ai';
+  } else if (cena.a11y.audioDescription) cena.a11y.audioDescription.reviewed = false;
+  return feitos;
 }
 
 /** Formatos aceitos, com o tipo que o servidor precisa declarar. */

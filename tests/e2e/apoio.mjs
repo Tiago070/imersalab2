@@ -77,6 +77,13 @@ export const isolarRede = (ctx, jpeg) =>
       : route.abort(),
   );
 
+/** Marca o tutorial como já visto: ele cobre a tela e tem teste próprio. */
+export const semTutorial = (ctx) => ctx.addInitScript(() => {
+  try {
+    localStorage.setItem('imersalab:tutorial', '["inicio","editor"]');
+  } catch {} // about:blank não tem localStorage
+});
+
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 
 /**

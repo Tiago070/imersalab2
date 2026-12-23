@@ -36,6 +36,8 @@ jobs:
         run: npm run test:editor
       - name: Teste de um tour novo, da criação à página
         run: npm run test:tour-novo
+      - name: Teste do tutorial, da IA e da fila de revisão
+        run: npm run test:guia
       - name: Teste do tour sem internet
         run: npm run test:offline
       - uses: actions/upload-pages-artifact@v3

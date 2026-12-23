@@ -43,17 +43,6 @@
     <label for="t-inst">Instituição</label>
     <input id="t-inst" bind:value={tour.tour.institution} />
   </div>
-  <div class="linha">
-    <div class="campo">
-      <label for="t-id">Identificador</label>
-      <input id="t-id" value={tour.tour.id} onchange={trocarIdTour} readonly={publicado} />
-      <small>{publicado ? 'Fixo: mudar quebraria os links já divulgados.' : 'Endereço da página: tours/' + tour.tour.id + '/'}</small>
-    </div>
-    <div class="campo">
-      <label for="t-lang">Idioma</label>
-      <input id="t-lang" bind:value={tour.tour.lang} placeholder="pt-BR" />
-    </div>
-  </div>
   <div class="campo">
     <label for="t-inicio">Cena inicial</label>
     <select id="t-inicio" bind:value={tour.tour.startScene}>
@@ -61,21 +50,6 @@
       {#each tour.scenes as s (s.id)}<option value={s.id}>{s.title}</option>{/each}
     </select>
   </div>
-  <div class="campo">
-    <label for="t-cred">Créditos (um por linha)</label>
-    <textarea id="t-cred" rows="3" value={creditos} onchange={mudarCreditos}></textarea>
-  </div>
-  <div class="linha">
-    <div class="campo">
-      <label for="t-lic">Licença do conteúdo</label>
-      <input id="t-lic" bind:value={tour.tour.contentLicense} placeholder="CC-BY-NC-4.0" />
-    </div>
-    <div class="campo">
-      <label for="t-contato">Contato</label>
-      <input id="t-contato" bind:value={tour.tour.contact} placeholder="e-mail ou site" />
-    </div>
-  </div>
-
   <fieldset class="grupo">
     <legend>Categorias ({tour.categories.length})</legend>
     <ul class="lista-cat">
@@ -103,4 +77,33 @@
     </ul>
     <button type="button" class="btn btn--pequeno" onclick={novaCategoria}>+ Categoria</button>
   </fieldset>
+
+  <details class="grupo">
+    <summary>Endereço, idioma, créditos e licença</summary>
+    <div class="linha">
+      <div class="campo">
+        <label for="t-id">Identificador</label>
+        <input id="t-id" value={tour.tour.id} onchange={trocarIdTour} readonly={publicado} />
+        <small>{publicado ? 'Fixo: mudar quebraria os links já divulgados.' : 'Endereço da página: tours/' + tour.tour.id + '/'}</small>
+      </div>
+      <div class="campo">
+        <label for="t-lang">Idioma</label>
+        <input id="t-lang" bind:value={tour.tour.lang} placeholder="pt-BR" />
+      </div>
+    </div>
+    <div class="campo">
+      <label for="t-cred">Créditos (um por linha)</label>
+      <textarea id="t-cred" rows="3" value={creditos} onchange={mudarCreditos}></textarea>
+    </div>
+    <div class="linha">
+      <div class="campo">
+        <label for="t-lic">Licença do conteúdo</label>
+        <input id="t-lic" bind:value={tour.tour.contentLicense} placeholder="CC-BY-NC-4.0" />
+      </div>
+      <div class="campo">
+        <label for="t-contato">Contato</label>
+        <input id="t-contato" bind:value={tour.tour.contact} placeholder="e-mail ou site" />
+      </div>
+    </div>
+  </details>
 </form>

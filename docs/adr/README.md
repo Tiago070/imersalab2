@@ -18,6 +18,7 @@ Uma decisão não é apagada quando muda: cria-se um ADR novo que a substitui, e
 | [0010](0010-licencas-mit-e-cc-by-nc.md) | Código MIT, conteúdo CC BY-NC 4.0 | Aceita |
 | [0011](0011-pagina-do-tour-gerada-no-build.md) | Página de cada tour gerada no build | Aceita |
 | [0012](0012-tour-sem-internet-so-a-pedido.md) | Tour sem internet baixado só a pedido do visitante | Aceita |
+| [0013](0013-rascunho-com-gemini-gratuito.md) | Rascunho de textos com o Gemini gratuito, com revisão humana | Aceita |
 
 Modelo para um ADR novo:
 

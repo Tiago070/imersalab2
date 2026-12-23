@@ -95,6 +95,39 @@ export async function vistaDa360(bmp, { yaw = 0, pitch = 0, fov = 90, largura = 
   return paraJpeg(c, 0.85);
 }
 
+const emBase64 = (blob) =>
+  new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(',')[1]);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+
+/**
+ * O que a IA recebe de uma cena: quatro vistas comuns (frente, direita, atrás e esquerda), a partir da vista inicial.
+ * A 360° inteira é distorcida e não deixa claro o que está em cada direção. As vistas são pequenas e
+ * redesenhadas, então não levam os dados do arquivo original (data, aparelho, localização).
+ * @returns {Promise<Array<{ direcao: string, base64: string }>>}
+ */
+export async function vistasParaIA(blob, inicial = {}) {
+  const bmp = await createImageBitmap(blob, { resizeWidth: 3072, resizeQuality: 'medium' });
+  try {
+    if (Math.abs(bmp.width / bmp.height - 2) >= 0.04) {
+      const c = novoCanvas(1024, Math.round((bmp.height * 1024) / bmp.width));
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      return [{ direcao: 'foto única, sem direções', base64: await emBase64(await paraJpeg(c, 0.8)) }];
+    }
+    const vistas = [];
+    for (const [direcao, giro] of [['à frente', 0], ['à direita', 90], ['atrás', 180], ['à esquerda', 270]]) {
+      const v = await vistaDa360(bmp, { yaw: (inicial.yaw ?? 0) + giro, fov: 95, largura: 768, altura: 768 });
+      vistas.push({ direcao, base64: await emBase64(v) });
+    }
+    return vistas;
+  } finally {
+    bmp.close?.();
+  }
+}
+
 /** A foto tem a proporção 2:1 de uma 360° completa? (tolerância de 2%) */
 export async function medirFoto(blob) {
   const bmp = await decodificar(blob);
