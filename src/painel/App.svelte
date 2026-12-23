@@ -5,7 +5,7 @@
   import Tours from './Tours.svelte';
   import Pessoas from './Pessoas.svelte';
   import Registro from './Registro.svelte';
-  import { SAIR, sessao, pedir } from '../shared/painel.js';
+  import { CONTA, SAIR, sessao, pedir } from '../shared/painel.js';
 
   const admin = sessao.papel === 'admin';
   const ABAS = [
@@ -50,6 +50,7 @@
   <a class="p-topo__marca" href="/editor/"><b>ImersaLab</b> <span>Administração</span></a>
   <nav aria-label="Conta">
     <a class="btn" href="/editor/">Editor</a>
+    <a class="btn" href={CONTA}>Minha conta</a>
     <BotaoTema />
     <a class="btn" href={SAIR}>Sair</a>
   </nav>

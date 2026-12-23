@@ -25,7 +25,7 @@
   import { novaCena, novoPonto, cenasIsoladas, semRevisaoHumana, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
   import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
-  import { PAINEL, SAIR, sessao } from '../shared/painel.js';
+  import { CONTA, PAINEL, SAIR, sessao } from '../shared/painel.js';
   import { noServidor, gravarNoServidor, publicarNoServidor } from './servidor.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
@@ -589,7 +589,7 @@
       {@render marca()}
       <p class="ed-topo__tour"></p>
       {#if PAINEL}
-        <span class="ed-topo__salvo">{sessao.nome || sessao.email}</span>
+        <a class="btn" href={CONTA} title={sessao.email}>Minha conta</a>
         {#if sessao.papel === 'admin'}<a class="btn" href="{BASE}painel/">Administração</a>{/if}
         <a class="btn" href={SAIR}>Sair</a>
       {:else if ed.github}
@@ -657,7 +657,7 @@
               <p>Conexões deste navegador</p>
               <button type="button" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub…</button>
             {/if}
-            <button type="button" onclick={desconectarIA}>IA: esquecer a chave do Gemini</button>
+            {#if !PAINEL}<button type="button" onclick={desconectarIA}>IA: esquecer a chave do Gemini</button>{/if}
           </div>
         </details>
       </div>
@@ -702,7 +702,7 @@
             Enviado para aprovação. O tour entra no ar em {publicadoNoPainel.url} quando o administrador aprovar; depois disso, suas mudanças vão direto.
           {/if}
         </span>
-        <button type="button" class="link" onclick={() => (publicadoNoPainel = null)} aria-label="Fechar aviso">Fechar</button>
+        <button type="button" class="btn btn--pequeno" onclick={() => (publicadoNoPainel = null)} aria-label="Fechar aviso">Fechar</button>
       </p>
     {:else if ed.aviso || mensagem}
       {@render aviso()}

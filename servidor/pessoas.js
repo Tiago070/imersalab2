@@ -40,7 +40,8 @@ const lerNome = (v) => {
 
 export async function listarPessoas({ env }) {
   const { results } = await env.DB.prepare(
-    `SELECT p.id, p.email, p.nome, p.papel, p.ativo, p.criado_em, COUNT(t.id) AS tours
+    `SELECT p.id, p.email, p.nome, p.papel, p.ativo, p.criado_em, COUNT(t.id) AS tours,
+       (SELECT COALESCE(SUM(a.bytes), 0) FROM arquivos a JOIN tours x ON x.id = a.tour WHERE x.dono = p.id) AS bytes
      FROM pessoas p LEFT JOIN tours t ON t.dono = p.id GROUP BY p.id ORDER BY p.ativo DESC, p.nome COLLATE NOCASE`,
   ).all();
   return json(results.map(({ criado_em, ...p }) => ({ ...p, ativo: Boolean(p.ativo), geral: ehGeral(env, p.email), criadoEm: criado_em })));
@@ -82,7 +83,7 @@ export async function excluirPessoa(ctx) {
   const p = await outraPessoa(ctx, params.id);
   const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM tours WHERE dono = ?').bind(p.id).first();
   if (n) throw new Falha(409, `${p.nome} ainda tem ${n} tour(s). Passe para outra pessoa ou exclua antes.`);
-  await env.DB.prepare('DELETE FROM pessoas WHERE id = ?').bind(p.id).run();
+  await env.DB.batch(['DELETE FROM uso_ia WHERE pessoa = ?', 'DELETE FROM pessoas WHERE id = ?'].map((s) => env.DB.prepare(s).bind(p.id)));
   await anotar(env, pessoa, 'pessoa:excluir', p.id);
   return json({ ok: true, ...(await sincronizarAcesso(env)) });
 }

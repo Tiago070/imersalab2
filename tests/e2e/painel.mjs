@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ok, abrirNavegador, gerarFotos, isolarRede, semTutorial, violacoes } from './apoio.mjs';
+import { TERMO } from '../../src/shared/termo.js';
 import { simularAccess, simularApiGithub, subirPainel, AUD } from './apoio-painel.mjs';
 
 const ADMIN = 'admin@exemplo.org';
@@ -61,8 +62,14 @@ try {
   const eu = await (await pedir('/api/eu')).json();
   assert.ok(eu.id);
   delete eu.id;
-  assert.deepEqual(eu, { nome: 'Administrador', email: ADMIN, papel: 'admin', github: true });
+  assert.deepEqual(eu, { nome: 'Administrador', email: ADMIN, papel: 'admin', github: true, ia: false, termo: false });
   ok('o administrador geral é criado no primeiro acesso, sem depender de maiúsculas');
+
+  assert.equal(await status('/api/tours'), 403);
+  assert.equal(await status('/api/eu/termo', { metodo: 'POST', corpo: { versao: '2020-01-01' } }), 409);
+  assert.equal(await status('/api/eu/termo', { metodo: 'POST', corpo: { versao: TERMO } }), 200);
+  assert.equal(await status('/api/tours'), 200);
+  ok('nem o administrador usa o painel antes de aceitar a versão atual do termo');
 
   // ---------------------------------------------------------------- escrita
   const foto = Buffer.from('ffd8ffe000104a464946', 'hex');
@@ -110,6 +117,7 @@ try {
   const erros = [];
   page.on('pageerror', (e) => erros.push(e.message));
   page.on('dialog', (d) => d.accept());
+  await semTutorial(ctx);
   const fotos = await gerarFotos(page, ['#1e3a8a']);
   await isolarRede(ctx, fotos[0]);
   await ctx.setExtraHTTPHeaders({ 'cf-access-jwt-assertion': access.jwt(ADMIN) });
@@ -122,7 +130,7 @@ try {
   await page.setInputFiles('.ed-cenas__acoes input[type=file]', { name: 'sala-nova.jpg', mimeType: 'image/jpeg', buffer: fotos[0] });
   await page.waitForSelector('.ed-cenas__titulo:has-text("Sala nova")');
   await page.waitForTimeout(600);
-  await page.click('#ver-publicar >> text=Publicar');
+  await page.click('.ed-topo button:text-is("Publicar")');
   await page.locator('dialog[open] button[type=submit]').click();
   await page.waitForSelector('.ed-aviso--ok a[href$="/pull/91"]');
   const gravado = github.pedidos.findLast((p) => p.metodo === 'PUT');

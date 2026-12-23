@@ -4,11 +4,11 @@
  */
 export const PAINEL = import.meta.env?.VITE_PAINEL === '1';
 
-/** Quem está usando o painel: { id, nome, email, papel, github }. Preenchido antes de o editor abrir. */
+/** Quem está usando o painel: { id, nome, email, papel, github, ia, termo }. Preenchido antes de o editor abrir. */
 export let sessao = null;
 
 /** Chama a API do painel. Um erro vira uma mensagem que pode ser mostrada; `err.status` diz qual foi. */
-export async function pedir(caminho, { metodo = 'GET', corpo, arquivo, aceitar404 = false } = {}) {
+export async function pedir(caminho, { metodo = 'GET', corpo, arquivo, aceitar404 = false, sinal } = {}) {
   let res;
   try {
     res = await fetch(caminho, {
@@ -16,8 +16,10 @@ export async function pedir(caminho, { metodo = 'GET', corpo, arquivo, aceitar40
       headers: corpo ? { 'Content-Type': 'application/json' } : {},
       body: arquivo ?? (corpo && JSON.stringify(corpo)),
       redirect: 'manual',
+      signal: sinal,
     });
-  } catch {
+  } catch (err) {
+    if (sinal?.aborted) throw err;
     throw new Error('Não foi possível falar com o servidor. Verifique sua conexão com a internet.');
   }
   // Com a sessão vencida, o Access responde com um desvio para a tela de login.
@@ -33,4 +35,12 @@ export async function carregarSessao() {
   localStorage.setItem('imersalab-pessoa', sessao.id); // a prévia (player e página) lê os rascunhos desta pessoa
   return sessao;
 }
+/** Para o editor e a administração: sem o termo aceito, leva para Minha conta. Devolve false se saiu da página. */
+export async function entrar() {
+  await carregarSessao();
+  if (sessao.termo) return true;
+  location.replace(`${CONTA}?volta=${encodeURIComponent(location.pathname + location.hash)}`);
+  return false;
+}
+export const CONTA = '/conta/';
 export const SAIR = '/cdn-cgi/access/logout';

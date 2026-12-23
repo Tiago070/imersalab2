@@ -24,7 +24,7 @@ async function construir() {
   vite('dist-publico');
   // Os arquivos do site público saem sem passar pelo Worker; o player, que mostra tours de terceiros, também precisa da CSP.
   const { CSP } = await import('../servidor/csp.js');
-  writeFileSync('dist-publico/_headers', `/*\n  Content-Security-Policy: ${CSP}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+  writeFileSync('dist-publico/_headers', `/*\n  Content-Security-Policy: ${CSP}\n  X-Content-Type-Options: nosniff\n  Strict-Transport-Security: max-age=31536000\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 }
 
 const comando = process.argv[2];

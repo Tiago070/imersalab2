@@ -5,15 +5,21 @@
 import { Falha, json, criarRotas } from './http.js';
 import { emailDoAcesso } from './acesso.js';
 import { pessoaDoEmail, listarPessoas, criarPessoa, mudarPessoa, excluirPessoa, listarRegistro, sincronizarAcesso } from './pessoas.js';
+import { eu, aceitou, aceitarTermo, resumoDaConta, baixarDados, excluirConta } from './conta.js';
+import { descrever } from './ia.js';
+import { apagarVencidos } from './limites.js';
 import { ponteGithub } from './github.js';
 import * as tours from './tours.js';
 import { CSP, responderTour, responderMidia } from './visita.js';
 
-const eu = ({ pessoa, env }) =>
-  json({ id: pessoa.id, nome: pessoa.nome, email: pessoa.email, papel: pessoa.papel, github: pessoa.papel === 'admin' && Boolean(env.GITHUB_TOKEN) });
-
 const achar = criarRotas([
-  ['GET', '/api/eu', 'editor', eu],
+  // Os próprios dados: não dependem de ter aceitado o termo.
+  ['GET', '/api/eu', 'pessoa', eu],
+  ['POST', '/api/eu/termo', 'pessoa', aceitarTermo],
+  ['GET', '/api/eu/conta', 'pessoa', resumoDaConta],
+  ['GET', '/api/eu/dados', 'pessoa', baixarDados],
+  ['DELETE', '/api/eu', 'pessoa', excluirConta],
+
   ['GET', '/api/github/*', 'admin', ponteGithub],
   ['PUT', '/api/github/*', 'admin', ponteGithub],
   ['POST', '/api/github/*', 'admin', ponteGithub],
@@ -29,6 +35,7 @@ const achar = criarRotas([
   ['GET', '/api/tours/:id/versoes', 'editor', tours.versoes],
   ['POST', '/api/tours/:id/restaurar', 'editor', tours.restaurar],
   ['PUT', '/api/midia/:id/*', 'editor', tours.enviarMidia],
+  ['POST', '/api/ia', 'editor', descrever],
   ['POST', '/api/tours/:id/aprovar', 'admin', tours.aprovar],
   ['POST', '/api/tours/:id/devolver', 'admin', tours.devolver],
   ['POST', '/api/tours/:id/reativar', 'admin', tours.reativar],
@@ -46,6 +53,7 @@ const CABECALHOS = {
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'SAMEORIGIN',
   'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=31536000',
   'x-robots-tag': 'noindex',
 };
 
@@ -71,6 +79,7 @@ async function atender(req, env, ctx) {
   if (url.pathname.startsWith('/api/')) {
     const { quem, fn, params } = achar(req.method, url.pathname);
     if (quem === 'admin' && pessoa.papel !== 'admin') throw new Falha(403, 'Só o administrador pode fazer isto.');
+    if (quem !== 'pessoa' && !aceitou(pessoa)) throw new Falha(403, 'Antes de continuar, leia e aceite os termos de uso em Minha conta.', { termo: true });
     return fn({ req, env, ctx, url, pessoa, params });
   }
   if (!leitura) throw new Falha(405, 'Método não permitido.');
@@ -100,5 +109,10 @@ export default {
       const res = naApi ? json({ erro: texto, ...err.extra }, status) : paginaDeErro(texto, status);
       return comCabecalhos(res);
     }
+  },
+  /** Uma vez por dia (crons, em painel.wrangler.jsonc): cumpre os prazos de guarda e libera espaço sem uso. */
+  async scheduled(_evento, env) {
+    await apagarVencidos(env);
+    await tours.limparToursRecentes(env);
   },
 };
