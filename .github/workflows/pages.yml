@@ -36,6 +36,8 @@ jobs:
         run: npm run test:editor
       - name: Teste de um tour novo, da criação à página
         run: npm run test:tour-novo
+      - name: Teste do tour sem internet
+        run: npm run test:offline
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

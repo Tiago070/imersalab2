@@ -11,6 +11,7 @@ import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
 import { ambiente } from './ambiente.js';
+import { montarPainelOffline } from './painel-offline.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
 import { icon, hydrateIcons } from '../shared/icons.js';
 
@@ -296,7 +297,11 @@ function openCard(h) {
   const media = $('#cartao-midia');
   media.replaceChildren();
   media.hidden = true;
-  if (card.video) {
+  if (card.video && !navigator.onLine) {
+    const p = document.createElement('p');
+    p.textContent = 'O vídeo deste cartão precisa de internet.';
+    text.append(p);
+  } else if (card.video) {
     media.hidden = false;
     if (isYouTube(card.video) && youTubeEmbed(card.video)) {
       const f = document.createElement('iframe');
@@ -1054,6 +1059,11 @@ async function main() {
   if (state.audioMode) setAudioMode(true);
   if (params.get('menu') === '1') $('#btn-menu').click();
   setupVr();
+  if (!params.get('rascunho')) {
+    // Instalar o tour na tela inicial abre este tour, não o do Campus Ceres.
+    $('#manifesto').href = `${tourHomeUrl(state.tour.tour.id)}manifest.webmanifest`;
+    montarPainelOffline({ tour: state.tour, dialogo: $('#ajuda') });
+  }
 }
 
 main();
