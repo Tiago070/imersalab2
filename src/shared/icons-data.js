@@ -109,6 +109,7 @@ import i_arrow_up_right from 'lucide-static/icons/arrow-up-right.svg?raw';
 import i_file_code_2 from 'lucide-static/icons/file-code-2.svg?raw';
 import i_scale from 'lucide-static/icons/scale.svg?raw';
 import i_globe from 'lucide-static/icons/globe.svg?raw';
+import i_sun_moon from 'lucide-static/icons/sun-moon.svg?raw';
 import i_github from 'simple-icons/icons/github.svg?raw';
 
 export default {
@@ -222,5 +223,6 @@ export default {
   'file-code-2': i_file_code_2,
   'scale': i_scale,
   'globe': i_globe,
+  'sun-moon': i_sun_moon,
   github: i_github,
 };

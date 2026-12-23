@@ -34,6 +34,8 @@ jobs:
         run: npm run test:e2e
       - name: Teste do editor no navegador
         run: npm run test:editor
+      - name: Teste do modo escuro
+        run: npm run test:tema
       - name: Teste de um tour novo, da criação à página
         run: npm run test:tour-novo
       - name: Teste do tour sem internet

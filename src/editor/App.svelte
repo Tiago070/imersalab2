@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte';
+  import BotaoTema from './BotaoTema.svelte';
   import Viewer360 from './Viewer360.svelte';
   import FormTour from './FormTour.svelte';
   import FormCena from './FormCena.svelte';
@@ -466,7 +467,7 @@
 <input bind:this={inputArquivo} type="file" accept="application/json,.json,.zip" hidden aria-label="Importar tour.json ou pacote .zip" onchange={importar} />
 
 {#snippet marca()}
-      <a class="ed-topo__marca" href={BASE} aria-label="Editor do ImersaLab, ir para a página inicial">
+      <a class="ed-topo__marca marca-brilho" href={BASE} aria-label="Editor do ImersaLab, ir para a página inicial">
         <img src="https://res.cloudinary.com/duay00cii/image/upload/w_240,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab" width="82" height="32" />
         <span>Editor</span>
       </a>
@@ -491,6 +492,7 @@
       {:else}
         <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
       {/if}
+      <BotaoTema />
     </header>
     {#if ed.aviso || mensagem}{@render aviso()}{/if}
     <MeusTours onnovo={(ids) => novoTour.abrir(ids)} onimportar={() => inputArquivo.click()} onavisar={avisar} />
@@ -506,7 +508,7 @@
         <button type="button" class="btn btn--icone" onclick={desfazer} disabled={lendoFotos || !historico.podeDesfazer} title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
         <button type="button" class="btn btn--icone" onclick={refazer} disabled={lendoFotos || !historico.podeRefazer} title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">↷</button>
       </div>
-      <p class="ed-topo__salvo" aria-live="polite">{ed.salvoEm ? `Salvo no navegador às ${horario(ed.salvoEm)}` : ''}</p>
+      <p class="ed-topo__salvo" aria-live="polite" title="O rascunho fica salvo neste navegador">{ed.salvoEm ? `Salvo às ${horario(ed.salvoEm)}` : ''}</p>
 
       {#if ed.tour.scenes.length}
       <button type="button" class="btn ed-topo__status" class:tem-erro={resultado.erros.length} aria-expanded={verProblemas} aria-controls="problemas"
@@ -542,6 +544,7 @@
           <button type="button" onclick={() => exportar('zip')}>Pacote .zip (tour.json + fotos novas)</button>
         </div>
       </details>
+      <BotaoTema />
     </header>
 
     {#if verProblemas}
