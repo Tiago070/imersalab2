@@ -42,6 +42,7 @@
   let erroToken = $state('');
   let conectando = $state(false);
   let publicando = $state(false);
+  let lendoFotos = $state(false); // enquanto lê, não dá para trocar de tour, desfazer nem publicar
   let linkPr = $state(null); // { url, numero, novo }
   let dialogoR2;
   let r2 = $state(lerConfigR2());
@@ -178,12 +179,18 @@
   async function adicionarCenasDeFotos(e) {
     const files = [...(e.currentTarget.files ?? [])];
     e.currentTarget.value = '';
+    if (!files.length || lendoFotos) return;
+    const cenaAntes = ed.cenaId;
+    lendoFotos = true;
     try {
       const r = await criarCenas(ed.tour, files, (t) => (mensagem = t));
-      if (r.ids.length) selecionarCena(r.ids.at(-1));
+      // Ler fotos grandes demora: se a pessoa já abriu outra cena, não a tira de lá.
+      if (r.ids.length && ed.cenaId === cenaAntes) selecionarCena(r.ids.at(-1));
       avisar(`${r.ids.length} cena(s) criada(s). Revise os títulos e ligue as cenas com pontos de navegação. ${avisoDasFotos(r)}`);
     } catch (err) {
       avisar(`Não foi possível adicionar as fotos: ${err.message}`);
+    } finally {
+      lendoFotos = false;
     }
   }
   function excluirCena() {
@@ -321,6 +328,7 @@
     avisar('Token removido deste navegador. Para revogar de vez, apague o token no GitHub.');
   }
   async function publicarNoGithub() {
+    if (lendoFotos) return avisar('Espere o editor terminar de ler as fotos.');
     if (resultado.erros.length) {
       verProblemas = true;
       avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar: o teste do GitHub recusaria o tour.`);
@@ -430,10 +438,11 @@
     const mod = e.ctrlKey || e.metaKey;
     if (mod && e.key.toLowerCase() === 'z') {
       e.preventDefault();
+      if (lendoFotos) return;
       e.shiftKey ? refazer() : desfazer();
     } else if (mod && e.key.toLowerCase() === 'y') {
       e.preventDefault();
-      refazer();
+      if (!lendoFotos) refazer();
     } else if (ponto && e.key.startsWith('Arrow') && !mod) {
       // Setas: ajuste fino do ponto selecionado (Shift = passos maiores).
       e.preventDefault();
@@ -490,12 +499,12 @@
   <div class="ed">
     <header class="ed-topo">
       {@render marca()}
-      <button type="button" class="btn" onclick={irParaLista}>← Meus tours</button>
+      <button type="button" class="btn" onclick={irParaLista} disabled={lendoFotos}>← Meus tours</button>
       <p class="ed-topo__tour">{ed.tour.tour.title || 'Tour sem título'}</p>
 
       <div class="ed-topo__grupo" role="group" aria-label="Histórico">
-        <button type="button" class="btn btn--icone" onclick={desfazer} disabled={!historico.podeDesfazer} title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
-        <button type="button" class="btn btn--icone" onclick={refazer} disabled={!historico.podeRefazer} title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">↷</button>
+        <button type="button" class="btn btn--icone" onclick={desfazer} disabled={lendoFotos || !historico.podeDesfazer} title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
+        <button type="button" class="btn btn--icone" onclick={refazer} disabled={lendoFotos || !historico.podeRefazer} title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">↷</button>
       </div>
       <p class="ed-topo__salvo" aria-live="polite">{ed.salvoEm ? `Salvo no navegador às ${horario(ed.salvoEm)}` : ''}</p>
 
@@ -605,7 +614,7 @@
         {/each}
       </div>
       <div class="ed-cenas__acoes">
-        <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()}>+ Cenas a partir de fotos…</button>
+        <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()} disabled={lendoFotos}>+ Cenas a partir de fotos…</button>
         <button type="button" class="btn btn--pequeno" onclick={adicionarCena}>+ Cena vazia</button>
         <input bind:this={inputFotos} type="file" accept="image/jpeg" multiple hidden onchange={adicionarCenasDeFotos} />
       </div>
@@ -637,7 +646,7 @@
         <div class="ed-palco__vazio">
           <h1>Comece adicionando cenas</h1>
           <p>Escolha suas fotos 360° (JPEG, formato 2:1). Cada foto vira uma cena; depois você liga as cenas com pontos de navegação.</p>
-          <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()}>Escolher fotos 360°…</button>
+          <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()} disabled={lendoFotos}>Escolher fotos 360°…</button>
         </div>
       {/if}
     </main>
