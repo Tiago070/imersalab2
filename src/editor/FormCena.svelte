@@ -1,8 +1,9 @@
 <script>
   import CampoIcone from './CampoIcone.svelte';
   import CampoMidia from './CampoMidia.svelte';
+  import CampoSom from './CampoSom.svelte';
   import { speech } from '../player/senses.js';
-  import { slugify, idLivre, renomearCena, pontosQueLevamA } from './modelo.js';
+  import { slugify, idLivre, renomearCena, pontosQueLevamA, retirarVozDesatualizada } from './modelo.js';
   import { ed } from './estado.svelte.js';
 
   let { cena, tour, vista, onremover, onselecionarPonto, onadicionarPonto } = $props();
@@ -35,12 +36,14 @@
   function garantirAd() {
     cena.a11y.audioDescription ??= { text: '', reviewed: false, source: 'human' };
   }
-  function garantirSom() {
-    cena.ambientSound ??= { src: '', volume: 0.5, recordedOnSite: true };
+  let vozRetirada = $state(null); // id da cena que acabou de perder a voz gerada
+  function alterarFala() {
+    if (retirarVozDesatualizada(cena)) vozRetirada = cena.id;
   }
   function alterarAd() {
     // Texto mudou: precisa de nova revisão humana.
     if (cena.a11y.audioDescription) cena.a11y.audioDescription.reviewed = false;
+    alterarFala();
   }
   const tipoLabel = { navigation: 'navegação', info: 'informação', media: 'mídia', sound: 'som', 'sensory-bridge': 'ponte sensorial' };
 </script>
@@ -48,7 +51,7 @@
 <form class="form" onsubmit={(e) => e.preventDefault()} aria-label="Cena selecionada">
   <div class="campo">
     <label for="c-titulo">Título</label>
-    <input id="c-titulo" bind:value={cena.title} />
+    <input id="c-titulo" bind:value={cena.title} oninput={alterarFala} />
   </div>
 
   <div class="linha">
@@ -144,35 +147,17 @@
         <button type="button" class="btn btn--pequeno" onclick={() => speech.say(cena.a11y.audioDescription.text)}>Ouvir com a voz do navegador</button>
         <button type="button" class="link" onclick={() => speech.stop()}>Parar</button>
       </div>
-      <CampoMidia bind:valor={cena.a11y.audioDescription.audio} rotulo="Áudio gravado (opcional, URL)" accept="audio/*" previa={false}
-        ajuda="Quando houver, o player usa a gravação no lugar da voz sintética." />
+      {#if vozRetirada === cena.id && !cena.a11y.audioDescription.audio}
+        <p class="nota" role="status">A voz gerada lia o texto antigo e foi retirada desta cena. Até ser gerada de novo, o player usa a voz do aparelho.</p>
+      {/if}
+      <CampoMidia bind:valor={cena.a11y.audioDescription.audio} rotulo="Gravação da audiodescrição (opcional)" tipo="audio"
+        ajuda="Toca no lugar da voz do aparelho. Diga o título e a descrição. Se mudar o texto depois, grave de novo." />
     {:else}
       <button type="button" class="link" onclick={garantirAd}>+ Escrever audiodescrição</button>
     {/if}
   </fieldset>
 
-  <details class="grupo">
-    <summary>Som ambiente <small>{cena.ambientSound?.src ? (cena.ambientSound.src.startsWith('sintetico:') ? '(gerado)' : '(arquivo)') : '(nenhum)'}</small></summary>
-    {#if cena.ambientSound}
-      <div class="campo">
-        <label for="c-som">Arquivo de áudio (URL)</label>
-        <input id="c-som" type="url" bind:value={cena.ambientSound.src} placeholder="https://…/ambiente.mp3" />
-      </div>
-      <div class="linha">
-        <div class="campo">
-          <label for="c-vol">Volume ({Math.round((cena.ambientSound.volume ?? 0.5) * 100)}%)</label>
-          <input id="c-vol" type="range" min="0" max="1" step="0.05" bind:value={cena.ambientSound.volume} />
-        </div>
-        <label class="check">
-          <input type="checkbox" bind:checked={cena.ambientSound.recordedOnSite} />
-          Gravado no próprio local
-        </label>
-      </div>
-      <button type="button" class="link" onclick={() => delete cena.ambientSound}>Remover som ambiente</button>
-    {:else}
-      <button type="button" class="link" onclick={garantirSom}>+ Adicionar som ambiente</button>
-    {/if}
-  </details>
+  <CampoSom {cena} />
 
   <details class="grupo">
     <summary>Avançado</summary>

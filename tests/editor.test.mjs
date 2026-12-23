@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {
   slugify, idLivre, novoTour, novaCena, novoPonto, ajustarTipo, limpar, renomearCena, removerCena,
-  prepararExportacao, explicarErro, normalizarYaw, prepararParaEdicao, locaisNaoSuportados,
+  prepararExportacao, explicarErro, normalizarYaw, prepararParaEdicao, locaisNaoSuportados, retirarVozDesatualizada, tipoDoArquivo,
 } from '../src/editor/modelo.js';
+import { contarArquivosNovos } from '../src/editor/fotos.js';
 import { checkIntegrity } from '../src/shared/integrity.js';
 
 const schema = JSON.parse(readFileSync(new URL('../schema/tour.schema.json', import.meta.url), 'utf8'));
@@ -79,10 +80,37 @@ test('exportação leva as fotos novas para os caminhos do migrar-r2', () => {
   assert.equal(t.scenes[0].media.src, 'local:abc.jpg');
 });
 
-test('arquivo local fora de foto/capa/cartão é sinalizado', () => {
+test('sons vão no pacote, cada um com nome próprio e o tipo certo', () => {
+  const t = tourDeDuasCenas();
+  const [s] = t.scenes;
+  s.media.src = 'https://exemplo/a.jpg';
+  s.a11y.audioDescription = { text: 'Uma sala.', reviewed: true, source: 'human', audio: 'local:1.MP3' };
+  s.ambientSound = { src: 'local:2.ogg', recordedOnSite: true };
+  s.hotspots.push({ ...novoPonto(s, { tipo: 'info' }), id: 'sino', type: 'sound', card: { title: 'Sino', image: 'local:3.jpeg', audio: 'local:4.wav' } });
+  assert.equal(contarArquivosNovos(t), 4);
+  const { tour, arquivos } = prepararExportacao(t);
+  const pasta = 'midia/meu-tour/cenas/biblioteca-central';
+  assert.deepEqual(arquivos.map((a) => a.caminho), [`${pasta}/audiodescricao.mp3`, `${pasta}/som.ogg`, `${pasta}/sino.jpg`, `${pasta}/sino.wav`]);
+  assert.deepEqual(locaisNaoSuportados(tour), []);
+  assert.deepEqual(['a.mp3', 'a.m4a', 'a.png', 'a.xyz'].map(tipoDoArquivo), ['audio/mpeg', 'audio/mp4', 'image/png', 'image/jpeg']);
+});
+
+test('arquivo local que o envio não conhece é sinalizado', () => {
   const t = limpar(tourDeDuasCenas());
-  t.scenes[0].ambientSound = { src: 'local:som.mp3', recordedOnSite: true };
-  assert.deepEqual(locaisNaoSuportados(t), ['/scenes/0/ambientSound/src']);
+  t.scenes[0].hotspots.push({ ...novoPonto(t.scenes[0], { tipo: 'info' }), card: { title: 'Filme', video: 'local:f.mp4' } });
+  const i = t.scenes[0].hotspots.length - 1;
+  assert.deepEqual(locaisNaoSuportados(t), [`/scenes/0/hotspots/${i}/card/video`]);
+});
+
+test('mudar o texto retira a voz gerada, mas não a gravação enviada por uma pessoa', () => {
+  const cena = (audio) => ({ a11y: { audioDescription: { text: 'x', audio } } });
+  const gerada = cena('audiodescricao/biblioteca.mp3');
+  assert.equal(retirarVozDesatualizada(gerada), true);
+  assert.equal(gerada.a11y.audioDescription.audio, undefined);
+  const enviada = cena('https://exemplo/voz.mp3');
+  assert.equal(retirarVozDesatualizada(enviada), false);
+  assert.equal(enviada.a11y.audioDescription.audio, 'https://exemplo/voz.mp3');
+  assert.equal(retirarVozDesatualizada({ a11y: {} }), false);
 });
 
 test('erros do schema viram frases em português ligadas à cena e ao ponto', () => {

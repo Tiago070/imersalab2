@@ -1,5 +1,5 @@
 /**
- * Envio das fotos novas do rascunho ao R2, gerando no navegador as mesmas versões do scripts/migrar-r2.mjs:
+ * Envio dos arquivos novos do rascunho (fotos e sons) ao R2, gerando no navegador as mesmas versões do scripts/migrar-r2.mjs:
  *   360-<v>.jpg     original, sem recompressão
  *   360-4k-<v>.jpg  4096 px de largura (só quando a original é maior)
  *   capa-<v>.jpg    640x400, da capa escolhida ou recortada da 360° na vista inicial
@@ -8,6 +8,7 @@
  */
 import { lerArquivo, ehLocal } from '../shared/rascunho.js';
 import { enviarR2, sha256Hex } from '../shared/r2.js';
+import { extensao, midiasAvulsas, tipoDoArquivo } from './modelo.js';
 
 async function decodificar(blob) {
   return createImageBitmap(blob);
@@ -59,12 +60,6 @@ export async function capaDeImagem(bmp) {
   return paraJpeg(c, 0.8);
 }
 
-const extensao = (chave) => {
-  const e = chave.split('.').pop().toLowerCase();
-  return ['png', 'webp'].includes(e) ? e : 'jpg';
-};
-const tipoDe = (ext) => (ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg');
-
 /**
  * Imagem em perspectiva (como uma foto comum) de uma direção da 360°, para a capa da página.
  * Ângulos em graus, na mesma convenção do tour.json.
@@ -108,45 +103,34 @@ export async function medirFoto(blob) {
   return r;
 }
 
-/** Quantos arquivos "local:" existem no tour (fotos de cena, capas, cartões, logo e capa da página). */
-export function contarFotosNovas(tour) {
-  let n = Number(ehLocal(tour.tour.logo)) + Number(ehLocal(tour.tour.page?.cover));
-  for (const s of tour.scenes) {
-    if (ehLocal(s.media.src)) n++;
-    if (ehLocal(s.media.thumb)) n++;
-    for (const h of s.hotspots ?? []) if (ehLocal(h.card?.image)) n++;
-  }
-  return n;
+/** Quantos arquivos "local:" existem no tour (fotos, capas, imagens de cartão, logo e sons). */
+export function contarArquivosNovos(tour) {
+  const fotos = tour.scenes.flatMap((s) => [s.media.src, s.media.thumb]);
+  return [...fotos, ...midiasAvulsas(tour).map(({ dono, campo }) => dono[campo])].filter(ehLocal).length;
 }
 
 /**
- * Envia todas as fotos novas e troca, no próprio tour (objeto reativo do editor), "local:" pelas URLs públicas.
+ * Envia todos os arquivos novos e troca, no próprio tour (objeto reativo do editor), "local:" pelas URLs públicas.
  * @param {(texto: string) => void} progresso
  */
-export async function enviarFotosNovas(tour, config, progresso = () => {}) {
+export async function enviarArquivosNovos(tour, config, progresso = () => {}) {
   const id = tour.tour.id;
-  const total = contarFotosNovas(tour);
+  const total = contarArquivosNovos(tour);
   let feitas = 0;
   const passo = (t) => progresso(`${t} (${Math.min(++feitas, total)} de ${total})`);
   const ler = async (chave) => {
     const blob = await lerArquivo(chave);
-    if (!blob) throw new Error(`A foto ${chave} não está neste navegador. Escolha o arquivo de novo.`);
+    if (!blob) throw new Error(`O arquivo ${chave} não está neste navegador. Escolha o arquivo de novo.`);
     return blob;
   };
   const versao = async (blob) => (await sha256Hex(await blob.arrayBuffer())).slice(0, 10);
 
-  const enviarImagem = async (chave, destino) => {
-    const img = await ler(chave);
-    const ext = extensao(chave);
-    return enviarR2(config, `${id}/${destino}-${await versao(img)}.${ext}`, img, tipoDe(ext));
-  };
-  if (ehLocal(tour.tour.logo)) {
-    tour.tour.logo = await enviarImagem(tour.tour.logo, 'pagina/logo');
-    passo('Logo enviada');
-  }
-  if (ehLocal(tour.tour.page?.cover)) {
-    tour.tour.page.cover = await enviarImagem(tour.tour.page.cover, 'pagina/capa');
-    passo('Capa da página enviada');
+  for (const { dono, campo, destino, nome } of midiasAvulsas(tour)) {
+    const chave = dono[campo];
+    if (!ehLocal(chave)) continue;
+    const arquivo = await ler(chave);
+    dono[campo] = await enviarR2(config, `${id}/${destino}-${await versao(arquivo)}.${extensao(chave)}`, arquivo, tipoDoArquivo(chave));
+    passo(`Enviado: ${nome}`);
   }
 
   for (const s of tour.scenes) {
@@ -175,13 +159,6 @@ export async function enviarFotosNovas(tour, config, progresso = () => {}) {
       bmp.close?.();
       s.media.thumb = await enviarR2(config, `${pasta}/capa-${await versao(bruta)}.jpg`, capa);
       passo(`Capa de "${s.title}" enviada`);
-    }
-    for (const h of s.hotspots ?? []) {
-      if (!ehLocal(h.card?.image)) continue;
-      const img = await ler(h.card.image);
-      const ext = extensao(h.card.image);
-      h.card.image = await enviarR2(config, `${pasta}/${h.id}-${await versao(img)}.${ext}`, img, tipoDe(ext));
-      passo(`Imagem do ponto "${h.label}" enviada`);
     }
   }
   return total;
