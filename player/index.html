@@ -37,9 +37,9 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></svg>
           <span>Som</span>
         </button>
-        <button type="button" class="tbtn" id="btn-rotulos" aria-pressed="true" title="Mostrar nomes dos pontos (N)">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13" /></svg>
-          <span>Nomes</span>
+        <button type="button" class="tbtn" id="btn-baixar" hidden aria-haspopup="dialog" aria-controls="baixar" title="Baixar para usar sem internet">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+          <span>Baixar</span>
         </button>
         <button type="button" class="tbtn" id="btn-ajuda" aria-haspopup="dialog" aria-controls="ajuda" title="Como navegar (?)">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01" /></svg>
@@ -76,6 +76,7 @@
         <p class="painel__resumo" id="cena-resumo"></p>
         <div class="painel__acoes">
           <button type="button" class="btn btn--sec btn--pequeno painel__mais" id="resumo-mais" aria-expanded="false" aria-controls="cena-resumo" hidden>Ler mais</button>
+          <button type="button" class="btn btn--sec btn--pequeno" id="btn-rotulos">Esconder nomes</button>
           <button type="button" class="btn btn--sec btn--pequeno" id="btn-descrever"><span data-icon="headphones" data-size="18"></span><span>Ouvir descrição do ambiente</span></button>
         </div>
         <details class="voz" id="voz-ajustes">
@@ -99,7 +100,6 @@
     <dialog id="menu-cenas" class="menu" aria-labelledby="menu-titulo">
       <div class="menu__head">
         <h2 id="menu-titulo">Ambientes do tour</h2>
-        <button type="button" class="btn btn--sec btn--pequeno menu__baixar" id="btn-baixar-tour" hidden><span data-icon="download" data-size="18"></span><span>Baixar<span class="menu__extra"> o tour</span></span></button>
         <button type="button" class="icon-btn" data-close aria-label="Fechar menu de ambientes"><span data-icon="x"></span></button>
       </div>
       <div class="menu__abas" role="tablist" aria-label="O que mostrar">
@@ -143,23 +143,28 @@
       <h2 id="ajuda-titulo">Como navegar</h2>
       <ul class="ajuda">
         <li><b>Olhar em volta:</b> arraste a imagem, use as setas do teclado ou gire o celular.</li>
-        <li><b>Ícones na imagem:</b> círculos laranja levam a outro ambiente e mostram o tipo de lugar (livro para a biblioteca, letra para os blocos); círculos azuis com "i" abrem informações. O botão Nomes mostra ou esconde os rótulos.</li>
+        <li><b>Ícones na imagem:</b> círculos laranja levam a outro ambiente e mostram o tipo de lugar (livro para a biblioteca, letra para os blocos); círculos azuis com "i" abrem informações. Para esconder os nomes, abra Pontos.</li>
         <li><b>Ambientes (M):</b> busque qualquer lugar pelo nome ou filtre por área. Na aba Roteiros, escolha um percurso pronto e avance com "Próxima parada" no painel Pontos.</li>
         <li><b>Pontos (P):</b> lista o que há no ambiente, com o resumo dele e o botão para ouvir a descrição.</li>
         <li><b>Som (S):</b> liga o som ambiente de cada lugar.</li>
         <li><b>Modo áudio (A):</b> uma voz descreve o ambiente e um som indica de que lado está cada ponto. Use fones de ouvido.</li>
+        <li><b>Baixar:</b> guarda o tour neste aparelho para visitar sem internet.</li>
         <li><b>Atalhos:</b> M ambientes · P pontos · A áudio · S som ambiente · N nomes · D descrever · V realidade virtual · ? ajuda.</li>
         <li><b>Realidade virtual:</b> o botão VR aparece em navegadores de óculos compatíveis, como o Meta Quest Browser.</li>
       </ul>
-      <section id="offline" class="offline" aria-labelledby="offline-titulo" hidden>
-        <h3 id="offline-titulo">Usar sem internet</h3>
+      <p class="ajuda__legal"><a href="../privacidade/">Privacidade</a> · <a href="../licencas.txt">Licenças de terceiros</a></p>
+    </dialog>
+
+    <dialog id="baixar" class="cartao" aria-labelledby="offline-titulo">
+      <button type="button" class="icon-btn cartao__fechar" data-close aria-label="Fechar"><span data-icon="x"></span></button>
+      <h2 id="offline-titulo">Usar sem internet</h2>
+      <div class="offline">
         <p id="offline-texto" role="status"></p>
         <progress id="offline-barra" aria-label="Progresso do download" hidden></progress>
-        <button type="button" class="btn btn--sec btn--pequeno" id="offline-baixar" hidden></button>
+        <button type="button" class="btn btn--pequeno" id="offline-baixar" hidden></button>
         <button type="button" class="btn btn--sec btn--pequeno" id="offline-cancelar" hidden>Cancelar</button>
         <button type="button" class="btn btn--sec btn--pequeno" id="offline-apagar" hidden>Apagar deste aparelho</button>
-      </section>
-      <p class="ajuda__legal"><a href="../privacidade/">Privacidade</a> · <a href="../licencas.txt">Licenças de terceiros</a></p>
+      </div>
     </dialog>
 
     <div id="vr-root" class="vr-root" hidden></div>

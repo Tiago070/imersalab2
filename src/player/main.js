@@ -1014,7 +1014,7 @@ function setupControls() {
   );
   // Nomes dos pontos: ligados por padrão; a escolha fica guardada no navegador.
   const setLabels = (on) => {
-    setPressed($('#btn-rotulos'), on);
+    $('#btn-rotulos').textContent = on ? 'Esconder nomes' : 'Mostrar nomes';
     document.body.classList.toggle('mostrar-rotulos', on);
     try {
       localStorage.setItem('imersalab:nomes', on ? '1' : '0');
@@ -1025,7 +1025,11 @@ function setupControls() {
     labelsOn = localStorage.getItem('imersalab:nomes') !== '0';
   } catch {}
   setLabels(labelsOn);
-  $('#btn-rotulos').addEventListener('click', (e) => setLabels(e.currentTarget.getAttribute('aria-pressed') !== 'true'));
+  $('#btn-rotulos').addEventListener('click', () => {
+    const on = !document.body.classList.contains('mostrar-rotulos');
+    setLabels(on);
+    announce(on ? 'Nomes dos pontos visíveis.' : 'Nomes dos pontos escondidos.');
+  });
 
   for (const dlg of document.querySelectorAll('dialog')) {
     dlg.addEventListener('click', (e) => {
@@ -1102,20 +1106,14 @@ async function setupVr() {
 }
 
 // ---------------------------------------------------------------- início
-/** Download do tour: na Ajuda e num atalho do menu Ambientes. */
+/** Botão Baixar: só aparece em navegador que consegue guardar o tour. */
 async function ligarDownload() {
-  const secao = $('#offline');
-  const conferir = await montarPainelOffline({ tour: state.tour, secao });
-  if (!conferir) return; // este navegador não guarda o tour
-  $('#btn-ajuda').addEventListener('click', conferir);
-  if ($('#ajuda').open) conferir(); // a pessoa abriu a Ajuda antes de tudo ficar pronto
-  $('#btn-baixar-tour').hidden = false;
-  $('#btn-baixar-tour').addEventListener('click', async () => {
-    $('#menu-cenas').close();
-    $('#ajuda').showModal();
-    await conferir();
-    secao.scrollIntoView({ block: 'center' });
-    secao.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+  const conferir = await montarPainelOffline({ tour: state.tour, secao: $('#baixar') });
+  if (!conferir) return;
+  $('#btn-baixar').hidden = false;
+  $('#btn-baixar').addEventListener('click', () => {
+    $('#baixar').showModal();
+    conferir();
   });
 }
 

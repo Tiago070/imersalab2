@@ -1,4 +1,4 @@
-/** Download do tour: seção "Usar sem internet" da ajuda do player e bloco "Baixe para visitar" da página do tour. */
+/** Download do tour: janela do botão Baixar do player e bloco "Baixe para visitar" da página do tour. */
 import { suportado, baixado, mudouDesdeODownload, estimarTamanho, baixarTour, atualizarApp, apagarTourBaixado } from '../shared/offline.js';
 
 const mb = (bytes) => `${Math.max(1, Math.round(bytes / 1024 / 1024))} MB`;

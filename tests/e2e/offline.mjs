@@ -82,9 +82,9 @@ try {
   arquivos.set('entrada/360.jpg', azul).set('sala/360.jpg', verde).set('entrada/capa.jpg', capa).set('sala/capa.jpg', capa);
   arquivos.set('entrada/voz.wav', gerarWav(2)).set('sala/sino.wav', gerarWav(2, 660));
   await Promise.all([site.ligar(), midia.ligar()]);
-  const abrirAjuda = async () => {
-    await page.click('#btn-ajuda');
-    await page.waitForSelector('#ajuda[open] #offline-texto:not(:empty)');
+  const abrirDownload = async () => {
+    await page.click('#btn-baixar');
+    await page.waitForSelector('#baixar[open] #offline-texto:not(:empty)');
   };
   const esperarTexto = (t) => page.waitForSelector(`#offline-texto:has-text("${t}")`);
   const registros = () => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length);
@@ -93,11 +93,11 @@ try {
   // ---------------------------------------------------------------- interromper e retomar
   await page.goto(`${SITE}player/?tour=museu`);
   await naCena('Entrada');
-  await abrirAjuda();
+  await abrirDownload();
   await esperarTexto('São cerca de');
   assert.equal(await registros(), 0, 'quem não baixa o tour não pode ganhar service worker');
   assert.equal(await page.getAttribute('#manifesto', 'href'), '/imersalab2/tours/museu/manifest.webmanifest');
-  assert.deepEqual(await violacoes(page), [], 'acessibilidade: ajuda com o download');
+  assert.deepEqual(await violacoes(page), [], 'acessibilidade: janela do download');
   midia.atraso = 6000; // folga para cancelar antes de a foto chegar, mesmo com o computador ocupado
   await page.click('text=Baixar este tour');
   await page.waitForSelector('#offline-barra:not([hidden])[max]');
@@ -160,7 +160,7 @@ try {
   arquivos.set('sala/360.jpg', azul); // foto trocada no mesmo endereço
   await page.goto(`${SITE}player/?tour=museu`);
   await naCena('Entrada principal');
-  await abrirAjuda();
+  await abrirDownload();
   await esperarTexto('O tour mudou desde o download');
   midia.pedidos.length = 0;
   await page.click('text=Atualizar o tour baixado');
@@ -175,15 +175,7 @@ try {
   assert.equal(await registros(), 0);
   ok('apagar não deixa nada no aparelho');
 
-  // ---------------------------------------------------------------- atalhos para o download
-  await page.goto(`${SITE}player/?tour=museu`);
-  await naCena('Entrada principal');
-  await page.click('#btn-menu');
-  await page.click('#btn-baixar-tour');
-  await page.waitForSelector('#ajuda[open] #offline-baixar:focus');
-  assert.equal(await page.isVisible('#menu-cenas'), false);
-  ok('o menu Ambientes leva ao download');
-
+  // ---------------------------------------------------------------- download pela página do tour
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${SITE}tours/museu/`);
   midia.pedidos.length = 0;
