@@ -23,14 +23,20 @@ export function thumbUrl(url, width = 640) {
   return url;
 }
 
+const tourInexistente = () => Object.assign(new Error('O endereço pode estar errado ou o tour saiu do ar.'), { inexistente: true });
+
 export async function loadTour(id) {
-  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Identificador de tour inválido.');
+  if (!/^[a-z0-9-]+$/.test(id)) throw tourInexistente();
   // no-cache: revalida (ETag) para não usar um tour.json antigo.
   const res = await fetch(tourUrl(id), { cache: 'no-cache' }).catch(() => {
     throw new Error('Não foi possível carregar o tour. Verifique sua conexão com a internet.');
   });
+  if (res.status === 404) throw tourInexistente();
   if (!res.ok) throw new Error(`Não foi possível carregar o tour (${res.status}).`);
-  const tour = await res.json();
+  // Alguns servidores respondem a página inicial, em HTML, no lugar de um arquivo que não existe.
+  const tour = await res.json().catch(() => {
+    throw tourInexistente();
+  });
   if (tour.format !== 'imersalab-tour') throw new Error('Arquivo não é um tour do ImersaLab.');
   return indexTour(tour);
 }

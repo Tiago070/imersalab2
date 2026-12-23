@@ -1,6 +1,6 @@
 # ImersaLab
 
-**Lugares reais para ver, ouvir e sentir.** O ImersaLab é uma plataforma aberta de tours virtuais em 360° pensada para que qualquer pessoa, enxergando ou não, consiga visitar um lugar pela internet.
+**Lugares reais: ver, ouvir e estar lá.** O ImersaLab é uma plataforma aberta de tours virtuais em 360° pensada para que qualquer pessoa, enxergando ou não, consiga visitar um lugar pela internet.
 
 [![Publicação](https://github.com/Tiago070/imersalab2/actions/workflows/pages.yml/badge.svg)](https://github.com/Tiago070/imersalab2/actions/workflows/pages.yml)
 [![Código: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-blue.svg)](LICENSE)
@@ -14,7 +14,7 @@
 
 **Sumário**
 
-- Parte 1, para quem vai visitar: [O que é](#o-que-é-o-imersalab) · [Como visitar](#como-visitar) · [Ver, ouvir e sentir](#ver-ouvir-e-sentir) · [Tour do Campus Ceres](#o-tour-do-if-goiano---campus-ceres) · [Situação do projeto](#situação-do-projeto)
+- Parte 1, para quem vai visitar: [O que é](#o-que-é-o-imersalab) · [Como visitar](#como-visitar) · [Ver, ouvir e estar lá](#ver-ouvir-e-estar-lá) · [Tour do Campus Ceres](#o-tour-do-if-goiano---campus-ceres) · [Situação do projeto](#situação-do-projeto)
 - Parte 2, para quem vai desenvolver: [Arquitetura](#arquitetura) · [Tecnologias](#tecnologias-e-por-que-foram-escolhidas) · [Estrutura do repositório](#estrutura-do-repositório) · [Formato do tour](#formato-do-tour) · [Player](#como-o-player-funciona) · [Mídia](#mídia-no-cloudflare-r2) · [Audiodescrição e som](#audiodescrição-voz-e-som-ambiente) · [Métricas](#métricas-sem-cookies) · [Qualidade](#qualidade-testes-e-integração-contínua) · [Rodar localmente](#como-rodar-localmente) · [Decisões](#decisões-de-arquitetura) · [Licença](#licença-autoria-e-como-citar)
 
 ---
@@ -26,8 +26,8 @@
 Um tour virtual comum mostra fotos panorâmicas e espera que a pessoa olhe para elas. O ImersaLab parte de outra pergunta: **e se a pessoa não puder olhar?** Por isso cada lugar é oferecido em camadas que se somam:
 
 - **Ver:** fotos 360° que você gira com o dedo, o mouse ou o movimento do celular.
-- **Ouvir:** uma voz descreve o que aparece em cada cena e diz para que lado fica cada saída ("Biblioteca, à sua direita"). Um som espacial indica a direção dos pontos, e um som ambiente opcional ajuda a sentir o lugar.
-- **Sentir:** com óculos de realidade virtual, você fica dentro do lugar.
+- **Ouvir:** uma voz descreve o que aparece em cada ambiente e diz para que lado fica cada saída ("Biblioteca, à sua direita"). Um som espacial indica a direção dos pontos, e um som ambiente opcional ajuda a sentir o lugar.
+- **Estar lá:** com óculos de realidade virtual, você fica dentro do lugar.
 
 Tudo roda no navegador. Não é preciso instalar nada nem criar conta.
 
@@ -40,30 +40,30 @@ O ImersaLab também é uma **plataforma**: outras instituições poderão montar
 3. Dentro do tour:
    - **círculos laranja** levam a outro lugar (o ícone mostra qual é);
    - **círculos azuis** abrem um cartão com texto, foto, vídeo ou link;
-   - o botão **Cenas** abre a lista de todos os lugares, com busca;
+   - o botão **Ambientes** abre a lista de todos os lugares, com busca;
    - o botão **Ajuda** explica tudo isso a qualquer momento.
 
 | Aparelho | Como funciona |
 |---|---|
-| Computador | Arraste com o mouse ou use as setas do teclado. Atalhos: `M` cenas, `P` pontos, `A` áudio, `N` nomes, `S` som, `D` descrever, `V` realidade virtual, `?` ajuda. |
+| Computador | Arraste com o mouse ou use as setas do teclado. Atalhos: `M` ambientes, `P` pontos, `A` áudio, `N` nomes, `S` som, `D` descrever, `V` realidade virtual, `?` ajuda. |
 | Celular | Arraste com o dedo ou mova o próprio celular. |
 | Óculos de realidade virtual (ex.: Meta Quest) | Abra o tour no navegador dos óculos e toque em **VR**. Os pontos funcionam pelo controle ou pelo olhar; o botão B/Y abre o menu. |
-| Leitor de tela | Todos os pontos ficam numa lista navegável por teclado. O modo áudio-guiado lê a descrição de cada cena. |
+| Leitor de tela | Todos os pontos ficam numa lista navegável por teclado. O modo áudio-guiado lê a descrição de cada ambiente. |
 
-Quem sente desconforto com movimento pode ativar **reduzir movimento** no sistema: o tour passa a trocar de cena sem animações.
+Quem sente desconforto com movimento pode ativar **reduzir movimento** no sistema: o tour passa a trocar de ambiente sem animações.
 
-## Ver, ouvir e sentir
+## Ver, ouvir e estar lá
 
 | Camada | O que você encontra |
 |---|---|
 | Visual | Fotos 360° em alta resolução, nomes dos pontos visíveis, prévia do lugar de destino ao passar o mouse, cartões de informação. |
-| Áudio-guiado | Audiodescrição gravada para cada cena, anúncio das saídas com direção, bipe com som espacial. |
+| Áudio-guiado | Audiodescrição gravada para cada ambiente, anúncio das saídas com direção, bipe com som espacial. |
 | Som ambiente | Paisagem sonora por tipo de lugar (mata, laboratório, quadra, refeitório). Começa desligado, baixa quando a voz fala e para quando você sai da página. |
 | Realidade virtual | A mesma visita dentro de óculos, com menu e navegação ponto a ponto para quem tem dificuldade de mirar. |
 
 ## O tour do IF Goiano - Campus Ceres
 
-O primeiro tour publicado apresenta o **Instituto Federal Goiano - Campus Ceres**: **88 cenas** em 10 áreas (laboratórios, setores de produção, espaços comuns, esportes, trilhas) e **9 roteiros** guiados. Ele nasceu no projeto de iniciação tecnológica ImmersIF Ceres e foi refeito do zero dentro do ImersaLab.
+O primeiro tour publicado apresenta o **Instituto Federal Goiano - Campus Ceres**: **88 ambientes** em 10 áreas (laboratórios, setores de produção, espaços comuns, esportes, trilhas) e **9 roteiros** guiados. Ele nasceu no projeto de iniciação tecnológica ImmersIF Ceres e foi refeito do zero dentro do ImersaLab.
 
 Todas as fotos foram feitas por Tiago Cardoso Ferreira. O tour contou com a orientação do Prof. Adriano Honorato Braga.
 
@@ -71,7 +71,7 @@ Todas as fotos foram feitas por Tiago Cardoso Ferreira. O tour contou com a orie
 
 O ImersaLab está em **versão alfa** (`2.0.0-alpha.1`). Já funciona e está no ar, mas algumas partes ainda estão em andamento:
 
-- **Audiodescrições:** os textos das 88 cenas são rascunhos e ainda passam por revisão humana. Depois da revisão, a voz será regravada.
+- **Audiodescrições:** os textos dos 88 ambientes são rascunhos e ainda passam por revisão humana. Depois da revisão, a voz será regravada.
 - **Som ambiente:** por enquanto é ilustrativo, gerado no próprio navegador. As gravações reais no campus virão depois, e o player avisa quando o som é ilustrativo.
 - **Realidade virtual:** testada no computador em modo simulado; o teste em óculos ainda será feito.
 - **Uso sem internet:** em Ajuda, "Baixar este tour" guarda as fotos e os sons no aparelho. Foi testado no computador; falta testar em celular e óculos. Vídeos continuam precisando de internet.

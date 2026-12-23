@@ -668,9 +668,9 @@
             "yaw": 0.1,
             "pitch": -20.8
           },
-          "label": "Báu da Ciência",
+          "label": "Baú da Ciência",
           "card": {
-            "title": "Báu da Ciência",
+            "title": "Baú da Ciência",
             "text": "O Baú da Ciência é um projeto de extensão voltado à divulgação científica e tecnológica, que leva atividades práticas e interativas para escolas e comunidades.\n\nSeu principal objetivo é despertar o interesse por ciência, tecnologia e inovação por meio de experimentos, demonstrações e exposições itinerantes.\n\nO projeto busca tornar o aprendizado mais dinâmico, acessível e envolvente, aproximando a comunidade do ambiente acadêmico e incentivando o ingresso em cursos técnicos e superiores.\n\nNo contexto do Instituto Federal Goiano - Campus Ceres, o Baú da Ciência atua como uma ponte entre a instituição e a sociedade, promovendo popularização da ciência, inclusão digital e formação cidadã."
           }
         }
@@ -733,7 +733,7 @@
           "label": "Restaurante Estudantil",
           "card": {
             "title": "Restaurante Estudantil",
-            "text": "São servidas refeições diárias, sendo café da manhã, almoço e jantar, além de lanche noturno, todos preparadas sob supervisão de nutricionista",
+            "text": "São servidas refeições diárias, sendo café da manhã, almoço e jantar, além de lanche noturno, todas preparadas sob supervisão de nutricionista",
             "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/refeitorio/info-3.jpg",
             "imageAlt": "Foto ilustrativa: Restaurante Estudantil"
           }
@@ -1524,7 +1524,7 @@
           "label": "Agroindústria",
           "card": {
             "title": "Agroindústria",
-            "text": "Destinado a preparação de alimentos para o refeitório, além de atividades de ensino e extensão",
+            "text": "Destinada à preparação de alimentos para o refeitório, além de atividades de ensino e extensão",
             "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/agroindustria/info-4.jpg",
             "imageAlt": "Foto ilustrativa: Agroindústria"
           }
@@ -1608,7 +1608,7 @@
           "label": "Centro de Equoterapia do Campus Ceres",
           "card": {
             "title": "Centro de Equoterapia do Campus Ceres",
-            "text": "Em parceria com a Prefeitura Municipal de Ceres, atende a crianças e jovens portadores de necessidades especiais, trabalhando em prol de sua reabilitação e inserção social. Também um ambiente propício ao aprendizado e estágio para estudantes do campus e de outros cursos envolvidos com a área da saúde.",
+            "text": "Em parceria com a Prefeitura Municipal de Ceres, atende a crianças e jovens com necessidades específicas, trabalhando em prol de sua reabilitação e inserção social. Também um ambiente propício ao aprendizado e estágio para estudantes do campus e de outros cursos envolvidos com a área da saúde.",
             "image": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev/campus-ceres/cenas/equoterapia/info-5.jpg",
             "imageAlt": "Foto ilustrativa: Centro de Equoterapia do Campus Ceres"
           }

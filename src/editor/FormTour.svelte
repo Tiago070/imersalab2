@@ -1,5 +1,6 @@
 <script>
   import CampoIcone from './CampoIcone.svelte';
+  import { contar } from '../shared/texto.js';
   import { slugify, idLivre } from './modelo.js';
 
   let { tour, publicado = false } = $props(); // publicado: o endereço já foi divulgado e não muda
@@ -67,7 +68,7 @@
           </div>
           <CampoIcone bind:valor={c.icon} />
           <p class="nota nota--acao">
-            {emUso(c.id)} cena(s).
+            {contar(emUso(c.id), 'cena', 'cenas')}.
             {#if emUso(c.id) === 0 && tour.categories.length > 1}
               <button type="button" class="btn btn--pequeno btn--perigo" onclick={() => removerCategoria(i)}>Remover categoria</button>
             {/if}

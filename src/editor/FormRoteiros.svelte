@@ -3,6 +3,7 @@
   import { tick } from 'svelte';
   import EscolhaCena from './EscolhaCena.svelte';
   import Capa from './Capa.svelte';
+  import { contar } from '../shared/texto.js';
   import { novoRoteiro, removerParada, moverItem } from './modelo.js';
 
   let { tour, cenaId = null, onirpara, onver } = $props();
@@ -79,7 +80,7 @@
     {#if rota.scenes.length < tour.scenes.length}
       <EscolhaCena {tour} excluir={rota.scenes} rotulo="Adicionar parada" semAtual onescolher={incluir} />
     {/if}
-    {#if rota.questions?.length}<p class="nota">Este roteiro tem {rota.questions.length} pergunta(s), que ainda não são editadas aqui. Tirar uma parada tira as perguntas dela.</p>{/if}
+    {#if rota.questions?.length}<p class="nota">Este roteiro tem {contar(rota.questions.length, 'pergunta', 'perguntas')}, e o editor ainda não edita perguntas. Tirar uma parada tira as perguntas dela.</p>{/if}
     <div class="linha--botoes">
       <button type="button" class="btn btn--pequeno" onclick={() => onver(rota.id)} disabled={!rota.scenes.length}>Testar no player</button>
       <button type="button" class="btn btn--pequeno btn--perigo" onclick={excluir}>Excluir roteiro</button>

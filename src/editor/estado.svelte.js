@@ -449,7 +449,7 @@ export async function abrirArquivo(file) {
       throw new Error(`${file.name} não é um arquivo JSON válido.`);
     }
   }
-  abrirTour(tour, { aviso: `${file.name} importado.${faltando.length ? ` Faltam ${faltando.length} foto(s) no pacote.` : ''}` });
+  abrirTour(tour, { aviso: `${file.name} importado.${faltando.length ? ` Fotos que faltam no pacote: ${faltando.length}.` : ''}` });
   await salvarAgora({ sempre: true });
 }
 

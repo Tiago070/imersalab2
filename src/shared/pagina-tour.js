@@ -187,7 +187,7 @@ export function corpoDaPagina(tour, { base, player }) {
           <div class="secao__cabeca"><p class="rotulo">Como usar</p><h2>Escolha como explorar</h2><p>Todos os modos dão acesso aos mesmos ambientes.</p></div>
           <ul class="grade grade--4 modos">
             ${modo({}, 'eye', 'Visual', 'Arraste para olhar em volta e toque nos ícones para mudar de ambiente.')}
-            ${modo({ mode: 'audio' }, 'headphones', 'Áudio-guia', 'Uma voz descreve cada cena e um sinal indica de que lado estão as saídas. Use fones.')}
+            ${modo({ mode: 'audio' }, 'headphones', 'Áudio-guia', 'Uma voz descreve cada ambiente e um sinal indica de que lado estão as saídas. Use fones.')}
             ${modo({ mode: 'conforto' }, 'moon', 'Conforto', 'Sem animações nem transições, para quem sente enjoo ou prefere menos movimento.')}
             <li class="surge"><div class="modo modo--info"><span class="icone-bolha icone-bolha--azul"><span data-icon="glasses"></span></span><b>Realidade virtual</b><span>No navegador do óculos (como o Meta Quest), abra o tour e toque em VR.</span></div></li>
           </ul>

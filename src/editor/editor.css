@@ -342,16 +342,24 @@ body.editor {
   flex-direction: column;
   opacity: 0;
 }
+/* Toque não tem hover: as setas de ordem ficam sempre à vista. */
+@media (hover: none) {
+  .ed-cenas__ordem {
+    opacity: 1;
+  }
+}
 .ed-cenas__lista li:hover .ed-cenas__ordem,
 .ed-cenas__ordem:focus-within {
   opacity: 1;
 }
 .ed-cenas__ordem button {
-  padding: 0 0.3rem;
+  width: 28px;
+  height: 24px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--cinza);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   cursor: pointer;
 }
 .ed-cenas__acoes {
@@ -563,7 +571,11 @@ body.editor {
   border: 1px solid var(--borda);
   border-radius: var(--raio-sm);
 }
+.grupo summary small {
+  font-size: 0.75rem;
+}
 .grupo summary {
+  padding: 0.25rem 0;
   cursor: pointer;
 }
 .linha {
@@ -696,6 +708,14 @@ body.editor {
 .ed-palco__barra .btn {
   white-space: nowrap;
 }
+@media (max-width: 560px) {
+  .ed-palco__barra {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: calc(100% - 1rem);
+    border-radius: var(--raio);
+  }
+}
 .linha {
   align-items: start;
 }
@@ -761,6 +781,8 @@ dialog.ed-dialogo form {
 }
 .ed-cenas__grupo > summary {
   display: flex;
+  align-items: center;
+  min-height: 28px;
   justify-content: space-between;
   margin: 0.5rem 0.3rem 0.2rem;
   color: var(--cinza);

@@ -102,7 +102,7 @@
       {#if conta.excluir}
         <section aria-labelledby="c-excluir">
           <h2 id="c-excluir">Excluir a conta</h2>
-          <p>Apaga o cadastro e {conta.tours ? `os seus ${conta.tours} tour(s), inclusive os que estão no ar` : 'os rascunhos'}. Não dá para desfazer. Se um tour é de uma instituição, peça antes ao administrador para passá-lo a outra pessoa.</p>
+          <p>Apaga o cadastro e {conta.tours ? conta.tours === 1 ? 'o seu tour, mesmo que esteja no ar' : `os seus ${conta.tours} tours, inclusive os que estão no ar` : 'os rascunhos'}. Não dá para desfazer. Se um tour é de uma instituição, peça antes ao administrador para passá-lo a outra pessoa.</p>
           <form class="p-form" onsubmit={excluir}>
             <div><label for="c-confirmar">Digite o seu e-mail para confirmar</label><input id="c-confirmar" type="email" bind:value={confirmar} autocomplete="off" required /></div>
             <button type="submit" class="btn p-perigo" disabled={ocupado || confirmar.trim().toLowerCase() !== conta.email}>Excluir minha conta</button>

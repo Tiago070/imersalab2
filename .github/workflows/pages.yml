@@ -36,6 +36,8 @@ jobs:
         run: npm run test:editor
       - name: Teste do modo escuro
         run: npm run test:tema
+      - name: Teste de telas, erros e tamanhos
+        run: npm run test:ux
       - name: Teste de um tour novo, da criação à página
         run: npm run test:tour-novo
       - name: Teste do tutorial, da IA e da fila de revisão
