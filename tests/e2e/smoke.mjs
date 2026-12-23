@@ -191,6 +191,52 @@ try {
   await cel.close();
   ok(`celular: painel arrasta de ${Math.round(antes)} para ${Math.round(depois)} px sem cobrir os botões e fecha puxando para baixo`);
 
+  // Celular: nada toca depois que a pessoa sai do navegador, e o som ligado volta com ela.
+  const fone = await browser.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true });
+  await fone.route(/^https?:\/\/(?!localhost)/, (route) =>
+    /\.(jpe?g|png|webp)(\?|$)/i.test(route.request().url())
+      ? route.fulfill({ status: 200, contentType: 'image/jpeg', body: jpeg, headers: { 'access-control-allow-origin': '*' } })
+      : route.abort(),
+  );
+  await fone.addInitScript(() => {
+    window.contextos = [];
+    window.AudioContext = class extends window.AudioContext {
+      constructor() {
+        super();
+        window.contextos.push(this);
+      }
+    };
+    window.gravacoes = [];
+    window.Audio = class extends window.Audio {
+      constructor(url) {
+        super(url);
+        window.gravacoes.push(this);
+      }
+    };
+    let fora = false;
+    Object.defineProperty(document, 'hidden', { get: () => fora });
+    window.sair = (sim) => {
+      fora = sim;
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+  });
+  const visita = await fone.newPage();
+  await visita.goto(`${BASE}player/?tour=campus-ceres`);
+  await visita.waitForSelector('.hs-marker', { state: 'attached', timeout: 20000 });
+  await visita.tap('#btn-som');
+  await visita.tap('#btn-pontos');
+  await visita.tap('#btn-descrever');
+  const tocando = (sim) =>
+    visita.waitForFunction((s) => window.contextos.length && window.contextos.every((c) => (c.state === 'running') === s) && window.gravacoes.length && window.gravacoes.at(-1).paused !== s, sim);
+  await tocando(true);
+  await visita.evaluate(() => window.sair(true));
+  await tocando(false);
+  await visita.evaluate(() => window.sair(false));
+  await tocando(true);
+  assert.equal(await visita.getAttribute('#btn-som', 'aria-pressed'), 'true');
+  await fone.close();
+  ok('celular: som ambiente e audiodescrição param quando a pessoa sai do navegador e voltam com ela');
+
   // Painel de pontos
   await page.keyboard.press('p');
   await page.waitForSelector('#painel-pontos:not([hidden])');

@@ -121,6 +121,7 @@
       }
     },
     "haptic": {
+      "description": "Reservado: o player não vibra mais. Aceito para não invalidar arquivos antigos.",
       "type": "string",
       "pattern": "^(edge|event|level-[0-5])$"
     },

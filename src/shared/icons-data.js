@@ -25,7 +25,6 @@ import i_info from 'lucide-static/icons/info.svg?raw';
 import i_chevron_right from 'lucide-static/icons/chevron-right.svg?raw';
 import i_external_link from 'lucide-static/icons/external-link.svg?raw';
 import i_volume_2 from 'lucide-static/icons/volume-2.svg?raw';
-import i_vibrate from 'lucide-static/icons/vibrate.svg?raw';
 import i_keyboard from 'lucide-static/icons/keyboard.svg?raw';
 import i_search from 'lucide-static/icons/search.svg?raw';
 import i_list from 'lucide-static/icons/list.svg?raw';
@@ -139,7 +138,6 @@ export default {
   'chevron-right': i_chevron_right,
   'external-link': i_external_link,
   'volume-2': i_volume_2,
-  'vibrate': i_vibrate,
   'keyboard': i_keyboard,
   'search': i_search,
   'list': i_list,

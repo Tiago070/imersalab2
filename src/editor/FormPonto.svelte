@@ -14,14 +14,6 @@
     ['sound', 'Som (cartão com um áudio)'],
     ['sensory-bridge', 'Ponte sensorial (experiência no local físico)'],
   ];
-  const HAPTICOS = [
-    ['', 'Padrão'],
-    ['edge', 'Borda (pulso curto)'],
-    ['event', 'Evento (dois pulsos)'],
-    ['level-1', 'Intensidade 1'],
-    ['level-3', 'Intensidade 3'],
-    ['level-5', 'Intensidade 5'],
-  ];
 
   const temCartao = $derived(['info', 'media', 'sound', 'sensory-bridge'].includes(ponto.type) || !!ponto.card);
   const cenaDestino = $derived(tour.scenes.find((s) => s.id === ponto.target));
@@ -151,12 +143,6 @@
     <div class="campo">
       <label for="p-desc">Descrição para o modo áudio e leitores de tela</label>
       <textarea id="p-desc" rows="3" bind:value={ponto.a11y.description} placeholder="O que a pessoa encontra ao ativar este ponto"></textarea>
-    </div>
-    <div class="campo">
-      <label for="p-hap">Vibração</label>
-      <select id="p-hap" bind:value={ponto.a11y.haptic}>
-        {#each HAPTICOS as [v, t] (v)}<option value={v}>{t}</option>{/each}
-      </select>
     </div>
   </details>
 

@@ -25,9 +25,9 @@
 
 Um tour virtual comum mostra fotos panorâmicas e espera que a pessoa olhe para elas. O ImersaLab parte de outra pergunta: **e se a pessoa não puder olhar?** Por isso cada lugar é oferecido em camadas que se somam:
 
-- **Ver:** fotos 360° que você gira com o dedo, o mouse ou o movimento do celular, e que também funcionam dentro de óculos de realidade virtual.
+- **Ver:** fotos 360° que você gira com o dedo, o mouse ou o movimento do celular.
 - **Ouvir:** uma voz descreve o que aparece em cada cena e diz para que lado fica cada saída ("Biblioteca, à sua direita"). Um som espacial indica a direção dos pontos, e um som ambiente opcional ajuda a sentir o lugar.
-- **Sentir:** no celular, uma vibração avisa quando você está de frente para um ponto.
+- **Sentir:** com óculos de realidade virtual, você fica dentro do lugar.
 
 Tudo roda no navegador. Não é preciso instalar nada nem criar conta.
 
@@ -46,7 +46,7 @@ O ImersaLab também é uma **plataforma**: outras instituições poderão montar
 | Aparelho | Como funciona |
 |---|---|
 | Computador | Arraste com o mouse ou use as setas do teclado. Atalhos: `M` cenas, `P` pontos, `A` áudio, `N` nomes, `S` som, `D` descrever, `V` realidade virtual, `?` ajuda. |
-| Celular | Arraste com o dedo ou mova o próprio celular. A vibração indica os pontos. |
+| Celular | Arraste com o dedo ou mova o próprio celular. |
 | Óculos de realidade virtual (ex.: Meta Quest) | Abra o tour no navegador dos óculos e toque em **VR**. Os pontos funcionam pelo controle ou pelo olhar; o botão B/Y abre o menu. |
 | Leitor de tela | Todos os pontos ficam numa lista navegável por teclado. O modo áudio-guiado lê a descrição de cada cena. |
 
@@ -58,8 +58,7 @@ Quem sente desconforto com movimento pode ativar **reduzir movimento** no sistem
 |---|---|
 | Visual | Fotos 360° em alta resolução, nomes dos pontos visíveis, prévia do lugar de destino ao passar o mouse, cartões de informação. |
 | Áudio-guiado | Audiodescrição gravada para cada cena, anúncio das saídas com direção, bipe com som espacial. |
-| Som ambiente | Paisagem sonora por tipo de lugar (mata, laboratório, quadra, refeitório). Começa desligado e baixa quando a voz fala. |
-| Tátil | Vibração no celular ao mirar um ponto. |
+| Som ambiente | Paisagem sonora por tipo de lugar (mata, laboratório, quadra, refeitório). Começa desligado, baixa quando a voz fala e para quando você sai da página. |
 | Realidade virtual | A mesma visita dentro de óculos, com menu e navegação ponto a ponto para quem tem dificuldade de mirar. |
 
 ## O tour do IF Goiano - Campus Ceres
@@ -94,7 +93,7 @@ flowchart LR
     H[Página inicial] --> T[Página do tour]
     T --> P[Player 2D<br/>Photo Sphere Viewer]
     P -- só em aparelhos com WebXR --> VR[Modo VR<br/>A-Frame]
-    P --> S[Voz, som espacial,<br/>som ambiente, vibração]
+    P --> S[Voz, som espacial,<br/>som ambiente]
   end
   subgraph GitHub
     R[(Repositório<br/>tour.json + código)] -- Actions: testes e build --> GP[GitHub Pages]
@@ -147,7 +146,7 @@ public/tours/<id>/audiodescricao/   MP3 da audiodescrição por cena + manifesto
 schema/tour.schema.json       formato aberto do tour (JSON Schema 2020-12)
 src/landing/                  scripts da página inicial e da página do tour
 src/player/                   main.js (player 2D), vr.js (WebXR), markers.js (pontos),
-                              senses.js (voz, som espacial, vibração), ambiente.js (som ambiente),
+                              senses.js (voz, som espacial), ambiente.js (som ambiente),
                               painel-offline.js (baixar o tour); o service worker é public/sw.js
 src/editor/                   ferramenta interna de edição de tours (Svelte 5)
 src/shared/                   carregamento do tour, integridade, ícones, métricas, R2, GitHub
@@ -213,7 +212,7 @@ Componentes principais:
 
 - **`main.js`**: carrega o tour, monta menu de cenas (abas Ambientes e Roteiros, busca, cenas internas agrupadas), painel da cena, cartões, ajuda e atalhos.
 - **`markers.js`**: desenha os pontos no estilo de círculos com ícone, com prévia da capa do destino.
-- **`senses.js`**: voz (toca o MP3 gravado; sem ele, usa a melhor voz neural do sistema pela Web Speech API), bipe espacial com HRTF e vibração em níveis. Parte dessas ideias veio do projeto Ecos da Terra.
+- **`senses.js`**: voz (toca o MP3 gravado; sem ele, usa a melhor voz neural do sistema pela Web Speech API) e bipe espacial com HRTF. Parte dessas ideias veio do projeto Ecos da Terra.
 - **`ambiente.js`**: paisagens sonoras sintetizadas com Web Audio, que baixam para cerca de 20% enquanto a voz fala.
 - **`vr.js`**: carregado só quando `navigator.xr` suporta `immersive-vr`. Céu 360° com a versão leve da foto, pontos com o mesmo ícone, barra "‹ Ponto | Menu | Ponto ›" que acompanha o olhar, textos desenhados em canvas para os acentos aparecerem corretamente.
 
@@ -258,7 +257,7 @@ O site usa o Cloudflare Web Analytics. O script só é carregado quando há toke
 
 | Comando | O que verifica |
 |---|---|
-| `npm test` | Testes de unidade: schema e integridade dos tours, regras do editor, voz e vibração, som ambiente, sincronia texto e áudio da audiodescrição, assinatura das requisições ao R2. |
+| `npm test` | Testes de unidade: schema e integridade dos tours, regras do editor, voz, som ambiente, sincronia texto e áudio da audiodescrição, assinatura das requisições ao R2. |
 | `npm run validate` | Todos os `tour.json` contra o schema e as regras de integridade, com índice de acessibilidade. |
 | `npm run test:e2e` | Teste no navegador (Playwright + Chrome): menu, pontos, cartões, navegação, modo áudio e verificação automática WCAG 2 A/AA com axe-core. Não depende de rede: as fotos são trocadas por uma imagem gerada. |
 | `npm run test:editor` | Fluxo principal do editor no navegador. |

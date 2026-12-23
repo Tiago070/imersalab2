@@ -1,6 +1,6 @@
 /**
- * Canais não visuais do player: voz (audiodescrição), som espacial ("sonar") e vibração.
- * Ideias trazidas do projeto Ecos da Terra (Núcleo404): voz com fallback, vibração em níveis.
+ * Canais não visuais do player: voz (audiodescrição) e som espacial ("sonar").
+ * Ideias trazidas do projeto Ecos da Terra (Núcleo404): voz com fallback.
  */
 
 // ---------- Voz ----------
@@ -86,6 +86,7 @@ export function splitSentences(text) {
 
 let token = 0;
 let player;
+let pausada; // gravação interrompida porque a pessoa saiu da página
 
 export const speech = {
   get available() {
@@ -174,6 +175,17 @@ export const speech = {
       });
     });
   },
+  /** A pessoa saiu da página: a gravação pausa e continua na volta; a voz do aparelho não pausa direito no Android, então para. */
+  pausar() {
+    if (player && !player.paused) {
+      player.pause();
+      pausada = player;
+    } else this.stop();
+  },
+  retomar() {
+    if (pausada && pausada === player) player.play().catch(() => {});
+    pausada = null;
+  },
   stop() {
     token += 1;
     if (player) {
@@ -254,37 +266,5 @@ export function chime() {
     });
   } catch {
     /* ignore */
-  }
-}
-
-// ---------- Vibração ----------
-// Níveis do Ecos da Terra (pulso, em ms). O Safari do iPhone não tem a Vibration API;
-// no iOS 18+ um <input type="checkbox" switch> clicado gera o toque padrão do sistema (experimental).
-const PATTERNS = {
-  edge: [12, 40, 12],
-  event: [60, 40, 90],
-  navigation: [24, 50, 24],
-  info: [34],
-};
-let iosSwitch;
-export function haptic(kind = 'info') {
-  const pattern = PATTERNS[kind] ?? [24];
-  if (navigator.vibrate) {
-    navigator.vibrate(pattern);
-    return;
-  }
-  if (/iP(hone|ad|od)/.test(navigator.userAgent)) {
-    if (!iosSwitch) {
-      const label = document.createElement('label');
-      label.setAttribute('aria-hidden', 'true');
-      label.style.cssText = 'position:fixed;left:-9999px;opacity:0;pointer-events:none';
-      iosSwitch = document.createElement('input');
-      iosSwitch.type = 'checkbox';
-      iosSwitch.setAttribute('switch', '');
-      iosSwitch.tabIndex = -1;
-      label.append(iosSwitch);
-      document.body.append(label);
-    }
-    iosSwitch.click();
   }
 }
