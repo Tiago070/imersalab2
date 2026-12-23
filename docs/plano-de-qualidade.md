@@ -25,6 +25,7 @@ Roda em todo pull request; sem ela verde, a `main` não aceita o PR.
 | `npm run validate` | Todos os `tour.json` do repositório | nenhuma |
 | `npm run test:e2e` | Site e player do Campus Ceres, no computador e no celular | isolada |
 | `npm run test:editor` | Edição, exportação e publicação de um tour existente | GitHub e R2 simulados |
+| `npm run test:tema` | Modo claro e escuro: escolha, sistema, contraste no site e no editor | isolada |
 | `npm run test:tour-novo` | Criar um tour do zero, publicar, construir o site com ele, visitar e reabrir | GitHub e R2 simulados |
 | `npm run test:guia` | Tutorial, próximos passos, rascunho com IA e fila de revisão | Gemini simulado |
 | `npm run test:offline` | Baixar um tour, interromper, retomar, visitar sem internet, atualizar e apagar | dois servidores locais |

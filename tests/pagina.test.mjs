@@ -23,6 +23,9 @@ test('qualquer cor de marca mantém o contraste AA na página', () => {
     const v = variaveisDaMarca({ color: cor, accent: cor });
     assert.ok(contraste(v['--azul'], '#ffffff') >= 4.5, `texto branco sobre a cor principal ${cor}`);
     assert.ok(contraste(v['--azul'], v['--azul-claro']) >= 4.5, `cor principal sobre o fundo claro ${cor}`);
+    // Modo escuro: cor de texto sobre o tom da marca, e os textos comuns de base.css sobre o mesmo tom
+    for (const c of ['azul', 'laranja']) assert.ok(contraste(v[`--escuro-${c}-texto`], v[`--escuro-${c}-claro`]) >= 4.5, `${c} no modo escuro, marca ${cor}`);
+    assert.ok(contraste('#aeb9ca', v['--escuro-laranja-claro']) >= 4.5, `texto cinza no modo escuro, marca ${cor}`);
     assert.ok(contraste(v['--laranja'], v['--sobre-laranja']) >= 4.5, `botão ${cor}`);
     assert.ok(contraste(v['--laranja-realce'], v['--sobre-laranja']) >= 4.5, `botão com o mouse em cima ${cor}`);
     assert.ok(contraste(v['--laranja-texto'], v['--laranja-claro']) >= 4.5, `texto de destaque ${cor}`);

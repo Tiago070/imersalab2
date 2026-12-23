@@ -177,8 +177,9 @@ const axeSrc = readFileSync(new URL('../../node_modules/axe-core/axe.min.js', im
 /** Violações WCAG 2 A e AA da página, em texto. */
 export async function violacoes(page) {
   // No meio de uma animação de entrada o texto está transparente, e o contraste medido não é o que a pessoa vê.
+  // (Dentro de um menu recém-fechado a animação fica congelada e nunca termina: essas não contam.)
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
+    Promise.all(document.getAnimations().filter((x) => x.effect.target.checkVisibility() && Number.isFinite(x.effect.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
   );
   await page.addScriptTag({ content: axeSrc });
   return page.evaluate(async () =>

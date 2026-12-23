@@ -410,6 +410,8 @@ export function explicarErro(erro, tour) {
         ? `${campo(ultimo)} precisa estar no formato #1e3a8a`
         : ultimo === 'website'
         ? `${campo(ultimo)} precisa começar com https://`
+        : ultimo === 'href'
+        ? `${campo(ultimo)} precisa começar com https://, mailto: ou tel:`
         : /icon/.test(ultimo)
         ? `ícone inválido (use um nome da lista ou até 2 letras)`
         : `${campo(ultimo)} só pode ter letras minúsculas sem acento, números e hífens`;

@@ -118,7 +118,7 @@
 }
 .btn--vidro:hover {
   --btn-bg: #fff;
-  --btn-fg: var(--tinta);
+  --btn-fg: var(--tinta-fixa);
 }
 .imersivo__atalhos {
   display: flex;
@@ -283,7 +283,7 @@
   height: 68px;
   border-radius: 20px;
   background: linear-gradient(135deg, var(--laranja), #fb923c);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
   box-shadow: 0 12px 30px -10px rgb(249 115 22 / 0.8);
 }
 .sentido h3 {
@@ -362,13 +362,13 @@
 }
 .btn--contorno-azul {
   --btn-bg: transparent;
-  --btn-fg: var(--azul);
-  border-color: rgb(30 58 138 / 0.35);
+  --btn-fg: var(--azul-texto);
+  border-color: color-mix(in srgb, var(--azul-texto) 35%, transparent);
 }
 .btn--contorno-azul:hover {
   --btn-bg: var(--azul-claro);
   box-shadow: none;
-  color: var(--azul);
+  color: var(--azul-texto);
 }
 .subtitulo {
   margin: clamp(1.75rem, 4vw, 2.5rem) 0 1rem;
@@ -416,7 +416,7 @@
   overflow: hidden;
   border: 1px solid var(--borda);
   border-radius: var(--raio-lg);
-  background: #fff;
+  background: var(--superficie);
   box-shadow: var(--sombra);
 }
 @media (max-width: 820px) {
@@ -459,7 +459,7 @@
 }
 .tour-card__dados b {
   display: block;
-  color: var(--azul);
+  color: var(--azul-texto);
   font-size: 1.6rem;
   line-height: 1.1;
 }
@@ -481,7 +481,7 @@
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 6px solid #fff;
+  border: 6px solid var(--fundo);
   box-shadow:
     0 0 0 3px var(--laranja),
     var(--sombra-lg);
@@ -509,7 +509,7 @@
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--borda);
   border-radius: 999px;
-  background: #fff;
+  background: var(--superficie);
   color: var(--texto);
   font-weight: 600;
   font-size: 0.9rem;
@@ -594,7 +594,7 @@
   padding: clamp(1.5rem, 4vw, 2.25rem);
   border: 1px solid var(--borda);
   border-radius: var(--raio-lg);
-  background: #fff;
+  background: var(--superficie);
   box-shadow: var(--sombra);
 }
 .form h3 {
@@ -626,9 +626,9 @@
   width: 100%;
   min-height: 48px;
   padding: 0.65rem 0.9rem;
-  border: 1.5px solid #d1d5db;
+  border: 1.5px solid var(--borda-campo);
   border-radius: 12px;
-  background: #fff;
+  background: var(--superficie);
   color: var(--tinta);
   font: inherit;
   transition:
@@ -668,10 +668,10 @@
   min-height: 1.5em;
 }
 .form__status.ok {
-  color: #047857;
+  color: var(--ok);
 }
 .form__status.erro {
-  color: #b91c1c;
+  color: var(--erro);
 }
 
 /* ---------- Página do tour ---------- */
@@ -759,7 +759,7 @@
   padding: 1.4rem;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   color: var(--texto);
   text-decoration: none;
   box-shadow: var(--sombra-sm);
@@ -795,7 +795,7 @@ a.modo:hover {
 }
 .modo--info {
   background: var(--azul-claro);
-  border-color: #dbe4ff;
+  border-color: var(--borda);
 }
 
 .guia {
@@ -886,10 +886,10 @@ a.modo:hover {
 .atalhos dt {
   min-width: 2.2rem;
   padding: 0.15rem 0.45rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--borda-campo);
   border-bottom-width: 3px;
   border-radius: 6px;
-  background: #fff;
+  background: var(--superficie);
   font-family: ui-monospace, monospace;
   font-weight: 700;
   font-size: 0.85rem;
@@ -908,7 +908,7 @@ a.modo:hover {
   overflow: hidden;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   color: var(--texto);
   text-decoration: none;
   box-shadow: var(--sombra-sm);
@@ -944,7 +944,7 @@ a.modo:hover {
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 3px solid #fff;
+  border: 3px solid var(--superficie);
   border-radius: 50%;
   background: var(--laranja);
   color: var(--sobre-laranja);
@@ -1112,7 +1112,7 @@ a.modo:hover {
   padding: 1.5rem;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   box-shadow: var(--sombra-sm);
 }
 .pessoa img {
@@ -1121,7 +1121,7 @@ a.modo:hover {
   height: 88px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--laranja);
+  box-shadow: 0 0 0 3px var(--superficie), 0 0 0 5px var(--laranja);
 }
 .pessoa h3 {
   margin: 0;
@@ -1160,7 +1160,7 @@ a.modo:hover {
 }
 .cta h2 {
   margin: 0 0 0.25rem;
-  color: var(--tinta);
+  color: var(--tinta-fixa);
 }
 .cta p {
   margin: 0;
@@ -1186,8 +1186,24 @@ a.modo:hover {
 .pagina-tour {
   --foco: 3px solid var(--laranja-texto);
 }
+/* As cores da marca vêm no atributo style do <body>, já calculadas para os dois modos (src/shared/cores.js);
+   o !important é o que permite trocar um valor escrito no style. */
+[data-tema='escuro'] .pagina-tour {
+  --azul-texto: var(--escuro-azul-texto) !important;
+  --azul-claro: var(--escuro-azul-claro) !important;
+  --laranja-hover: var(--escuro-laranja-texto) !important;
+  --laranja-texto: var(--escuro-laranja-texto) !important;
+  --laranja-claro: var(--escuro-laranja-claro) !important;
+  --laranja-borda: var(--escuro-laranja-borda) !important;
+}
+/* Logo da instituição: não dá para saber as cores dela, então fica numa placa branca */
+[data-tema='escuro'] .marca--tour img {
+  padding: 4px 10px;
+  border-radius: var(--raio-sm);
+  background: #fff;
+}
 .pagina-tour .marca__nome {
-  color: var(--azul);
+  color: var(--azul-texto);
   font-size: 1.15rem;
   font-weight: 800;
 }

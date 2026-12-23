@@ -10,7 +10,7 @@ let site;
 let navegador;
 
 try {
-  site = await servir(4183);
+  site = await servir(4184);
   navegador = await abrirNavegador();
   const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: TELAS ? 2 : 1 });
   const page = await ctx.newPage();
@@ -19,7 +19,15 @@ try {
   page.on('pageerror', (e) => erros.push(e.message));
   page.on('dialog', (d) => d.accept());
   const tela = (nome) => (TELAS ? page.screenshot({ path: join(TELAS, `${nome}.png`) }) : null);
-  const semViolacoes = async (onde) => assert.deepEqual(await violacoes(page), [], `acessibilidade: ${onde}`);
+  /** Confere a tela atual no modo claro e no escuro. */
+  const semViolacoes = async (onde, nome) => {
+    for (const colorScheme of ['dark', 'light']) {
+      await page.emulateMedia({ colorScheme });
+      await page.waitForFunction((t) => document.documentElement.dataset.tema === t, colorScheme === 'dark' ? 'escuro' : 'claro');
+      assert.deepEqual(await violacoes(page), [], `acessibilidade (${colorScheme}): ${onde}`);
+      if (nome && colorScheme === 'dark') await tela(`${nome}-escuro`);
+    }
+  };
 
   const [a, b] = await gerarFotos(page, ['#1e3a8a', '#166534']);
   await isolarRede(ctx, a);
@@ -70,7 +78,7 @@ try {
     }
     await page.waitForTimeout(300);
     await tela(`2-tutorial-${vistos.length}`);
-    if (vistos.length === 2) await semViolacoes('tutorial no editor');
+    if (vistos.length === 2) await semViolacoes('tutorial no editor', '2-tutorial');
     const botao = await page.textContent('.tutorial .btn--primario');
     await page.click('.tutorial .btn--primario');
     if (botao === 'Entendi') break;
@@ -119,7 +127,7 @@ try {
   await page.fill('#ia-nome-1', 'Jardim');
   assert.ok(await enviar.isDisabled(), 'sem autorização, nada é enviado');
   await page.check('text=O local autorizou');
-  await semViolacoes('conferir antes de enviar');
+  await semViolacoes('conferir antes de enviar', '5-ia');
   await tela('5-ia-conferir');
   assert.equal(pedidos.length, 0);
   falhar = 'Jardim';
@@ -144,7 +152,7 @@ try {
   await page.waitForSelector('text=0 de 2 revisadas');
   await page.waitForSelector('.fila .psv-canvas');
   await page.waitForTimeout(800);
-  await semViolacoes('fila de revisão');
+  await semViolacoes('fila de revisão', '7-fila');
   await tela('7-fila');
   await page.fill('#f-ad', 'Texto corrigido por mim.');
   await page.click('.fila button[type=submit]');
