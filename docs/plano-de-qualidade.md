@@ -14,6 +14,7 @@ O que precisa ser verdade para uma versão ir ao ar, como cada item é verificad
 | 6 | Visitante preso numa versão antiga, ou tour baixado que não abre sem sinal | O service worker fica entre o site e a pessoa | `test:offline`, com os servidores desligados de verdade |
 | 7 | Texto de um tour virar código na página | O conteúdo vem de quem edita | `tests/pagina.test.mjs`; CSP conferida em `test:painel` |
 | 8 | Uma pessoa ver ou mudar o tour de outra | O painel tem várias pessoas | `test:painel`: cada rota chamada por quem não pode |
+| 9 | Foto ou texto ir para a IA sem a pessoa saber, ou rascunho de IA passar por revisado | Privacidade do local e confiança na audiodescrição | `test:guia`: nada é enviado sem o aviso confirmado; `npm test`: todo texto de IA entra como não revisado |
 
 ## Verificação automática
 
@@ -27,10 +28,11 @@ Roda em todo pull request; sem ela verde, a `main` não aceita o PR.
 | `npm run test:editor` | Edição, exportação e publicação de um tour existente | GitHub e R2 simulados |
 | `npm run test:tema` | Modo claro e escuro: escolha, sistema, contraste no site e no editor | isolada |
 | `npm run test:tour-novo` | Criar um tour do zero, publicar, construir o site com ele, visitar e reabrir | GitHub e R2 simulados |
+| `npm run test:guia` | Tutorial, próximos passos, rascunho com IA e fila de revisão | Gemini simulado |
 | `npm run painel:build && npm run test:painel` | Login, permissões, aprovação e site público, com os servidores rodando no computador | Access, GitHub e Cloudflare simulados |
 | `npm run test:offline` | Baixar um tour, interromper, retomar, visitar sem internet, atualizar e apagar | dois servidores locais |
 
-Os testes de publicação nunca tocam o GitHub nem o R2 de verdade. Por isso, a primeira publicação real de cada mudança no fluxo precisa ser acompanhada (item 4 abaixo).
+Os testes de publicação nunca tocam o GitHub nem o R2 de verdade, e os de IA nunca chamam o Gemini. Por isso, a primeira publicação real de cada mudança no fluxo precisa ser acompanhada (item 4 abaixo).
 
 ## Verificação manual
 

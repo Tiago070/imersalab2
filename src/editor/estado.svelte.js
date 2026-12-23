@@ -22,6 +22,9 @@ export const ed = $state({
   pontoId: null,
   aba: 'cena', // tour | pagina | roteiros | cena | ponto
   posicionando: null, // null | 'navigation' | 'info' (próximo clique na 360° cria um ponto)
+  destinoNovo: null, // cena a que o ponto em posicionamento vai levar, quando já se sabe
+  revisando: false, // fila de revisão aberta no lugar das três colunas
+  avisosIA: {}, // o que a IA pediu para conferir: { [cenaId]: { alertas, duvidas } }
   salvoEm: null,
   carregando: true,
   aviso: '',
@@ -86,6 +89,27 @@ export function refazer() {
   aplicar(futuro.pop());
 }
 
+// ------------------------------------------------------------------ avisos da IA
+
+// Ficam fora do tour.json: são lembretes para quem revisa, não conteúdo do tour.
+const chaveAvisos = (chave) => `imersalab-avisos-ia:${chave}`;
+function lerAvisosIA(chave) {
+  try {
+    return JSON.parse(localStorage.getItem(chaveAvisos(chave))) ?? {};
+  } catch {
+    return {};
+  }
+}
+/** Guarda (ou, sem `aviso`, apaga) os lembretes de uma cena. */
+export function guardarAvisoIA(cenaId, aviso = null) {
+  if (aviso && (aviso.alertas.length || aviso.duvidas.length)) ed.avisosIA[cenaId] = { alertas: aviso.alertas, duvidas: aviso.duvidas };
+  else delete ed.avisosIA[cenaId];
+  try {
+    if (Object.keys(ed.avisosIA).length) localStorage.setItem(chaveAvisos(ed.chave), JSON.stringify(ed.avisosIA));
+    else localStorage.removeItem(chaveAvisos(ed.chave));
+  } catch {} // sem espaço: os lembretes valem até fechar a página
+}
+
 // ------------------------------------------------------------------ abrir
 
 function abrirTour(tour, { aviso = '', chave = novaChave(), base = null, salvoEm = null } = {}) {
@@ -106,6 +130,8 @@ function abrirTour(tour, { aviso = '', chave = novaChave(), base = null, salvoEm
   ed.cenaId = tour.scenes.some((s) => s.id === tour.tour.startScene) ? tour.tour.startScene : tour.scenes[0]?.id ?? null;
   ed.pontoId = null;
   ed.posicionando = null;
+  ed.revisando = false;
+  ed.avisosIA = lerAvisosIA(chave);
   ed.aba = ed.cenaId ? 'cena' : 'tour';
   ed.aviso = aviso;
   // O endereço acompanha o tour aberto: recarregar a página volta para ele.
@@ -206,6 +232,7 @@ export async function listarTours() {
 }
 
 export async function excluirRascunho(chave) {
+  localStorage.removeItem(chaveAvisos(chave));
   await apagarRascunho(chave);
 }
 
@@ -327,9 +354,7 @@ export function avisoDasFotos({ fora, ilegiveis }) {
 
 /** Guarda como capa da página a direção indicada de uma foto 360°. */
 export async function definirCapa(tour, cena, vista) {
-  const endereco = await urlVisivel(cena.media.srcLow ?? cena.media.src);
-  if (!endereco) throw new Error('A foto desta cena não está neste navegador.');
-  const bmp = await createImageBitmap(await (await fetch(endereco)).blob());
+  const bmp = await createImageBitmap(await fotoDaCena(cena));
   const blob = await vistaDa360(bmp, vista);
   bmp.close?.();
   tour.tour.page ??= {};
@@ -465,6 +490,15 @@ export function miniatura(chave) {
     filaMiniaturas = miniaturas.get(chave);
   }
   return miniaturas.get(chave);
+}
+
+/** O conteúdo da foto de uma cena, na versão leve quando houver. */
+export async function fotoDaCena(cena) {
+  const url = await urlVisivel(cena.media.srcLow ?? cena.media.src);
+  if (!url) throw new Error('A foto desta cena não está neste navegador.');
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Não consegui baixar a foto (${res.status}).`);
+  return res.blob();
 }
 
 /** URL utilizável no navegador para um campo de mídia (resolve "local:"). */

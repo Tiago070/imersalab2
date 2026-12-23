@@ -38,6 +38,8 @@ jobs:
         run: npm run test:tema
       - name: Teste de um tour novo, da criação à página
         run: npm run test:tour-novo
+      - name: Teste do tutorial, da IA e da fila de revisão
+        run: npm run test:guia
       - name: Teste do painel com o servidor
         run: npm run painel:build && npm run test:painel
       - name: Teste do tour sem internet

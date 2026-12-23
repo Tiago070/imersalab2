@@ -77,6 +77,13 @@ export const isolarRede = (ctx, jpeg) =>
       : route.abort(),
   );
 
+/** Marca o tutorial como já visto: ele cobre a tela e tem teste próprio. */
+export const semTutorial = (ctx) => ctx.addInitScript(() => {
+  try {
+    localStorage.setItem('imersalab:tutorial', '["inicio","editor"]');
+  } catch {} // about:blank não tem localStorage
+});
+
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 
 /**
@@ -170,8 +177,9 @@ const axeSrc = readFileSync(new URL('../../node_modules/axe-core/axe.min.js', im
 /** Violações WCAG 2 A e AA da página, em texto. */
 export async function violacoes(page) {
   // No meio de uma animação de entrada o texto está transparente, e o contraste medido não é o que a pessoa vê.
+  // (Dentro de um menu recém-fechado a animação fica congelada e nunca termina: essas não contam.)
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
+    Promise.all(document.getAnimations().filter((x) => x.effect.target.checkVisibility() && Number.isFinite(x.effect.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
   );
   await page.evaluate(axeSrc); // sem <script>: a CSP do painel o recusaria
   return page.evaluate(async () =>

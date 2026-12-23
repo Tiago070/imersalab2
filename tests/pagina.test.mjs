@@ -111,7 +111,7 @@ test('próximos passos: cena sem caminho, e tudo feito no fim', () => {
   for (const s of t.scenes) s.a11y.audioDescription = { text: 'x', reviewed: true, source: 'human' };
   t.tour.page = { intro: 'Oi' };
   t.routes = [{ ...novoRoteiro(t), scenes: ['entrada'] }];
-  assert.equal(feitos({ publicado: 'abc' }).length, 6);
+  assert.equal(feitos({ publicado: 'abc' }).length, 7);
   assert.deepEqual(proximosPassos(novoTour()).filter((p) => p.feito), []);
 });
 

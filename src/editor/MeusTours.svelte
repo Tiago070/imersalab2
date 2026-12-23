@@ -6,7 +6,7 @@
   import { tourHomeUrl } from '../shared/tour.js';
   import { PAINEL } from '../shared/painel.js';
 
-  let { onnovo, onimportar, onavisar } = $props();
+  let { onnovo, onimportar, onavisar, ontutorial } = $props();
   let tours = $state(null);
   let falhas = $state([]);
   let abrindo = $state('');
@@ -57,8 +57,9 @@
   <div class="meus-tours__cab">
     <h1>Meus tours</h1>
     <div class="linha--botoes">
+      <button type="button" class="link" onclick={ontutorial}>Ver o tutorial</button>
       <button type="button" class="btn" onclick={onimportar}>Importar…</button>
-      <button type="button" class="btn btn--primario" onclick={() => onnovo(new Set((tours ?? []).map((t) => t.id)))} disabled={!tours}>+ Novo tour</button>
+      <button type="button" class="btn btn--primario" id="novo-tour" onclick={() => onnovo(new Set((tours ?? []).map((t) => t.id)))} disabled={!tours}>+ Novo tour</button>
     </div>
   </div>
   {#each falhas as f (f)}<p class="nota nota--alerta" role="alert">{f}</p>{/each}
@@ -95,7 +96,7 @@
         </li>
       {/each}
     </ul>
-    {#if PAINEL}<p class="nota">O que você edita fica neste navegador até usar Publicar › Gravar no servidor.</p>{/if}
-    <p class="nota">Rascunhos ficam só neste navegador. Para levar a outro computador ou guardar uma cópia, abra o tour e use Exportar › Pacote .zip; depois, Importar.</p>
+    {#if PAINEL}<p class="nota">O que você edita fica neste navegador até usar o botão Gravar.</p>{/if}
+    <p class="nota">Rascunhos ficam só neste navegador. Para levar a outro computador ou guardar uma cópia, abra o tour e use Mais › Exportar pacote .zip; depois, Importar.</p>
   {/if}
 </main>
