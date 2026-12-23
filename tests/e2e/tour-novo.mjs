@@ -20,7 +20,7 @@ let navegador;
 
 /** Cópia do projeto com o tour integrado, construída com o mesmo comando do deploy. */
 function construirCom(tourJson) {
-  for (const p of ['index.html', 'package.json', 'vite.config.js', 'editor', 'termos', 'privacidade', 'player', 'public', 'schema', 'scripts', 'src', 'tours']) cpSync(join(RAIZ, p), join(copia, p), { recursive: true });
+  for (const p of ['index.html', 'package.json', 'package-lock.json', 'vite.config.js', 'editor', 'termos', 'privacidade', 'player', 'public', 'schema', 'scripts', 'src', 'tours']) cpSync(join(RAIZ, p), join(copia, p), { recursive: true });
   symlinkSync(join(RAIZ, 'node_modules'), join(copia, 'node_modules'), 'dir');
   mkdirSync(join(copia, 'public/tours/museu-da-cidade'), { recursive: true });
   writeFileSync(join(copia, CAMINHO), tourJson);

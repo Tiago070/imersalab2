@@ -1110,6 +1110,13 @@ dialog *,
 .ajuda li {
   margin-bottom: 0.5rem;
 }
+.ajuda__legal {
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+}
+.ajuda__legal a {
+  color: #fff;
+}
 .ajuda b {
   color: #fff;
 }

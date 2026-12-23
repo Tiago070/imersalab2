@@ -7,6 +7,7 @@ import { manifestoDoTour, preencherModelo } from '../src/shared/modelo-pagina.js
 import { novoTour, novaCena, novoRoteiro, removerParada, removerCena, moverItem, cenasIsoladas, proximosPassos, explicarErro, prepararExportacao, locaisNaoSuportados, compararTours } from '../src/editor/modelo.js';
 import { checkIntegrity } from '../src/shared/integrity.js';
 import { ehBranchDoTour } from '../src/shared/github.js';
+import { pacotesDoSite, textoDasLicencas } from '../scripts/vite-licencas.mjs';
 
 const modelo = readFileSync(new URL('../tours/modelo/index.html', import.meta.url), 'utf8');
 
@@ -140,4 +141,15 @@ test('id reservado é recusado; branch de um tour não se confunde com a de outr
   assert.match(checkIntegrity(t)[0], /reservado/);
   assert.ok(ehBranchDoTour('editor/museu-20261223-1015', 'museu'));
   assert.ok(!ehBranchDoTour('editor/museu-novo-20261223-1015', 'museu'));
+});
+
+test('licencas.txt traz o aviso das bibliotecas que vão no site e não as de desenvolvimento', () => {
+  const pacotes = pacotesDoSite();
+  for (const nome of ['three', 'aframe', 'svelte', 'lucide-static', '@photo-sphere-viewer/core', '@fontsource-variable/inter']) {
+    assert.ok(pacotes.includes(`node_modules/${nome}`), nome);
+  }
+  assert.ok(!pacotes.includes('node_modules/playwright-core'));
+  const texto = textoDasLicencas();
+  assert.match(texto, /three\.js authors/i);
+  assert.match(texto, /SIL OPEN FONT LICENSE/i);
 });
