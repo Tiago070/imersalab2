@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { contraste, textoSobre, variaveisDaMarca } from '../src/shared/cores.js';
 import { cabecaDaPagina, corpoDaPagina, estiloDaPagina, url } from '../src/shared/pagina-tour.js';
-import { manifestoDoTour, preencherModelo } from '../scripts/vite-tours.mjs';
+import { manifestoDoTour, preencherModelo } from '../src/shared/modelo-pagina.js';
 import { novoTour, novaCena, novoRoteiro, removerParada, removerCena, moverItem, cenasIsoladas, proximosPassos, explicarErro, prepararExportacao, locaisNaoSuportados, compararTours } from '../src/editor/modelo.js';
 import { checkIntegrity } from '../src/shared/integrity.js';
 import { ehBranchDoTour } from '../src/shared/github.js';

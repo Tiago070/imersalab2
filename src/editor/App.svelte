@@ -26,6 +26,7 @@
   import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
   import { PAINEL, SAIR, sessao } from '../shared/painel.js';
+  import { noServidor, gravarNoServidor, publicarNoServidor } from './servidor.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
   import { iconHtml, hotspotIconName } from '../player/markers.js';
@@ -64,6 +65,7 @@
   $effect(() => {
     ed.tour;
     trilha = [];
+    publicadoNoPainel = null;
   });
   let dialogoPublicar = $state();
   let mudancas = $state(null); // resultado de compararTours
@@ -304,7 +306,8 @@
     }
   }
   function publicarOuConectar() {
-    if (ed.github) publicarNoGithub();
+    if (noServidor()) publicarNoPainel();
+    else if (ed.github) publicarNoGithub();
     else if (PAINEL) avisar('Só o administrador publica. Seu rascunho continua salvo neste navegador.');
     else dialogoGithub.showModal();
   }
@@ -442,8 +445,41 @@
     }
   }
 
+  // ------------------------------------------------------------ servidor do painel
+  let publicadoNoPainel = $state(null); // { situacao, url }
+  async function comServidor(fn) {
+    if (lendoFotos) return avisar('Espere o editor terminar de ler as fotos.');
+    publicando = true;
+    publicadoNoPainel = null;
+    try {
+      await fn(async (t) => confirm(t), (t) => (mensagem = t));
+    } catch (err) {
+      avisar(err.message);
+    } finally {
+      publicando = false;
+    }
+  }
+  const gravarNoPainel = () =>
+    comServidor(async (confirmar, progresso) => {
+      if (await gravarNoServidor(confirmar, progresso)) avisar('Gravado no servidor. Você pode continuar de outro computador.');
+    });
+  function publicarNoPainel() {
+    if (resultado.erros.length) {
+      verProblemas = true;
+      return avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar.`);
+    }
+    if (!confirm(`Publicar "${ed.tour.tour.title}"? As mudanças vão para o site${sessao.papel === 'admin' ? ' agora.' : '. Na primeira vez, o administrador precisa aprovar.'}`)) return;
+    comServidor(async (confirmar, progresso) => {
+      const r = await publicarNoServidor(confirmar, progresso);
+      if (!r) return;
+      mensagem = '';
+      ed.aviso = '';
+      publicadoNoPainel = r;
+    });
+  }
+
   async function descartarRascunho() {
-    if (!confirm(`Descartar o rascunho e abrir de novo o tour "${ed.tour.tour.title}" como está publicado? As mudanças não publicadas se perdem.`)) return;
+    if (!confirm(`Descartar o rascunho e abrir de novo o tour "${ed.tour.tour.title}" como está ${noServidor() ? 'gravado no servidor? O que não foi gravado se perde' : 'publicado? As mudanças não publicadas se perdem'}.`)) return;
     try {
       await voltarAoPublicado();
     } catch (err) {
@@ -554,6 +590,7 @@
       <p class="ed-topo__tour"></p>
       {#if PAINEL}
         <span class="ed-topo__salvo">{sessao.nome || sessao.email}</span>
+        {#if sessao.papel === 'admin'}<a class="btn" href="{BASE}painel/">Administração</a>{/if}
         <a class="btn" href={SAIR}>Sair</a>
       {:else if ed.github}
         <button type="button" class="btn" onclick={desconectar}>Desconectar do GitHub</button>
@@ -587,7 +624,8 @@
       {/if}
       <div class="ed-topo__fim" id="ver-publicar">
         <button type="button" class="btn" onclick={() => verNoPlayer(cena ? { scene: cena.id } : {})} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>
-        <button type="button" class="btn btn--primario" onclick={publicarOuConectar} disabled={publicando || carregandoMudancas} title="Mostra o que mudou antes de abrir o pull request">{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando…' : 'Publicar'}</button>
+        {#if noServidor()}<button type="button" class="btn" onclick={gravarNoPainel} disabled={publicando} title={arquivosNovos ? `Envia também ${arquivosNovos} arquivo(s) novo(s)` : 'Guarda o rascunho no servidor'}>Gravar</button>{/if}
+        <button type="button" class="btn btn--primario" onclick={publicarOuConectar} disabled={publicando || carregandoMudancas} title={noServidor() ? 'Grava e publica no site' : 'Mostra o que mudou antes de abrir o pull request'}>{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando…' : 'Publicar'}</button>
         <details class="menu-suspenso menu-suspenso--direita">
           <summary class="btn">Mais</summary>
           <div class="menu-suspenso__lista">
@@ -595,20 +633,28 @@
             <p>Cópia do tour</p>
             <button type="button" onclick={() => exportar('zip')}>Exportar pacote .zip (com as fotos novas)</button>
             <button type="button" onclick={() => exportar('json')}>Exportar só o tour.json</button>
-            {#if ed.base?.sha}<button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>{/if}
-            <p>{PAINEL ? 'GitHub e arquivos' : 'Conexões deste navegador'}</p>
-            {#if ed.github}
-              <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">GitHub: ver PRs abertos</a>
-              {#if PAINEL}
+            {#if ed.base?.servidor}<button type="button" onclick={descartarRascunho}>Descartar mudanças e voltar ao gravado</button>
+            {:else if ed.base?.sha}<button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>{/if}
+            {#if noServidor()}
+              <!-- Tours do painel não passam pelo GitHub. -->
+            {:else if PAINEL}
+              {#if ed.github}
+                <p>Tour do repositório</p>
+                <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">GitHub: ver PRs abertos</a>
                 <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s)</button>
-              {:else if r2}
+              {/if}
+            {:else if ed.github}
+              <p>Conexões deste navegador</p>
+              <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">GitHub: ver PRs abertos</a>
+              {#if r2}
                 <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s) ao R2</button>
                 <button type="button" onclick={desconectarR2}>Fotos e sons: desconectar R2</button>
               {:else}
                 <button type="button" onclick={() => dialogoR2.showModal()}>Fotos e sons: conectar ao R2…</button>
               {/if}
-              {#if !PAINEL}<button type="button" onclick={desconectar}>GitHub: desconectar</button>{/if}
-            {:else if !PAINEL}
+              <button type="button" onclick={desconectar}>GitHub: desconectar</button>
+            {:else}
+              <p>Conexões deste navegador</p>
               <button type="button" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub…</button>
             {/if}
             <button type="button" onclick={desconectarIA}>IA: esquecer a chave do Gemini</button>
@@ -646,6 +692,17 @@
           Quando você integrar o PR (depois que o teste "build" passar), {ed.base?.sha ? 'o site é atualizado' : 'o tour entra no ar'} em <a href={tourHomeUrl(ed.tour.tour.id)} target="_blank" rel="noopener">{location.origin}{tourHomeUrl(ed.tour.tour.id)}</a>.
         </span>
         <button type="button" class="link" onclick={() => (linkPr = null)} aria-label="Fechar aviso">Fechar</button>
+      </p>
+    {:else if publicadoNoPainel}
+      <p class="ed-aviso ed-aviso--ok" role="status">
+        <span>
+          {#if publicadoNoPainel.situacao === 'publicado'}
+            Publicado em <a href={publicadoNoPainel.url} target="_blank" rel="noopener">{publicadoNoPainel.url}</a>. Pode levar até um minuto para aparecer.
+          {:else}
+            Enviado para aprovação. O tour entra no ar em {publicadoNoPainel.url} quando o administrador aprovar; depois disso, suas mudanças vão direto.
+          {/if}
+        </span>
+        <button type="button" class="link" onclick={() => (publicadoNoPainel = null)} aria-label="Fechar aviso">Fechar</button>
       </p>
     {:else if ed.aviso || mensagem}
       {@render aviso()}

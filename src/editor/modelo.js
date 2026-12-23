@@ -181,7 +181,7 @@ export function cenasIsoladas(tour) {
  * `ir` diz ao editor que tarefa abrir: uma aba (com cena e campo), escolher fotos, ligar uma cena,
  * escrever descrições, revisar ou publicar.
  */
-export function proximosPassos(tour, base = null) {
+export function proximosPassos(tour, base = null, ondePublicar = 'Abre um pull request no GitHub') {
   const n = tour.scenes.length;
   const semFoto = tour.scenes.filter((s) => !s.media.src);
   const isoladas = n ? cenasIsoladas(tour) : [];
@@ -196,7 +196,7 @@ export function proximosPassos(tour, base = null) {
     passo('revisar', 'Revisar as descrições', n > 0 && !semRevisao.length, n ? `${semRevisao.length} sem revisão humana` : 'Depois das fotos', n ? { revisar: true } : { fotos: true }),
     passo('pagina', 'Personalizar a página do tour', Boolean(tour.tour.page?.intro?.trim()), 'Frase de abertura, logo e cores', { aba: 'pagina', foco: 'pg-intro' }),
     passo('roteiro', 'Montar um roteiro (opcional)', roteiros.length > 0, 'Um percurso guiado, parada por parada', { aba: 'roteiros' }),
-    passo('publicar', 'Publicar', Boolean(base?.sha || base?.publicado), 'Abre um pull request no GitHub', { publicar: true }),
+    passo('publicar', 'Publicar', Boolean(base?.sha || base?.publicado), ondePublicar, { publicar: true }),
   ];
 }
 

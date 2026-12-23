@@ -10,13 +10,14 @@ import { tourUrl } from '../shared/tour.js';
 import { IDS_RESERVADOS } from '../shared/integrity.js';
 import { novoTour, novaCena, prepararParaEdicao, limpar } from './modelo.js';
 import { temToken, lerTourDoGithub, lerTourPorSha, shaNaMain, publicarTour, listarToursDoGithub, prsDoEditor, ehBranchDoTour } from '../shared/github.js';
+import { PAINEL, sessao, pedir } from '../shared/painel.js';
 import { medirFoto, vistaDa360 } from './fotos.js';
 import { mesclar3 } from './mesclar.js';
 
 export const ed = $state({
   tour: null, // null = tela "Meus tours"
   chave: null, // chave do rascunho no navegador
-  base: null, // versão publicada de que o rascunho partiu: { id, sha, publicado, pr }
+  base: null, // de onde o rascunho partiu: { id, sha, publicado, pr } (repositório) ou { id, servidor, revisao, gravado } (painel)
   cenaId: null,
   pontoId: null,
   aba: 'cena', // tour | pagina | roteiros | cena | ponto
@@ -187,9 +188,11 @@ async function indiceDoSite() {
 export async function listarTours() {
   const falhas = [];
   const tentar = (p, padrao) => p.catch((err) => (falhas.push(err.message), padrao));
-  const [indice, rascunhos, naMain, prs] = await Promise.all([
-    tentar(indiceDoSite(), []),
+  const [indice, rascunhos, doServidor, naMain, prs] = await Promise.all([
+    // Os tours do repositório só o administrador do painel pode editar.
+    PAINEL && sessao.papel !== 'admin' ? [] : tentar(indiceDoSite(), []),
     listarRascunhos(),
+    PAINEL ? tentar(pedir('/api/tours'), []) : [],
     temToken() ? tentar(listarToursDoGithub(), []) : [],
     temToken() ? tentar(prsDoEditor(), []) : [],
   ]);
@@ -197,6 +200,9 @@ export async function listarTours() {
     indice.map((t) => [t.id, { id: t.id, titulo: t.title, instituicao: t.institution, cenas: t.scenes, capa: t.cover, paginaPropria: t.paginaPropria, noSite: true }]),
   );
   for (const id of naMain) if (!publicados.has(id)) publicados.set(id, { id, titulo: id, instituicao: '', cenas: null, capa: '', noSite: false });
+  for (const t of doServidor) {
+    publicados.set(t.id, { ...t, servidor: true, noSite: Boolean(t.versao), dono: t.dono.id === sessao.id ? '' : t.dono.nome });
+  }
   const lista = [];
   const comRascunho = new Set();
   for (const r of rascunhos) {
@@ -243,7 +249,20 @@ export async function abrirRascunho(chave) {
       return;
     }
   }
+  // O mesmo no painel: sem mudanças desde a última gravação, vale o que está no servidor.
+  if (PAINEL && r.base?.servidor && r.base.gravado === (await resumoHash(limpar(r.tour)))) {
+    const t = await pedir(`/api/tours/${r.base.id}`, { aceitar404: true }).catch(() => null);
+    if (t && t.revisao !== r.base.revisao) {
+      await abrirDoServidor(t);
+      await apagarRascunho(r.chave);
+      return;
+    }
+  }
   abrirTour(r.tour, { chave: r.chave, base: r.base ?? null, salvoEm: r.salvoEm });
+}
+
+async function abrirDoServidor(t) {
+  abrirTour(t.tour, { base: { id: t.id, servidor: true, revisao: t.revisao, ...(t.versao && { publicado: 'sim' }) } });
 }
 
 /** Abre um tour pelo id: continua o rascunho dele, se houver, ou parte da versão publicada. */
@@ -255,6 +274,8 @@ export async function abrirPublicado(id) {
 
 /** Abre a versão publicada: direto da main pelo GitHub quando há token (mais atual), senão do site. */
 export async function abrirDoSite(id) {
+  const doPainel = PAINEL && (await pedir(`/api/tours/${id}`, { aceitar404: true }));
+  if (doPainel) return abrirDoServidor(doPainel);
   if (temToken()) {
     const r = await lerTourDoGithub(id, 'main');
     if (!r) throw new Error(`O tour "${id}" não existe na main do repositório.`);
@@ -355,7 +376,7 @@ export async function criarTour(dados, progresso) {
   navigator.storage?.persist?.(); // pede ao navegador para não apagar o rascunho por falta de espaço
 }
 
-async function resumoHash(tour) {
+export async function resumoHash(tour) {
   const dados = new TextEncoder().encode(JSON.stringify(tour));
   return emHex(await crypto.subtle.digest('SHA-256', dados));
 }

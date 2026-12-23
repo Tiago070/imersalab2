@@ -59,6 +59,8 @@ try {
   ok('sem login válido e cadastro, nada abre, nem arquivo estático');
 
   const eu = await (await pedir('/api/eu')).json();
+  assert.ok(eu.id);
+  delete eu.id;
   assert.deepEqual(eu, { nome: 'Administrador', email: ADMIN, papel: 'admin', github: true });
   ok('o administrador geral é criado no primeiro acesso, sem depender de maiúsculas');
 

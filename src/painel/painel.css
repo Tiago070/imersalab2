@@ -1,0 +1,273 @@
+/* Administração: as mesmas cores do editor (base.css), inclusive no modo escuro. */
+body.painel {
+  background: var(--fundo-suave);
+  color: var(--texto);
+}
+.painel .btn {
+  --btn-bg: var(--superficie);
+  --btn-fg: var(--tinta);
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--borda);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.painel .btn:hover {
+  --btn-bg: var(--laranja-claro);
+  box-shadow: none;
+  transform: none;
+}
+.painel .btn--primario {
+  --btn-bg: var(--laranja);
+  --btn-fg: var(--sobre-laranja);
+  border-color: var(--laranja);
+}
+.painel .btn--primario:hover {
+  --btn-bg: var(--laranja-realce);
+}
+.painel .btn--icone {
+  width: 40px;
+  padding: 0;
+}
+.painel .p-perigo {
+  --btn-fg: var(--erro);
+  color: var(--erro);
+}
+.p-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--borda);
+  background: var(--superficie);
+}
+.p-topo nav {
+  display: flex;
+  gap: 0.5rem;
+}
+.p-topo__marca {
+  color: var(--tinta);
+  text-decoration: none;
+}
+.p-corpo {
+  width: min(960px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1.25rem 0 4rem;
+}
+.p-corpo section {
+  margin-top: 1.75rem;
+}
+.p-corpo h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+.p-corpo h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  overflow-wrap: anywhere;
+}
+.p-abas {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+.p-abas button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--cinza);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.p-abas button[aria-current] {
+  border-color: var(--laranja);
+  color: var(--tinta);
+}
+.p-conta {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--laranja);
+  color: var(--sobre-laranja);
+  font-size: 0.8rem;
+}
+.p-lista {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+.p-item > div:first-child {
+  flex: 1 1 280px;
+}
+.p-item--destaque {
+  border-color: var(--laranja);
+}
+.p-item p {
+  margin: 0.25rem 0 0;
+  color: var(--cinza);
+  font-size: 0.92rem;
+}
+.p-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.p-nota,
+.p-vazio {
+  color: var(--cinza);
+  font-size: 0.92rem;
+}
+.p-selo {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--azul-claro);
+  color: var(--azul-texto);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.p-selo--ok {
+  background: var(--ok-claro);
+  color: var(--ok);
+}
+.p-selo--erro {
+  background: var(--erro-claro);
+  color: var(--erro);
+}
+.p-aviso:not(.sr-only) {
+  padding: 0.7rem 1rem;
+  border-radius: var(--raio-sm);
+  background: var(--ok-claro);
+  color: var(--tinta);
+}
+.p-aviso.p-aviso--erro {
+  background: var(--erro-claro);
+}
+.p-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+.p-form > div {
+  flex: 1 1 220px;
+}
+.painel label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--tinta);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.painel :is(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-sm);
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+}
+.p-convite {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+.p-convite pre {
+  padding: 0.75rem;
+  border-radius: var(--raio-sm);
+  background: var(--fundo-suave);
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.p-mais {
+  position: relative;
+}
+.p-mais > summary {
+  list-style: none;
+}
+.p-mais > summary::-webkit-details-marker {
+  display: none;
+}
+.p-mais > div {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 210px;
+  padding: 0.3rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+.p-mais > div button {
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.p-mais > div button:hover {
+  background: var(--laranja-claro);
+}
+.p-dialogo {
+  width: min(480px, 100% - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+}
+.p-dialogo::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+.p-dialogo h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+.p-tabela {
+  overflow-x: auto;
+}
+.p-tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.p-tabela :is(th, td) {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -14,7 +14,10 @@
     "run_worker_first": true
   },
   "d1_databases": [{ "binding": "DB", "database_name": "imersalab", "migrations_dir": "migracoes" }],
-  "r2_buckets": [{ "binding": "MIDIA_PUBLICA", "bucket_name": "imersalab-midia" }],
+  "r2_buckets": [
+    { "binding": "TOURS", "bucket_name": "imersalab-tours" }, // privado: rascunhos, versões e mídia dos tours do painel
+    { "binding": "MIDIA_PUBLICA", "bucket_name": "imersalab-midia" } // público: mídia dos tours do repositório
+  ],
   "vars": {
     "REPO": "Tiago070/imersalab2",
     "MIDIA_URL": "https://pub-e8d26ff32e4d4f429a3defa8e18aa4da.r2.dev"

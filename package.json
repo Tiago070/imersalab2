@@ -18,7 +18,7 @@
     "test:tour-novo": "node tests/e2e/tour-novo.mjs",
     "test:guia": "node tests/e2e/guia.mjs",
     "test:offline": "node tests/e2e/offline.mjs",
-    "test:painel": "node tests/e2e/painel.mjs"
+    "test:painel": "node tests/e2e/painel.mjs && node tests/e2e/painel-tours.mjs"
   },
   "author": "Tiago Cardoso Ferreira",
   "license": "MIT",
@@ -39,6 +39,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "ajv": "^8.17.1",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "lucide-static": "^1.89.0",
     "playwright-core": "^1.57.0",
     "sharp": "^0.35.6",

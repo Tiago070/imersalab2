@@ -20,6 +20,7 @@ Uma decisão não é apagada quando muda: cria-se um ADR novo que a substitui, e
 | [0012](0012-tour-sem-internet-so-a-pedido.md) | Tour sem internet baixado só a pedido do visitante | Aceita |
 | [0013](0013-rascunho-com-gemini-gratuito.md) | Rascunho de textos com o Gemini gratuito, com revisão humana | Aceita |
 | [0014](0014-painel-com-servidor-na-cloudflare.md) | Painel com servidor na Cloudflare e login pelo Access | Aceita |
+| [0015](0015-tours-de-terceiros-fora-do-repositorio.md) | Tours de outras pessoas ficam na Cloudflare, não no repositório | Aceita |
 
 Modelo para um ADR novo:
 
