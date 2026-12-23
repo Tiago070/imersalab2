@@ -3,6 +3,8 @@
 const BASE = import.meta.env.BASE_URL;
 
 export const tourUrl = (id) => `${BASE}tours/${encodeURIComponent(id)}/tour.json`;
+/** Endereço absoluto de um arquivo do tour; os relativos partem da pasta do tour.json. */
+export const arquivoDoTour = (id, url) => new URL(url, new URL(`${BASE}tours/${encodeURIComponent(id)}/`, location.href)).href;
 export const playerUrl = (tourId, params = {}) => {
   const q = new URLSearchParams({ tour: tourId, ...params });
   return `${BASE}player/?${q}`;

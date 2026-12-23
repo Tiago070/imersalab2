@@ -16,7 +16,7 @@
   } from './estado.svelte.js';
   import { verificarToken, guardarToken, esquecerToken, REPO } from '../shared/github.js';
   import { lerConfigR2, guardarConfigR2, esquecerConfigR2, testarR2, PADRAO as R2_PADRAO } from '../shared/r2.js';
-  import { enviarFotosNovas, contarFotosNovas } from './fotos.js';
+  import { enviarArquivosNovos, contarArquivosNovos } from './fotos.js';
   import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
   import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
@@ -61,7 +61,7 @@
   let mudancas = $state(null); // resultado de compararTours
   let descricaoMudanca = $state('');
   let carregandoMudancas = $state(false);
-  const fotosNovas = $derived(ed.tour ? contarFotosNovas(ed.tour) : 0);
+  const arquivosNovos = $derived(ed.tour ? contarArquivosNovos(ed.tour) : 0);
 
   const cena = $derived(cenaAtual());
   const ponto = $derived(pontoAtual());
@@ -299,7 +299,7 @@
     } else {
       avisar('Montando o pacote…');
       const r = await exportarPacote(t);
-      avisar(`Pacote baixado com ${r.fotos} foto(s) nova(s)` + (r.faltando.length ? `; ${r.faltando.length} não estavam neste navegador.` : '.'));
+      avisar(`Pacote baixado com ${r.fotos} arquivo(s) novo(s)` + (r.faltando.length ? `; ${r.faltando.length} não estavam neste navegador.` : '.'));
     }
   }
 
@@ -334,8 +334,8 @@
       avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar: o teste do GitHub recusaria o tour.`);
       return;
     }
-    if (fotosNovas && !r2) {
-      avisar(`Há ${fotosNovas} foto(s) nova(s) só neste navegador. Conecte o R2 (menu GitHub > Fotos: conectar ao R2) para enviá-las junto com a publicação.`);
+    if (arquivosNovos && !r2) {
+      avisar(`Há ${arquivosNovos} foto(s) ou som(ns) novo(s) só neste navegador. Conecte o R2 (menu GitHub > Fotos e sons: conectar ao R2) para enviá-los junto com a publicação.`);
       return;
     }
     // Primeiro mostra o que vai mudar em relação ao que está no ar.
@@ -343,7 +343,7 @@
     try {
       const publicado = await lerTourDoGithub(ed.tour.tour.id, 'main');
       mudancas = publicado ? compararTours(publicado.tour, $state.snapshot(ed.tour)) : { novo: true, total: 1, tour: [], novas: [], removidas: [], alteradas: [] };
-      if (mudancas.total === 0 && !fotosNovas) {
+      if (mudancas.total === 0 && !arquivosNovos) {
         avisar('Nada para publicar: o rascunho está igual ao tour que está no ar.');
         return;
       }
@@ -362,7 +362,7 @@
     publicando = true;
     linkPr = null;
     try {
-      if (fotosNovas) await enviarFotos();
+      if (arquivosNovos) await enviarFotos();
       const resumo = [descricaoMudanca.trim(), mudancas && !mudancas.novo ? `Mudanças:\n${resumoEmTexto(mudancas)}` : 'Tour novo.'].filter(Boolean).join('\n\n');
       const r = await publicar(async (t) => confirm(t), resumo);
       if (!r) return;
@@ -412,7 +412,7 @@
     avisar('Chave do R2 removida deste navegador. Para revogar de vez, apague o token no painel da Cloudflare.');
   }
   async function enviarFotos() {
-    const n = await enviarFotosNovas(ed.tour, r2, (t) => (mensagem = t));
+    const n = await enviarArquivosNovos(ed.tour, r2, (t) => (mensagem = t));
     avisar(`${n} arquivo(s) enviado(s) ao R2. O tour já aponta para os endereços públicos.`);
   }
   async function enviarFotosAgora() {
@@ -522,10 +522,10 @@
             <button type="button" onclick={publicarNoGithub} disabled={publicando || carregandoMudancas}>{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando com o publicado…' : 'Publicar (abre um PR)'}</button>
             <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">Ver PRs abertos</a>
             {#if r2}
-              <button type="button" onclick={enviarFotosAgora} disabled={publicando || !fotosNovas}>Fotos: enviar {fotosNovas} nova(s) ao R2</button>
-              <button type="button" onclick={desconectarR2}>Fotos: desconectar R2</button>
+              <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s) ao R2</button>
+              <button type="button" onclick={desconectarR2}>Fotos e sons: desconectar R2</button>
             {:else}
-              <button type="button" onclick={() => dialogoR2.showModal()}>Fotos: conectar ao R2…</button>
+              <button type="button" onclick={() => dialogoR2.showModal()}>Fotos e sons: conectar ao R2…</button>
             {/if}
             {#if ed.base?.sha}<button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>{/if}
             <button type="button" onclick={desconectar}>Desconectar deste navegador</button>
@@ -729,7 +729,7 @@
           {#each mudancas.alteradas as x (x.titulo)}<li><b>{x.titulo}:</b> {x.itens.join('; ')}</li>{/each}
         </ul>
       {/if}
-      {#if fotosNovas}<p class="nota">{fotosNovas} foto(s) nova(s) serão enviadas ao R2 antes.</p>{/if}
+      {#if arquivosNovos}<p class="nota">{arquivosNovos} arquivo(s) novo(s) (fotos e sons) serão enviados ao R2 antes.</p>{/if}
       <div class="campo">
         <label for="pub-desc">O que você mudou (vai no PR, opcional)</label>
         <textarea id="pub-desc" rows="3" bind:value={descricaoMudanca} placeholder="Ex.: reposicionei os pontos do Bloco E e corrigi o texto da biblioteca"></textarea>

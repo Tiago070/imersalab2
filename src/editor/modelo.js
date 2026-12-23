@@ -76,7 +76,7 @@ export function ajustarTipo(p) {
     p.target ??= '';
   } else {
     delete p.target;
-    if (['info', 'media', 'sensory-bridge'].includes(p.type)) p.card ??= { title: p.label, text: '' };
+    if (['info', 'media', 'sound', 'sensory-bridge'].includes(p.type)) p.card ??= { title: p.label, text: '' };
   }
   return p;
 }
@@ -195,10 +195,51 @@ export function proximosPassos(tour, base = null) {
   ];
 }
 
-const extensao = (nome, padrao = 'jpg') => {
+/** Formatos aceitos, com o tipo que o servidor precisa declarar. */
+export const TIPOS_DE_AUDIO = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', wav: 'audio/wav' };
+const TIPOS = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', ...TIPOS_DE_AUDIO };
+
+/** Extensão normalizada de um arquivo; o que não for conhecido é tratado como JPEG. */
+export const extensao = (nome) => {
   const e = String(nome).split('?')[0].split('.').pop().toLowerCase();
-  return ['jpg', 'jpeg', 'png', 'webp'].includes(e) ? (e === 'jpeg' ? 'jpg' : e) : padrao;
+  return Object.hasOwn(TIPOS, e) ? e : 'jpg';
 };
+export const tipoDoArquivo = (nome) => TIPOS[extensao(nome)];
+
+/**
+ * Campos de mídia que vão ao R2 como estão, sem gerar versões menores (a foto 360° e a capa da cena são à parte).
+ * Um lugar só para a contagem, o envio, o pacote .zip e o scripts/migrar-r2.mjs.
+ * @returns {Array<{ dono: object, campo: string, destino: string, nome: string }>}
+ *   destino = caminho dentro da pasta do tour, sem extensão; nome = como chamar o arquivo para a pessoa.
+ */
+export function midiasAvulsas(tour) {
+  const lista = [];
+  const incluir = (dono, campo, destino, nome) => dono?.[campo] && lista.push({ dono, campo, destino, nome });
+  incluir(tour.tour, 'logo', 'pagina/logo', 'logo');
+  incluir(tour.tour.page, 'cover', 'pagina/capa', 'capa da página');
+  for (const s of tour.scenes) {
+    const pasta = `cenas/${s.id}`;
+    incluir(s.a11y?.audioDescription, 'audio', `${pasta}/audiodescricao`, `audiodescrição de "${s.title}"`);
+    incluir(s.ambientSound, 'src', `${pasta}/som`, `som de "${s.title}"`);
+    for (const h of s.hotspots ?? []) {
+      incluir(h.card, 'image', `${pasta}/${h.id}`, `imagem do ponto "${h.label}"`);
+      incluir(h.card, 'audio', `${pasta}/${h.id}`, `áudio do ponto "${h.label}"`);
+    }
+  }
+  return lista;
+}
+
+/**
+ * A voz gerada pelo projeto (audiodescricao/<cena>.mp3, na pasta do tour) lê o título e a descrição.
+ * Quando um deles muda, ela diria o texto antigo: sai, e o player usa a voz do aparelho até regravar.
+ * Gravações enviadas por quem edita ficam; só a pessoa sabe se ainda servem.
+ */
+export function retirarVozDesatualizada(cena) {
+  const ad = cena.a11y?.audioDescription;
+  if (!ad?.audio?.startsWith('audiodescricao/')) return false;
+  delete ad.audio;
+  return true;
+}
 
 /**
  * Prepara o pacote de exportação: o tour limpo, com cada foto nova apontando para o caminho
@@ -215,20 +256,18 @@ export function prepararExportacao(tourEditado) {
     arquivos.push({ caminho: `midia/${id}/${relativo}`, chave });
     return `${LOCAL}${relativo}`;
   };
-  if (ehLocal(tour.tour.logo)) tour.tour.logo = levar(tour.tour.logo, `pagina/logo.${extensao(tour.tour.logo)}`);
-  if (ehLocal(tour.tour.page?.cover)) tour.tour.page.cover = levar(tour.tour.page.cover, `pagina/capa.${extensao(tour.tour.page.cover)}`);
   for (const s of tour.scenes) {
     const pasta = `cenas/${s.id}`;
     if (ehLocal(s.media.src)) s.media.src = levar(s.media.src, `${pasta}/360.jpg`);
     if (ehLocal(s.media.thumb)) s.media.thumb = levar(s.media.thumb, `${pasta}/capa-original`);
-    for (const h of s.hotspots ?? []) {
-      if (ehLocal(h.card?.image)) h.card.image = levar(h.card.image, `${pasta}/${h.id}.${extensao(h.card.image)}`);
-    }
+  }
+  for (const { dono, campo, destino } of midiasAvulsas(tour)) {
+    if (ehLocal(dono[campo])) dono[campo] = levar(dono[campo], `${destino}.${extensao(dono[campo])}`);
   }
   return { tour, arquivos };
 }
 
-/** Caminhos "local:" que o migrar-r2 não sabe enviar (só fotos de cena, capas, imagens de cartão, logo e capa da página). */
+/** Caminhos "local:" que o migrar-r2 não sabe enviar (hoje, só o vídeo de cartão). */
 export function locaisNaoSuportados(tour) {
   const ruins = [];
   const visitar = (v, caminho) => {
@@ -237,7 +276,7 @@ export function locaisNaoSuportados(tour) {
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) visitar(x, `${caminho}/${k}`);
   };
   visitar(tour, '');
-  const ok = /^\/(tour\/(logo|page\/cover)|scenes\/\d+\/(media\/(src|thumb)|hotspots\/\d+\/card\/image))$/;
+  const ok = /^\/(tour\/(logo|page\/cover)|scenes\/\d+\/(media\/(src|thumb)|ambientSound\/src|a11y\/audioDescription\/audio|hotspots\/\d+\/card\/(image|audio)))$/;
   return ruins.filter((c) => !ok.test(c));
 }
 

@@ -24,7 +24,7 @@ const LEIA_ME = (id, n) => `Pacote exportado pelo editor do ImersaLab
 
 1. Extraia este .zip na pasta do projeto (ex.: C:\\dev\\imersalab2), aceitando substituir arquivos.
    - public/tours/${id}/tour.json  é o tour
-   - midia/${id}/cenas/...          são as ${n} foto(s) nova(s)
+   - midia/${id}/cenas/...          são os ${n} arquivo(s) novo(s)
 2. No terminal, na pasta do projeto:
      node scripts/migrar-r2.mjs ${id}            prepara as versões menores e as capas (confira em midia/)
      node scripts/migrar-r2.mjs ${id} --enviar   envia ao Cloudflare R2 e troca "local:" pelas URLs públicas

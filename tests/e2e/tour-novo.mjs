@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ok, servir, abrirNavegador, gerarFotos, isolarRede, simularGithub, simularR2, violacoes } from './apoio.mjs';
+import { ok, servir, abrirNavegador, gerarFotos, gerarWav, isolarRede, simularGithub, simularR2, violacoes } from './apoio.mjs';
 
 const RAIZ = process.cwd();
 const TELAS = process.env.TELAS; // pasta para guardar capturas (opcional)
@@ -102,6 +102,42 @@ try {
   await page.waitForSelector('.passos li.feito:has-text("Ligar as cenas")');
   ok('"Próximos passos" aponta a cena sem caminho e reconhece quando todas estão ligadas');
 
+  // ---------------------------------------------------------------- sons
+  const wav = (name, hz) => ({ name, mimeType: 'audio/wav', buffer: gerarWav(1, hz) });
+  await cena('Entrada').click();
+  await page.click('summary:has-text("Som ambiente")');
+  await page.selectOption('#c-som', 'patio');
+  await page.click('text=Ouvir este som');
+  await page.waitForSelector('text=Parar o som');
+  assert.equal(await page.evaluate(() => localStorage.getItem('imersalab:som')), null, 'ouvir no editor não pode ligar o som de quem visita');
+  await cena('Sala principal').click();
+  assert.equal(await page.inputValue('#c-som'), '');
+  await page.selectOption('#c-som', 'gravacao');
+  await page.setInputFiles('[aria-label="Arquivo: Gravação"]', { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('oi') });
+  await page.waitForSelector('text=Use um arquivo MP3');
+  await page.setInputFiles('[aria-label="Arquivo: Gravação"]', { name: 'falso.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from('não é som') });
+  await page.waitForSelector('text=não conseguiu abrir este áudio');
+  await page.setInputFiles('[aria-label="Arquivo: Gravação"]', wav('sala.wav', 220));
+  await page.waitForSelector('audio[aria-label="Ouvir: Gravação"]');
+  await page.check('text=Gravado no próprio local');
+  if (!(await page.locator('#c-ad').count())) await page.click('text=+ Escrever audiodescrição');
+  await page.fill('#c-ad', 'Uma sala ampla, com luz natural.');
+  await page.setInputFiles('[aria-label^="Arquivo: Gravação da audiodescrição"]', wav('voz.wav', 330));
+  await page.waitForSelector('audio[aria-label^="Ouvir: Gravação da audiodescrição"]');
+  await semViolacoes(page, 'cena com sons');
+  await tela(page, '3b-sons');
+  await page.click('.ed-painel__corpo >> text=+ Informação');
+  const caixa = await page.locator('.ed-viewer__psv').boundingBox();
+  await page.mouse.click(caixa.x + caixa.width * 0.35, caixa.y + caixa.height * 0.5);
+  await page.waitForSelector('#p-rotulo');
+  await page.fill('#p-rotulo', 'Sino antigo');
+  await page.selectOption('#p-tipo', 'sound');
+  await page.fill('#p-ctitulo', 'Sino antigo');
+  await page.fill('#p-ctexto', 'Três badaladas de um sino de bronze.');
+  await page.setInputFiles('[aria-label="Arquivo: Áudio"]', wav('sino.wav', 660));
+  await page.waitForSelector('audio[aria-label="Ouvir: Áudio"]');
+  ok('sons: paisagem gerada, gravação do local, audiodescrição gravada e ponto de som; arquivo ruim é recusado');
+
   // ---------------------------------------------------------------- roteiro
   await page.click('[role=tab]:has-text("Roteiros")');
   await page.click('text=+ Novo roteiro');
@@ -151,7 +187,7 @@ try {
   await page.waitForSelector('text=Desconectar do GitHub');
   await page.click('[aria-label="Continuar Museu da Cidade"]');
   await page.click('summary:has-text("GitHub")');
-  await page.click('text=Fotos: conectar ao R2');
+  await page.click('text=Fotos e sons: conectar ao R2');
   await page.fill('#r2-conta', 'conta-teste');
   await page.fill('#r2-id', 'chave');
   await page.fill('#r2-segredo', 'segredo');
@@ -172,6 +208,18 @@ try {
   assert.ok(!texto.includes('local:'), 'tour publicado não pode ter foto só do navegador');
   assert.match(tour.tour.logo, /\/museu-da-cidade\/pagina\/logo-[0-9a-f]{10}\.jpg$/);
   assert.match(tour.tour.page.cover, /\/museu-da-cidade\/pagina\/capa-[0-9a-f]{10}\.jpg$/);
+  const cenaSala = tour.scenes.find((s) => s.id === 'sala-principal');
+  const pontoSino = cenaSala.hotspots.find((h) => h.type === 'sound');
+  assert.deepEqual(tour.scenes.find((s) => s.id === 'entrada').ambientSound, { src: 'sintetico:patio', volume: 0.5, recordedOnSite: false });
+  assert.equal(cenaSala.ambientSound.recordedOnSite, true);
+  for (const [url, re] of [
+    [cenaSala.ambientSound.src, /\/cenas\/sala-principal\/som-[0-9a-f]{10}\.wav$/],
+    [cenaSala.a11y.audioDescription.audio, /\/cenas\/sala-principal\/audiodescricao-[0-9a-f]{10}\.wav$/],
+    [pontoSino.card.audio, /\/cenas\/sala-principal\/[a-z0-9-]+-[0-9a-f]{10}\.wav$/],
+  ]) {
+    assert.match(url, re);
+    assert.equal(r2.get(new URL(url).pathname.slice(1)).tipo, 'audio/wav');
+  }
   assert.deepEqual(tour.routes[0].scenes, ['entrada', 'jardim', 'sala-principal']);
   assert.ok([...r2.keys()].every((k) => k.startsWith('museu-da-cidade/')), `arquivos fora da pasta do tour: ${[...r2.keys()]}`);
   await page.click('text=← Meus tours');
@@ -201,6 +249,12 @@ try {
   await visita.click('.hero-tour >> text=Iniciar o tour');
   await visita.waitForFunction(() => document.querySelector('#cena-titulo')?.textContent === 'Entrada');
   await visita.waitForSelector('.hs-marker');
+  await visita.goto(`${siteNovo.base}player/?tour=museu-da-cidade&scene=sala-principal`);
+  await visita.waitForSelector('.hs-marker');
+  await visita.click('#btn-pontos');
+  await visita.click('.ponto:has-text("Sino antigo")');
+  await visita.waitForFunction(() => document.querySelector('#cartao-texto audio')?.currentTime > 0);
+  await visita.click('#cartao [data-close]');
   await visita.click('#voltar-inicio');
   await visita.waitForSelector('h1:has-text("Museu da Cidade")');
   await visita.close();

@@ -5,7 +5,7 @@
 //   cenas/<id>/360-4k.jpg     versão leve para celular, 4096 px de largura
 //   cenas/<id>/capa.jpg       prévia 640x400 (a capa que já existia ou um recorte da própria 360°)
 //   cenas/<id>/<ponto>.jpg    imagens dos cartões de informação
-// e, da página do tour, pagina/logo.* e pagina/capa.* quando vierem do editor.
+// e, quando vierem do editor, os sons da cena e a logo e a capa da página (pagina/).
 //
 // Uso (na pasta do projeto, no seu computador):
 //   npx wrangler login                                  (uma vez; abre o navegador para autorizar)
@@ -23,6 +23,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
+import { midiasAvulsas, tipoDoArquivo } from '../src/editor/modelo.js';
 
 const run = promisify(execFile);
 const BUCKET = process.env.R2_BUCKET ?? 'imersalab-midia';
@@ -125,9 +126,8 @@ async function prepararCena(s) {
 }
 
 async function enviar(chave, arquivo) {
-  const tipo = arquivo.endsWith('.png') ? 'image/png' : arquivo.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
   const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-  await run(npx, ['wrangler', 'r2', 'object', 'put', `${BUCKET}/${chave}`, '--file', arquivo, '--content-type', tipo,
+  await run(npx, ['wrangler', 'r2', 'object', 'put', `${BUCKET}/${chave}`, '--file', arquivo, '--content-type', tipoDoArquivo(arquivo),
     '--cache-control', 'public,max-age=604800', '--remote'], { shell: process.platform === 'win32' });
 }
 
@@ -166,9 +166,9 @@ for (const [i, s] of tour.scenes.entries()) {
   console.log('ok');
 }
 
-// Logo e capa da página do tour: só as que o editor marcou como "local:".
-for (const [dono, campo] of [[tour.tour, 'logo'], [tour.tour.page, 'cover']]) {
-  if (!dono?.[campo]?.startsWith('local:')) continue;
+// Logo, capa da página e sons: só os que o editor marcou como "local:". As imagens dos cartões já foram com a cena.
+for (const { dono, campo } of midiasAvulsas(tour)) {
+  if (campo === 'image' || !dono[campo].startsWith('local:')) continue;
   const relativo = dono[campo].slice('local:'.length);
   const arquivo = await baixar(dono[campo], join(pasta, relativo));
   bytes += (await stat(arquivo)).size;

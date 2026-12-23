@@ -6,7 +6,7 @@ import '@photo-sphere-viewer/markers-plugin/index.css';
 import '../styles/base.css';
 import '../styles/player.css';
 
-import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl } from '../shared/tour.js';
+import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl, arquivoDoTour } from '../shared/tour.js';
 import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
@@ -323,8 +323,11 @@ function openCard(h) {
   }
   if (card.audio) {
     const a = document.createElement('audio');
-    a.src = card.audio;
+    a.src = arquivoDoTour(tourId, card.audio);
     a.controls = true;
+    a.setAttribute('aria-label', `Áudio: ${card.title}`);
+    // Quem abre um ponto de som quer ouvi-lo; no modo áudio, a voz do cartão vem antes.
+    a.autoplay = h.type === 'sound' && !state.audioMode;
     text.append(a);
   }
   const link = $('#cartao-link');
@@ -411,7 +414,7 @@ async function describeScene() {
     return speech.generation === gen && state.scene === scene;
   };
   // A gravação já traz o título e a descrição; endereços relativos partem da pasta do tour.json.
-  const url = new URL(ad.audio, new URL(`${import.meta.env.BASE_URL}tours/${tourId}/`, location.href)).href;
+  const url = arquivoDoTour(tourId, ad.audio);
   if (!(await step(() => speech.play(url, `${head}. ${body}`)))) return;
   // As saídas dependem de para onde a pessoa está olhando, então vão na voz do aparelho,
   // e só no modo áudio-guiado (quem só pediu a descrição ouve apenas a gravação).
