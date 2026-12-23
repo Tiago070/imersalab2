@@ -53,6 +53,7 @@ const CABECALHOS = {
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'SAMEORIGIN',
   'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=31536000',
   'x-robots-tag': 'noindex',
 };
 

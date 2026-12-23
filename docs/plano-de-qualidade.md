@@ -14,6 +14,7 @@ O que precisa ser verdade para uma versão ir ao ar, como cada item é verificad
 | 6 | Visitante preso numa versão antiga, ou tour baixado que não abre sem sinal | O service worker fica entre o site e a pessoa | `test:offline`, com os servidores desligados de verdade |
 | 7 | Texto de um tour virar código na página | O conteúdo vem de quem edita | `tests/pagina.test.mjs`; CSP conferida em `test:painel` |
 | 8 | Uma pessoa ver ou mudar o tour de outra | O painel tem várias pessoas | `test:painel`: cada rota chamada por quem não pode |
+| 10 | Pedido de exclusão que não apaga tudo, ou conta de nuvem inesperada | LGPD e serviço gratuito | `test:painel`: exclusão da conta, cópia dos dados, limites com envios simultâneos |
 | 9 | Foto ou texto ir para a IA sem a pessoa saber, ou rascunho de IA passar por revisado | Privacidade do local e confiança na audiodescrição | `test:guia`: nada é enviado sem o aviso confirmado; `npm test`: todo texto de IA entra como não revisado |
 
 ## Verificação automática

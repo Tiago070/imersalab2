@@ -297,7 +297,10 @@ export async function enviarMidia(ctx) {
   const t = await tourDaPessoa(ctx, params.id);
   const chave = `midia/${t.id}/${params.resto}`;
   const { dados, tipo } = await receberArquivo(req, `${t.id}/${params.resto}`);
-  await reservarEspaco(env, { chave, tour: t, bytes: dados.byteLength });
+  // O nome leva o código do conteúdo, então um arquivo guardado nunca muda: a foto aprovada é a que fica no ar.
+  const guardado = await env.TOURS.head(chave);
+  await reservarEspaco(env, { chave, tour: t, bytes: guardado?.size ?? dados.byteLength });
+  if (guardado) return json({ url: `${url.origin}/${chave}` });
   await env.TOURS.put(chave, dados, { httpMetadata: { contentType: tipo } });
   return json({ url: `${url.origin}/${chave}` }, 201);
 }

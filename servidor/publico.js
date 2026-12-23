@@ -47,6 +47,7 @@ export default {
     }
     const r = new Response(res.body, res);
     r.headers.set('x-content-type-options', 'nosniff');
+    r.headers.set('strict-transport-security', 'max-age=31536000');
     r.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
     if (!r.headers.has('content-security-policy')) r.headers.set('content-security-policy', CSP);
     return r;

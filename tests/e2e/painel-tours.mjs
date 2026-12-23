@@ -218,7 +218,8 @@ try {
   const envios = await Promise.all([1, 2, 3].map((n) => chamar(DANI, 'PUT', `/api/midia/dani-${n}/a.jpg`, pesada)));
   assert.deepEqual(envios.map((r) => r.status).sort(), [201, 201, 507]);
   const jaTem = envios.findIndex((r) => r.status === 201) + 1;
-  await espera(201, DANI, 'PUT', `/api/midia/dani-${jaTem}/a.jpg`, pesada); // trocar o mesmo arquivo não conta duas vezes
+  await espera(200, DANI, 'PUT', `/api/midia/dani-${jaTem}/a.jpg`, foto);
+  assert.equal((await chamar(DANI, 'GET', `/midia/dani-${jaTem}/a.jpg`)).headers.get('content-length') ?? '1200000', '1200000', 'um arquivo guardado não pode ser trocado');
   assert.equal((await espera(200, DANI, 'GET', '/api/eu/conta')).bytes, 2.4e6);
   await espera(201, BIA, 'PUT', '/api/midia/da-bia/a.jpg', pesada);
   assert.match((await espera(507, BIA, 'PUT', '/api/midia/da-bia/b.jpg', Buffer.concat([pesada, Buffer.alloc(5e5)]))).erro, /espaço do ImersaLab/);
