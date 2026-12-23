@@ -148,6 +148,10 @@ export async function simularR2(ctx) {
 const axeSrc = readFileSync(new URL('../../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 /** Violações WCAG 2 A e AA da página, em texto. */
 export async function violacoes(page) {
+  // No meio de uma animação de entrada o texto está transparente, e o contraste medido não é o que a pessoa vê.
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
+  );
   await page.addScriptTag({ content: axeSrc });
   return page.evaluate(async () =>
     (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
