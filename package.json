@@ -9,13 +9,16 @@
     "build": "npm run validate && vite build",
     "preview": "vite preview",
     "validate": "node scripts/validate-tours.mjs",
+    "painel:build": "node scripts/servidor.mjs build",
+    "painel:publicar": "node scripts/servidor.mjs publicar",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "node tests/e2e/smoke.mjs",
     "test:editor": "node tests/e2e/editor.mjs",
     "test:tema": "node tests/e2e/tema.mjs",
     "test:tour-novo": "node tests/e2e/tour-novo.mjs",
     "test:guia": "node tests/e2e/guia.mjs",
-    "test:offline": "node tests/e2e/offline.mjs"
+    "test:offline": "node tests/e2e/offline.mjs",
+    "test:painel": "node tests/e2e/painel.mjs"
   },
   "author": "Tiago Cardoso Ferreira",
   "license": "MIT",

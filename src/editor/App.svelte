@@ -25,6 +25,7 @@
   import { novaCena, novoPonto, cenasIsoladas, semRevisaoHumana, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
   import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
+  import { PAINEL, SAIR, sessao } from '../shared/painel.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
   import { iconHtml, hotspotIconName } from '../player/markers.js';
@@ -304,6 +305,7 @@
   }
   function publicarOuConectar() {
     if (ed.github) publicarNoGithub();
+    else if (PAINEL) avisar('Só o administrador publica. Seu rascunho continua salvo neste navegador.');
     else dialogoGithub.showModal();
   }
   /** Abre a tarefa de um item dos próximos passos (ver proximosPassos em modelo.js). */
@@ -550,7 +552,10 @@
     <header class="ed-topo">
       {@render marca()}
       <p class="ed-topo__tour"></p>
-      {#if ed.github}
+      {#if PAINEL}
+        <span class="ed-topo__salvo">{sessao.nome || sessao.email}</span>
+        <a class="btn" href={SAIR}>Sair</a>
+      {:else if ed.github}
         <button type="button" class="btn" onclick={desconectar}>Desconectar do GitHub</button>
       {:else}
         <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
@@ -591,17 +596,19 @@
             <button type="button" onclick={() => exportar('zip')}>Exportar pacote .zip (com as fotos novas)</button>
             <button type="button" onclick={() => exportar('json')}>Exportar só o tour.json</button>
             {#if ed.base?.sha}<button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>{/if}
-            <p>Conexões deste navegador</p>
+            <p>{PAINEL ? 'GitHub e arquivos' : 'Conexões deste navegador'}</p>
             {#if ed.github}
               <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">GitHub: ver PRs abertos</a>
-              {#if r2}
+              {#if PAINEL}
+                <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s)</button>
+              {:else if r2}
                 <button type="button" onclick={enviarFotosAgora} disabled={publicando || !arquivosNovos}>Fotos e sons: enviar {arquivosNovos} novo(s) ao R2</button>
                 <button type="button" onclick={desconectarR2}>Fotos e sons: desconectar R2</button>
               {:else}
                 <button type="button" onclick={() => dialogoR2.showModal()}>Fotos e sons: conectar ao R2…</button>
               {/if}
-              <button type="button" onclick={desconectar}>GitHub: desconectar</button>
-            {:else}
+              {#if !PAINEL}<button type="button" onclick={desconectar}>GitHub: desconectar</button>{/if}
+            {:else if !PAINEL}
               <button type="button" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub…</button>
             {/if}
             <button type="button" onclick={desconectarIA}>IA: esquecer a chave do Gemini</button>
