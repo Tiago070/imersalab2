@@ -259,7 +259,10 @@ try {
   await visita.waitForSelector('h1:has-text("Museu da Cidade")');
   await visita.close();
   const indice = await (await fetch(`${siteNovo.base}tours/index.json`)).json();
-  assert.deepEqual(indice.map((t) => [t.id, t.paginaPropria]).sort(), [['campus-ceres', true], ['museu-da-cidade', false]]);
+  // Só os dois tours deste teste: o repositório pode ter outros, publicados pelo editor.
+  const paginaPropria = Object.fromEntries(indice.map((t) => [t.id, t.paginaPropria]));
+  assert.equal(paginaPropria['campus-ceres'], true);
+  assert.equal(paginaPropria['museu-da-cidade'], false);
   ok('com o tour.json do PR, o build gera a página e o player abre o tour novo');
 
   // ---------------------------------------------------------------- reabrir, com a main já alterada por outro PR
