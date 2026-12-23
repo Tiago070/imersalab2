@@ -260,6 +260,7 @@ O site usa o Cloudflare Web Analytics. O script só é carregado quando há toke
 | `npm run validate` | Todos os `tour.json` contra o schema e as regras de integridade, com índice de acessibilidade. |
 | `npm run test:e2e` | Teste no navegador (Playwright + Chrome): menu, pontos, cartões, navegação, modo áudio e verificação automática WCAG 2 A/AA com axe-core. Não depende de rede: as fotos são trocadas por uma imagem gerada. |
 | `npm run test:editor` | Fluxo principal do editor no navegador. |
+| `npm run test:tour-novo` | Um tour novo do começo ao fim: criar, publicar (GitHub e R2 simulados), construir o site com ele, visitar e reabrir. |
 
 O workflow [`pages.yml`](.github/workflows/pages.yml) roda tudo isso em cada pull request e em cada push na `main`; só publica quando a `main` passa. A `main` é protegida: toda mudança entra por pull request com o check `build` verde, sem force-push. O repositório tem secret scanning com push protection e alertas do Dependabot ativados.
 
@@ -275,6 +276,7 @@ npm run build        # valida os tours e gera dist/
 npm run preview      # serve o build em http://localhost:4173/imersalab2/
 npm run test:e2e
 npm run test:editor
+npm run test:tour-novo
 ```
 
 Publicação em outro endereço: `BASE_PATH=/meu-caminho/ npm run build` (use `BASE_PATH=/` para um domínio próprio). No GitHub, em *Settings > Pages*, a origem deve ser **GitHub Actions**.
@@ -304,8 +306,9 @@ As decisões importantes estão registradas como ADRs (*Architecture Decision Re
 | [0008](docs/adr/0008-som-ambiente-sintetico-provisorio.md) | Som ambiente sintético enquanto não há gravações |
 | [0009](docs/adr/0009-sem-login-falso-e-publicacao-por-pull-request.md) | Sem login falso; publicação de tours por pull request |
 | [0010](docs/adr/0010-licencas-mit-e-cc-by-nc.md) | Código MIT, conteúdo CC BY-NC 4.0 |
+| [0011](docs/adr/0011-pagina-do-tour-gerada-no-build.md) | Página de cada tour gerada no build |
 
-Outros documentos: [`docs/editor.md`](docs/editor.md) (uso interno do editor), [`docs/som-ambiente.md`](docs/som-ambiente.md), [`docs/fontes-descricoes-ceres.md`](docs/fontes-descricoes-ceres.md) e [`docs/documento-academico-v2.md`](docs/documento-academico-v2.md) (histórico da versão anterior, com backend PHP, mantido só como registro).
+Outros documentos: [`docs/plano-de-qualidade.md`](docs/plano-de-qualidade.md), [`docs/editor.md`](docs/editor.md) (uso interno do editor), [`docs/som-ambiente.md`](docs/som-ambiente.md), [`docs/fontes-descricoes-ceres.md`](docs/fontes-descricoes-ceres.md) e [`docs/documento-academico-v2.md`](docs/documento-academico-v2.md) (histórico da versão anterior, com backend PHP, mantido só como registro).
 
 ## Limitações conhecidas
 

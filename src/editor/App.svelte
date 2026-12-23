@@ -4,23 +4,29 @@
   import FormTour from './FormTour.svelte';
   import FormCena from './FormCena.svelte';
   import FormPonto from './FormPonto.svelte';
+  import FormPagina from './FormPagina.svelte';
+  import FormRoteiros from './FormRoteiros.svelte';
+  import MeusTours from './MeusTours.svelte';
+  import NovoTour from './NovoTour.svelte';
+  import Passos from './Passos.svelte';
+  import Capa from './Capa.svelte';
   import {
     ed, cenaAtual, pontoAtual, iniciar, registrarMudanca, historico, desfazer, refazer,
-    abrirDoSite, abrirArquivo, abrirNovo, guardarFoto, publicar,
+    abrirArquivo, voltarAoPublicado, irParaLista, salvarAgora, criarCenas, avisoDasFotos, definirCapa, publicar,
   } from './estado.svelte.js';
   import { verificarToken, guardarToken, esquecerToken, REPO } from '../shared/github.js';
   import { lerConfigR2, guardarConfigR2, esquecerConfigR2, testarR2, PADRAO as R2_PADRAO } from '../shared/r2.js';
   import { enviarFotosNovas, contarFotosNovas } from './fotos.js';
   import { novaCena, novoPonto, idLivre, removerCena, pontosQueLevamA, pontoDeVolta, compararTours, resumoEmTexto, normalizarYaw, arred } from './modelo.js';
-  import { thumbUrl } from '../shared/tour.js';
+  import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
-  import { salvarRascunho } from '../shared/rascunho.js';
   import { iconHtml, hotspotIconName } from '../player/markers.js';
 
   const BASE = import.meta.env.BASE_URL;
-  const TOURS_DO_SITE = [{ id: 'campus-ceres', nome: 'Tour do Campus Ceres' }];
+  // Páginas feitas à mão no código (tours/<id>/index.html); os outros tours usam a página gerada.
+  const PAGINAS_PROPRIAS = new Set(Object.keys(import.meta.glob('../../tours/*/index.html', { query: '?url' })).map((c) => c.split('/').at(-2)));
 
   let viewer = $state();
   let resultado = $state({ erros: [], avisos: [], acessibilidade: { score: 0, done: 0, total: 0 } });
@@ -28,13 +34,15 @@
   let busca = $state('');
   let rotulos = $state(true);
   let mensagem = $state('');
-  let inputJson;
-  let inputFotos;
+  let inputArquivo;
+  let inputFotos = $state();
+  let novoTour;
   let dialogoGithub;
   let tokenDigitado = $state('');
   let erroToken = $state('');
   let conectando = $state(false);
   let publicando = $state(false);
+  let lendoFotos = $state(false); // enquanto lê, não dá para trocar de tour, desfazer nem publicar
   let linkPr = $state(null); // { url, numero, novo }
   let dialogoR2;
   let r2 = $state(lerConfigR2());
@@ -67,7 +75,6 @@
     for (const s of cenasFiltradas) (porId.get(s.category) ?? sobra).cenas.push(s);
     return [...grupos, sobra].filter((g) => g.cenas.length);
   });
-  const capaPequena = (s) => (s.media?.thumb && !s.media.thumb.startsWith('local:') ? thumbUrl(s.media.thumb, 120) : null);
 
   // Painel volta ao topo ao trocar o que está sendo editado; lista de cenas rola até a atual.
   $effect(() => {
@@ -87,11 +94,12 @@
   // Salva e valida 400 ms depois da última mudança.
   let espera;
   $effect(() => {
+    clearTimeout(espera);
     if (!ed.tour) return;
     const json = JSON.stringify(ed.tour);
-    clearTimeout(espera);
+    const chave = ed.chave;
     espera = setTimeout(() => {
-      registrarMudanca(json);
+      registrarMudanca(json, chave).catch((err) => avisar(`Não consegui salvar o rascunho neste navegador (${err.message}). Exporte uma cópia antes de fechar.`));
       resultado = validar(JSON.parse(json));
     }, 400);
   });
@@ -127,6 +135,12 @@
     if (ed.cenaId) trilha = [...trilha, ed.cenaId].slice(-20);
     selecionarCena(id);
   }
+  /** Mostra uma cena no palco sem sair da aba atual (usado na montagem de roteiros). */
+  function verCena(id) {
+    const { aba } = ed;
+    irPara(id);
+    ed.aba = aba;
+  }
   function voltar() {
     const anterior = trilha.at(-1);
     trilha = trilha.slice(0, -1);
@@ -150,7 +164,7 @@
 
   function irParaErro(e) {
     if (e.cena) selecionarCena(e.cena);
-    else ed.aba = 'tour';
+    else ed.aba = e.aba ?? 'tour';
     if (e.ponto) selecionarPonto(e.ponto);
     verProblemas = false;
   }
@@ -162,23 +176,22 @@
     if (!ed.tour.tour.startScene) ed.tour.tour.startScene = c.id;
     selecionarCena(c.id);
   }
-  const tituloDoArquivo = (nome) => {
-    const t = nome.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-    return t ? t[0].toUpperCase() + t.slice(1) : 'Nova cena';
-  };
   async function adicionarCenasDeFotos(e) {
     const files = [...(e.currentTarget.files ?? [])];
     e.currentTarget.value = '';
-    let ultima;
-    for (const f of files) {
-      const src = await guardarFoto(f);
-      const c = novaCena(ed.tour, { titulo: tituloDoArquivo(f.name), src });
-      ed.tour.scenes.push(c);
-      ultima = c.id;
+    if (!files.length || lendoFotos) return;
+    const cenaAntes = ed.cenaId;
+    lendoFotos = true;
+    try {
+      const r = await criarCenas(ed.tour, files, (t) => (mensagem = t));
+      // Ler fotos grandes demora: se a pessoa já abriu outra cena, não a tira de lá.
+      if (r.ids.length && ed.cenaId === cenaAntes) selecionarCena(r.ids.at(-1));
+      avisar(`${r.ids.length} cena(s) criada(s). Revise os títulos e ligue as cenas com pontos de navegação. ${avisoDasFotos(r)}`);
+    } catch (err) {
+      avisar(`Não foi possível adicionar as fotos: ${err.message}`);
+    } finally {
+      lendoFotos = false;
     }
-    if (!ed.tour.tour.startScene && ed.tour.scenes[0]) ed.tour.tour.startScene = ed.tour.scenes[0].id;
-    if (ultima) selecionarCena(ultima);
-    avisar(`${files.length} cena(s) criada(s). Revise os títulos e ligue as cenas com pontos de navegação.`);
   }
   function excluirCena() {
     const chegam = pontosQueLevamA(ed.tour, cena.id).length;
@@ -236,20 +249,46 @@
   }
 
   // ------------------------------------------------------------ abrir / exportar
-  async function abrir(fn, ...args) {
-    if (ed.tour?.scenes.length && !confirm('Abrir outro tour substitui o rascunho deste navegador. Exporte antes se quiser guardar. Continuar?')) return;
+  async function importar(e) {
+    const f = e.currentTarget.files?.[0];
+    e.currentTarget.value = '';
+    if (!f) return;
     try {
-      await fn(...args);
-      resultado = validar($state.snapshot(ed.tour));
+      await abrirArquivo(f);
     } catch (err) {
       avisar(err.message);
     }
   }
-  async function preVisualizar() {
-    await salvarRascunho($state.snapshot(ed.tour));
-    const q = new URLSearchParams({ rascunho: '1', tour: ed.tour.tour.id });
-    if (cena) q.set('scene', cena.id);
-    window.open(`${BASE}player/?${q}`, '_blank', 'noopener');
+  /** Abre o rascunho numa aba nova: no player ou na página do tour. A aba abre já no clique, senão o navegador a bloqueia. */
+  async function preVisualizar(caminho, params = {}) {
+    const aba = window.open('about:blank', '_blank');
+    await salvarAgora({ sempre: true });
+    const q = new URLSearchParams({ rascunho: ed.chave, ...params });
+    const destino = `${BASE}${caminho}?${q}`;
+    if (!aba) return avisar('O navegador bloqueou a aba nova. Libere pop-ups para este site.');
+    aba.opener = null;
+    aba.location.replace(destino);
+  }
+  const verNoPlayer = (params = {}) => preVisualizar('player/', { tour: ed.tour.tour.id, ...params });
+  const verPagina = () => preVisualizar('tours/modelo/');
+  async function capaDaVista() {
+    try {
+      const { yaw, pitch } = viewer.vista();
+      await definirCapa(ed.tour, cena, { yaw, pitch });
+      avisar('Imagem de abertura trocada pelo que você estava vendo.');
+    } catch (err) {
+      avisar(`Não foi possível criar a imagem: ${err.message}`);
+    }
+  }
+  function irParaPasso(ir) {
+    if (ir.publicar) {
+      if (ed.github) publicarNoGithub();
+      else dialogoGithub.showModal();
+      return;
+    }
+    if (ir.cena) selecionarCena(ir.cena);
+    if (ir.aba !== 'cena') ed.aba = ir.aba;
+    else if (!ed.tour.scenes.length) inputFotos.click();
   }
   async function exportar(tipo) {
     const t = $state.snapshot(ed.tour);
@@ -289,6 +328,7 @@
     avisar('Token removido deste navegador. Para revogar de vez, apague o token no GitHub.');
   }
   async function publicarNoGithub() {
+    if (lendoFotos) return avisar('Espere o editor terminar de ler as fotos.');
     if (resultado.erros.length) {
       verProblemas = true;
       avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar: o teste do GitHub recusaria o tour.`);
@@ -337,11 +377,9 @@
   }
 
   async function descartarRascunho() {
-    const id = ed.tour.tour.id;
-    if (!confirm(`Descartar o rascunho e abrir de novo o tour "${id}" como está publicado? As mudanças não publicadas se perdem.`)) return;
+    if (!confirm(`Descartar o rascunho e abrir de novo o tour "${ed.tour.tour.title}" como está publicado? As mudanças não publicadas se perdem.`)) return;
     try {
-      await abrirDoSite(id);
-      trilha = [];
+      await voltarAoPublicado();
     } catch (err) {
       avisar(err.message);
     }
@@ -390,6 +428,7 @@
 
   // ------------------------------------------------------------ teclado
   function teclado(e) {
+    if (!ed.tour) return;
     const campo = e.target.closest?.('input, textarea, select, [contenteditable]');
     if (e.key === 'Escape' && ed.posicionando) {
       ed.posicionando = null;
@@ -399,10 +438,11 @@
     const mod = e.ctrlKey || e.metaKey;
     if (mod && e.key.toLowerCase() === 'z') {
       e.preventDefault();
+      if (lendoFotos) return;
       e.shiftKey ? refazer() : desfazer();
     } else if (mod && e.key.toLowerCase() === 'y') {
       e.preventDefault();
-      refazer();
+      if (!lendoFotos) refazer();
     } else if (ponto && e.key.startsWith('Arrow') && !mod) {
       // Setas: ajuste fino do ponto selecionado (Shift = passos maiores).
       e.preventDefault();
@@ -421,34 +461,50 @@
 </script>
 
 <svelte:window onkeydown={teclado} onclick={fecharMenus} />
+<svelte:document onvisibilitychange={() => document.hidden && salvarAgora()} />
 
-{#if ed.carregando}
-  <p class="ed-carregando">Carregando o editor…</p>
-{:else}
-  <div class="ed">
-    <header class="ed-topo">
-      <a class="ed-topo__marca" href={BASE} aria-label="ImersaLab, página inicial">
+<input bind:this={inputArquivo} type="file" accept="application/json,.json,.zip" hidden aria-label="Importar tour.json ou pacote .zip" onchange={importar} />
+
+{#snippet marca()}
+      <a class="ed-topo__marca" href={BASE} aria-label="Editor do ImersaLab, ir para a página inicial">
         <img src="https://res.cloudinary.com/duay00cii/image/upload/w_240,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab" width="82" height="32" />
         <span>Editor</span>
       </a>
+{/snippet}
+
+{#snippet aviso()}
+      <p class="ed-aviso" role="status">
+        {mensagem || ed.aviso}
+        <button type="button" class="link" onclick={() => { ed.aviso = ''; mensagem = ''; }} aria-label="Fechar aviso">Fechar</button>
+      </p>
+{/snippet}
+
+{#if ed.carregando}
+  <p class="ed-carregando">Carregando o editor…</p>
+{:else if !ed.tour}
+  <div class="ed-inicio">
+    <header class="ed-topo">
+      {@render marca()}
+      <p class="ed-topo__tour"></p>
+      {#if ed.github}
+        <button type="button" class="btn" onclick={desconectar}>Desconectar do GitHub</button>
+      {:else}
+        <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
+      {/if}
+    </header>
+    {#if ed.aviso || mensagem}{@render aviso()}{/if}
+    <MeusTours onnovo={(ids) => novoTour.abrir(ids)} onimportar={() => inputArquivo.click()} onavisar={avisar} />
+  </div>
+{:else}
+  <div class="ed">
+    <header class="ed-topo">
+      {@render marca()}
+      <button type="button" class="btn" onclick={irParaLista} disabled={lendoFotos}>← Meus tours</button>
       <p class="ed-topo__tour">{ed.tour.tour.title || 'Tour sem título'}</p>
 
-      <details class="menu-suspenso">
-        <summary class="btn">Abrir</summary>
-        <div class="menu-suspenso__lista">
-          {#each TOURS_DO_SITE as t (t.id)}
-            <button type="button" onclick={() => abrir(abrirDoSite, t.id)}>{t.nome} (do site)</button>
-          {/each}
-          <button type="button" onclick={() => inputJson.click()}>Importar tour.json…</button>
-          <button type="button" onclick={() => abrir(abrirNovo)}>Novo tour em branco</button>
-        </div>
-      </details>
-      <input bind:this={inputJson} type="file" accept="application/json,.json" hidden
-        onchange={(e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (f) abrir(abrirArquivo, f); }} />
-
       <div class="ed-topo__grupo" role="group" aria-label="Histórico">
-        <button type="button" class="btn btn--icone" onclick={desfazer} disabled={!historico.podeDesfazer} title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
-        <button type="button" class="btn btn--icone" onclick={refazer} disabled={!historico.podeRefazer} title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">↷</button>
+        <button type="button" class="btn btn--icone" onclick={desfazer} disabled={lendoFotos || !historico.podeDesfazer} title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
+        <button type="button" class="btn btn--icone" onclick={refazer} disabled={lendoFotos || !historico.podeRefazer} title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">↷</button>
       </div>
       <p class="ed-topo__salvo" aria-live="polite">{ed.salvoEm ? `Salvo no navegador às ${horario(ed.salvoEm)}` : ''}</p>
 
@@ -464,9 +520,6 @@
           <summary class="btn">GitHub</summary>
           <div class="menu-suspenso__lista">
             <button type="button" onclick={publicarNoGithub} disabled={publicando || carregandoMudancas}>{publicando ? 'Publicando…' : carregandoMudancas ? 'Comparando com o publicado…' : 'Publicar (abre um PR)'}</button>
-            {#each TOURS_DO_SITE as t (t.id)}
-              <button type="button" onclick={() => abrir(abrirDoSite, t.id)}>Abrir {t.nome} publicado</button>
-            {/each}
             <a href="https://github.com/{REPO}/pulls" target="_blank" rel="noopener">Ver PRs abertos</a>
             {#if r2}
               <button type="button" onclick={enviarFotosAgora} disabled={publicando || !fotosNovas}>Fotos: enviar {fotosNovas} nova(s) ao R2</button>
@@ -474,14 +527,14 @@
             {:else}
               <button type="button" onclick={() => dialogoR2.showModal()}>Fotos: conectar ao R2…</button>
             {/if}
-            <button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>
+            {#if ed.base?.sha}<button type="button" onclick={descartarRascunho}>Descartar rascunho e voltar ao publicado</button>{/if}
             <button type="button" onclick={desconectar}>Desconectar deste navegador</button>
           </div>
         </details>
       {:else}
         <button type="button" class="btn" onclick={() => dialogoGithub.showModal()}>Conectar ao GitHub</button>
       {/if}
-      <button type="button" class="btn" onclick={preVisualizar} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>
+      <button type="button" class="btn" onclick={() => verNoPlayer(cena ? { scene: cena.id } : {})} disabled={!ed.tour.scenes.length} title={ed.tour.scenes.length ? 'Abre o rascunho no player' : 'Adicione uma cena para pré-visualizar'}>Pré-visualizar</button>
       <details class="menu-suspenso menu-suspenso--direita">
         <summary class="btn btn--primario">Exportar</summary>
         <div class="menu-suspenso__lista">
@@ -516,18 +569,16 @@
         <span>
           {linkPr.semMudanca ? 'O PR já tem estas mudanças:' : linkPr.novo ? 'PR aberto:' : 'PR atualizado:'}
           <a href={linkPr.url} target="_blank" rel="noopener">#{linkPr.numero}</a>.
-          O tour no ar muda quando você integrar o PR (depois que o teste "build" passar).
+          Quando você integrar o PR (depois que o teste "build" passar), {ed.base?.sha ? 'o site é atualizado' : 'o tour entra no ar'} em <a href={tourHomeUrl(ed.tour.tour.id)} target="_blank" rel="noopener">{location.origin}{tourHomeUrl(ed.tour.tour.id)}</a>.
         </span>
         <button type="button" class="link" onclick={() => (linkPr = null)} aria-label="Fechar aviso">Fechar</button>
       </p>
     {:else if ed.aviso || mensagem}
-      <p class="ed-aviso" role="status">
-        {mensagem || ed.aviso}
-        <button type="button" class="link" onclick={() => { ed.aviso = ''; mensagem = ''; }} aria-label="Fechar aviso">Fechar</button>
-      </p>
+      {@render aviso()}
     {/if}
 
     <nav class="ed-cenas" aria-label="Cenas do tour">
+      <Passos tour={ed.tour} base={ed.base} onir={irParaPasso} />
       <button type="button" class="ed-cenas__tour" class:ativo={ed.aba === 'tour'} onclick={() => (ed.aba = 'tour')}>Dados do tour e categorias</button>
       <div class="ed-cenas__cab">
         <h2>Cenas ({ed.tour.scenes.length})</h2>
@@ -544,11 +595,7 @@
               {#each g.cenas as s (s)}
                 <li class:ativo={s.id === ed.cenaId}>
                   <button type="button" class="ed-cenas__item" aria-current={s.id === ed.cenaId ? 'true' : undefined} onclick={() => irPara(s.id)}>
-                    {#if capaPequena(s)}
-                      <img class="ed-cenas__capa" src={capaPequena(s)} alt="" loading="lazy" />
-                    {:else}
-                      <span class="ed-cenas__capa ed-cenas__capa--icone" aria-hidden="true">{@html iconHtml(s.icon || 'camera', 16)}</span>
-                    {/if}
+                    <Capa src={s.media.thumb || s.media.src} largura={120} icone={s.icon || 'camera'} classe="ed-cenas__capa" />
                     <span class="ed-cenas__titulo">{s.title}</span>
                     <small>
                       {s.hotspots.length} ponto(s){s.id === ed.tour.tour.startScene ? ' · inicial' : ''}{s.hidden ? ' · interna' : ''}{s.media.src?.startsWith('local:') ? ' · foto nova' : ''}{!s.media.src ? ' · sem foto' : ''}
@@ -567,7 +614,7 @@
         {/each}
       </div>
       <div class="ed-cenas__acoes">
-        <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()}>+ Cenas a partir de fotos…</button>
+        <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()} disabled={lendoFotos}>+ Cenas a partir de fotos…</button>
         <button type="button" class="btn btn--pequeno" onclick={adicionarCena}>+ Cena vazia</button>
         <input bind:this={inputFotos} type="file" accept="image/jpeg" multiple hidden onchange={adicionarCenasDeFotos} />
       </div>
@@ -599,8 +646,7 @@
         <div class="ed-palco__vazio">
           <h1>Comece adicionando cenas</h1>
           <p>Escolha suas fotos 360° (JPEG, formato 2:1). Cada foto vira uma cena; depois você liga as cenas com pontos de navegação.</p>
-          <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()}>Escolher fotos 360°…</button>
-          <p class="nota">Ou abra o Tour do Campus Ceres no menu Abrir para ver um exemplo completo.</p>
+          <button type="button" class="btn btn--primario" onclick={() => inputFotos.click()} disabled={lendoFotos}>Escolher fotos 360°…</button>
         </div>
       {/if}
     </main>
@@ -608,13 +654,21 @@
     <aside class="ed-painel" aria-label="Propriedades">
       <div class="ed-painel__abas" role="tablist" aria-label="O que editar">
         <button type="button" role="tab" aria-selected={ed.aba === 'tour'} onclick={() => (ed.aba = 'tour')}>Tour</button>
+        <button type="button" role="tab" aria-selected={ed.aba === 'pagina'} onclick={() => (ed.aba = 'pagina')}>Página</button>
+        <button type="button" role="tab" aria-selected={ed.aba === 'roteiros'} onclick={() => (ed.aba = 'roteiros')}>Roteiros</button>
         <button type="button" role="tab" aria-selected={ed.aba === 'cena'} disabled={!cena} onclick={() => (ed.aba = 'cena')}>Cena</button>
         <button type="button" role="tab" aria-selected={ed.aba === 'ponto'} disabled={!ponto} onclick={() => (ed.aba = 'ponto')}>Ponto</button>
       </div>
       <div class="ed-painel__corpo" role="tabpanel" bind:this={corpoPainel}>
         {#if ed.aba === 'tour'}
           <h2>Dados do tour</h2>
-          <FormTour tour={ed.tour} />
+          <FormTour tour={ed.tour} publicado={Boolean(ed.base)} />
+        {:else if ed.aba === 'pagina'}
+          <h2>Página do tour</h2>
+          <FormPagina tour={ed.tour} {cena} vista={viewer} propria={PAGINAS_PROPRIAS.has(ed.tour.tour.id)} onver={verPagina} oncapa={capaDaVista} />
+        {:else if ed.aba === 'roteiros'}
+          <h2>Roteiros</h2>
+          <FormRoteiros tour={ed.tour} cenaId={ed.cenaId} onirpara={verCena} onver={(route) => verNoPlayer({ route })} />
         {:else if ed.aba === 'ponto' && ponto}
           <h2>
             <span class="ed-painel__icone hs--{ponto.type}" aria-hidden="true">{@html iconHtml(hotspotIconName(ponto, { tour: ed.tour.tour, byId: new Map(ed.tour.scenes.map((s) => [s.id, s])) }), 16)}</span>
@@ -633,6 +687,10 @@
       </div>
     </aside>
   </div>
+{/if}
+
+{#if !ed.carregando}
+  <NovoTour bind:this={novoTour} />
 
   <dialog bind:this={dialogoGithub} class="ed-dialogo" aria-labelledby="gh-titulo">
     <form onsubmit={conectar}>

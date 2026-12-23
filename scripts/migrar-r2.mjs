@@ -5,6 +5,7 @@
 //   cenas/<id>/360-4k.jpg     versão leve para celular, 4096 px de largura
 //   cenas/<id>/capa.jpg       prévia 640x400 (a capa que já existia ou um recorte da própria 360°)
 //   cenas/<id>/<ponto>.jpg    imagens dos cartões de informação
+// e, da página do tour, pagina/logo.* e pagina/capa.* quando vierem do editor.
 //
 // Uso (na pasta do projeto, no seu computador):
 //   npx wrangler login                                  (uma vez; abre o navegador para autorizar)
@@ -163,6 +164,18 @@ for (const [i, s] of tour.scenes.entries()) {
     }
   }
   console.log('ok');
+}
+
+// Logo e capa da página do tour: só as que o editor marcou como "local:".
+for (const [dono, campo] of [[tour.tour, 'logo'], [tour.tour.page, 'cover']]) {
+  if (!dono?.[campo]?.startsWith('local:')) continue;
+  const relativo = dono[campo].slice('local:'.length);
+  const arquivo = await baixar(dono[campo], join(pasta, relativo));
+  bytes += (await stat(arquivo)).size;
+  total++;
+  if (!ENVIAR) continue;
+  await enviar(`${tourId}/${relativo}`, arquivo);
+  dono[campo] = `${PUBLICA}/${tourId}/${relativo}`;
 }
 
 console.log(`\n${total} arquivos, ${(bytes / 1024 / 1024).toFixed(0)} MB em ${pasta}`);
