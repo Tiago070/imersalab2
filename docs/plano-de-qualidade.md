@@ -11,7 +11,8 @@ O que precisa ser verdade para uma versão ir ao ar, como cada item é verificad
 | 3 | Um tour estragar outro | Todos moram no mesmo site | `test:tour-novo`: arquivos enviados só na pasta do tour, PR só com o `tour.json` dele |
 | 4 | Desfazer mudança de outra pessoa ao publicar | Já aconteceu com a licença do Campus Ceres | Mescla de três vias: `npm test` e `test:tour-novo` |
 | 5 | Barreira de acesso | Acessibilidade é o diferencial do projeto | axe-core (WCAG A e AA) no site, no player, no editor e na página do tour; contraste calculado para qualquer cor de marca |
-| 6 | Texto de um tour virar código na página | O conteúdo vem de quem edita | `tests/pagina.test.mjs` |
+| 6 | Visitante preso numa versão antiga, ou tour baixado que não abre sem sinal | O service worker fica entre o site e a pessoa | `test:offline`, com os servidores desligados de verdade |
+| 7 | Texto de um tour virar código na página | O conteúdo vem de quem edita | `tests/pagina.test.mjs` |
 
 ## Verificação automática
 
@@ -24,6 +25,7 @@ Roda em todo pull request; sem ela verde, a `main` não aceita o PR.
 | `npm run test:e2e` | Site e player do Campus Ceres, no computador e no celular | isolada |
 | `npm run test:editor` | Edição, exportação e publicação de um tour existente | GitHub e R2 simulados |
 | `npm run test:tour-novo` | Criar um tour do zero, publicar, construir o site com ele, visitar e reabrir | GitHub e R2 simulados |
+| `npm run test:offline` | Baixar um tour, interromper, retomar, visitar sem internet, atualizar e apagar | dois servidores locais |
 
 Os testes de publicação nunca tocam o GitHub nem o R2 de verdade. Por isso, a primeira publicação real de cada mudança no fluxo precisa ser acompanhada (item 4 abaixo).
 
@@ -32,7 +34,7 @@ Os testes de publicação nunca tocam o GitHub nem o R2 de verdade. Por isso, a 
 Antes de entregar um tour a uma instituição:
 
 1. **Celular Android e iPhone reais:** abrir a página e o tour, mover com o celular, som, vibração (experimental no iPhone).
-2. **Óculos (Meta Quest):** entrar em VR, trocar de cena, abrir o menu.
+2. **Óculos (Meta Quest):** entrar em VR, trocar de cena, abrir o menu. No óculos e no celular, baixar o tour e repetir em modo avião.
 3. **Leitor de tela (NVDA ou TalkBack):** percorrer um roteiro inteiro sem olhar para a tela.
 4. **Publicação:** acompanhar o PR até o site atualizar e conferir a página no ar.
 5. **Conteúdo:** audiodescrições revisadas por uma pessoa; autorização por escrito do local; nenhuma tela, documento ou pessoa identificável nas fotos.

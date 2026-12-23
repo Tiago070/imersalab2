@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { contraste, textoSobre, variaveisDaMarca } from '../src/shared/cores.js';
 import { cabecaDaPagina, corpoDaPagina, estiloDaPagina, url } from '../src/shared/pagina-tour.js';
-import { preencherModelo } from '../scripts/vite-tours.mjs';
+import { manifestoDoTour, preencherModelo } from '../scripts/vite-tours.mjs';
 import { novoTour, novaCena, novoRoteiro, removerParada, removerCena, moverItem, cenasIsoladas, proximosPassos, explicarErro, prepararExportacao, locaisNaoSuportados, compararTours } from '../src/editor/modelo.js';
 import { checkIntegrity } from '../src/shared/integrity.js';
 import { ehBranchDoTour } from '../src/shared/github.js';
@@ -58,6 +58,14 @@ test('o modelo é preenchido inteiro, inclusive com "$&" no texto', () => {
   assert.ok(html.includes('data-tour="museu"'));
   assert.ok(!html.includes('noindex') && !html.includes('tour:'));
   assert.throws(() => preencherModelo('<html></html>', t, '/'), /marcador/);
+});
+
+test('cada tour se instala com o próprio nome, cor e endereço', () => {
+  const t = museu();
+  t.tour.brand = { color: '#0f766e' };
+  const m = manifestoDoTour({ name: 'x', theme_color: '#000000', display: 'standalone' }, t, '/imersalab2/');
+  assert.deepEqual([m.name, m.theme_color, m.start_url, m.scope, m.display], [t.tour.title, '#0f766e', '/imersalab2/tours/museu/', '/imersalab2/', 'standalone']);
+  assert.ok(preencherModelo(modelo, t, '/imersalab2/').includes('href="/imersalab2/tours/museu/manifest.webmanifest"'));
 });
 
 test('página mostra cenas em tour pequeno, áreas em tour grande, e nunca as internas', () => {

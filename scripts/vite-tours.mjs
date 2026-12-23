@@ -1,6 +1,7 @@
 /**
  * Plugin do Vite que transforma cada public/tours/<id>/tour.json em parte do site, sem código novo:
  *   tours/<id>/index.html   página de apresentação, a partir de tours/modelo/index.html
+ *   tours/<id>/manifest.webmanifest   nome e endereço do tour para quem o instala na tela inicial
  *   tours/index.json        lista dos tours publicados (usada pelo editor)
  * Um tour com página feita à mão em tours/<id>/index.html (como o Campus Ceres) fica com a dele.
  */
@@ -30,6 +31,13 @@ export const indiceDosTours = (tours) =>
     paginaPropria,
   }));
 
+/** Manifesto do site com o nome, a cor e o endereço de um tour. Instalado sem internet, o sw.js leva ao player. */
+export function manifestoDoTour(padrao, tour, base) {
+  const { id, title, brand } = tour.tour;
+  return { ...padrao, id: `${base}tours/${id}/`, name: title, short_name: title, start_url: `${base}tours/${id}/`, scope: base, ...(brand?.color && { theme_color: brand.color }) };
+}
+const lerManifesto = (raiz) => JSON.parse(readFileSync(join(raiz, 'public/manifest.webmanifest'), 'utf8'));
+
 /** Preenche o modelo com um tour. Trocas por função: textos com "$&" não podem virar padrão de replace. */
 export function preencherModelo(modelo, tour, base) {
   const trocar = (html, nome, conteudo) => {
@@ -41,6 +49,7 @@ export function preencherModelo(modelo, tour, base) {
   html = trocar(html, 'corpo', corpoDaPagina(tour, { base }));
   return html
     .replace(/<!-- Modelo da página[\s\S]*?-->\s*/, '')
+    .replace('</head>', () => `  <link rel="manifest" href="${base}tours/${esc(tour.tour.id)}/manifest.webmanifest" />\n  </head>`)
     .replace('<html lang="pt-BR">', () => `<html lang="${esc(tour.tour.lang)}">`)
     .replace('data-tour=""', () => `data-tour="${esc(tour.tour.id)}" style="${esc(estiloDaPagina(tour))}"`);
 }
@@ -62,6 +71,9 @@ export function toursDoSite() {
             res.end(corpo);
           };
           if (resto === 'tours/index.json') return enviar('application/json', JSON.stringify(indiceDosTours(lerTours(config.root))));
+          const doManifesto = resto?.match(/^tours\/([a-z0-9-]+)\/manifest\.webmanifest$/)?.[1];
+          const instalavel = doManifesto && lerTours(config.root).find((t) => t.id === doManifesto);
+          if (instalavel) return enviar('application/manifest+json', JSON.stringify(manifestoDoTour(lerManifesto(config.root), instalavel.tour, config.base)));
           const id = resto?.match(/^tours\/([a-z0-9-]+)\/(index\.html)?$/)?.[1];
           const achado = id && lerTours(config.root).find((t) => t.id === id && !t.paginaPropria);
           if (!achado) return next();
@@ -80,8 +92,9 @@ export function toursDoSite() {
       const modelo = readFileSync(arquivoModelo, 'utf8');
       const tours = lerTours(config.root);
       for (const { id, tour, paginaPropria } of tours) {
-        if (paginaPropria) continue;
         mkdirSync(join(saida, 'tours', id), { recursive: true });
+        writeFileSync(join(saida, 'tours', id, 'manifest.webmanifest'), JSON.stringify(manifestoDoTour(lerManifesto(config.root), tour, config.base)));
+        if (paginaPropria) continue;
         writeFileSync(join(saida, 'tours', id, 'index.html'), preencherModelo(modelo, tour, config.base));
       }
       writeFileSync(join(saida, 'tours/index.json'), JSON.stringify(indiceDosTours(tours)));

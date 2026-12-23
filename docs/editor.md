@@ -9,6 +9,7 @@ O ImersaLab tem um editor de tours feito em Svelte 5 (`src/editor/`). Ele ainda 
 - **Próximos passos:** o que falta para o tour ficar pronto, inclusive cenas a que nenhum ponto leva.
 - **Importar:** um `tour.json` ou o pacote `.zip` do próprio editor, com as fotos. É o jeito de levar um rascunho para outro computador.
 - **Cenas:** "Cenas a partir de fotos" cria uma cena por foto 360° (JPEG 2:1). Título, categoria, ícone, resumo, vista inicial, texto alternativo, audiodescrição (com origem e revisão humana) e som ambiente.
+- **Sons:** o som ambiente pode ser gerado pelo navegador ou uma gravação (MP3, M4A, AAC, OGG ou WAV, até 20 MB). A audiodescrição aceita uma gravação no lugar da voz do aparelho, e o ponto do tipo "Som" abre um cartão com áudio. Mudar o título ou a audiodescrição de uma cena do Campus Ceres retira a voz gerada dela, que leria o texto antigo; para regravar, veja `scripts/voz/`.
 - **Pontos:** "+ Ponto de navegação" ou "+ Ponto de informação" e um clique na foto cria o ponto; arrastar move; clicar seleciona. Ctrl+Z desfaz.
 - **Roteiros:** criar, ordenar as paradas, testar no player e excluir.
 - **Página:** frase de abertura, logo, duas cores, imagem de abertura (inclusive a partir do que está na tela), texto "Sobre" e site. "Ver a página" mostra o rascunho como ele vai ao ar. A página é gerada no build ([ADR 0011](adr/0011-pagina-do-tour-gerada-no-build.md)); a do Campus Ceres é feita à mão e não usa estes campos.
@@ -35,7 +36,7 @@ Quem tem acesso ao repositório clica em "Conectar ao GitHub" e cola um token *f
 
 ## Fotos novas direto ao R2
 
-No menu GitHub, "Fotos: conectar ao R2" pede o Account ID e a chave de um token R2 com *Object Read & Write* só no bucket `imersalab-midia` (criado em *R2 › Manage API tokens*). O editor testa a chave (grava e apaga um arquivo em `_editor/`) e a guarda só no navegador. Ao publicar, as fotos `local:` são enviadas antes do PR, com as mesmas versões do `migrar-r2.mjs` geradas no navegador: original, 4096 px e capa 640x400, sempre com nome novo (`360-<código>.jpg`). O bucket precisa deste CORS (*R2 › imersalab-midia › Settings › CORS policy*):
+No menu GitHub, "Fotos e sons: conectar ao R2" pede o Account ID e a chave de um token R2 com *Object Read & Write* só no bucket `imersalab-midia` (criado em *R2 › Manage API tokens*). O editor testa a chave (grava e apaga um arquivo em `_editor/`) e a guarda só no navegador. Ao publicar, os arquivos `local:` são enviados antes do PR; as fotos, com as mesmas versões do `migrar-r2.mjs`, geradas no navegador: original, 4096 px e capa 640x400, sempre com nome novo (`360-<código>.jpg`). O bucket precisa deste CORS (*R2 › imersalab-midia › Settings › CORS policy*):
 
 ```json
 [

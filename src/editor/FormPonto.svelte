@@ -11,7 +11,7 @@
     ['navigation', 'Navegação (leva a outra cena)'],
     ['info', 'Informação (abre um cartão)'],
     ['media', 'Mídia (cartão com imagem ou vídeo)'],
-    ['sound', 'Som'],
+    ['sound', 'Som (cartão com um áudio)'],
     ['sensory-bridge', 'Ponte sensorial (experiência no local físico)'],
   ];
   const HAPTICOS = [
@@ -23,7 +23,7 @@
     ['level-5', 'Intensidade 5'],
   ];
 
-  const temCartao = $derived(['info', 'media', 'sensory-bridge'].includes(ponto.type) || !!ponto.card);
+  const temCartao = $derived(['info', 'media', 'sound', 'sensory-bridge'].includes(ponto.type) || !!ponto.card);
   const cenaDestino = $derived(tour.scenes.find((s) => s.id === ponto.target));
   const faltaVolta = $derived(ponto.type === 'navigation' && cenaDestino && !temPontoPara(cenaDestino, cena.id));
 
@@ -124,6 +124,8 @@
         <label for="p-cvideo">Vídeo (URL, opcional)</label>
         <input id="p-cvideo" type="url" bind:value={ponto.card.video} placeholder="https://…" />
       </div>
+      <CampoMidia bind:valor={ponto.card.audio} rotulo={ponto.type === 'sound' ? 'Áudio' : 'Áudio (opcional)'} tipo="audio"
+        ajuda={ponto.type === 'sound' ? 'Toca assim que a pessoa abre o ponto. Escreva no texto o que se ouve, para quem não ouve.' : ''} />
       {#if ponto.card.link}
         <div class="linha">
           <div class="campo">

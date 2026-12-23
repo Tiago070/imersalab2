@@ -6,11 +6,12 @@ import '@photo-sphere-viewer/markers-plugin/index.css';
 import '../styles/base.css';
 import '../styles/player.css';
 
-import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl } from '../shared/tour.js';
+import { loadTour, indexTour, pickSrc, tourHomeUrl, angleDiff, directionWords, thumbUrl, arquivoDoTour } from '../shared/tour.js';
 import { carregarRascunhoParaPlayer } from '../shared/rascunho.js';
 import { initAnalytics } from '../shared/analytics.js';
 import { speech, sonar, chime, haptic } from './senses.js';
 import { ambiente } from './ambiente.js';
+import { montarPainelOffline } from './painel-offline.js';
 import { hotspotMarker, hotspotIconName, iconHtml } from './markers.js';
 import { icon, hydrateIcons } from '../shared/icons.js';
 
@@ -296,7 +297,11 @@ function openCard(h) {
   const media = $('#cartao-midia');
   media.replaceChildren();
   media.hidden = true;
-  if (card.video) {
+  if (card.video && !navigator.onLine) {
+    const p = document.createElement('p');
+    p.textContent = 'O vídeo deste cartão precisa de internet.';
+    text.append(p);
+  } else if (card.video) {
     media.hidden = false;
     if (isYouTube(card.video) && youTubeEmbed(card.video)) {
       const f = document.createElement('iframe');
@@ -323,8 +328,11 @@ function openCard(h) {
   }
   if (card.audio) {
     const a = document.createElement('audio');
-    a.src = card.audio;
+    a.src = arquivoDoTour(tourId, card.audio);
     a.controls = true;
+    a.setAttribute('aria-label', `Áudio: ${card.title}`);
+    // Quem abre um ponto de som quer ouvi-lo; no modo áudio, a voz do cartão vem antes.
+    a.autoplay = h.type === 'sound' && !state.audioMode;
     text.append(a);
   }
   const link = $('#cartao-link');
@@ -411,7 +419,7 @@ async function describeScene() {
     return speech.generation === gen && state.scene === scene;
   };
   // A gravação já traz o título e a descrição; endereços relativos partem da pasta do tour.json.
-  const url = new URL(ad.audio, new URL(`${import.meta.env.BASE_URL}tours/${tourId}/`, location.href)).href;
+  const url = arquivoDoTour(tourId, ad.audio);
   if (!(await step(() => speech.play(url, `${head}. ${body}`)))) return;
   // As saídas dependem de para onde a pessoa está olhando, então vão na voz do aparelho,
   // e só no modo áudio-guiado (quem só pediu a descrição ouve apenas a gravação).
@@ -1051,6 +1059,11 @@ async function main() {
   if (state.audioMode) setAudioMode(true);
   if (params.get('menu') === '1') $('#btn-menu').click();
   setupVr();
+  if (!params.get('rascunho')) {
+    // Instalar o tour na tela inicial abre este tour, não o do Campus Ceres.
+    $('#manifesto').href = `${tourHomeUrl(state.tour.tour.id)}manifest.webmanifest`;
+    montarPainelOffline({ tour: state.tour, dialogo: $('#ajuda') });
+  }
 }
 
 main();

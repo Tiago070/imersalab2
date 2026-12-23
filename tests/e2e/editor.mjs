@@ -185,7 +185,7 @@ try {
   // R2 (simulado): conectar testa PUT+DELETE; publicar envia a foto nova e a capa antes do PR
   const r2 = await simularR2(ctx);
   await page.click('summary:has-text("GitHub")');
-  await page.click('text=Fotos: conectar ao R2');
+  await page.click('text=Fotos e sons: conectar ao R2');
   await page.fill('#r2-conta', 'conta-teste');
   await page.fill('#r2-id', 'chave');
   await page.fill('#r2-segredo', 'segredo');

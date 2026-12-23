@@ -3,6 +3,8 @@
 const BASE = import.meta.env.BASE_URL;
 
 export const tourUrl = (id) => `${BASE}tours/${encodeURIComponent(id)}/tour.json`;
+/** Endereço absoluto de um arquivo do tour; os relativos partem da pasta do tour.json. */
+export const arquivoDoTour = (id, url) => new URL(url, new URL(`${BASE}tours/${encodeURIComponent(id)}/`, location.href)).href;
 export const playerUrl = (tourId, params = {}) => {
   const q = new URLSearchParams({ tour: tourId, ...params });
   return `${BASE}player/?${q}`;
@@ -23,7 +25,10 @@ export function thumbUrl(url, width = 640) {
 
 export async function loadTour(id) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Identificador de tour inválido.');
-  const res = await fetch(tourUrl(id), { cache: 'no-cache' }); // revalida (ETag) para não usar um tour.json antigo
+  // no-cache: revalida (ETag) para não usar um tour.json antigo.
+  const res = await fetch(tourUrl(id), { cache: 'no-cache' }).catch(() => {
+    throw new Error('Não foi possível carregar o tour. Verifique sua conexão com a internet.');
+  });
   if (!res.ok) throw new Error(`Não foi possível carregar o tour (${res.status}).`);
   const tour = await res.json();
   if (tour.format !== 'imersalab-tour') throw new Error('Arquivo não é um tour do ImersaLab.');

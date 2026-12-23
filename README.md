@@ -75,7 +75,8 @@ O ImersaLab está em **versão alfa** (`2.0.0-alpha.1`). Já funciona e está no
 - **Audiodescrições:** os textos das 88 cenas são rascunhos e ainda passam por revisão humana. Depois da revisão, a voz será regravada.
 - **Som ambiente:** por enquanto é ilustrativo, gerado no próprio navegador. As gravações reais no campus virão depois, e o player avisa quando o som é ilustrativo.
 - **Realidade virtual:** testada no computador em modo simulado; o teste em óculos ainda será feito.
-- **Uso sem internet** (aplicativo instalável que funciona offline) e **criação de tours por outras instituições** estão no planejamento.
+- **Uso sem internet:** em Ajuda, "Baixar este tour" guarda as fotos e os sons no aparelho. Foi testado no computador; falta testar em celular e óculos. Vídeos continuam precisando de internet.
+- **Criação de tours por outras instituições** está no planejamento.
 
 Encontrou um problema ou tem uma sugestão? Use o formulário **Fale com o ImersaLab** na [página inicial](https://tiago070.github.io/imersalab2/#contato) ou abra uma [issue](https://github.com/Tiago070/imersalab2/issues).
 
@@ -146,7 +147,8 @@ public/tours/<id>/audiodescricao/   MP3 da audiodescrição por cena + manifesto
 schema/tour.schema.json       formato aberto do tour (JSON Schema 2020-12)
 src/landing/                  scripts da página inicial e da página do tour
 src/player/                   main.js (player 2D), vr.js (WebXR), markers.js (pontos),
-                              senses.js (voz, som espacial, vibração), ambiente.js (som ambiente)
+                              senses.js (voz, som espacial, vibração), ambiente.js (som ambiente),
+                              painel-offline.js (baixar o tour); o service worker é public/sw.js
 src/editor/                   ferramenta interna de edição de tours (Svelte 5)
 src/shared/                   carregamento do tour, integridade, ícones, métricas, R2, GitHub
 src/styles/                   identidade visual (base.css), páginas (site.css), player (player.css)
@@ -261,6 +263,7 @@ O site usa o Cloudflare Web Analytics. O script só é carregado quando há toke
 | `npm run test:e2e` | Teste no navegador (Playwright + Chrome): menu, pontos, cartões, navegação, modo áudio e verificação automática WCAG 2 A/AA com axe-core. Não depende de rede: as fotos são trocadas por uma imagem gerada. |
 | `npm run test:editor` | Fluxo principal do editor no navegador. |
 | `npm run test:tour-novo` | Um tour novo do começo ao fim: criar, publicar (GitHub e R2 simulados), construir o site com ele, visitar e reabrir. |
+| `npm run test:offline` | Baixar um tour no player e visitá-lo com os servidores desligados. |
 
 O workflow [`pages.yml`](.github/workflows/pages.yml) roda tudo isso em cada pull request e em cada push na `main`; só publica quando a `main` passa. A `main` é protegida: toda mudança entra por pull request com o check `build` verde, sem force-push. O repositório tem secret scanning com push protection e alertas do Dependabot ativados.
 
@@ -277,6 +280,7 @@ npm run preview      # serve o build em http://localhost:4173/imersalab2/
 npm run test:e2e
 npm run test:editor
 npm run test:tour-novo
+npm run test:offline
 ```
 
 Publicação em outro endereço: `BASE_PATH=/meu-caminho/ npm run build` (use `BASE_PATH=/` para um domínio próprio). No GitHub, em *Settings > Pages*, a origem deve ser **GitHub Actions**.
@@ -307,6 +311,7 @@ As decisões importantes estão registradas como ADRs (*Architecture Decision Re
 | [0009](docs/adr/0009-sem-login-falso-e-publicacao-por-pull-request.md) | Sem login falso; publicação de tours por pull request |
 | [0010](docs/adr/0010-licencas-mit-e-cc-by-nc.md) | Código MIT, conteúdo CC BY-NC 4.0 |
 | [0011](docs/adr/0011-pagina-do-tour-gerada-no-build.md) | Página de cada tour gerada no build |
+| [0012](docs/adr/0012-tour-sem-internet-so-a-pedido.md) | Tour sem internet baixado só a pedido |
 
 Outros documentos: [`docs/plano-de-qualidade.md`](docs/plano-de-qualidade.md), [`docs/editor.md`](docs/editor.md) (uso interno do editor), [`docs/som-ambiente.md`](docs/som-ambiente.md), [`docs/fontes-descricoes-ceres.md`](docs/fontes-descricoes-ceres.md) e [`docs/documento-academico-v2.md`](docs/documento-academico-v2.md) (histórico da versão anterior, com backend PHP, mantido só como registro).
 
@@ -316,7 +321,7 @@ Outros documentos: [`docs/plano-de-qualidade.md`](docs/plano-de-qualidade.md), [
 - Os pontos de algumas cenas ainda têm posições aproximadas.
 - O modo VR foi verificado em simulação no computador, ainda não em óculos.
 - O som ambiente é sintético e não inclui animais, vozes ou máquinas.
-- O site ainda não funciona offline (há `manifest.webmanifest`, mas não há service worker).
+- Sem internet, só abrem os tours que a pessoa baixou, e sem os vídeos ([ADR 0012](docs/adr/0012-tour-sem-internet-so-a-pedido.md)).
 - O site usa o domínio do GitHub Pages e as fotos o domínio `r2.dev`, que a Cloudflare recomenda apenas para desenvolvimento; um domínio próprio está previsto antes da divulgação ampla.
 
 ## Licença, autoria e como citar

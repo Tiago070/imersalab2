@@ -721,11 +721,14 @@ export const ambiente = {
       nome: p ? NOMES_PAISAGENS[p] : "gravação do local",
     };
   },
-  async ligar(on) {
+  /** `lembrar: false` = só ouvir agora (editor), sem mudar a preferência do visitante. */
+  async ligar(on, { lembrar = true } = {}) {
     ligado = on;
-    try {
-      localStorage.setItem(PREF, on ? "1" : "0");
-    } catch {}
+    if (lembrar) {
+      try {
+        localStorage.setItem(PREF, on ? "1" : "0");
+      } catch {}
+    }
     if (!this.disponivel) return;
     audio();
     if (on && ctx.state !== "running") await ctx.resume().catch(() => {});

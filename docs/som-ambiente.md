@@ -46,6 +46,6 @@ licença. No tour.json isso aparece como `"src": "sintetico:<paisagem>"` e
 1. Gravar de 30 s a 2 min em cada lugar, sem vozes identificáveis, de preferência em
    estéreo. Um celular apoiado e parado já serve.
 2. Cortar e exportar em MP3 ou M4A (cerca de 128 kbps) com um laço sem emenda audível.
-3. Enviar ao R2 (por exemplo em `campus-ceres/sons/<id-da-cena>.mp3`).
-4. No tour.json, trocar `src` pelo endereço do arquivo e marcar `"recordedOnSite": true`.
-   O aviso de "som ilustrativo" some sozinho.
+3. No editor, abrir a cena, "Som ambiente", escolher "Gravação" e o arquivo. O envio ao R2
+   acontece junto com o das fotos, ao publicar.
+4. Marcar "Gravado no próprio local". O aviso de "som ilustrativo" some sozinho.
