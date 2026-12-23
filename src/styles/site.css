@@ -151,7 +151,7 @@
 .imersivo__atalhos a:hover {
   border-color: var(--laranja);
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 .imersivo__dica {
   position: absolute;
@@ -217,7 +217,7 @@
   height: 30px;
   border-radius: 50%;
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 .imersivo .psv-marker {
   transition: opacity 0.3s ease;
@@ -407,7 +407,7 @@
 }
 .vitrine360__pausa:hover {
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 
 .tour-card {
@@ -846,7 +846,7 @@ a.modo:hover {
 }
 .mini-hs--nav {
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 .mini-hs--info {
   background: var(--azul);
@@ -947,7 +947,7 @@ a.modo:hover {
   border: 3px solid #fff;
   border-radius: 50%;
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
 }
 .area__texto {
@@ -993,7 +993,7 @@ a.modo:hover {
   height: 56px;
   border-radius: 12px;
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
   font-size: 1.3rem;
   font-weight: 800;
   line-height: 1;
@@ -1060,7 +1060,7 @@ a.modo:hover {
 }
 .linha-tempo__marco--agora {
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
   box-shadow: 0 0 0 6px rgb(249 115 22 / 0.2);
 }
 .linha-tempo__data {
@@ -1180,4 +1180,64 @@ a.modo:hover {
 .grade.roteiros {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 0.75rem;
+}
+
+/* ---------- Página de tour gerada do tour.json (src/shared/pagina-tour.js) ---------- */
+.pagina-tour {
+  --foco: 3px solid var(--laranja-texto);
+}
+.pagina-tour .marca__nome {
+  color: var(--azul);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.pagina-tour .marca--tour img {
+  width: auto;
+  max-width: 200px;
+  height: 46px;
+  object-fit: contain;
+}
+.pagina-tour .hero-tour__fundo {
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.5) 45%, var(--azul-noite) 100%),
+    var(--capa, linear-gradient(135deg, var(--azul), var(--azul-noite))) center / cover;
+}
+.pagina-tour .hero-tour .rotulo {
+  color: #fff;
+}
+.pagina-tour .hero-tour h1 {
+  max-width: 18ch;
+  overflow-wrap: anywhere;
+}
+.pagina-tour .hero-tour :focus-visible,
+.pagina-tour .rodape :focus-visible {
+  outline-color: #fff;
+}
+.sobre-tour {
+  max-width: 44rem;
+  font-size: 1.05rem;
+}
+.pagina-tour .secao--cta {
+  background: var(--azul);
+}
+.pagina-tour .cta h2 {
+  color: #fff;
+}
+.pagina-tour .cta .btn,
+.pagina-tour .cta .btn:hover {
+  --btn-bg: #fff;
+  --btn-fg: var(--azul);
+}
+.pagina-tour .rodape__tour {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+}
+.pagina-tour .rodape::before {
+  background: var(--laranja);
+}
+.pagina-tour .rodape a,
+.pagina-tour .rodape a:hover {
+  color: #fff;
+  text-decoration: underline;
 }

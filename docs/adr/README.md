@@ -16,6 +16,7 @@ Uma decisão não é apagada quando muda: cria-se um ADR novo que a substitui, e
 | [0008](0008-som-ambiente-sintetico-provisorio.md) | Som ambiente sintético enquanto não há gravações | Aceita (provisória) |
 | [0009](0009-sem-login-falso-e-publicacao-por-pull-request.md) | Sem login falso; publicação de tours por pull request | Aceita |
 | [0010](0010-licencas-mit-e-cc-by-nc.md) | Código MIT, conteúdo CC BY-NC 4.0 | Aceita |
+| [0011](0011-pagina-do-tour-gerada-no-build.md) | Página de cada tour gerada no build | Aceita |
 
 Modelo para um ADR novo:
 

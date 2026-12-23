@@ -27,19 +27,19 @@ export function idLivre(base, usados) {
   for (let i = 2; ; i++) if (!set.has(`${b}-${i}`)) return `${b}-${i}`;
 }
 
-export function novoTour() {
+export function novoTour({ id = 'meu-tour', titulo = 'Meu tour 360°', instituicao = 'Minha instituição' } = {}) {
   return {
     format: 'imersalab-tour',
-    version: '1.0',
+    version: '1.1',
     tour: {
-      id: 'meu-tour',
-      title: 'Meu tour 360°',
-      institution: 'Minha instituição',
+      id,
+      title: titulo,
+      institution: instituicao,
       lang: 'pt-BR',
       startScene: '',
       credits: [],
     },
-    categories: [{ id: 'geral', name: 'Geral', icon: 'landmark' }],
+    categories: [{ id: 'ambientes', name: 'Ambientes', icon: 'landmark' }],
     scenes: [],
   };
 }
@@ -134,7 +134,65 @@ export function removerCena(tour, sceneId) {
   tour.scenes = tour.scenes.filter((s) => s.id !== sceneId);
   for (const s of tour.scenes) s.hotspots = (s.hotspots ?? []).filter((h) => h.target !== sceneId);
   if (tour.tour.startScene === sceneId) tour.tour.startScene = tour.scenes[0]?.id ?? '';
-  for (const r of tour.routes ?? []) r.scenes = r.scenes.filter((id) => id !== sceneId);
+  for (const r of tour.routes ?? []) removerParada(r, sceneId);
+}
+
+// ------------------------------------------------------------------ roteiros
+
+export function novoRoteiro(tour, { titulo = 'Novo roteiro' } = {}) {
+  return { id: idLivre(titulo, (tour.routes ?? []).map((r) => r.id)), title: titulo, description: '', scenes: [] };
+}
+
+/** Tira uma cena do roteiro, com as perguntas ligadas a ela (o schema não aceita pergunta solta). */
+export function removerParada(roteiro, sceneId) {
+  roteiro.scenes = roteiro.scenes.filter((id) => id !== sceneId);
+  if (roteiro.questions) roteiro.questions = roteiro.questions.filter((q) => q.scene !== sceneId);
+}
+
+/** Move o item da posição i para i + delta, se couber. */
+export function moverItem(lista, i, delta) {
+  const j = i + delta;
+  if (i < 0 || j < 0 || i >= lista.length || j >= lista.length) return false;
+  [lista[i], lista[j]] = [lista[j], lista[i]];
+  return true;
+}
+
+// ------------------------------------------------------------------ próximos passos
+
+/** Cenas a que ninguém chega andando pelos pontos a partir da cena inicial. */
+export function cenasIsoladas(tour) {
+  const porId = new Map(tour.scenes.map((s) => [s.id, s]));
+  const vistas = new Set();
+  const fila = [tour.tour.startScene];
+  while (fila.length) {
+    const s = porId.get(fila.pop());
+    if (!s || vistas.has(s.id)) continue;
+    vistas.add(s.id);
+    for (const h of s.hotspots ?? []) if (h.type === 'navigation' && h.target) fila.push(h.target);
+  }
+  return tour.scenes.filter((s) => !vistas.has(s.id));
+}
+
+/**
+ * O que falta para o tour ficar pronto, na ordem em que faz sentido fazer.
+ * `ir` diz ao editor para onde levar a pessoa: uma aba e, se houver, a cena.
+ */
+export function proximosPassos(tour, base = null) {
+  const n = tour.scenes.length;
+  const semFoto = tour.scenes.filter((s) => !s.media.src);
+  const isoladas = n ? cenasIsoladas(tour) : [];
+  const semAD = tour.scenes.filter((s) => !s.a11y?.audioDescription?.text?.trim());
+  const semRevisao = tour.scenes.filter((s) => !s.a11y?.audioDescription?.reviewed);
+  const roteiros = (tour.routes ?? []).filter((r) => r.scenes.length);
+  const passo = (id, texto, feito, detalhe, ir) => ({ id, texto, feito, detalhe: feito ? '' : detalhe, ir });
+  return [
+    passo('fotos', 'Adicionar as fotos 360°', n > 0 && !semFoto.length, semFoto.length ? `${semFoto.length} cena(s) sem foto` : 'Cada foto vira uma cena', { aba: 'cena', cena: semFoto[0]?.id }),
+    passo('ligar', 'Ligar as cenas com pontos', n > 0 && !isoladas.length, n ? `Sem caminho até: ${isoladas.slice(0, 3).map((s) => s.title).join(', ')}${isoladas.length > 3 ? '…' : ''}` : 'Depois das fotos', { aba: 'cena', cena: tour.tour.startScene || undefined }),
+    passo('descrever', 'Descrever e revisar as cenas', n > 0 && !semAD.length && !semRevisao.length, semAD.length ? `${semAD.length} sem audiodescrição` : n ? `${semRevisao.length} sem revisão humana` : 'Depois das fotos', { aba: 'cena', cena: (semAD[0] ?? semRevisao[0])?.id }),
+    passo('pagina', 'Personalizar a página do tour', Boolean(tour.tour.page?.intro?.trim()), 'Frase de abertura, logo e cores', { aba: 'pagina' }),
+    passo('roteiro', 'Montar um roteiro (opcional)', roteiros.length > 0, 'Um percurso guiado, parada por parada', { aba: 'roteiros' }),
+    passo('publicar', 'Publicar', Boolean(base?.sha || base?.publicado), 'Pelo menu GitHub', { publicar: true }),
+  ];
 }
 
 const extensao = (nome, padrao = 'jpg') => {
@@ -157,6 +215,8 @@ export function prepararExportacao(tourEditado) {
     arquivos.push({ caminho: `midia/${id}/${relativo}`, chave });
     return `${LOCAL}${relativo}`;
   };
+  if (ehLocal(tour.tour.logo)) tour.tour.logo = levar(tour.tour.logo, `pagina/logo.${extensao(tour.tour.logo)}`);
+  if (ehLocal(tour.tour.page?.cover)) tour.tour.page.cover = levar(tour.tour.page.cover, `pagina/capa.${extensao(tour.tour.page.cover)}`);
   for (const s of tour.scenes) {
     const pasta = `cenas/${s.id}`;
     if (ehLocal(s.media.src)) s.media.src = levar(s.media.src, `${pasta}/360.jpg`);
@@ -168,7 +228,7 @@ export function prepararExportacao(tourEditado) {
   return { tour, arquivos };
 }
 
-/** Caminhos "local:" que o migrar-r2 não sabe enviar (só fotos de cena, capas e imagens de cartão). */
+/** Caminhos "local:" que o migrar-r2 não sabe enviar (só fotos de cena, capas, imagens de cartão, logo e capa da página). */
 export function locaisNaoSuportados(tour) {
   const ruins = [];
   const visitar = (v, caminho) => {
@@ -177,7 +237,7 @@ export function locaisNaoSuportados(tour) {
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) visitar(x, `${caminho}/${k}`);
   };
   visitar(tour, '');
-  const ok = /^\/scenes\/\d+\/(media\/(src|thumb)|hotspots\/\d+\/card\/image)$/;
+  const ok = /^\/(tour\/(logo|page\/cover)|scenes\/\d+\/(media\/(src|thumb)|hotspots\/\d+\/card\/image))$/;
   return ruins.filter((c) => !ok.test(c));
 }
 
@@ -198,6 +258,10 @@ const CAMPOS = {
   text: 'texto',
   icon: 'ícone',
   href: 'endereço do link',
+  scenes: 'paradas',
+  color: 'cor principal',
+  accent: 'cor de destaque',
+  website: 'site da instituição',
 };
 const campo = (k) => CAMPOS[k] ?? k;
 
@@ -207,7 +271,7 @@ const campo = (k) => CAMPOS[k] ?? k;
  */
 export function explicarErro(erro, tour) {
   const partes = erro.instancePath.split('/').slice(1);
-  const lugar = { cena: null, ponto: null, onde: 'Tour' };
+  const lugar = { cena: null, ponto: null, aba: 'tour', onde: 'Tour' };
   if (partes[0] === 'scenes') {
     const s = tour.scenes?.[Number(partes[1])];
     lugar.cena = s?.id ?? null;
@@ -219,6 +283,13 @@ export function explicarErro(erro, tour) {
     }
   } else if (partes[0] === 'categories') {
     lugar.onde = 'Categorias';
+  } else if (partes[0] === 'routes') {
+    const r = tour.routes?.[Number(partes[1])];
+    lugar.aba = 'roteiros';
+    lugar.onde = `Roteiro "${r?.title || r?.id || partes[1]}"`;
+  } else if (partes[0] === 'tour' && ['brand', 'page', 'logo'].includes(partes[1])) {
+    lugar.aba = 'pagina';
+    lugar.onde = 'Página do tour';
   }
   const ultimo = partes.at(-1);
   let msg;
@@ -227,7 +298,11 @@ export function explicarErro(erro, tour) {
       msg = `falta preencher ${campo(erro.params.missingProperty)}`;
       break;
     case 'pattern':
-      msg = /icon/.test(ultimo)
+      msg = ['color', 'accent'].includes(ultimo)
+        ? `${campo(ultimo)} precisa estar no formato #1e3a8a`
+        : ultimo === 'website'
+        ? `${campo(ultimo)} precisa começar com https://`
+        : /icon/.test(ultimo)
         ? `ícone inválido (use um nome da lista ou até 2 letras)`
         : `${campo(ultimo)} só pode ter letras minúsculas sem acento, números e hífens`;
       break;
@@ -235,7 +310,7 @@ export function explicarErro(erro, tour) {
       msg = `${campo(ultimo)} não pode ficar vazio`;
       break;
     case 'minItems':
-      msg = ultimo === 'scenes' ? 'o tour precisa de pelo menos uma cena' : `${campo(ultimo)} precisa de pelo menos um item`;
+      msg = ultimo === 'scenes' && partes.length === 1 ? 'o tour precisa de pelo menos uma cena' : ultimo === 'scenes' ? 'paradas: escolha pelo menos uma' : `${campo(ultimo)} precisa de pelo menos um item`;
       break;
     case 'minimum':
     case 'maximum':
@@ -261,6 +336,8 @@ export function explicarErro(erro, tour) {
  */
 export function prepararParaEdicao(tour) {
   tour.tour.credits ??= [];
+  tour.tour.brand ??= {};
+  tour.tour.page ??= {};
   for (const s of tour.scenes) {
     s.hotspots ??= [];
     s.a11y ??= {};
@@ -288,6 +365,19 @@ const NOMES_CAMPOS = {
   hidden: 'visibilidade no menu',
 };
 
+const NOMES_TOUR = {
+  title: 'título do tour',
+  subtitle: 'subtítulo',
+  institution: 'instituição',
+  startScene: 'cena inicial',
+  credits: 'créditos',
+  contentLicense: 'licença do conteúdo',
+  contact: 'contato',
+  brand: 'cores da marca',
+  page: 'página do tour',
+  lang: 'idioma',
+};
+
 /**
  * O que mudou de um tour para outro, em termos que a pessoa reconhece (cenas e pontos).
  * @returns {{ tour: string[], novas: string[], removidas: string[], alteradas: Array<{titulo: string, itens: string[]}>, total: number }}
@@ -297,7 +387,7 @@ export function compararTours(antes, depois) {
   const d = limpar(structuredClone(depois));
   const r = { tour: [], novas: [], removidas: [], alteradas: [], total: 0 };
   for (const k of new Set([...Object.keys(a.tour ?? {}), ...Object.keys(d.tour ?? {})])) {
-    if (!igual(a.tour?.[k], d.tour?.[k])) r.tour.push(k === 'startScene' ? 'cena inicial' : k === 'title' ? 'título do tour' : k);
+    if (!igual(a.tour?.[k], d.tour?.[k])) r.tour.push(NOMES_TOUR[k] ?? k);
   }
   if (!igual(a.categories, d.categories)) r.tour.push('categorias');
   if (!igual(a.routes, d.routes)) r.tour.push('roteiros');

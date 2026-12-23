@@ -1,7 +1,7 @@
 /**
- * Rascunho do editor guardado no próprio navegador (IndexedDB).
- * O editor grava aqui o tour em edição e as fotos novas; o player lê daqui na pré-visualização
- * (player/?rascunho=1). Nada sai do computador da pessoa até ela exportar.
+ * Rascunhos do editor guardados no próprio navegador (IndexedDB).
+ * O editor grava aqui o tour em edição e as fotos novas, um rascunho por tour; o player lê daqui na pré-visualização
+ * (player/?rascunho=<chave>). Nada sai do computador da pessoa até ela exportar.
  *
  * Fotos novas ficam no tour.json como "local:<caminho>" até serem enviadas ao R2
  * pelo scripts/migrar-r2.mjs.
@@ -36,13 +36,71 @@ async function operar(store, modo, fn) {
   });
 }
 
-export const salvarRascunho = (tour) =>
-  operar('rascunho', 'readwrite', (s) => s.put({ tour, salvoEm: Date.now() }, 'atual'));
-export const lerRascunho = () => operar('rascunho', 'readonly', (s) => s.get('atual'));
+/** Chave nova para um rascunho. O id do tour não serve: ele pode mudar durante a edição. */
+export const novaChave = () => `r-${crypto.randomUUID().slice(0, 8)}`;
+
+/**
+ * Grava um rascunho. `base` diz de qual versão publicada ele partiu ({ id, sha, publicado, pr })
+ * ou null para um tour que ainda não foi publicado.
+ */
+export const salvarRascunho = (chave, tour, base = null) =>
+  operar('rascunho', 'readwrite', (s) => s.put({ tour, base, salvoEm: Date.now() }, chave));
+
+/** Até dez/2026 havia um só rascunho por navegador, na chave "atual". Passa para o formato novo. */
+async function migrarRascunhoUnico() {
+  const antigo = await operar('rascunho', 'readonly', (s) => s.get('atual'));
+  if (!antigo?.tour) return;
+  let base = null;
+  try {
+    base = JSON.parse(localStorage.getItem('imersalab-editor-base'));
+  } catch {}
+  const chave = novaChave();
+  // Na mesma transação: com duas abas abertas, nem perde nem duplica o rascunho.
+  await operar('rascunho', 'readwrite', (s) => {
+    const req = s.get('atual');
+    req.onsuccess = () => {
+      if (!req.result) return;
+      s.put({ ...req.result, base }, chave);
+      s.delete('atual');
+    };
+    return req;
+  });
+  localStorage.removeItem('imersalab-editor-base');
+}
+
+/** Rascunhos deste navegador, do mais recente para o mais antigo: [{ chave, tour, base, salvoEm }]. */
+export async function listarRascunhos() {
+  await migrarRascunhoUnico();
+  const lista = [];
+  await operar('rascunho', 'readonly', (s) => {
+    const req = s.openCursor();
+    req.onsuccess = () => {
+      const c = req.result;
+      if (!c) return;
+      if (c.value?.tour) lista.push({ chave: c.key, ...c.value });
+      c.continue();
+    };
+    return req;
+  });
+  return lista.sort((a, b) => b.salvoEm - a.salvoEm);
+}
+
+export const lerRascunho = async (chave) => (await listarRascunhos()).find((r) => r.chave === chave) ?? null;
+
 export const salvarArquivo = (chave, blob) => operar('arquivos', 'readwrite', (s) => s.put(blob, chave));
 export const lerArquivo = (chave) => operar('arquivos', 'readonly', (s) => s.get(chave));
 export const listarChaves = () => operar('arquivos', 'readonly', (s) => s.getAllKeys());
 export const apagarArquivo = (chave) => operar('arquivos', 'readwrite', (s) => s.delete(chave));
+
+/** Apaga um rascunho e as fotos dele que nenhum outro rascunho usa. */
+export async function apagarRascunho(chave) {
+  const todos = await listarRascunhos();
+  const alvo = todos.find((r) => r.chave === chave);
+  if (!alvo) return;
+  await operar('rascunho', 'readwrite', (s) => s.delete(chave));
+  const emUso = new Set(todos.filter((r) => r !== alvo).flatMap((r) => [...urlsLocais(r.tour)]));
+  for (const foto of urlsLocais(alvo.tour)) if (!emUso.has(foto)) await apagarArquivo(foto);
+}
 
 /** Todas as URLs "local:" usadas num tour. */
 export function urlsLocais(tour) {
@@ -69,9 +127,10 @@ export async function resolverLocais(tour) {
   return JSON.parse(JSON.stringify(tour), (_, v) => (ehLocal(v) && mapa.has(v) ? mapa.get(v) : v));
 }
 
-/** Tour do rascunho já pronto para o player (ou erro legível). */
-export async function carregarRascunhoParaPlayer() {
-  const r = await lerRascunho();
-  if (!r?.tour) throw new Error('Nenhum rascunho do editor neste navegador.');
+/** Tour de um rascunho já pronto para o player (ou erro legível). Sem chave, ou com "1", o mais recente. */
+export async function carregarRascunhoParaPlayer(chave) {
+  const todos = await listarRascunhos();
+  const r = !chave || chave === '1' ? todos[0] : todos.find((x) => x.chave === chave);
+  if (!r) throw new Error('Este rascunho não está neste navegador.');
   return resolverLocais(r.tour);
 }

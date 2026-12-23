@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { toursDoSite } from './scripts/vite-tours.mjs';
 
 // No GitHub Pages o site fica em https://tiago070.github.io/imersalab2/.
 // Para outro endereço, defina BASE_PATH (por exemplo BASE_PATH=/ para um domínio próprio).
@@ -9,7 +10,8 @@ const base = process.env.BASE_PATH ?? '/imersalab2/';
 export default defineConfig({
   base,
   // Svelte só no editor (editor/); o site e o player continuam em JavaScript puro.
-  plugins: [svelte()],
+  // toursDoSite gera a página e o índice de cada public/tours/<id>/tour.json.
+  plugins: [svelte(), toursDoSite()],
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 2500,
@@ -18,6 +20,7 @@ export default defineConfig({
         home: resolve(import.meta.dirname, 'index.html'),
         player: resolve(import.meta.dirname, 'player/index.html'),
         campusCeres: resolve(import.meta.dirname, 'tours/campus-ceres/index.html'),
+        tourModelo: resolve(import.meta.dirname, 'tours/modelo/index.html'),
         editor: resolve(import.meta.dirname, 'editor/index.html'),
       },
     },

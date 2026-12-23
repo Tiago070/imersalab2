@@ -912,7 +912,7 @@ function setupControls() {
     $('#resumo-mais').textContent = abrir ? 'Ler menos' : 'Ler mais';
   });
   setupDicaInicial();
-  $('#voltar-inicio').href = params.get('rascunho') ? `${import.meta.env.BASE_URL}editor/` : tourHomeUrl(state.tour.tour.id);
+  $('#voltar-inicio').href = params.get('rascunho') ? `${import.meta.env.BASE_URL}editor/?rascunho=${encodeURIComponent(params.get('rascunho'))}` : tourHomeUrl(state.tour.tour.id);
   $('#btn-menu').addEventListener('click', () => {
     state.showMenuTab?.('ambientes');
     $('#menu-cenas').showModal();
@@ -1035,8 +1035,8 @@ async function main() {
   hydrateIcons();
   if (!params.get('rascunho')) initAnalytics(); // a pré-visualização do editor não conta visita
   try {
-    // ?rascunho=1: pré-visualização do editor, lida do próprio navegador.
-    state.tour = params.get('rascunho') ? indexTour(await carregarRascunhoParaPlayer()) : await loadTour(tourId);
+    // ?rascunho=<chave>: pré-visualização do editor, lida do próprio navegador.
+    state.tour = params.get('rascunho') ? indexTour(await carregarRascunhoParaPlayer(params.get('rascunho'))) : await loadTour(tourId);
   } catch (err) {
     showError(err.message);
     $('#cena-titulo').textContent = 'Tour não encontrado';
