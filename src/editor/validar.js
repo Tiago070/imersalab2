@@ -1,10 +1,7 @@
 /** Validação ao vivo: o mesmo schema e as mesmas regras do build (npm run validate). */
-import Ajv2020 from 'ajv/dist/2020.js';
-import schema from '../../schema/tour.schema.json';
+import validarSchema from 'virtual:validador-do-tour'; // scripts/validador.mjs
 import { checkIntegrity, accessibilityScore } from '../shared/integrity.js';
 import { limpar, explicarErro, locaisNaoSuportados } from './modelo.js';
-
-const validarSchema = new Ajv2020({ allErrors: true, strict: false, validateFormats: false }).compile(schema);
 
 /**
  * @returns {{ erros: Array<{texto: string, cena: string|null, ponto: string|null, aba: string}>, avisos: string[], acessibilidade: object }}

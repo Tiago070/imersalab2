@@ -17,7 +17,7 @@
     "test:tema": "node tests/e2e/tema.mjs",
     "test:tour-novo": "node tests/e2e/tour-novo.mjs",
     "test:offline": "node tests/e2e/offline.mjs",
-    "test:painel": "node tests/e2e/painel.mjs"
+    "test:painel": "node tests/e2e/painel.mjs && node tests/e2e/painel-tours.mjs"
   },
   "author": "Tiago Cardoso Ferreira",
   "license": "MIT",

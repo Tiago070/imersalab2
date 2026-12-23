@@ -65,6 +65,7 @@
   {#if !tours}
     <p role="status">Carregando os tours…</p>
   {:else}
+    {#if !tours.length}<p>Você ainda não tem tours. Comece por "+ Novo tour".</p>{/if}
     <ul class="meus-tours__lista">
       {#each tours as t (chaveDe(t))}
         <li class="cartao-tour">

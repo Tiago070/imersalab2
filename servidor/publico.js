@@ -6,13 +6,13 @@
 import { Falha } from './http.js';
 import { ID, CSP, responderTour, responderMidia } from './visita.js';
 
-const VALIDADE_MS = 30 * 1000; // um tour tirado do ar some em até este tempo
+const MEMORIA_MS = 30 * 1000; // um tour tirado do ar some em até este tempo
 const lidos = new Map();
 
 /** tour.json no ar, ou null. Guardado por instantes: cada foto pedida confere se faz parte dele. */
 async function noAr(env, id) {
   const g = lidos.get(id);
-  if (g && Date.now() - g.em < VALIDADE_MS) return g.texto;
+  if (g && Date.now() - g.em < Number(env.MEMORIA_MS ?? MEMORIA_MS)) return g.texto;
   const o = await env.TOURS.get(`publicos/${id}/tour.json`);
   const texto = o ? await o.text() : null;
   lidos.delete(id);

@@ -173,7 +173,7 @@ export async function violacoes(page) {
   await page.evaluate(() =>
     Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
   );
-  await page.addScriptTag({ content: axeSrc });
+  await page.evaluate(axeSrc); // sem <script>: a CSP do painel o recusaria
   return page.evaluate(async () =>
     (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
   );

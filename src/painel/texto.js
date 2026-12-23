@@ -1,0 +1,23 @@
+export const quando = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+const ACOES = {
+  'tour:criar': 'Criou o tour',
+  'tour:publicar': 'Publicou',
+  'tour:pedir-aprovacao': 'Pediu aprovação',
+  'tour:aprovar': 'Aprovou',
+  'tour:devolver': 'Devolveu',
+  'tour:retirar': 'Tirou do ar o próprio tour',
+  'tour:suspender': 'Tirou do ar',
+  'tour:reativar': 'Liberou a publicação',
+  'tour:mudar-dono': 'Mudou o dono',
+  'tour:restaurar': 'Voltou a uma versão antiga',
+  'tour:excluir': 'Excluiu o tour',
+  'pessoa:criar': 'Cadastrou',
+  'pessoa:bloquear': 'Bloqueou',
+  'pessoa:desbloquear': 'Liberou o acesso',
+  'pessoa:excluir': 'Excluiu o cadastro',
+  'midia:enviar': 'Enviou arquivo',
+  'github:put': 'Gravou no GitHub',
+  'github:post': 'Abriu no GitHub',
+};
+export const nomeDaAcao = (a) => ACOES[a] ?? a;

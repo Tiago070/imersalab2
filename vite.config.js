@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { toursDoSite } from './scripts/vite-tours.mjs';
 import { playerOffline } from './scripts/vite-offline.mjs';
+import { validadorDoTour } from './scripts/validador.mjs';
 import { temaSemPiscar } from './scripts/vite-tema.mjs';
 
 // No GitHub Pages o site fica em https://tiago070.github.io/imersalab2/.
@@ -15,8 +16,9 @@ export default defineConfig({
   // Svelte só no editor (editor/); o site e o player continuam em JavaScript puro.
   // toursDoSite gera a página, o manifesto e o índice de cada public/tours/<id>/tour.json;
   // playerOffline lista os arquivos que o player guarda para abrir sem internet;
-  // temaSemPiscar aplica o modo escuro antes de a página aparecer.
-  plugins: [svelte(), toursDoSite(), playerOffline(), temaSemPiscar()],
+  // temaSemPiscar aplica o modo escuro antes de a página aparecer;
+  // validadorDoTour entrega ao editor o schema já compilado.
+  plugins: [svelte(), toursDoSite(), playerOffline(), temaSemPiscar(), validadorDoTour()],
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 2500,

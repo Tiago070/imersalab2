@@ -5,28 +5,12 @@
  * No R2, os endereços de mídia são guardados como "/midia/<tour>/..." e ganham aqui a origem de quem responde.
  */
 import { Falha } from './http.js';
+export { CSP } from './csp.js';
 import { preencherModelo, manifestoDoTour } from '../src/shared/modelo-pagina.js';
 
 export const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const comOrigem = (texto, origem) => texto.replaceAll('"/midia/', `"${origem}/midia/`);
 export const semOrigem = (texto, origem) => texto.replaceAll(`"${origem}/midia/`, '"/midia/');
-
-// Conteúdo de terceiros: só o código do próprio ImersaLab roda na página, venha o que vier no tour.
-export const CSP = [
-  "default-src 'self'",
-  "script-src 'self' https://static.cloudflareinsights.com",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https: data: blob:",
-  "media-src 'self' https: data: blob:",
-  "connect-src 'self' https: data: blob:",
-  "font-src 'self' data:",
-  "worker-src 'self' blob:",
-  'frame-src https://www.youtube-nocookie.com https://www.youtube.com',
-  "object-src 'none'",
-  "base-uri 'none'",
-  "form-action 'self'",
-  "frame-ancestors 'self'",
-].join('; ');
 
 const resposta = (corpo, tipo) => new Response(corpo, { headers: { 'content-type': tipo, 'cache-control': 'no-cache' } });
 
