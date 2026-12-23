@@ -264,7 +264,7 @@ O site usa o Cloudflare Web Analytics. O script só é carregado quando há toke
 | `npm run test:tour-novo` | Um tour novo do começo ao fim: criar, publicar (GitHub e R2 simulados), construir o site com ele, visitar e reabrir. |
 | `npm run test:offline` | Baixar um tour no player e visitá-lo com os servidores desligados. |
 
-O workflow [`pages.yml`](.github/workflows/pages.yml) roda tudo isso em cada pull request e em cada push na `main`; só publica quando a `main` passa. A `main` é protegida: toda mudança entra por pull request com o check `build` verde, sem force-push. O repositório tem secret scanning com push protection e alertas do Dependabot ativados.
+O workflow [`pages.yml`](.github/workflows/pages.yml) roda tudo isso em cada pull request e em cada push na `main`; só publica, no GitHub Pages e na Cloudflare, quando a `main` passa. A `main` é protegida: toda mudança entra por pull request com o check `build` verde, sem force-push. O repositório tem secret scanning com push protection e alertas do Dependabot ativados.
 
 ## Como rodar localmente
 

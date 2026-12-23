@@ -28,7 +28,7 @@
           <h3>{t.titulo}</h3>
           <p>{t.instituicao || 'Sem instituição'} · {t.cenas} {t.cenas === 1 ? 'cena' : 'cenas'}</p>
           <p>
-            {#if t.saiu}<span class="p-selo p-selo--erro">Saindo do ar</span> Já saiu do repositório. Some deste site na próxima publicação.
+            {#if t.saiu}<span class="p-selo p-selo--erro">Saindo do ar</span> Já saiu do repositório. Some do site quando a publicação terminar.
             {:else if t.saida}<span class="p-selo">Ainda no ar</span> Sai quando você integrar o PR {t.saida.numero}.
             {:else}<span class="p-selo p-selo--ok">No ar</span>{#if t.fixo} Faz parte da página inicial, por isso não sai por aqui.{/if}{/if}
           </p>
@@ -46,7 +46,7 @@
   {#if alvo}
     <form onsubmit={confirmar}>
       <h2 id="r-tirar">Tirar do ar: {alvo.titulo}</h2>
-      <p>O painel abre um pedido de mudança (PR) no GitHub. O tour sai do GitHub Pages depois que você integrar esse PR, e deste endereço quando o painel for publicado de novo.</p>
+      <p>O painel abre um pedido de mudança (PR) no GitHub. O tour sai do site alguns minutos depois que você integrar esse PR.</p>
       <p class="p-nota">Para colocar de volta, reverta o PR no GitHub. As fotos e os sons continuam guardados e abrem para quem tiver o endereço direto deles.</p>
       <div class="p-acoes">
         <button type="submit" class="btn btn--primario">Pedir para tirar do ar</button>

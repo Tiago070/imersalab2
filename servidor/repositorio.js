@@ -1,7 +1,7 @@
 /**
  * Tours que moram no repositório (como o Campus Ceres), vistos pela administração.
- * Tirar do ar abre um pull request que apaga o tour.json: ele sai do GitHub Pages quando o administrador integra o PR,
- * dos Workers na publicação seguinte (npm run painel:publicar), e volta se o PR for revertido, porque o histórico guarda tudo.
+ * Tirar do ar abre um pull request que apaga o tour.json: ele sai do site quando o administrador integra o PR
+ * e a publicação termina, e volta se o PR for revertido, porque o histórico guarda tudo.
  */
 import { Falha, json } from './http.js';
 import { anotar } from './pessoas.js';
@@ -74,7 +74,7 @@ export async function retirarDoRepositorio({ env, url, pessoa, params }) {
 
   const caminho = `contents/public/tours/${id}/tour.json`;
   const arquivo = await gh(env, `${caminho}?ref=main`, { aceitar404: true });
-  if (!arquivo) throw new Falha(409, 'Este tour já saiu do repositório. Ele some do site na próxima publicação.');
+  if (!arquivo) throw new Falha(409, 'Este tour já saiu do repositório. Ele some do site quando a publicação terminar.');
   const branch = `retirar/${id}-${carimbo()}`;
   const main = await gh(env, 'git/ref/heads/main');
   await gh(env, 'git/refs', { metodo: 'POST', corpo: { ref: `refs/heads/${branch}`, sha: main.object.sha } });
@@ -85,7 +85,7 @@ export async function retirarDoRepositorio({ env, url, pessoa, params }) {
       title: `Tira do ar o tour ${t.title || id}`,
       head: branch,
       base: 'main',
-      body: 'Pedido feito na administração do ImersaLab.\n\nO tour sai do GitHub Pages quando este PR for integrado, e do site na Cloudflare na próxima publicação do painel. Para colocá-lo de volta, reverta o PR. As fotos e os sons continuam guardados no R2.',
+      body: 'Pedido feito na administração do ImersaLab.\n\nO tour sai do site alguns minutos depois que este PR for integrado. Para colocá-lo de volta, reverta o PR. As fotos e os sons continuam guardados no R2.',
     },
   });
   await anotar(env, pessoa, 'repositorio:retirar', id);
