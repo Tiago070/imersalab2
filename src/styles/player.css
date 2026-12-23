@@ -475,11 +475,6 @@ body.player {
 .voz summary::-webkit-details-marker {
   display: none;
 }
-.aviso-ia {
-  margin: 0 0 0.6rem;
-  color: #dbe3f0;
-  font-size: 0.85rem;
-}
 .voz__campo {
   display: grid;
   gap: 0.25rem;

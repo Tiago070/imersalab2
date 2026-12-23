@@ -355,9 +355,6 @@ function updateSceneUi(scene) {
   $('#cena-categoria').textContent = state.tour.categoryName.get(scene.category) ?? '';
   $('#cena-resumo').textContent = scene.summary ?? '';
   ajustarResumo();
-  const ad = scene.a11y?.audioDescription;
-  $('#aviso-ia').hidden = !(ad?.text && ad.source === 'ai');
-  $('#aviso-ia').textContent = ad?.reviewed ? 'Descrição escrita com IA e revisada por uma pessoa.' : 'Descrição escrita com IA, ainda sem revisão de uma pessoa. Pode ter erros.';
   $('#cena-descricao').textContent = scene.a11y?.alt ?? scene.title;
   for (const btn of document.querySelectorAll('#lista-cenas [data-scene]')) {
     btn.toggleAttribute('aria-current', btn.dataset.scene === scene.id);
