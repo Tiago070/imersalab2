@@ -69,18 +69,40 @@ body.editor {
   --btn-fg: #fff;
   border-color: var(--azul);
 }
-.link {
-  padding: 0.15rem 0;
-  border: 0;
-  background: none;
-  color: var(--azul-texto);
+/* Ação de apoio: ajuda, atalho ou campo opcional. O contorno azul a separa dos selos, que só informam. */
+.editor .btn--suave {
+  --btn-bg: var(--azul-claro);
+  --btn-fg: var(--azul-texto);
+  border-color: color-mix(in srgb, var(--azul-texto) 40%, transparent);
+}
+.editor .btn--suave:hover {
+  --btn-bg: var(--azul-claro);
+  border-color: var(--azul-texto);
+}
+.editor .btn--voltar {
+  margin-bottom: 0.8rem;
+}
+/* Nos formulários em grade, o botão tem o tamanho do texto em vez da largura da coluna. */
+.form > .btn,
+.grupo > .btn,
+.campo > .btn {
+  justify-self: start;
+}
+.editor input[type='file']::file-selector-button {
+  min-height: 36px;
+  margin-right: 0.6rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tinta);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
   cursor: pointer;
-  text-align: left;
+}
+.editor input[type='file']::file-selector-button:hover {
+  background: var(--laranja-claro);
 }
 .editor :focus-visible {
   outline: var(--foco);
@@ -201,9 +223,26 @@ body.editor {
   margin: 0 0 0.5rem;
   padding-left: 1.2rem;
 }
+.ed-problemas__item {
+  width: 100%;
+  margin: 0.15rem 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--erro-borda);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--erro);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.ed-problemas__item:hover {
+  background: var(--erro-claro);
+}
 .ed-aviso {
   grid-area: aviso;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin: 0;
@@ -487,6 +526,13 @@ body.editor {
 }
 .nota--alerta {
   color: var(--alerta);
+}
+/* Frase com um botão ao lado */
+.nota--acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
 }
 .editor input:not([type='checkbox'], [type='range'], [type='file']),
 .editor select,
@@ -1052,8 +1098,21 @@ dialog.ed-dialogo form {
 .paradas__nome {
   flex: 1;
   min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
-.paradas li > button:not(.link),
+.paradas__nome:hover {
+  background: var(--laranja-claro);
+}
+.paradas li > button:not(.paradas__nome),
 .lista-roteiros__ordem button {
   min-width: 28px;
   min-height: 28px;
@@ -1064,7 +1123,7 @@ dialog.ed-dialogo form {
   color: var(--cinza);
   cursor: pointer;
 }
-.paradas li > button:not(.link):hover,
+.paradas li > button:not(.paradas__nome):hover,
 .lista-roteiros__ordem button:hover {
   background: var(--laranja-claro);
 }

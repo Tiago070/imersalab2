@@ -88,7 +88,7 @@
       {#if d.fotos.length}
         <ul class="novo-tour__fotos" aria-label="Fotos escolhidas">
           {#each d.fotos as f (f)}
-            <li><span>{tituloDoArquivo(f.name)}</span> <button type="button" class="link" onclick={() => (d.fotos = d.fotos.filter((x) => x !== f))} aria-label="Tirar {f.name}">Tirar</button></li>
+            <li><span>{tituloDoArquivo(f.name)}</span> <button type="button" class="btn btn--pequeno btn--perigo" onclick={() => (d.fotos = d.fotos.filter((x) => x !== f))} aria-label="Tirar {f.name}">Tirar</button></li>
           {/each}
         </ul>
       {:else}

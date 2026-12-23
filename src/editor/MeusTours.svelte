@@ -54,7 +54,7 @@
   <div class="meus-tours__cab">
     <h1>Meus tours</h1>
     <div class="linha--botoes">
-      <button type="button" class="link" onclick={ontutorial}>Ver o tutorial</button>
+      <button type="button" class="btn btn--suave" onclick={ontutorial}>Ver o tutorial</button>
       <button type="button" class="btn" onclick={onimportar}>Importar…</button>
       <button type="button" class="btn btn--primario" id="novo-tour" onclick={() => onnovo(new Set((tours ?? []).map((t) => t.id)))} disabled={!tours}>+ Novo tour</button>
     </div>

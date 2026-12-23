@@ -66,10 +66,10 @@
             </div>
           </div>
           <CampoIcone bind:valor={c.icon} />
-          <p class="nota">
+          <p class="nota nota--acao">
             {emUso(c.id)} cena(s).
             {#if emUso(c.id) === 0 && tour.categories.length > 1}
-              <button type="button" class="link" onclick={() => removerCategoria(i)}>Remover categoria</button>
+              <button type="button" class="btn btn--pequeno btn--perigo" onclick={() => removerCategoria(i)}>Remover categoria</button>
             {/if}
           </p>
         </li>

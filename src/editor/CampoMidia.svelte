@@ -67,7 +67,7 @@
 <div class="campo campo--midia">
   <label for={id}>{rotulo}</label>
   {#if local}
-    <p class="campo-midia__local">Arquivo do computador, guardado neste navegador. <button type="button" class="link" onclick={() => (valor = '')}>Remover</button></p>
+    <p class="campo-midia__local nota--acao">Arquivo do computador, guardado neste navegador. <button type="button" class="btn btn--pequeno btn--perigo" onclick={() => (valor = '')}>Remover</button></p>
   {:else}
     <input {id} type={audio ? 'text' : 'url'} bind:value={valor} onchange={() => onmudar?.()} placeholder="https://…" />
   {/if}
