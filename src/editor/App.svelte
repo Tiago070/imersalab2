@@ -702,7 +702,7 @@
             Enviado para aprovação. O tour entra no ar em {publicadoNoPainel.url} quando o administrador aprovar; depois disso, suas mudanças vão direto.
           {/if}
         </span>
-        <button type="button" class="link" onclick={() => (publicadoNoPainel = null)} aria-label="Fechar aviso">Fechar</button>
+        <button type="button" class="btn btn--pequeno" onclick={() => (publicadoNoPainel = null)} aria-label="Fechar aviso">Fechar</button>
       </p>
     {:else if ed.aviso || mensagem}
       {@render aviso()}
