@@ -1,35 +1,19 @@
 // Teste de fumaça do editor: cria cenas a partir de fotos, posiciona e arrasta um ponto,
 // pré-visualiza no player, exporta o pacote .zip e abre o tour do Campus Ceres.
 // Uso: npm run build && npm run test:editor   (CHROME_PATH para outro navegador)
-import { chromium } from 'playwright-core';
-import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { unzipSync, strFromU8 } from 'fflate';
+import { ok, servir, abrirNavegador, gerarFotos, isolarRede, simularGithub, simularR2, violacoes } from './apoio.mjs';
 
-const PORT = 4180;
-const BASE = `http://localhost:${PORT}/imersalab2/`;
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
-const stop = () => server.kill('SIGTERM');
-const ok = (msg) => process.stderr.write(`✓ ${msg}\n`);
-const FOTOS = process.env.FOTOS ?? '/tmp';
-
-async function waitServer() {
-  for (let i = 0; i < 50; i++) {
-    try {
-      if ((await fetch(BASE)).ok) return;
-    } catch {}
-    await new Promise((r) => setTimeout(r, 200));
-  }
-  throw new Error('vite preview não respondeu');
-}
+const CERES = 'public/tours/campus-ceres/tour.json';
+let site;
+let browser;
 
 try {
-  await waitServer();
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
-    args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-  });
+  site = await servir(4180);
+  const BASE = site.base;
+  browser = await abrirNavegador();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
   page.setDefaultTimeout(15000);
@@ -37,41 +21,43 @@ try {
   page.on('pageerror', (e) => erros.push(e.message));
   page.on('dialog', (d) => d.accept());
 
-  // Duas fotos 360° de teste, geradas no navegador.
-  await page.goto('about:blank');
-  const fotos = await page.evaluate(() =>
-    ['#1e3a8a', '#166534'].map((cor) => {
-      const c = document.createElement('canvas');
-      c.width = 2048;
-      c.height = 1024;
-      const g = c.getContext('2d');
-      const grad = g.createLinearGradient(0, 0, 2048, 0);
-      grad.addColorStop(0, cor);
-      grad.addColorStop(1, '#f97316');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 2048, 1024);
-      return c.toDataURL('image/jpeg', 0.8).split(',')[1];
-    }),
-  );
-  const jpeg = Buffer.from(fotos[0], 'base64');
-  await ctx.route(/^https?:\/\/(?!localhost)/, (route) =>
-    route.request().resourceType() === 'image' || /\.(jpe?g|png|webp)(\?|$)/i.test(route.request().url())
-      ? route.fulfill({ status: 200, contentType: 'image/jpeg', body: jpeg, headers: { 'access-control-allow-origin': '*' } })
-      : route.abort(),
-  );
+  const fotos = await gerarFotos(page, ['#1e3a8a', '#166534']);
+  await isolarRede(ctx, fotos[0]);
 
+  // Rascunho único da versão anterior do editor (chave "atual"): precisa aparecer na lista nova.
+  await page.goto(`${BASE}tours/campus-ceres/`);
+  const ceresTxt = readFileSync(CERES, 'utf8');
+  await page.evaluate(
+    (tour) =>
+      new Promise((resolve, reject) => {
+        const req = indexedDB.open('imersalab-editor', 1);
+        req.onupgradeneeded = () => ['rascunho', 'arquivos'].forEach((n) => req.result.createObjectStore(n));
+        req.onsuccess = () => {
+          const tx = req.result.transaction('rascunho', 'readwrite');
+          tx.objectStore('rascunho').put({ tour, salvoEm: Date.now() }, 'atual');
+          tx.oncomplete = () => (req.result.close(), resolve());
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    { ...JSON.parse(ceresTxt), tour: { ...JSON.parse(ceresTxt).tour, title: 'Rascunho antigo' } },
+  );
   await page.goto(`${BASE}editor/`);
-  // Sem rascunho, o editor já abre o Campus Ceres; para começar do zero: Abrir > Novo tour em branco.
-  await page.waitForFunction(() => document.querySelectorAll('.ed-cenas__lista li').length > 20, null, { timeout: 20000 });
-  ok('sem rascunho, o editor abre o tour do Campus Ceres');
-  await page.click('summary:has-text("Abrir")');
-  await page.click('text=Novo tour em branco');
+  await page.waitForSelector('.cartao-tour:has-text("Rascunho antigo") .selo--rascunho');
+  await page.click('[aria-label="Descartar rascunho de Rascunho antigo"]');
+  await page.waitForSelector('[aria-label^="Editar Tour Virtual do Campus Ceres"]');
+  ok('o rascunho da versão anterior do editor aparece em "Meus tours" e pode ser descartado');
+
+  // Tour novo sem fotos nem marca
+  await page.click('text=+ Novo tour');
+  await page.fill('#n-titulo', 'Meu tour');
+  await page.fill('#n-inst', 'Minha instituição');
+  for (const botao of ['Continuar', 'Pular', 'Criar tour']) await page.locator('.novo-tour button[type=submit]', { hasText: botao }).click();
   await page.waitForSelector('text=Comece adicionando cenas');
-  ok('novo tour em branco');
+  ok('novo tour sem fotos');
 
   await page.setInputFiles('input[type=file][multiple]', [
-    { name: 'biblioteca_central.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(fotos[0], 'base64') },
-    { name: 'laboratorio-de-quimica.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(fotos[1], 'base64') },
+    { name: 'biblioteca_central.jpg', mimeType: 'image/jpeg', buffer: fotos[0] },
+    { name: 'laboratorio-de-quimica.jpg', mimeType: 'image/jpeg', buffer: fotos[1] },
   ]);
   await page.waitForFunction(() => document.querySelectorAll('.ed-cenas__lista li').length === 2);
   assert.equal(await page.textContent('.ed-cenas__lista li:first-of-type .ed-cenas__titulo'), 'Biblioteca central');
@@ -134,6 +120,7 @@ try {
     'LEIA-ME-editor.txt',
     'midia/meu-tour/cenas/biblioteca-central/360.jpg',
     'midia/meu-tour/cenas/laboratorio-de-quimica/360.jpg',
+    'midia/meu-tour/pagina/capa.jpg',
     'public/tours/meu-tour/tour.json',
   ]);
   const t = JSON.parse(strFromU8(arquivos['public/tours/meu-tour/tour.json']));
@@ -143,9 +130,19 @@ try {
   ok('pacote .zip com tour.json e fotos nos caminhos do migrar-r2');
   await page.screenshot({ path: '/tmp/editor-novo.png' });
 
+  // Reimportar o pacote: volta como outro rascunho, com as fotos
+  await page.click('text=← Meus tours');
+  await page.waitForSelector('.cartao-tour:has-text("Meu tour")');
+  await page.setInputFiles('input[type=file][accept*=".zip"]', await dl.path().then((p) => ({ name: 'meu-tour-editor.zip', mimeType: 'application/zip', buffer: readFileSync(p) })));
+  await page.waitForSelector('text=meu-tour-editor.zip importado.');
+  await page.waitForSelector('img.ed-cenas__capa');
+  assert.equal(await page.locator('img.ed-cenas__capa').count(), 2);
+  await page.waitForSelector('.psv-canvas');
+  ok('o pacote .zip volta para o editor com as fotos');
+
   // Abrir o Campus Ceres do site
-  await page.click('summary:has-text("Abrir")');
-  await page.click('text=Tour do Campus Ceres (do site)');
+  await page.click('text=← Meus tours');
+  await page.click('[aria-label^="Editar Tour Virtual do Campus Ceres"]');
   await page.waitForFunction(() => document.querySelectorAll('.ed-cenas__lista li').length > 20, null, { timeout: 20000 });
   await page.waitForSelector('text=Tour válido', { timeout: 8000 });
   await page.waitForSelector('.hs-marker', { timeout: 20000 });
@@ -163,40 +160,12 @@ try {
   await page.waitForFunction((t) => document.querySelector('.ed-cenas__lista [aria-current="true"] .ed-cenas__titulo')?.textContent === t, tituloAntes);
   ok('"Ir para" abre a cena de destino e "Voltar" retorna');
 
-  // GitHub (API simulada): conectar, publicar abre PR com o tour.json, botão Editar aparece no player
-  const ceresTxt = readFileSync(new URL('../../public/tours/campus-ceres/tour.json', import.meta.url), 'utf8');
-  const b64 = (t) => Buffer.from(t, 'utf8').toString('base64');
-  const chamadas = [];
-  await ctx.route('https://api.github.com/**', async (route) => {
-    const req = route.request();
-    const u = new URL(req.url());
-    chamadas.push(`${req.method()} ${u.pathname}`);
-    const json = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body), headers: { 'access-control-allow-origin': '*' } });
-    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
-    if (u.pathname === '/repos/Tiago070/imersalab2') return json({ permissions: { push: true }, owner: { login: 'Tiago070' } });
-    if (u.pathname === '/user') return json({ login: 'Tiago070' });
-    if (u.pathname.endsWith('/contents/public/tours/campus-ceres/tour.json') && req.method() === 'GET') {
-      return u.searchParams.get('ref') === 'main' ? json({ sha: 'sha-main', content: b64(ceresTxt) }) : json({ sha: 'sha-main', content: b64(ceresTxt) });
-    }
-    if (u.pathname.endsWith('/pulls') && req.method() === 'GET') return json([]);
-    if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'abc123' } });
-    if (u.pathname.endsWith('/git/refs')) return json({ ref: JSON.parse(req.postData()).ref }, 201);
-    if (u.pathname.endsWith('/contents/public/tours/campus-ceres/tour.json') && req.method() === 'PUT') {
-      chamadas.push('CONTEUDO ' + Buffer.from(JSON.parse(req.postData()).content, 'base64').toString('utf8'));
-      return json({ content: { sha: 'novo' } });
-    }
-    if (u.pathname.endsWith('/pulls') && req.method() === 'POST') chamadas.push('PR ' + JSON.parse(req.postData()).body);
-    if (u.pathname.endsWith('/pulls') && req.method() === 'POST') return json({ html_url: 'https://github.com/Tiago070/imersalab2/pull/99', number: 99 }, 201);
-    return json({ message: 'não simulado' }, 404);
-  });
+  // GitHub simulado: conectar, publicar abre PR com o tour.json
+  const github = await simularGithub(ctx, { [CERES]: ceresTxt });
   await page.click('text=Conectar ao GitHub');
   await page.fill('#gh-token', 'github_pat_teste');
-  await page.click('.ed-dialogo button[type=submit]');
+  await page.click('.ed-dialogo[open] button[type=submit]');
   await page.waitForSelector('summary:has-text("GitHub")');
-  await page.click('summary:has-text("GitHub")');
-  await page.click('text=Abrir Tour do Campus Ceres publicado');
-  await page.waitForSelector('text=versão publicada (main do GitHub)');
-  await page.waitForSelector('text=Tour válido', { timeout: 8000 });
   await page.fill('#c-titulo', 'Vista aérea do Campus Ceres (editada)');
   await page.waitForTimeout(700);
   await page.click('summary:has-text("GitHub")');
@@ -204,34 +173,26 @@ try {
   await page.waitForSelector('#pub-titulo', { state: 'visible', timeout: 15000 });
   await page.fill('#pub-desc', 'Teste automático');
   await page.click('.ed-dialogo[open] button[type=submit]');
-  await page.waitForSelector('.ed-aviso--ok a[href$="/pull/99"]');
-  const conteudo = chamadas.find((c) => c.startsWith('CONTEUDO ')).slice(9);
-  assert.ok(conteudo.includes('Vista aérea do Campus Ceres (editada)'));
-  assert.ok(chamadas.some((c) => c.startsWith('POST') && c.endsWith('/git/refs')), 'deveria criar uma branch');
-  const corpoPr = chamadas.find((c) => c.startsWith('PR '));
-  assert.ok(corpoPr.includes('Teste automático'), 'a descrição digitada deveria ir no PR');
-  assert.ok(/Vista a[ée]rea/.test(corpoPr), `o PR deveria listar a cena alterada: ${corpoPr}`);
+  await page.waitForSelector('.ed-aviso--ok a[href$="/pull/90"]');
+  const [pr] = github.prs;
+  const publicado = () => github.branches[pr.head.ref][CERES];
+  assert.ok(publicado().includes('Vista aérea do Campus Ceres (editada)'));
+  assert.ok(!github.branches.main[CERES].includes('(editada)'), 'a main não pode mudar direto');
+  assert.ok(pr.body.includes('Teste automático'), 'a descrição digitada deveria ir no PR');
+  assert.ok(/Vista a[ée]rea/.test(pr.body), `o PR deveria listar a cena alterada: ${pr.body}`);
   ok('conectado ao GitHub, publicar mostra o resumo, cria branch e abre PR com o tour.json e a descrição');
 
   // R2 (simulado): conectar testa PUT+DELETE; publicar envia a foto nova e a capa antes do PR
-  const r2 = [];
-  await ctx.route('https://conta-teste.r2.cloudflarestorage.com/**', (route) => {
-    const req = route.request();
-    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'PUT, DELETE' };
-    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
-    r2.push(`${req.method()} ${new URL(req.url()).pathname} ${(req.headers().authorization ?? '').slice(0, 16)}`);
-    return route.fulfill({ status: 200, body: '', headers: cors });
-  });
+  const r2 = await simularR2(ctx);
   await page.click('summary:has-text("GitHub")');
   await page.click('text=Fotos: conectar ao R2');
   await page.fill('#r2-conta', 'conta-teste');
   await page.fill('#r2-id', 'chave');
   await page.fill('#r2-segredo', 'segredo');
-  await page.click('#r2-titulo ~ .linha button[type=submit], .ed-dialogo[open] button[type=submit]');
+  await page.click('.ed-dialogo[open] button[type=submit]');
   await page.waitForSelector('text=R2 conectado');
-  assert.ok(r2.some((x) => x.startsWith('PUT /imersalab-midia/_editor/teste-') && x.endsWith('AWS4-HMAC-SHA256')), 'teste de envio assinado');
-  assert.ok(r2.some((x) => x.startsWith('DELETE /imersalab-midia/_editor/teste-')), 'teste deveria apagar o arquivo');
-  await page.setInputFiles('input[type=file][multiple]', [{ name: 'sala-nova.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(fotos[1], 'base64') }]);
+  assert.equal(r2.size, 0, 'o arquivo de teste deveria ser apagado');
+  await page.setInputFiles('input[type=file][multiple]', [{ name: 'sala-nova.jpg', mimeType: 'image/jpeg', buffer: fotos[1] }]);
   await page.waitForSelector('.ed-cenas__lista li.ativo:has-text("Sala nova")');
   await page.waitForTimeout(700);
   await page.click('summary:has-text("GitHub")');
@@ -239,18 +200,13 @@ try {
   await page.waitForSelector('#pub-titulo', { state: 'visible', timeout: 15000 });
   await page.fill('#pub-desc', 'Teste automático');
   await page.click('.ed-dialogo[open] button[type=submit]');
-  try {
-    await page.waitForFunction(() => document.querySelector('.ed-aviso--ok') && !document.body.textContent.includes('Publicando…'), null, { timeout: 20000 });
-  } catch (e) {
-    console.log('AVISO:', await page.locator('.ed-aviso').textContent().catch(() => '-'), r2, chamadas.filter((c) => !c.startsWith('CONTEUDO')).slice(-6));
-    throw e;
-  }
-  const ultimo = chamadas.filter((c) => c.startsWith('CONTEUDO ')).at(-1).slice(9);
+  await page.waitForSelector('.ed-aviso--ok:has-text("PR atualizado")', { timeout: 20000 });
+  const ultimo = publicado();
   const sala = JSON.parse(ultimo).scenes.find((x) => x.id === 'sala-nova');
   assert.match(sala.media.src, /^https:\/\/pub-[a-z0-9]+\.r2\.dev\/campus-ceres\/cenas\/sala-nova\/360-[0-9a-f]{10}\.jpg$/);
   assert.match(sala.media.thumb, /\/capa-[0-9a-f]{10}\.jpg$/);
   assert.ok(!ultimo.includes('local:'), 'tour publicado não pode ter local:');
-  ok(`R2: conectar testa a chave; publicar envia ${r2.filter((x) => x.includes('/cenas/')).length} arquivo(s) e o PR leva as URLs públicas`);
+  ok(`R2: conectar testa a chave; publicar envia ${r2.size} arquivo(s) e o PR leva as URLs públicas`);
 
   const player = await ctx.newPage();
   await player.goto(`${BASE}player/?tour=campus-ceres`);
@@ -261,19 +217,16 @@ try {
   await page.screenshot({ path: '/tmp/editor-gh.png' });
 
   // axe-core no editor
-  const axeSrc = readFileSync(new URL('../../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
-  await page.addScriptTag({ content: axeSrc });
-  const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((x) => `${x.id}: ${x.nodes.length} (${x.nodes[0].target})`));
-  assert.deepEqual(v, [], `violações de acessibilidade no editor: ${v.join(', ')}`);
+  assert.deepEqual(await violacoes(page), [], 'violações de acessibilidade no editor');
   ok('axe-core sem violações WCAG A/AA no editor');
 
   const relevantes = erros.filter((e) => !/WebGL|XR/.test(e));
   assert.deepEqual(relevantes, [], `erros de JavaScript: ${relevantes.join(' | ')}`);
   ok('sem erros de JavaScript');
-  await browser.close();
-  stop();
 } catch (err) {
-  stop();
   console.error(err);
-  process.exit(1);
+  process.exitCode = 1;
+} finally {
+  await browser?.close();
+  site?.parar();
 }

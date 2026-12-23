@@ -4,11 +4,16 @@ O ImersaLab tem um editor de tours feito em Svelte 5 (`src/editor/`). Ele ainda 
 
 ## O que ele faz
 
-- **Abrir:** o tour publicado, um `tour.json` do computador ou um tour em branco. O rascunho, com as fotos novas, é salvo sozinho no navegador (IndexedDB).
+- **Meus tours:** a tela inicial lista os tours publicados e os rascunhos deste navegador. Cada tour tem o próprio rascunho, salvo sozinho com as fotos novas (IndexedDB). Abrir um tour publicado só cria rascunho depois da primeira mudança.
+- **Novo tour:** três passos (nome, fotos, marca); só o nome e a instituição são obrigatórios. O endereço da página fica fixo depois de publicar.
+- **Próximos passos:** o que falta para o tour ficar pronto, inclusive cenas a que nenhum ponto leva.
+- **Importar:** um `tour.json` ou o pacote `.zip` do próprio editor, com as fotos. É o jeito de levar um rascunho para outro computador.
 - **Cenas:** "Cenas a partir de fotos" cria uma cena por foto 360° (JPEG 2:1). Título, categoria, ícone, resumo, vista inicial, texto alternativo, audiodescrição (com origem e revisão humana) e som ambiente.
 - **Pontos:** "+ Ponto de navegação" ou "+ Ponto de informação" e um clique na foto cria o ponto; arrastar move; clicar seleciona. Ctrl+Z desfaz.
+- **Roteiros:** criar, ordenar as paradas, testar no player e excluir.
+- **Página:** frase de abertura, logo, duas cores, imagem de abertura (inclusive a partir do que está na tela), texto "Sobre" e site. "Ver a página" mostra o rascunho como ele vai ao ar. A página é gerada no build ([ADR 0011](adr/0011-pagina-do-tour-gerada-no-build.md)); a do Campus Ceres é feita à mão e não usa estes campos.
 - **Validação ao vivo** com o mesmo schema e as mesmas regras do `npm run validate`, com link para o campo com problema e o índice de acessibilidade.
-- **Pré-visualizar** abre o rascunho no player de verdade (`player/?rascunho=1`), sem contar visita nas métricas.
+- **Pré-visualizar** abre o rascunho no player de verdade (`player/?rascunho=<chave>`), sem contar visita nas métricas.
 - **Exportar:** só o `tour.json`, ou um `.zip` com `public/tours/<id>/tour.json` e as fotos novas em `midia/<id>/cenas/<cena>/`. Fotos novas ficam marcadas como `local:...` até o envio ao R2:
 
 ```bash
@@ -18,15 +23,15 @@ node scripts/migrar-r2.mjs <id> --enviar   # envia ao R2 e troca "local:" pelas 
 npm run validate                           # falha enquanto houver "local:" no tour
 ```
 
-Ainda não edita roteiros, linha do tempo, vídeo 360° nem gera rascunho de audiodescrição por IA. Esses campos são preservados ao importar e exportar.
+Ainda não edita perguntas de roteiro, linha do tempo, vídeo 360° nem gera rascunho de audiodescrição por IA. Esses campos são preservados ao importar e exportar.
 
 ## Publicar pelo GitHub
 
 Quem tem acesso ao repositório clica em "Conectar ao GitHub" e cola um token *fine-grained* restrito a este repositório (Contents e Pull requests em Read and write). O token fica só no `localStorage` daquele navegador. Com ele:
 
-- "Abrir … publicado" lê o `tour.json` direto da `main`;
+- abrir um tour publicado lê o `tour.json` direto da `main`, e "Meus tours" mostra os PRs do editor ainda abertos;
 - "Publicar" cria a branch `editor/<tour>-<data>` (ou reaproveita a do PR do editor que estiver aberto), grava o `tour.json` e abre o PR, com um resumo das mudanças na descrição. O site muda quando o PR é integrado, depois que o check `build` passa;
-- se a `main` mudou depois que o rascunho foi aberto, o editor avisa antes de publicar.
+- se a `main` mudou depois que o rascunho foi aberto, o editor junta as duas versões e só pergunta quando os dois lados mudaram o mesmo campo.
 
 ## Fotos novas direto ao R2
 

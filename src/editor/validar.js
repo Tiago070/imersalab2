@@ -7,7 +7,7 @@ import { limpar, explicarErro, locaisNaoSuportados } from './modelo.js';
 const validarSchema = new Ajv2020({ allErrors: true, strict: false, validateFormats: false }).compile(schema);
 
 /**
- * @returns {{ erros: Array<{texto: string, cena: string|null, ponto: string|null}>, avisos: string[], acessibilidade: object }}
+ * @returns {{ erros: Array<{texto: string, cena: string|null, ponto: string|null, aba: string}>, avisos: string[], acessibilidade: object }}
  */
 export function validar(tourEditado) {
   const tour = limpar(structuredClone(tourEditado));
@@ -24,7 +24,7 @@ export function validar(tourEditado) {
   } else {
     for (const texto of checkIntegrity(tour)) {
       const m = texto.match(/^cena "([^"]+)"(?:, ponto "([^"]+)")?/);
-      erros.push({ texto, cena: m?.[1] ?? null, ponto: m?.[2] ?? null });
+      erros.push({ texto, cena: m?.[1] ?? null, ponto: m?.[2] ?? null, aba: texto.startsWith('roteiro') ? 'roteiros' : 'tour' });
     }
   }
   const avisos = [];
