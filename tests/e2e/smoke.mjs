@@ -243,6 +243,8 @@ try {
   const itens = await page.locator('#pontos-lista .ponto').count();
   assert.equal(itens, marcadores);
   ok('painel de pontos lista os mesmos pontos do panorama');
+  // As descrições do Ceres foram escritas com IA: a pessoa precisa saber, e saber se alguém revisou.
+  assert.match(await page.locator('#aviso-ia').innerText(), /escrita com IA/);
   // Com 41 pontos, o resumo não pode ser espremido até sumir (flex + overflow hidden).
   const alturaResumo = await page.locator('#cena-resumo').evaluate((el) => el.getBoundingClientRect().height);
   assert.ok(alturaResumo > 40, `resumo da cena sumiu no painel (altura ${alturaResumo})`);
