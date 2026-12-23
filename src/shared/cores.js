@@ -4,6 +4,7 @@
  */
 const BRANCO = '#ffffff';
 const TINTA = '#111827'; // mesma cor de --tinta em base.css
+const SUPERFICIE_ESCURA = '#182135'; // --superficie do modo escuro em base.css
 export const COR_PADRAO = '#1e3a8a';
 export const DESTAQUE_PADRAO = '#f97316';
 
@@ -38,10 +39,20 @@ export function escurecerAte(cor, fundo, minimo = 4.5) {
   return c;
 }
 
+/** Clareia a cor só o necessário para ela ser legível sobre `fundo` (modo escuro). */
+export function clarearAte(cor, fundo, minimo = 4.5) {
+  let c = cor;
+  for (let p = 0.04; contraste(c, fundo) < minimo && p <= 1; p += 0.04) c = misturar(cor, BRANCO, p);
+  return c;
+}
+
 /** Cor de texto legível sobre `fundo`: a tinta do site, branco ou, no meio-termo, preto. */
 export const textoSobre = (fundo) => [TINTA, BRANCO, '#000000'].find((t) => contraste(t, fundo) >= 4.5);
 
-/** Variáveis CSS da página do tour a partir de { color, accent } (os dois são opcionais). */
+/**
+ * Variáveis CSS da página do tour a partir de { color, accent } (os dois são opcionais).
+ * As que começam com --escuro- são os valores do modo escuro, aplicados em site.css.
+ */
 export function variaveisDaMarca(marca = {}) {
   const cor = ehCor(marca.color) ? marca.color.toLowerCase() : COR_PADRAO;
   // Legível com texto branco por cima e também como texto sobre o próprio tom claro.
@@ -51,8 +62,11 @@ export function variaveisDaMarca(marca = {}) {
   const sobre = textoSobre(destaque);
   // No hover o botão se afasta da cor do texto, para o contraste nunca cair.
   const realce = misturar(destaque, sobre === BRANCO ? '#000000' : BRANCO, 0.15);
+  const claroEscuro = misturar(SUPERFICIE_ESCURA, destaque, 0.12);
+  const azulClaroEscuro = misturar(SUPERFICIE_ESCURA, cor, 0.12);
   return {
     '--azul': principal,
+    '--azul-texto': principal,
     '--azul-escuro': misturar(principal, '#000000', 0.45),
     '--azul-noite': misturar(principal, '#000000', 0.65),
     '--azul-claro': misturar(cor, BRANCO, 0.93),
@@ -63,5 +77,10 @@ export function variaveisDaMarca(marca = {}) {
     '--laranja-borda': misturar(destaque, BRANCO, 0.7),
     '--laranja-realce': realce,
     '--sobre-laranja': sobre,
+    '--escuro-azul-texto': clarearAte(cor, azulClaroEscuro),
+    '--escuro-azul-claro': azulClaroEscuro,
+    '--escuro-laranja-texto': clarearAte(destaque, claroEscuro),
+    '--escuro-laranja-claro': claroEscuro,
+    '--escuro-laranja-borda': misturar(SUPERFICIE_ESCURA, destaque, 0.4),
   };
 }

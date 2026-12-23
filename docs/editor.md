@@ -6,6 +6,7 @@ O ImersaLab tem um editor de tours feito em Svelte 5 (`src/editor/`). Ele ainda 
 
 - **Meus tours:** a tela inicial lista os tours publicados e os rascunhos deste navegador. Cada tour tem o próprio rascunho, salvo sozinho com as fotos novas (IndexedDB). Abrir um tour publicado só cria rascunho depois da primeira mudança.
 - **Novo tour:** três passos (nome, fotos, marca); só o nome e a instituição são obrigatórios. O endereço da página fica fixo depois de publicar.
+- **Modo escuro:** segue o sistema até a pessoa trocar pelo botão no alto da tela; o mesmo botão existe nas páginas do site (`src/shared/tema.js`). Em CSS novo, use as variáveis de `src/styles/base.css` (`--superficie`, `--tinta`, `--azul-texto`…), nunca cor fixa; `npm run test:tema` confere o contraste.
 - **Próximos passos:** o que falta para o tour ficar pronto, inclusive cenas a que nenhum ponto leva.
 - **Importar:** um `tour.json` ou o pacote `.zip` do próprio editor, com as fotos. É o jeito de levar um rascunho para outro computador.
 - **Cenas:** "Cenas a partir de fotos" cria uma cena por foto 360° (JPEG 2:1). Título, categoria, ícone, resumo, vista inicial, texto alternativo, audiodescrição (com origem e revisão humana) e som ambiente.
