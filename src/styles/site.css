@@ -238,64 +238,82 @@
   }
 }
 
-/* ---------- Ver · Ouvir · Sentir ---------- */
-.sentidos__lista {
+/* ---------- Como você quer visitar? ---------- */
+.situacoes {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (max-width: 860px) {
-  .sentidos__lista {
-    grid-template-columns: 1fr;
-  }
-}
-.sentido {
-  position: relative;
-  overflow: hidden;
-  padding: 2rem 1.75rem 1.75rem;
+.situacao {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.6rem 1.5rem 1.4rem;
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: var(--raio-lg);
   background: rgb(255 255 255 / 0.04);
+  color: #fff;
+  text-decoration: none;
   transition:
     transform 0.25s ease,
     border-color 0.25s ease;
 }
-.sentido:hover {
+.situacao:hover {
   transform: translateY(-4px);
   border-color: rgb(249 115 22 / 0.6);
+  color: #fff;
 }
-.sentido__num {
-  position: absolute;
-  top: 0.4rem;
-  right: 1rem;
-  color: rgb(255 255 255 / 0.07);
-  font-size: 5.5rem;
-  font-weight: 800;
-  line-height: 1;
-}
-.sentido__icone {
+.situacao__icone {
   display: grid;
   place-items: center;
-  width: 68px;
-  height: 68px;
-  border-radius: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   background: linear-gradient(135deg, var(--laranja), #fb923c);
   color: var(--sobre-laranja);
-  box-shadow: 0 12px 30px -10px rgb(249 115 22 / 0.8);
 }
-.sentido h3 {
-  margin: 1.25rem 0 0.4rem;
-  font-size: 1.9rem;
+.situacao h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.35rem;
 }
-.sentido p {
+.situacao p {
   margin: 0;
   color: #cbd5e1;
-  font-size: 1.05rem;
 }
-.sentidos__extras {
+.situacao__ir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #fdba74;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .situacao {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    padding: 1.1rem;
+  }
+  .situacao__icone {
+    grid-row: 1 / span 3;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+  .situacao h3 {
+    margin-top: 0;
+    font-size: 1.15rem;
+  }
+  .situacao__ir {
+    padding-top: 0.5rem;
+  }
+}
+.extras {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -303,7 +321,7 @@
   padding: 0;
   list-style: none;
 }
-.sentidos__extras li {
+.extras li {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -314,7 +332,7 @@
   font-weight: 600;
   font-size: 0.92rem;
 }
-.sentidos__extras svg {
+.extras svg {
   width: 18px;
   height: 18px;
   color: #fdba74;
@@ -746,6 +764,45 @@
 }
 .hero-tour__dados b {
   color: #fff;
+}
+
+/* ---------- Baixar para usar sem internet ---------- */
+.baixar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+  padding: 1.4rem;
+  border: 2px solid var(--laranja);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  scroll-margin-top: 6rem;
+}
+.baixar[hidden] {
+  display: none;
+}
+.baixar__texto {
+  flex: 1 1 280px;
+}
+.baixar h3 {
+  margin: 0 0 0.25rem;
+  color: var(--tinta);
+  font-size: 1.2rem;
+}
+.baixar p {
+  margin: 0;
+  color: var(--cinza);
+}
+.baixar progress {
+  width: 100%;
+  margin-top: 0.75rem;
+  accent-color: var(--laranja);
+}
+.baixar__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .modos li {

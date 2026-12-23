@@ -3,6 +3,7 @@ import '../styles/site.css';
 import { loadTour, playerUrl, thumbUrl } from '../shared/tour.js';
 import { initSite } from '../shared/site.js';
 import { icon } from '../shared/icons.js';
+import { iniciarDownload } from './baixar.js';
 import { contar } from '../shared/texto.js';
 
 const TOUR_ID = 'campus-ceres';
@@ -10,6 +11,7 @@ const $ = (s) => document.querySelector(s);
 const link = (params = {}) => playerUrl(TOUR_ID, params);
 
 initSite();
+iniciarDownload(TOUR_ID);
 for (const a of document.querySelectorAll('.js-iniciar')) a.href = a.dataset.modo ? link({ mode: a.dataset.modo }) : link();
 
 async function main() {

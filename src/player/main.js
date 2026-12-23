@@ -1102,6 +1102,23 @@ async function setupVr() {
 }
 
 // ---------------------------------------------------------------- início
+/** Download do tour: na Ajuda e num atalho do menu Ambientes. */
+async function ligarDownload() {
+  const secao = $('#offline');
+  const conferir = await montarPainelOffline({ tour: state.tour, secao });
+  if (!conferir) return; // este navegador não guarda o tour
+  $('#btn-ajuda').addEventListener('click', conferir);
+  if ($('#ajuda').open) conferir(); // a pessoa abriu a Ajuda antes de tudo ficar pronto
+  $('#btn-baixar-tour').hidden = false;
+  $('#btn-baixar-tour').addEventListener('click', async () => {
+    $('#menu-cenas').close();
+    $('#ajuda').showModal();
+    await conferir();
+    secao.scrollIntoView({ block: 'center' });
+    secao.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+  });
+}
+
 async function main() {
   hydrateIcons();
   if (!params.get('rascunho')) initAnalytics(); // a pré-visualização do editor não conta visita
@@ -1125,7 +1142,7 @@ async function main() {
   if (!params.get('rascunho')) {
     // Instalar o tour na tela inicial abre este tour, não o do Campus Ceres.
     $('#manifesto').href = `${tourHomeUrl(state.tour.tour.id)}manifest.webmanifest`;
-    montarPainelOffline({ tour: state.tour, dialogo: $('#ajuda') });
+    ligarDownload();
   }
 }
 

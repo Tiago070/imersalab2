@@ -2,6 +2,7 @@
 import '../styles/base.css';
 import '../styles/site.css';
 import { initSite } from '../shared/site.js';
+import { iniciarDownload } from './baixar.js';
 
 async function previa() {
   const [{ carregarRascunhoParaPlayer }, { cabecaDaPagina, corpoDaPagina, estiloDaPagina }] = await Promise.all([
@@ -27,5 +28,7 @@ async function previa() {
   }
 }
 
-if (document.body.dataset.tour) initSite();
-else previa().then(() => initSite({ metricas: false })); // a prévia não conta visita
+if (document.body.dataset.tour) {
+  initSite();
+  iniciarDownload(document.body.dataset.tour);
+} else previa().then(() => initSite({ metricas: false })); // a prévia não conta visita

@@ -694,6 +694,10 @@ dialog *,
   align-items: center;
   justify-content: space-between;
 }
+.menu__baixar {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
 .menu__head h2 {
   margin: 0;
   font-size: 1.3rem;

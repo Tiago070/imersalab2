@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
+import { preencherModelo } from '../../src/shared/modelo-pagina.js';
 import { ok, abrirNavegador, gerarFotos, gerarWav, violacoes } from './apoio.mjs';
 
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.wav': 'audio/wav' };
@@ -64,6 +65,7 @@ const tour = {
 const site = servidor(4186, async (caminho) => {
   const resto = caminho.replace('/imersalab2/', '');
   if (resto === 'tours/museu/tour.json') return Buffer.from(JSON.stringify(tour));
+  if (resto === 'tours/museu/') return Buffer.from(preencherModelo(await readFile('dist/tours/modelo/index.html', 'utf8'), tour, '/imersalab2/'));
   return readFile(`dist/${resto}${resto === '' || resto.endsWith('/') ? 'index.html' : ''}`).catch(() => null);
 });
 const midia = servidor(4187, (caminho) => arquivos.get(caminho.slice(1)) ?? null);
@@ -173,10 +175,40 @@ try {
   assert.equal(await registros(), 0);
   ok('apagar não deixa nada no aparelho');
 
+  // ---------------------------------------------------------------- atalhos para o download
+  await page.goto(`${SITE}player/?tour=museu`);
+  await naCena('Entrada principal');
+  await page.click('#btn-menu');
+  await page.click('#btn-baixar-tour');
+  await page.waitForSelector('#ajuda[open] #offline-baixar:focus');
+  assert.equal(await page.isVisible('#menu-cenas'), false);
+  ok('o menu Ambientes leva ao download');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${SITE}tours/museu/`);
+  midia.pedidos.length = 0;
+  await page.waitForTimeout(500);
+  assert.deepEqual(midia.pedidos.filter((p) => p.startsWith('HEAD')), [], 'o tamanho só é consultado quando o bloco aparece');
+  await page.click('.js-baixar');
+  await esperarTexto('São cerca de');
+  assert.deepEqual(await violacoes(page), [], 'acessibilidade: página do tour com o download');
+  await page.click('#offline-baixar');
+  await esperarTexto('Baixado em');
+  await Promise.all([site.desligar(), midia.desligar()]);
+  await page.goto(`${SITE}player/?tour=museu`);
+  await naCena('Entrada principal');
+  await Promise.all([site.ligar(), midia.ligar()]);
+  await page.goto(`${SITE}tours/museu/#baixar`);
+  await esperarTexto('Baixado em');
+  await page.click('#offline-apagar');
+  await esperarTexto('Baixe o tour');
+  assert.equal(await registros(), 0);
+  ok('a página do tour baixa, o tour abre sem internet, e dá para apagar por ela');
+
   assert.deepEqual(erros.filter((e) => !/WebGL|XR/.test(e)), [], 'erros de JavaScript');
   ok('sem erros de JavaScript');
 } catch (err) {
-  console.error(err);
+  console.error(err, await navegador?.contexts()[0]?.pages()[0]?.textContent('#offline-texto').catch(() => ''));
   process.exitCode = 1;
 } finally {
   await navegador?.close();

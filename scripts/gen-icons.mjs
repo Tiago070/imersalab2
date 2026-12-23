@@ -10,7 +10,7 @@ list arrow-up chevron-down hand play pause compass folder-tree scan-eye map brie
 trophy cpu monitor bot bird fish beef egg wheat tractor sprout flower bed-double shield house tent binoculars drone presentation
 coffee atom test-tube microscope factory code smartphone brain-circuit network database droplets door-open hand-heart
 heart-handshake apple cherry milk sun warehouse mountain footprints goal leaf hexagon library calculator wrench server
-fence paw-print shovel truck school armchair sofa lamp-desk dna leafy-green arrow-up-right file-code-2 scale globe sun-moon
+fence paw-print shovel truck school armchair sofa lamp-desk dna leafy-green arrow-up-right file-code-2 scale globe sun-moon clock download
 `.trim().split(/\s+/);
 
 const camel = (n) => 'i_' + n.replace(/-/g, '_');

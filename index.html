@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>ImersaLab | Tours virtuais 360° para ver, ouvir e estar lá</title>
+    <title>ImersaLab | Um lugar, vários jeitos de estar lá</title>
     <meta name="description" content="ImersaLab é uma plataforma aberta de tours virtuais 360° acessíveis, com áudio-guia, realidade virtual e pontos interativos. Conheça o tour do IF Goiano - Campus Ceres." />
     <meta name="theme-color" content="#1E3A8A" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ImersaLab | Tours virtuais 360° para ver, ouvir e estar lá" />
+    <meta property="og:title" content="ImersaLab | Um lugar, vários jeitos de estar lá" />
     <meta property="og:description" content="Plataforma aberta de tours virtuais 360° acessíveis, com áudio-guia e realidade virtual." />
     <meta property="og:image" content="https://res.cloudinary.com/duay00cii/image/upload/w_1200,h_630,c_fill,q_auto/v1771597674/campus-ceres-aereo-preview_edovrn.jpg" />
     <link rel="icon" type="image/png" href="https://res.cloudinary.com/duay00cii/image/upload/c_crop,w_820,h_780,x_0,y_0/c_pad,w_192,h_192/v1777036824/LogoImersaLab_fl9two.png" />
@@ -43,8 +43,8 @@
         <div class="imersivo__veu" aria-hidden="true"></div>
         <div class="container imersivo__conteudo">
           <p class="rotulo rotulo--claro">Plataforma aberta de tours 360°</p>
-          <h1 id="titulo-home">Lugares reais: <span class="destaque-claro">ver, ouvir e estar lá</span>.</h1>
-          <p class="imersivo__sub">Tours virtuais acessíveis, com áudio-guia e realidade virtual. Comece pelo IF Goiano - Campus Ceres.</p>
+          <h1 id="titulo-home">Um lugar, <span class="destaque-claro">vários jeitos de estar lá</span>.</h1>
+          <p class="imersivo__sub">Olhe em volta, ouça a descrição, siga um roteiro, entre com óculos de realidade virtual ou baixe para visitar sem internet.</p>
           <div class="imersivo__acoes">
             <a class="btn btn--grande btn--brilho" href="./player/?tour=campus-ceres"><span data-icon="compass"></span>Entrar no tour</a>
             <a class="btn btn--grande btn--vidro" href="#recursos">Como funciona</a>
@@ -63,36 +63,66 @@
         <a class="imersivo__rolar" href="#recursos" aria-label="Ir para como funciona"><span data-icon="chevron-down"></span></a>
       </section>
 
-      <section id="recursos" class="secao secao--escura sentidos">
+      <section id="recursos" class="secao secao--escura">
         <div class="container">
           <div class="secao__cabeca">
             <p class="rotulo">Como funciona</p>
-            <h2>A mesma visita, do jeito de cada pessoa</h2>
+            <h2>Como você quer visitar?</h2>
+            <p>É sempre o mesmo lugar. Muda o jeito de chegar até ele, e dá para combinar mais de um.</p>
           </div>
-          <ol class="sentidos__lista">
-            <li class="sentido surge">
-              <span class="sentido__num" aria-hidden="true">01</span>
-              <span class="sentido__icone"><span data-icon="eye" data-size="34"></span></span>
-              <h3>Ver</h3>
-              <p>Arraste, aproxime e entre nos ambientes pelos pontos com ícone de cada lugar.</p>
+          <ul class="situacoes">
+            <li class="surge">
+              <a class="situacao" href="./player/?tour=campus-ceres">
+                <span class="situacao__icone"><span data-icon="eye" data-size="28"></span></span>
+                <h3>Quero olhar com calma</h3>
+                <p>Arraste para olhar em volta e entre nos ambientes pelos ícones de cada lugar.</p>
+                <span class="situacao__ir">Entrar no tour <span data-icon="chevron-right" data-size="18"></span></span>
+              </a>
             </li>
-            <li class="sentido surge">
-              <span class="sentido__num" aria-hidden="true">02</span>
-              <span class="sentido__icone"><span data-icon="headphones" data-size="34"></span></span>
-              <h3>Ouvir</h3>
-              <p>Uma voz descreve o que aparece, o som ambiente põe você no lugar e um sinal indica de que lado ficam as saídas.</p>
+            <li class="surge">
+              <a class="situacao" href="./player/?tour=campus-ceres&amp;route=visita-rapida">
+                <span class="situacao__icone"><span data-icon="clock" data-size="28"></span></span>
+                <h3>Tenho pouco tempo</h3>
+                <p>Um roteiro pronto leva você aos lugares mais marcantes, uma parada por vez.</p>
+                <span class="situacao__ir">Fazer a visita rápida <span data-icon="chevron-right" data-size="18"></span></span>
+              </a>
             </li>
-            <li class="sentido surge">
-              <span class="sentido__num" aria-hidden="true">03</span>
-              <span class="sentido__icone"><span data-icon="glasses" data-size="34"></span></span>
-              <h3>Estar lá</h3>
-              <p>Óculos de realidade virtual para estar dentro do lugar e um modo conforto sem movimento.</p>
+            <li class="surge">
+              <a class="situacao" href="./player/?tour=campus-ceres&amp;mode=audio">
+                <span class="situacao__icone"><span data-icon="headphones" data-size="28"></span></span>
+                <h3>Prefiro ouvir</h3>
+                <p>Uma voz descreve o ambiente e um sinal indica de que lado ficam as saídas.</p>
+                <span class="situacao__ir">Abrir com áudio-guia <span data-icon="chevron-right" data-size="18"></span></span>
+              </a>
             </li>
-          </ol>
-          <ul class="sentidos__extras" aria-label="Também no ImersaLab">
-            <li><span data-icon="route"></span>Roteiros guiados</li>
+            <li class="surge">
+              <a class="situacao" href="./tours/campus-ceres/#como-usar">
+                <span class="situacao__icone"><span data-icon="glasses" data-size="28"></span></span>
+                <h3>Tenho óculos de realidade virtual</h3>
+                <p>Abra o tour no navegador do óculos e fique dentro do lugar.</p>
+                <span class="situacao__ir">Ver como entrar <span data-icon="chevron-right" data-size="18"></span></span>
+              </a>
+            </li>
+            <li class="surge">
+              <a class="situacao" href="./tours/campus-ceres/#baixar">
+                <span class="situacao__icone"><span data-icon="download" data-size="28"></span></span>
+                <h3>Vou estar sem internet</h3>
+                <p>Baixe o tour no celular ou no computador e visite mesmo sem sinal.</p>
+                <span class="situacao__ir">Baixar o tour <span data-icon="chevron-right" data-size="18"></span></span>
+              </a>
+            </li>
+            <li class="surge">
+              <a class="situacao" href="./player/?tour=campus-ceres&amp;mode=conforto">
+                <span class="situacao__icone"><span data-icon="moon" data-size="28"></span></span>
+                <h3>Movimento me incomoda</h3>
+                <p>O modo conforto troca de ambiente sem animações nem transições.</p>
+                <span class="situacao__ir">Abrir no modo conforto <span data-icon="chevron-right" data-size="18"></span></span>
+              </a>
+            </li>
+          </ul>
+          <ul class="extras" aria-label="Também no ImersaLab">
+            <li><span data-icon="volume-2"></span>Som ambiente</li>
             <li><span data-icon="keyboard"></span>Teclado e leitor de tela</li>
-            <li><span data-icon="moon"></span>Modo conforto</li>
             <li><span data-icon="globe"></span>Formato aberto, sem servidor</li>
           </ul>
         </div>
@@ -221,7 +251,7 @@
         <div class="rodape__grade">
           <div>
             <a class="rodape__marca" href="./"><img src="https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png" alt="ImersaLab, página inicial" width="103" height="40" loading="lazy" /></a>
-            <p>Lugares reais: ver, ouvir e estar lá. Plataforma aberta de tours virtuais 360° acessíveis.</p>
+            <p>Um lugar, vários jeitos de estar lá. Plataforma aberta de tours virtuais 360° acessíveis.</p>
             <ul class="rodape__selos" aria-label="Compromissos do projeto">
               <li><span data-icon="accessibility"></span>Checagem WCAG AA</li>
               <li><span data-icon="file-code-2"></span>Código aberto</li>

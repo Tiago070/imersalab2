@@ -1,6 +1,6 @@
 # ImersaLab
 
-**Lugares reais: ver, ouvir e estar lá.** O ImersaLab é uma plataforma aberta de tours virtuais em 360° pensada para que qualquer pessoa, enxergando ou não, consiga visitar um lugar pela internet.
+**Um lugar, vários jeitos de estar lá.** O ImersaLab é uma plataforma aberta de tours virtuais em 360° pensada para que qualquer pessoa, enxergando ou não, consiga visitar um lugar pela internet.
 
 [![Publicação](https://github.com/Tiago070/imersalab2/actions/workflows/pages.yml/badge.svg)](https://github.com/Tiago070/imersalab2/actions/workflows/pages.yml)
 [![Código: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-blue.svg)](LICENSE)
