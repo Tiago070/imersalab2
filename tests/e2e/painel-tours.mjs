@@ -1,7 +1,7 @@
 // Painel: cadastro, isolamento entre pessoas, aprovação e o tour no site público.
 // Uso: npm run painel:build && npm run test:painel   (CHROME_PATH para outro navegador)
 import assert from 'node:assert/strict';
-import { ok, abrirNavegador, gerarFotos, gerarWav, isolarRede, violacoes } from './apoio.mjs';
+import { ok, abrirNavegador, gerarFotos, gerarWav, isolarRede, semTutorial, violacoes } from './apoio.mjs';
 import { simularAccess, simularApiGithub, subirPainel, AUD } from './apoio-painel.mjs';
 
 const ADMIN = 'admin@exemplo.org';
@@ -205,6 +205,7 @@ try {
     page.on('pageerror', (e) => erros.push(e.message));
     page.on('console', (m) => /Content Security Policy/.test(m.text()) && erros.push(m.text()));
     page.on('dialog', (d) => d.accept());
+    await semTutorial(ctx);
     fotoReal.jpg ??= (await gerarFotos(page, ['#1e3a8a']))[0];
     await isolarRede(ctx, fotoReal.jpg);
     return page;
@@ -223,8 +224,9 @@ try {
   await bia.click('.novo-tour button[type=submit]');
   await bia.waitForSelector('.ed-cenas__titulo:has-text("Entrada")');
   await bia.waitForTimeout(600);
-  const menu = (page, item) => page.locator('.ed-topo .menu-suspenso summary', { hasText: 'Publicar' }).click().then(() => page.click(`.menu-suspenso__lista button:has-text("${item}")`));
-  await menu(bia, 'Publicar no site');
+  await bia.click('.ed-topo button:text-is("Gravar")');
+  await bia.waitForSelector('text=Gravado no servidor.');
+  await bia.click('.ed-topo button:text-is("Publicar")');
   await bia.waitForSelector('text=Enviado para aprovação');
   ok('uma pessoa cria um tour com foto e pede para publicar, sem token nenhum');
 

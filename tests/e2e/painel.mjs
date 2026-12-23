@@ -2,7 +2,7 @@
 // Uso: npm run painel:build && npm run test:painel   (CHROME_PATH para outro navegador)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ok, abrirNavegador, gerarFotos, isolarRede, violacoes } from './apoio.mjs';
+import { ok, abrirNavegador, gerarFotos, isolarRede, semTutorial, violacoes } from './apoio.mjs';
 import { simularAccess, simularApiGithub, subirPainel, AUD } from './apoio-painel.mjs';
 
 const ADMIN = 'admin@exemplo.org';
@@ -104,6 +104,7 @@ try {
   // ---------------------------------------------------------------- editor
   browser = await abrirNavegador();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await semTutorial(ctx);
   const page = await ctx.newPage();
   page.setDefaultTimeout(20000);
   const erros = [];
@@ -121,8 +122,7 @@ try {
   await page.setInputFiles('.ed-cenas__acoes input[type=file]', { name: 'sala-nova.jpg', mimeType: 'image/jpeg', buffer: fotos[0] });
   await page.waitForSelector('.ed-cenas__titulo:has-text("Sala nova")');
   await page.waitForTimeout(600);
-  await page.locator('.ed-topo .menu-suspenso summary', { hasText: 'GitHub' }).click();
-  await page.click('text=Publicar (abre um PR)');
+  await page.click('#ver-publicar >> text=Publicar');
   await page.locator('dialog[open] button[type=submit]').click();
   await page.waitForSelector('.ed-aviso--ok a[href$="/pull/91"]');
   const gravado = github.pedidos.findLast((p) => p.metodo === 'PUT');
