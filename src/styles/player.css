@@ -475,6 +475,11 @@ body.player {
 .voz summary::-webkit-details-marker {
   display: none;
 }
+.aviso-ia {
+  margin: 0 0 0.6rem;
+  color: #dbe3f0;
+  font-size: 0.85rem;
+}
 .voz__campo {
   display: grid;
   gap: 0.25rem;
@@ -1092,6 +1097,13 @@ dialog *,
 }
 .ajuda li {
   margin-bottom: 0.5rem;
+}
+.ajuda__legal {
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+}
+.ajuda__legal a {
+  color: #fff;
 }
 .ajuda b {
   color: #fff;
