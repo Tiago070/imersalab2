@@ -65,9 +65,52 @@ const extensao = (chave) => {
 };
 const tipoDe = (ext) => (ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg');
 
-/** Quantos arquivos "local:" de foto de cena, capa ou cartão existem no tour. */
+/**
+ * Imagem em perspectiva (como uma foto comum) de uma direção da 360°, para a capa da página.
+ * Ângulos em graus, na mesma convenção do tour.json.
+ */
+export async function vistaDa360(bmp, { yaw = 0, pitch = 0, fov = 90, largura = 1600, altura = 900 } = {}) {
+  const W = Math.min(bmp.width, 4096);
+  const H = Math.round((bmp.height * W) / bmp.width);
+  const origem = novoCanvas(W, H);
+  const g = origem.getContext('2d', { willReadFrequently: true });
+  g.drawImage(bmp, 0, 0, W, H);
+  const src = new Uint32Array(g.getImageData(0, 0, W, H).data.buffer);
+  const saida = new ImageData(largura, altura);
+  const dst = new Uint32Array(saida.data.buffer);
+  const rad = Math.PI / 180;
+  const foco = largura / 2 / Math.tan((fov * rad) / 2);
+  const sen = Math.sin(pitch * rad);
+  const cos = Math.cos(pitch * rad);
+  for (let y = 0; y < altura; y++) {
+    const cy = altura / 2 - y;
+    const frente = foco * cos - cy * sen;
+    const cima = foco * sen + cy * cos;
+    for (let x = 0; x < largura; x++) {
+      const cx = x - largura / 2;
+      const lon = Math.atan2(cx, frente) + yaw * rad;
+      const lat = Math.atan2(cima, Math.hypot(cx, frente));
+      const u = (((Math.floor((lon / (2 * Math.PI) + 0.5) * W) % W) + W) % W);
+      const v = Math.min(H - 1, Math.max(0, Math.floor((0.5 - lat / Math.PI) * H)));
+      dst[y * largura + x] = src[v * W + u];
+    }
+  }
+  const c = novoCanvas(largura, altura);
+  c.getContext('2d').putImageData(saida, 0, 0);
+  return paraJpeg(c, 0.85);
+}
+
+/** A foto tem a proporção 2:1 de uma 360° completa? (tolerância de 2%) */
+export async function medirFoto(blob) {
+  const bmp = await decodificar(blob);
+  const r = { largura: bmp.width, altura: bmp.height, ok360: Math.abs(bmp.width / bmp.height - 2) < 0.04 };
+  bmp.close?.();
+  return r;
+}
+
+/** Quantos arquivos "local:" existem no tour (fotos de cena, capas, cartões, logo e capa da página). */
 export function contarFotosNovas(tour) {
-  let n = 0;
+  let n = Number(ehLocal(tour.tour.logo)) + Number(ehLocal(tour.tour.page?.cover));
   for (const s of tour.scenes) {
     if (ehLocal(s.media.src)) n++;
     if (ehLocal(s.media.thumb)) n++;
@@ -91,6 +134,20 @@ export async function enviarFotosNovas(tour, config, progresso = () => {}) {
     return blob;
   };
   const versao = async (blob) => (await sha256Hex(await blob.arrayBuffer())).slice(0, 10);
+
+  const enviarImagem = async (chave, destino) => {
+    const img = await ler(chave);
+    const ext = extensao(chave);
+    return enviarR2(config, `${id}/${destino}-${await versao(img)}.${ext}`, img, tipoDe(ext));
+  };
+  if (ehLocal(tour.tour.logo)) {
+    tour.tour.logo = await enviarImagem(tour.tour.logo, 'pagina/logo');
+    passo('Logo enviada');
+  }
+  if (ehLocal(tour.tour.page?.cover)) {
+    tour.tour.page.cover = await enviarImagem(tour.tour.page.cover, 'pagina/capa');
+    passo('Capa da página enviada');
+  }
 
   for (const s of tour.scenes) {
     const pasta = `${id}/cenas/${s.id}`;

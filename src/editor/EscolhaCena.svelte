@@ -3,10 +3,12 @@
    * Escolha de cena com busca, agrupada por categoria e com a capa de cada uma.
    * Teclado: digite para filtrar, seta para baixo entra na lista, setas percorrem, Enter escolhe.
    */
-  import { thumbUrl } from '../shared/tour.js';
+  import Capa from './Capa.svelte';
 
-  let { tour, valor = '', excluir = null, rotulo = 'Cena de destino', onescolher } = $props();
+  let { tour, valor = '', excluir = null, rotulo = 'Cena de destino', semAtual = false, onescolher } = $props();
 
+  // excluir: id ou lista de ids que não aparecem; semAtual: só adiciona, não mostra a escolhida
+  const fora = $derived(new Set([excluir].flat()));
   const uid = `escolha-${Math.random().toString(36).slice(2, 8)}`;
   let busca = $state('');
   let lista;
@@ -17,14 +19,13 @@
     const nome = new Map(tour.categories.map((c) => [c.id, c.name]));
     const mapa = new Map();
     for (const s of tour.scenes) {
-      if (s.id === excluir) continue;
+      if (fora.has(s.id)) continue;
       if (q && !norm(`${s.title} ${s.id} ${nome.get(s.category) ?? ''}`).includes(q)) continue;
       if (!mapa.has(s.category)) mapa.set(s.category, []);
       mapa.get(s.category).push(s);
     }
     return [...mapa].map(([cat, cenas]) => ({ nome: nome.get(cat) ?? cat, cenas }));
   });
-  const capa = (s) => (s.media?.thumb && !s.media.thumb.startsWith('local:') ? thumbUrl(s.media.thumb, 160) : null);
 
   function teclaBusca(e) {
     if (e.key === 'ArrowDown') {
@@ -49,9 +50,9 @@
 
 <div class="escolha">
   <label for="{uid}-busca">{rotulo}</label>
-  {#if atual}
+  {#if semAtual}{:else if atual}
     <p class="escolha__atual">
-      {#if capa(atual)}<img src={capa(atual)} alt="" />{/if}
+      <Capa src={atual.media.thumb || atual.media.src} classe="escolha__capa" />
       <span>{atual.title}</span>
     </p>
   {:else}
@@ -63,7 +64,7 @@
       <p class="escolha__grupo">{g.nome}</p>
       {#each g.cenas as s (s.id)}
         <button type="button" class="escolha__item" class:ativa={s.id === valor} aria-pressed={s.id === valor} onclick={() => onescolher(s.id)}>
-          {#if capa(s)}<img src={capa(s)} alt="" loading="lazy" />{:else}<span class="escolha__semcapa" aria-hidden="true"></span>{/if}
+          <Capa src={s.media.thumb || s.media.src} classe="escolha__capa" />
           <span>{s.title}{s.hidden ? ' (interna)' : ''}</span>
         </button>
       {/each}

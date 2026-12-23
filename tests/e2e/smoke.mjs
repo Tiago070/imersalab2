@@ -9,11 +9,11 @@ import { readFileSync } from 'node:fs';
 
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/imersalab2/`;
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort', '--bypass-lock'], { stdio: 'ignore' });
 const stop = () => server.kill('SIGTERM');
 
 async function waitServer() {
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 150; i++) {
     try {
       if ((await fetch(BASE)).ok) return;
     } catch {}

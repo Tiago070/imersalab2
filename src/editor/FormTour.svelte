@@ -2,7 +2,7 @@
   import CampoIcone from './CampoIcone.svelte';
   import { slugify, idLivre } from './modelo.js';
 
-  let { tour } = $props();
+  let { tour, publicado = false } = $props(); // publicado: o endereço já foi divulgado e não muda
 
   const creditos = $derived((tour.tour.credits ?? []).join('\n'));
   function mudarCreditos(e) {
@@ -46,8 +46,8 @@
   <div class="linha">
     <div class="campo">
       <label for="t-id">Identificador</label>
-      <input id="t-id" value={tour.tour.id} onchange={trocarIdTour} />
-      <small>Nome da pasta em public/tours/ e do endereço.</small>
+      <input id="t-id" value={tour.tour.id} onchange={trocarIdTour} readonly={publicado} />
+      <small>{publicado ? 'Fixo: mudar quebraria os links já divulgados.' : 'Endereço da página: tours/' + tour.tour.id + '/'}</small>
     </div>
     <div class="campo">
       <label for="t-lang">Idioma</label>
@@ -62,10 +62,6 @@
     </select>
   </div>
   <div class="campo">
-    <label for="t-logo">Logo (URL)</label>
-    <input id="t-logo" type="url" bind:value={tour.tour.logo} placeholder="https://…" />
-  </div>
-  <div class="campo">
     <label for="t-cred">Créditos (um por linha)</label>
     <textarea id="t-cred" rows="3" value={creditos} onchange={mudarCreditos}></textarea>
   </div>
@@ -76,7 +72,7 @@
     </div>
     <div class="campo">
       <label for="t-contato">Contato</label>
-      <input id="t-contato" bind:value={tour.tour.contact} />
+      <input id="t-contato" bind:value={tour.tour.contact} placeholder="e-mail ou site" />
     </div>
   </div>
 

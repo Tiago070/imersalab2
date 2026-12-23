@@ -23,6 +23,7 @@ for (const dir of readdirSync(toursDir)) {
   } else {
     problems.push(...checkIntegrity(tour));
   }
+  if (tour.tour?.id !== dir) problems.push(`a pasta "${dir}" e o identificador "${tour.tour?.id}" precisam ser iguais`);
   // Fotos novas do editor ainda não enviadas: o site publicado não teria como abri-las.
   const locais = JSON.stringify(tour).match(/"local:[^"]*"/g);
   if (locais) problems.push(`${locais.length} arquivo(s) "local:" do editor ainda não enviados: rode node scripts/migrar-r2.mjs ${dir} --enviar`);

@@ -1,3 +1,6 @@
+/** Ids que não podem ser usados por um tour: já são pastas do site em tours/. */
+export const IDS_RESERVADOS = ['modelo'];
+
 /**
  * Regras de integridade do tour.json que o JSON Schema não consegue expressar:
  * ids únicos e referências entre cenas, categorias e roteiros.
@@ -8,6 +11,7 @@
  */
 export function checkIntegrity(tour) {
   const errors = [];
+  if (IDS_RESERVADOS.includes(tour.tour.id)) errors.push(`identificador "${tour.tour.id}" é reservado pelo site: escolha outro`);
   const categoryIds = new Set();
   for (const c of tour.categories) {
     if (categoryIds.has(c.id)) errors.push(`categoria repetida: "${c.id}"`);
@@ -41,7 +45,10 @@ export function checkIntegrity(tour) {
     }
   }
 
+  const routeIds = new Set();
   for (const r of tour.routes ?? []) {
+    if (routeIds.has(r.id)) errors.push(`roteiro repetido: "${r.id}"`);
+    routeIds.add(r.id);
     for (const id of r.scenes) {
       if (!sceneIds.has(id)) errors.push(`roteiro "${r.id}": cena "${id}" não existe`);
     }

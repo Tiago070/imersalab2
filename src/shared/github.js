@@ -75,6 +75,12 @@ export async function lerTourDoGithub(id, ref = 'main') {
   return { tour: JSON.parse(deBase64(b64)), sha: r.sha };
 }
 
+/** Ids dos tours na main (podem ser mais novos que o site no ar). */
+export async function listarToursDoGithub() {
+  const r = await gh(`/repos/${REPO}/contents/public/tours?ref=main`, { aceitar404: true });
+  return (r ?? []).filter((x) => x.type === 'dir').map((x) => x.name);
+}
+
 /** Conteúdo de uma versão antiga do tour.json, pelo sha do blob (base da mescla ao publicar). */
 export async function lerTourPorSha(sha) {
   const r = await gh(`/repos/${REPO}/git/blobs/${sha}`, { aceitar404: true });
@@ -83,8 +89,15 @@ export async function lerTourPorSha(sha) {
 
 /** PR aberto pelo editor para este tour, se houver (para atualizar em vez de abrir outro). */
 async function prAberto(id) {
+  return (await prsDoEditor()).find((p) => ehBranchDoTour(p.head.ref, id)) ?? null;
+}
+/** A data no fim evita confundir "editor/museu-20261223-1015" com a branch do tour "museu-antigo". */
+export const ehBranchDoTour = (ref, id) => new RegExp(`^editor/${id}-\\d{8}-\\d{4}$`).test(ref);
+
+/** PRs abertos pelo editor, de qualquer tour. */
+export async function prsDoEditor() {
   const prs = await gh(`/repos/${REPO}/pulls?state=open&per_page=100`);
-  return prs.find((p) => p.head.repo?.full_name === REPO && p.head.ref.startsWith(`editor/${id}-`)) ?? null;
+  return prs.filter((p) => p.head.repo?.full_name === REPO && p.head.ref.startsWith('editor/'));
 }
 
 /** sha atual do tour.json na main (para avisar se alguém mudou desde que o editor abriu). */
@@ -101,7 +114,7 @@ const carimbo = () => {
 
 /**
  * Publica o tour: cria (ou reaproveita) a branch editor/<id>-<data>, grava o tour.json e abre o PR.
- * @returns {{ url: string, numero: number, novo: boolean }}
+ * @returns {{ url: string, numero: number, novo: boolean, sha: string }}  sha = blob do tour.json gravado
  */
 export async function publicarTour(tour, { resumo = '' } = {}) {
   const id = tour.tour.id;
@@ -109,8 +122,10 @@ export async function publicarTour(tour, { resumo = '' } = {}) {
   const caminho = caminhoTour(id);
   let pr = await prAberto(id);
   let branch = pr?.head.ref;
+  let novoTour = false;
   if (!branch) {
     const publicado = await lerTourDoGithub(id, 'main');
+    novoTour = !publicado;
     if (publicado && JSON.stringify(publicado.tour, null, 2) + '\n' === texto) {
       throw new Error('Nada para publicar: o tour está igual ao que já está no ar.');
     }
@@ -120,9 +135,9 @@ export async function publicarTour(tour, { resumo = '' } = {}) {
   }
   const atual = await gh(`/repos/${REPO}/contents/${caminho}?ref=${encodeURIComponent(branch)}`, { aceitar404: true });
   if (atual && deBase64(atual.content || (await gh(`/repos/${REPO}/git/blobs/${atual.sha}`)).content) === texto) {
-    if (pr) return { url: pr.html_url, numero: pr.number, novo: false, semMudanca: true };
+    if (pr) return { url: pr.html_url, numero: pr.number, novo: false, semMudanca: true, sha: atual.sha };
   }
-  await gh(`/repos/${REPO}/contents/${caminho}`, {
+  const gravado = await gh(`/repos/${REPO}/contents/${caminho}`, {
     metodo: 'PUT',
     corpo: {
       message: `Editor: atualiza o tour ${id}${resumo ? `\n\n${resumo}` : ''}`,
@@ -131,11 +146,12 @@ export async function publicarTour(tour, { resumo = '' } = {}) {
       ...(atual ? { sha: atual.sha } : {}),
     },
   });
-  if (pr) return { url: pr.html_url, numero: pr.number, novo: false };
+  const sha = gravado.content.sha;
+  if (pr) return { url: pr.html_url, numero: pr.number, novo: false, sha };
   pr = await gh(`/repos/${REPO}/pulls`, {
     metodo: 'POST',
     corpo: {
-      title: `Editor: atualização do tour ${tour.tour.title || id}`,
+      title: `Editor: ${novoTour ? 'novo tour' : 'atualização do tour'} ${tour.tour.title || id}`,
       head: branch,
       base: 'main',
       body:
@@ -144,5 +160,5 @@ export async function publicarTour(tour, { resumo = '' } = {}) {
         'O tour publicado muda quando este PR for integrado (o teste "build" valida o tour.json antes).',
     },
   });
-  return { url: pr.html_url, numero: pr.number, novo: true };
+  return { url: pr.html_url, numero: pr.number, novo: true, sha };
 }

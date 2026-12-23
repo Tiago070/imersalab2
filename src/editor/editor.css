@@ -25,7 +25,7 @@ body.editor {
 }
 
 /* ---------- Botões compactos ---------- */
-.ed .btn {
+.editor .btn {
   --btn-bg: #fff;
   --btn-fg: var(--tinta);
   min-height: 40px;
@@ -34,36 +34,36 @@ body.editor {
   font-size: 0.9rem;
   font-weight: 600;
 }
-.ed .btn:hover {
+.editor .btn:hover {
   --btn-bg: var(--laranja-claro);
   box-shadow: none;
   transform: none;
 }
-.ed .btn--primario {
+.editor .btn--primario {
   --btn-bg: var(--laranja);
   border-color: var(--laranja);
 }
-.ed .btn--primario:hover {
+.editor .btn--primario:hover {
   --btn-bg: #fb8b3c;
 }
-.ed .btn--pequeno {
+.editor .btn--pequeno {
   min-height: 36px;
   padding: 0.3rem 0.75rem;
   font-size: 0.85rem;
 }
-.ed .btn--icone {
+.editor .btn--icone {
   width: 40px;
   padding: 0;
   font-size: 1.2rem;
 }
-.ed .btn--perigo {
+.editor .btn--perigo {
   --btn-fg: #b91c1c;
   border-color: #fecaca;
 }
-.ed .btn--perigo:hover {
+.editor .btn--perigo:hover {
   --btn-bg: #fef2f2;
 }
-.ed .btn[aria-pressed='true'] {
+.editor .btn[aria-pressed='true'] {
   --btn-bg: var(--azul);
   --btn-fg: #fff;
   border-color: var(--azul);
@@ -81,7 +81,7 @@ body.editor {
   cursor: pointer;
   text-align: left;
 }
-.ed :focus-visible {
+.editor :focus-visible {
   outline: var(--foco);
   outline-offset: 2px;
 }
@@ -243,9 +243,8 @@ body.editor {
   text-transform: uppercase;
   color: var(--cinza);
 }
-.ed-cenas__busca input {
-  width: calc(100% - 1.2rem);
-  margin: 0 0.6rem 0.4rem;
+.ed-cenas__busca {
+  padding: 0 0.6rem 0.4rem;
 }
 .ed-cenas__lista {
   flex: 1;
@@ -488,9 +487,9 @@ body.editor {
 .nota--alerta {
   color: #b45309;
 }
-.ed input:not([type='checkbox'], [type='range'], [type='file']),
-.ed select,
-.ed textarea {
+.editor input:not([type='checkbox'], [type='range'], [type='file']),
+.editor select,
+.editor textarea {
   width: 100%;
   padding: 0.45rem 0.6rem;
   border: 1px solid #cbd5e1;
@@ -499,13 +498,13 @@ body.editor {
   color: var(--tinta);
   font: inherit;
 }
-.ed textarea {
+.editor textarea {
   resize: vertical;
   line-height: 1.45;
 }
-.ed input:focus,
-.ed select:focus,
-.ed textarea:focus {
+.editor input:focus,
+.editor select:focus,
+.editor textarea:focus {
   border-color: var(--azul);
   outline: 2px solid var(--azul-claro);
 }
@@ -670,35 +669,36 @@ body.editor {
   color: inherit;
   font-weight: 700;
 }
-.ed-dialogo {
+/* O player.css, carregado pelos marcadores, deixa <dialog> em vidro escuro: aqui o diálogo é claro. */
+dialog.ed-dialogo {
   width: min(34rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
   padding: 1.4rem 1.5rem;
+  overflow-y: auto;
   border: 0;
   border-radius: var(--raio);
+  background: #fff;
   box-shadow: var(--sombra-lg);
   color: var(--texto);
   font-size: 0.92rem;
 }
-.ed-dialogo::backdrop {
+dialog.ed-dialogo::backdrop {
   background: rgb(11 20 48 / 0.55);
 }
-.ed-dialogo h2 {
-  margin: 0 0 0.6rem;
+dialog.ed-dialogo h2 {
+  margin: 0;
+  color: var(--tinta);
   font-size: 1.2rem;
 }
-.ed-dialogo ol {
+dialog.ed-dialogo a {
+  color: var(--laranja-texto);
+}
+dialog.ed-dialogo ol {
   padding-left: 1.2rem;
 }
-.ed-dialogo form {
+dialog.ed-dialogo form {
   display: grid;
-  gap: 0.6rem;
-}
-.ed-dialogo input {
-  width: 100%;
-  padding: 0.5rem 0.6rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font: inherit;
+  gap: 0.75rem;
 }
 
 /* ---------- Rodada de usabilidade ---------- */
@@ -777,9 +777,7 @@ body.editor {
   color: #b91c1c;
   font-weight: 500;
 }
-.escolha__atual img,
-.escolha__item img,
-.escolha__semcapa {
+.escolha__capa {
   flex: none;
   width: 56px;
   height: 35px;
@@ -833,4 +831,253 @@ body.editor {
   margin: 0;
   padding-left: 1.2rem;
   font-size: 0.88rem;
+}
+
+/* ---------- Meus tours ---------- */
+.ed-inicio {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+}
+.meus-tours {
+  width: min(1080px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+.meus-tours__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.meus-tours__cab h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+.meus-tours__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.cartao-tour {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: #fff;
+}
+.cartao-tour__capa {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.sem-capa {
+  display: grid;
+  place-items: center;
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+.cartao-tour__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem 1rem;
+}
+.cartao-tour__corpo h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+.cartao-tour__corpo p {
+  margin: 0;
+  color: var(--cinza);
+}
+.cartao-tour__selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.cartao-tour .linha--botoes {
+  margin-top: auto;
+}
+.selo--rascunho {
+  background: var(--laranja-claro);
+  color: var(--laranja-texto);
+}
+.selo--pr {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+/* ---------- Novo tour ---------- */
+.novo-tour__passo {
+  margin: 0;
+  color: var(--cinza);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.novo-tour h2:focus {
+  outline: none;
+}
+.novo-tour p {
+  margin: 0;
+}
+.novo-tour__fotos {
+  max-height: 30vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.novo-tour__fotos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+.campo-cor {
+  display: flex;
+  gap: 0.4rem;
+}
+.editor .campo-cor input[type='color'] {
+  flex: none;
+  width: 44px;
+  height: 40px;
+  padding: 3px;
+}
+.amostra-cores {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+}
+.amostra-cores span {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ---------- Próximos passos ---------- */
+.passos {
+  margin: 0.6rem 0.6rem 0;
+  border: 1px solid var(--laranja-borda);
+  border-radius: var(--raio-sm);
+  background: var(--laranja-claro);
+}
+.passos summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.passos summary span {
+  color: var(--cinza);
+  font-weight: 500;
+}
+.passos ol {
+  margin: 0;
+  padding: 0 0.3rem 0.4rem;
+  list-style: none;
+}
+.passos button {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+}
+.passos button:hover {
+  background: #fff;
+}
+.passos small {
+  display: block;
+  color: var(--cinza);
+}
+.passos .feito button {
+  color: var(--cinza);
+}
+
+/* ---------- Roteiros ---------- */
+.paradas {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paradas li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+.paradas__num {
+  flex: none;
+  width: 1.5rem;
+  color: var(--cinza);
+  font-weight: 700;
+  text-align: center;
+}
+.paradas__capa {
+  flex: none;
+  width: 48px;
+  height: 30px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.paradas__nome {
+  flex: 1;
+  min-width: 0;
+}
+.paradas li > button:not(.link),
+.lista-roteiros__ordem button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cinza);
+  cursor: pointer;
+}
+.paradas li > button:not(.link):hover,
+.lista-roteiros__ordem button:hover {
+  background: var(--laranja-claro);
+}
+.paradas button:disabled,
+.lista-roteiros__ordem button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lista-roteiros {
+  margin: 0.6rem 0;
+}
+.lista-roteiros li {
+  display: flex;
+  align-items: center;
+}
+.lista-roteiros__ordem {
+  display: flex;
+}
+.ed-painel__abas button {
+  padding: 0.7rem 0.3rem;
 }

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Modelo da página de cada tour. No build, scripts/vite-tours.mjs troca os três marcadores "tour:" pelo
+     conteúdo do tour.json e grava tours/<id>/index.html. Aberto direto com ?rascunho=<chave>, mostra a prévia do editor. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--tour:cabeca--><title>Prévia da página do tour | ImersaLab</title><meta name="robots" content="noindex" /><!--/tour:cabeca-->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/duay00cii/image/upload/c_crop,w_820,h_780,x_0,y_0/c_pad,w_192,h_192/v1777036824/LogoImersaLab_fl9two.png" />
+  </head>
+  <body class="site pagina-tour" id="topo" data-tour="">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div id="pagina"><!--tour:corpo--><p class="container" role="status">Carregando a prévia…</p><!--/tour:corpo--></div>
+    <script type="module" src="/src/landing/tour.js"></script>
+  </body>
+</html>

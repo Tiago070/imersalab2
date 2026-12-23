@@ -4,10 +4,10 @@ import { initAnalytics } from './analytics.js';
 
 export const LOGO = 'https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png';
 
-export function initSite() {
+export function initSite({ metricas = true } = {}) {
   document.documentElement.classList.add('js');
   hydrateIcons();
-  initAnalytics();
+  if (metricas) initAnalytics();
 
   // Luz que segue o mouse nos cartões (efeito só visual; sem mouse, nada acontece)
   if (matchMedia('(hover: hover)').matches) {
