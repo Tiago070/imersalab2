@@ -69,6 +69,9 @@ try {
   await page.waitForSelector('dialog.tutorial[open]');
   for (;;) {
     vistos.push(await page.textContent('#tutorial-titulo'));
+    // O recorte desliza até o próximo alvo: medir no meio do caminho daria uma posição que ninguém vê parada.
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await page.evaluate(() => Promise.allSettled(document.querySelector('.tutorial').getAnimations({ subtree: true }).map((a) => a.finished)));
     const foco = await page.locator('.tutorial__foco').boundingBox();
     const cartao = await page.locator('.tutorial__cartao').boundingBox();
     assert.ok(cartao.x >= 0 && cartao.y >= 0 && cartao.x + cartao.width <= 1440 && cartao.y + cartao.height <= 900, `cartão fora da tela: ${vistos.at(-1)}`);
