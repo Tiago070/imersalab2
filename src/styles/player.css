@@ -168,7 +168,7 @@ body.player {
 }
 .hs--navigation .hs__dot {
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 @media (prefers-reduced-motion: no-preference) {
   .hs--navigation .hs__dot {
@@ -220,7 +220,7 @@ body.player {
   z-index: 2;
   background: var(--laranja);
   border-color: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 
 /* Prévia: ao passar o mouse (ou focar pelo teclado), o ícone dá lugar à capa do ambiente. */
@@ -541,7 +541,7 @@ body.player {
 }
 .ponto--navigation .ponto__icone {
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 .pontos__vazio {
   font-size: 0.9rem;
@@ -640,7 +640,7 @@ dialog .icon-btn:hover,
 .painel .icon-btn:hover {
   border-color: var(--laranja);
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 /* Rolagem dentro dos painéis escuros */
 dialog,
@@ -710,7 +710,7 @@ dialog *,
 }
 .menu__aba[aria-selected='true'] {
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 .menu__conta {
   min-width: 1.6rem;
@@ -842,7 +842,7 @@ dialog *,
 .chip[aria-pressed='true'] {
   background: var(--laranja);
   border-color: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 .menu__roteiros ul {
   list-style: none;
@@ -883,7 +883,7 @@ dialog *,
   height: 58px;
   border-radius: 12px;
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
   font-size: 1.35rem;
   font-weight: 800;
   line-height: 1;

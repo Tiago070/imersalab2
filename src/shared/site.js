@@ -1,11 +1,13 @@
 /** Comportamentos comuns das páginas do site (não do player). */
 import { hydrateIcons } from './icons.js';
 import { initAnalytics } from './analytics.js';
+import { botaoTema } from './tema.js';
 
 export const LOGO = 'https://res.cloudinary.com/duay00cii/image/upload/w_480,q_auto,f_auto/v1777036824/LogoImersaLab_fl9two.png';
 
 export function initSite({ metricas = true } = {}) {
   document.documentElement.classList.add('js');
+  document.querySelector('.site-header__barra .marca')?.after(botaoTema('icon-btn tema-btn'));
   hydrateIcons();
   if (metricas) initAnalytics();
 

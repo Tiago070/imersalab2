@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { toursDoSite } from './scripts/vite-tours.mjs';
 import { playerOffline } from './scripts/vite-offline.mjs';
+import { temaSemPiscar } from './scripts/vite-tema.mjs';
 
 // No GitHub Pages o site fica em https://tiago070.github.io/imersalab2/.
 // O painel (servidor/) é construído com VITE_PAINEL=1 e BASE_PATH=/; veja scripts/servidor.mjs.
@@ -13,8 +14,9 @@ export default defineConfig({
   base,
   // Svelte só no editor (editor/); o site e o player continuam em JavaScript puro.
   // toursDoSite gera a página, o manifesto e o índice de cada public/tours/<id>/tour.json;
-  // playerOffline lista os arquivos que o player guarda para abrir sem internet.
-  plugins: [svelte(), toursDoSite(), playerOffline()],
+  // playerOffline lista os arquivos que o player guarda para abrir sem internet;
+  // temaSemPiscar aplica o modo escuro antes de a página aparecer.
+  plugins: [svelte(), toursDoSite(), playerOffline(), temaSemPiscar()],
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 2500,

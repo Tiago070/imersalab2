@@ -1,4 +1,4 @@
-/* Editor de tours: interface de trabalho clara, com a cena 360° no centro. Acabamento visual vem depois. */
+/* Editor de tours: interface de trabalho, clara ou escura, com a cena 360° no centro. Acabamento visual vem depois. */
 body.editor {
   height: 100%;
   margin: 0;
@@ -26,7 +26,7 @@ body.editor {
 
 /* ---------- Botões compactos ---------- */
 .editor .btn {
-  --btn-bg: #fff;
+  --btn-bg: var(--superficie);
   --btn-fg: var(--tinta);
   min-height: 40px;
   padding: 0.45rem 0.95rem;
@@ -41,10 +41,11 @@ body.editor {
 }
 .editor .btn--primario {
   --btn-bg: var(--laranja);
+  --btn-fg: var(--sobre-laranja);
   border-color: var(--laranja);
 }
 .editor .btn--primario:hover {
-  --btn-bg: #fb8b3c;
+  --btn-bg: var(--laranja-realce);
 }
 .editor .btn--pequeno {
   min-height: 36px;
@@ -57,11 +58,11 @@ body.editor {
   font-size: 1.2rem;
 }
 .editor .btn--perigo {
-  --btn-fg: #b91c1c;
-  border-color: #fecaca;
+  --btn-fg: var(--erro);
+  border-color: var(--erro-borda);
 }
 .editor .btn--perigo:hover {
-  --btn-bg: #fef2f2;
+  --btn-bg: var(--erro-claro);
 }
 .editor .btn[aria-pressed='true'] {
   --btn-bg: var(--azul);
@@ -72,7 +73,7 @@ body.editor {
   padding: 0.15rem 0;
   border: 0;
   background: none;
-  color: var(--azul);
+  color: var(--azul-texto);
   font: inherit;
   font-size: 0.88rem;
   font-weight: 600;
@@ -93,7 +94,7 @@ body.editor {
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 0.9rem;
-  background: #fff;
+  background: var(--superficie);
   border-bottom: 1px solid var(--borda);
   flex-wrap: wrap;
 }
@@ -101,7 +102,7 @@ body.editor {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--azul);
+  color: var(--azul-texto);
   font-weight: 800;
   text-decoration: none;
 }
@@ -133,14 +134,14 @@ body.editor {
   gap: 0.5rem;
 }
 .ed-topo__status.tem-erro {
-  --btn-fg: #b91c1c;
-  border-color: #fca5a5;
+  --btn-fg: var(--erro);
+  border-color: var(--erro-borda);
 }
 .ed-topo__nota {
   padding: 0.05rem 0.45rem;
   border-radius: 999px;
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--azul-texto);
   font-size: 0.78rem;
 }
 
@@ -163,7 +164,7 @@ body.editor {
   padding: 0.35rem;
   border: 1px solid var(--borda);
   border-radius: var(--raio-sm);
-  background: #fff;
+  background: var(--superficie);
   box-shadow: var(--sombra);
 }
 .menu-suspenso--direita .menu-suspenso__lista {
@@ -190,7 +191,7 @@ body.editor {
   overflow: auto;
   padding: 0.6rem 1.2rem;
   border-bottom: 1px solid var(--borda);
-  background: #fff;
+  background: var(--superficie);
 }
 .ed-problemas h2 {
   margin: 0.4rem 0;
@@ -208,7 +209,7 @@ body.editor {
   margin: 0;
   padding: 0.45rem 1.2rem;
   background: var(--azul-claro);
-  color: var(--azul-escuro);
+  color: var(--azul-texto);
   font-size: 0.88rem;
 }
 
@@ -219,7 +220,7 @@ body.editor {
   flex-direction: column;
   min-height: 0;
   border-right: 1px solid var(--borda);
-  background: #fff;
+  background: var(--superficie);
 }
 .ed-cenas__tour {
   margin: 0.6rem 0.6rem 0;
@@ -233,7 +234,7 @@ body.editor {
   cursor: pointer;
 }
 .ed-cenas__tour.ativo {
-  border-color: var(--azul);
+  border-color: var(--azul-texto);
   background: var(--azul-claro);
 }
 .ed-cenas__cab h2 {
@@ -283,7 +284,7 @@ body.editor {
   height: 24px;
   border-radius: 50%;
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--azul-texto);
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -402,7 +403,7 @@ body.editor {
   flex-direction: column;
   min-height: 0;
   border-left: 1px solid var(--borda);
-  background: #fff;
+  background: var(--superficie);
 }
 .ed-painel__abas {
   display: flex;
@@ -420,7 +421,7 @@ body.editor {
 }
 .ed-painel__abas button[aria-selected='true'] {
   border-bottom-color: var(--laranja);
-  color: var(--azul);
+  color: var(--azul-texto);
 }
 .ed-painel__abas button:disabled {
   color: var(--cinza-claro);
@@ -449,7 +450,7 @@ body.editor {
 }
 .ed-painel__icone.hs--navigation {
   background: var(--laranja);
-  color: var(--tinta);
+  color: var(--sobre-laranja);
 }
 
 /* Barras de rolagem discretas nas colunas */
@@ -457,7 +458,7 @@ body.editor {
 .ed-painel__corpo,
 .ed-problemas {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: var(--borda-campo) transparent;
 }
 
 /* ---------- Formulários ---------- */
@@ -485,16 +486,16 @@ body.editor {
   font-size: 0.8rem;
 }
 .nota--alerta {
-  color: #b45309;
+  color: var(--alerta);
 }
 .editor input:not([type='checkbox'], [type='range'], [type='file']),
 .editor select,
 .editor textarea {
   width: 100%;
   padding: 0.45rem 0.6rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--borda-campo);
   border-radius: 6px;
-  background: #fff;
+  background: var(--superficie);
   color: var(--tinta);
   font: inherit;
 }
@@ -505,7 +506,7 @@ body.editor {
 .editor input:focus,
 .editor select:focus,
 .editor textarea:focus {
-  border-color: var(--azul);
+  border-color: var(--azul-texto);
   outline: 2px solid var(--azul-claro);
 }
 .grupo {
@@ -547,7 +548,7 @@ body.editor {
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--azul-texto);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -564,7 +565,7 @@ body.editor {
   height: 34px;
   border-radius: 50%;
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--azul-texto);
 }
 .campo-midia__local {
   margin: 0;
@@ -607,7 +608,7 @@ body.editor {
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--borda);
   border-radius: 6px;
-  background: #fff;
+  background: var(--superficie);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -625,7 +626,7 @@ body.editor {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--azul);
+  background: var(--azul-texto);
 }
 .lista-pontos__tipo--navigation {
   background: var(--laranja);
@@ -666,14 +667,14 @@ body.editor {
   cursor: wait;
 }
 .ed-aviso--ok {
-  background: #ecfdf5;
-  color: #065f46;
+  background: var(--ok-claro);
+  color: var(--ok);
 }
 .ed-aviso a {
   color: inherit;
   font-weight: 700;
 }
-/* O player.css, carregado pelos marcadores, deixa <dialog> em vidro escuro: aqui o diálogo é claro. */
+/* O player.css, carregado pelos marcadores, deixa <dialog> em vidro escuro: aqui ele segue o tema do editor. */
 dialog.ed-dialogo {
   width: min(34rem, 100% - 2rem);
   max-height: calc(100dvh - 2rem);
@@ -681,7 +682,7 @@ dialog.ed-dialogo {
   overflow-y: auto;
   border: 0;
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   box-shadow: var(--sombra-lg);
   color: var(--texto);
   font-size: 0.92rem;
@@ -755,7 +756,7 @@ dialog.ed-dialogo form {
 .ed-cenas__capa--icone {
   display: grid;
   place-items: center;
-  color: var(--azul);
+  color: var(--azul-texto);
 }
 .escolha {
   display: grid;
@@ -777,8 +778,8 @@ dialog.ed-dialogo form {
   font-weight: 600;
 }
 .escolha__atual--vazio {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: var(--erro-claro);
+  color: var(--erro);
   font-weight: 500;
 }
 .escolha__capa {
@@ -874,7 +875,7 @@ dialog.ed-dialogo form {
   overflow: hidden;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
 }
 .cartao-tour__capa {
   width: 100%;
@@ -885,7 +886,7 @@ dialog.ed-dialogo form {
   display: grid;
   place-items: center;
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--azul-texto);
 }
 .cartao-tour__corpo {
   display: flex;
@@ -916,8 +917,8 @@ dialog.ed-dialogo form {
   color: var(--laranja-texto);
 }
 .selo--pr {
-  background: #ecfdf5;
-  color: #065f46;
+  background: var(--ok-claro);
+  color: var(--ok);
 }
 
 /* ---------- Novo tour ---------- */
@@ -1008,7 +1009,7 @@ dialog.ed-dialogo form {
   cursor: pointer;
 }
 .passos button:hover {
-  background: #fff;
+  background: var(--superficie);
 }
 .passos small {
   display: block;
@@ -1084,4 +1085,12 @@ dialog.ed-dialogo form {
 }
 .ed-painel__abas button {
   padding: 0.7rem 0.3rem;
+}
+.ed-tema {
+  display: contents;
+}
+/* No modo escuro o brilho fica só atrás da logo, sem envolver o selo "Editor" */
+.ed-topo__marca.marca-brilho::before {
+  right: auto;
+  width: 102px;
 }

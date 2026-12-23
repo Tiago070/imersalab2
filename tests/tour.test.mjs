@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { checkIntegrity, accessibilityScore } from '../src/shared/integrity.js';
+import { linkExterno } from '../src/shared/link.js';
 
 const schema = JSON.parse(readFileSync(new URL('../schema/tour.schema.json', import.meta.url), 'utf8'));
 const validate = new Ajv2020({ allErrors: true, strict: false, validateFormats: false }).compile(schema);
@@ -84,4 +85,21 @@ test('pontuação de acessibilidade sobe com descrição revisada', () => {
   const antes = accessibilityScore(t).score;
   for (const s of t.scenes) s.a11y = { alt: 'Sala ampla', audioDescription: { text: 'Descrição', reviewed: true, source: 'human' } };
   assert.ok(accessibilityScore(t).score > antes);
+});
+
+test('o link de um cartão só aceita site, e-mail ou telefone, no schema e no player', () => {
+  const comLink = (href) => {
+    const t = minimo();
+    t.scenes[0].hotspots.push({ id: 'info', type: 'info', position: { yaw: 0, pitch: 0 }, label: 'Info', card: { title: 'Info', link: { href, label: 'Saiba mais' } } });
+    return t;
+  };
+  for (const href of ['https://exemplo.org/a?b=1', 'http://exemplo.org/', 'mailto:contato@exemplo.org', 'tel:+556200000000']) {
+    assert.ok(validate(comLink(href)), `${href}: ${JSON.stringify(validate.errors)}`);
+    assert.equal(linkExterno(href), href);
+  }
+  for (const href of ['', 'exemplo.org', 'javascript:void(0)', ' JavaScript:void(0)', 'java\nscript:void(0)', 'data:text/html,oi', 'blob:https://exemplo.org/x']) {
+    assert.equal(validate(comLink(href)), false, `o schema deveria recusar ${JSON.stringify(href)}`);
+    assert.equal(linkExterno(href), '', `o player deveria ignorar ${JSON.stringify(href)}`);
+  }
+  assert.equal(linkExterno(undefined), '');
 });

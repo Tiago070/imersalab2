@@ -10,7 +10,8 @@
   --laranja-borda: #fed7aa;
   --laranja-realce: #fb8b3c;
   --sobre-laranja: #111827; /* texto sobre o laranja */
-  --azul: #1e3a8a;
+  --azul: #1e3a8a; /* fundo, com texto branco por cima */
+  --azul-texto: var(--azul); /* azul para texto e ícone sobre fundo claro */
   --azul-medio: #3b82f6;
   --azul-escuro: #0f1d4a;
   --azul-noite: #0b1430;
@@ -18,12 +19,24 @@
 
   /* Neutros */
   --tinta: #111827;
+  --tinta-fixa: #111827; /* texto sobre cor clara que não muda no modo escuro */
   --texto: #1f2937;
   --cinza: #4b5563;
   --cinza-claro: #6b7280;
   --borda: #e5e7eb;
   --fundo: #ffffff;
   --fundo-suave: #f8fafc;
+  --superficie: #ffffff; /* cartões, painéis e diálogos */
+  --barra: rgb(255 255 255 / 0.9);
+  --borda-campo: #cbd5e1;
+
+  /* Estados */
+  --erro: #b91c1c;
+  --erro-claro: #fef2f2;
+  --erro-borda: #fecaca;
+  --ok: #065f46;
+  --ok-claro: #ecfdf5;
+  --alerta: #b45309;
 
   /* Vidro escuro (painéis sobre o 360°) */
   --vidro: rgb(11 20 48 / 0.72);
@@ -50,6 +63,36 @@
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+}
+
+/* Modo escuro: src/shared/tema.js põe data-tema no <html>. O player não usa: já é escuro, em vidro sobre a foto. */
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --laranja-hover: #fed7aa;
+  --laranja-texto: #fdba74;
+  --laranja-claro: #33261f;
+  --laranja-borda: #7c4a24;
+  --azul-texto: #a5c0ff;
+  --azul-claro: #1f2c50;
+  --tinta: #f1f5f9;
+  --texto: #dbe2ec;
+  --cinza: #aeb9ca;
+  --cinza-claro: #8b98ad;
+  --borda: #2c3850;
+  --borda-campo: #66758f;
+  --fundo: #0d1322;
+  --fundo-suave: #111929;
+  --superficie: #182135;
+  --barra: rgb(13 19 34 / 0.9);
+  --erro: #fca5a5;
+  --erro-claro: #3a1a20;
+  --erro-borda: #7f3038;
+  --ok: #6ee7b7;
+  --ok-claro: #12332c;
+  --alerta: #fcd34d;
+  --sombra-sm: 0 1px 3px rgb(0 0 0 / 0.4);
+  --sombra: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  --sombra-lg: 0 24px 60px -20px rgb(0 0 0 / 0.8);
 }
 
 *,
@@ -96,7 +139,7 @@ a:hover {
 }
 ::selection {
   background: #fed7aa;
-  color: var(--tinta);
+  color: var(--tinta-fixa);
 }
 [hidden] {
   display: none !important;
@@ -264,9 +307,9 @@ html {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(255 255 255 / 0.9);
+  background: var(--barra);
   backdrop-filter: saturate(1.6) blur(12px);
-  border-bottom: 1px solid rgb(229 231 235 / 0.8);
+  border-bottom: 1px solid var(--borda);
 }
 .site-header__barra {
   display: flex;
@@ -335,6 +378,33 @@ html {
 .nav-toggle {
   display: none;
 }
+/* No computador o botão de tema fica depois do menu; no celular, antes do botão do menu */
+.tema-btn {
+  order: 1;
+}
+@media (max-width: 860px) {
+  .tema-btn {
+    order: 0;
+    margin-right: -0.5rem;
+  }
+}
+/* Modo escuro: a logo tem letras azuis, então ganha o mesmo brilho branco do rodapé */
+.marca {
+  margin-right: auto;
+}
+[data-tema='escuro'] .marca-brilho {
+  position: relative;
+  isolation: isolate;
+}
+[data-tema='escuro'] .marca-brilho::before {
+  content: '';
+  position: absolute;
+  inset: -3px -10px;
+  z-index: -1;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.94);
+  filter: blur(7px);
+}
 @media (max-width: 860px) {
   .nav-toggle {
     display: inline-grid;
@@ -345,7 +415,7 @@ html {
     left: 0;
     right: 0;
     padding: 0.75rem var(--gutter) 1.25rem;
-    background: #fff;
+    background: var(--superficie);
     border-bottom: 1px solid var(--borda);
     box-shadow: var(--sombra);
   }
@@ -473,7 +543,7 @@ html {
   padding: 1.5rem;
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--superficie);
   box-shadow: var(--sombra-sm);
 }
 .cartao-info h3 {
@@ -496,7 +566,7 @@ html {
 }
 .icone-bolha--azul {
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--azul-texto);
 }
 .secao--escura .cartao-info {
   background: rgb(255 255 255 / 0.05);
@@ -688,7 +758,7 @@ html {
 }
 .rodape__topo:hover {
   background: var(--laranja);
-  color: var(--tinta) !important;
+  color: var(--sobre-laranja) !important;
 }
 .rodape__topo svg {
   width: 16px;
