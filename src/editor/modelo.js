@@ -177,7 +177,7 @@ export function cenasIsoladas(tour) {
  * O que falta para o tour ficar pronto, na ordem em que faz sentido fazer.
  * `ir` diz ao editor para onde levar a pessoa: uma aba e, se houver, a cena.
  */
-export function proximosPassos(tour, base = null) {
+export function proximosPassos(tour, base = null, ondePublicar = 'Pelo menu GitHub') {
   const n = tour.scenes.length;
   const semFoto = tour.scenes.filter((s) => !s.media.src);
   const isoladas = n ? cenasIsoladas(tour) : [];
@@ -191,7 +191,7 @@ export function proximosPassos(tour, base = null) {
     passo('descrever', 'Descrever e revisar as cenas', n > 0 && !semAD.length && !semRevisao.length, semAD.length ? `${semAD.length} sem audiodescrição` : n ? `${semRevisao.length} sem revisão humana` : 'Depois das fotos', { aba: 'cena', cena: (semAD[0] ?? semRevisao[0])?.id }),
     passo('pagina', 'Personalizar a página do tour', Boolean(tour.tour.page?.intro?.trim()), 'Frase de abertura, logo e cores', { aba: 'pagina' }),
     passo('roteiro', 'Montar um roteiro (opcional)', roteiros.length > 0, 'Um percurso guiado, parada por parada', { aba: 'roteiros' }),
-    passo('publicar', 'Publicar', Boolean(base?.sha || base?.publicado), 'Pelo menu GitHub', { publicar: true }),
+    passo('publicar', 'Publicar', Boolean(base?.sha || base?.publicado), ondePublicar, { publicar: true }),
   ];
 }
 

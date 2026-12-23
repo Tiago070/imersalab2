@@ -1,8 +1,9 @@
 <script>
   /** Lista do que falta para o tour ficar pronto; cada item leva ao lugar certo. */
   import { proximosPassos } from './modelo.js';
+  import { PAINEL } from '../shared/painel.js';
   let { tour, base = null, onir } = $props();
-  const passos = $derived(proximosPassos(tour, base));
+  const passos = $derived(proximosPassos(tour, base, PAINEL ? 'Pelo menu Publicar' : undefined));
   const feitos = $derived(passos.filter((p) => p.feito).length);
 </script>
 

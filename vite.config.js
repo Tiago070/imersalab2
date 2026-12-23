@@ -25,6 +25,7 @@ export default defineConfig({
         campusCeres: resolve(import.meta.dirname, 'tours/campus-ceres/index.html'),
         tourModelo: resolve(import.meta.dirname, 'tours/modelo/index.html'),
         editor: resolve(import.meta.dirname, 'editor/index.html'),
+        ...(process.env.VITE_PAINEL === '1' && { painel: resolve(import.meta.dirname, 'painel/index.html') }),
       },
     },
   },

@@ -7,7 +7,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cabecaDaPagina, corpoDaPagina, estiloDaPagina, capaDoTour, esc } from '../src/shared/pagina-tour.js';
+import { capaDoTour } from '../src/shared/pagina-tour.js';
+import { manifestoDoTour, preencherModelo } from '../src/shared/modelo-pagina.js';
 
 /** Todos os tours da pasta public/tours. */
 export function lerTours(raiz) {
@@ -31,28 +32,7 @@ export const indiceDosTours = (tours) =>
     paginaPropria,
   }));
 
-/** Manifesto do site com o nome, a cor e o endereço de um tour. Instalado sem internet, o sw.js leva ao player. */
-export function manifestoDoTour(padrao, tour, base) {
-  const { id, title, brand } = tour.tour;
-  return { ...padrao, id: `${base}tours/${id}/`, name: title, short_name: title, start_url: `${base}tours/${id}/`, scope: base, ...(brand?.color && { theme_color: brand.color }) };
-}
 const lerManifesto = (raiz) => JSON.parse(readFileSync(join(raiz, 'public/manifest.webmanifest'), 'utf8'));
-
-/** Preenche o modelo com um tour. Trocas por função: textos com "$&" não podem virar padrão de replace. */
-export function preencherModelo(modelo, tour, base) {
-  const trocar = (html, nome, conteudo) => {
-    const re = new RegExp(`<!--tour:${nome}-->[\\s\\S]*?<!--/tour:${nome}-->`);
-    if (!re.test(html)) throw new Error(`tours/modelo/index.html sem o marcador "tour:${nome}"`);
-    return html.replace(re, () => conteudo);
-  };
-  let html = trocar(modelo, 'cabeca', cabecaDaPagina(tour));
-  html = trocar(html, 'corpo', corpoDaPagina(tour, { base }));
-  return html
-    .replace(/<!-- Modelo da página[\s\S]*?-->\s*/, '')
-    .replace('</head>', () => `  <link rel="manifest" href="${base}tours/${esc(tour.tour.id)}/manifest.webmanifest" />\n  </head>`)
-    .replace('<html lang="pt-BR">', () => `<html lang="${esc(tour.tour.lang)}">`)
-    .replace('data-tour=""', () => `data-tour="${esc(tour.tour.id)}" style="${esc(estiloDaPagina(tour))}"`);
-}
 
 export function toursDoSite() {
   let config;

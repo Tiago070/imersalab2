@@ -4,6 +4,7 @@
   import Capa from './Capa.svelte';
   import { ed, listarTours, abrirRascunho, abrirPublicado, excluirRascunho } from './estado.svelte.js';
   import { tourHomeUrl } from '../shared/tour.js';
+  import { PAINEL } from '../shared/painel.js';
 
   let { onnovo, onimportar, onavisar } = $props();
   let tours = $state(null);
@@ -37,7 +38,9 @@
     }
   }
   async function excluir(t) {
-    const txt = t.naMain
+    const txt = t.servidor
+      ? `Descartar as mudanças de "${t.titulo}" que ainda não foram gravadas no servidor?`
+      : t.naMain
       ? `Descartar as mudanças não publicadas de "${t.titulo}"? O tour publicado continua como está.`
       : t.pr
         ? `Excluir o rascunho de "${t.titulo}" deste navegador? O PR #${t.pr.numero}, já enviado, continua aberto.`
@@ -70,15 +73,19 @@
             <h2>{t.titulo}</h2>
             <p>{[t.instituicao, t.cenas === null ? '' : `${t.cenas} ${t.cenas === 1 ? 'cena' : 'cenas'}`].filter(Boolean).join(' · ')}</p>
             <p class="cartao-tour__selos">
-              {#if t.noSite}<span class="selo">No ar</span>{:else if t.naMain}<span class="selo">Publicado, site atualizando</span>{/if}
+              {#if t.dono}<span class="selo">De {t.dono}</span>{/if}
+              {#if t.pendente}<span class="selo selo--pr">Aguardando aprovação</span>{/if}
+              {#if t.suspenso}<span class="selo selo--pr">Tirado do ar pelo administrador</span>{/if}
+              {#if t.noSite}<span class="selo">No ar</span>{:else if t.servidor}{#if !t.pendente && !t.suspenso}<span class="selo">Gravado, fora do ar</span>{/if}{:else if t.naMain}<span class="selo">Publicado, site atualizando</span>{/if}
               {#if t.pr}<a class="selo selo--pr" href={t.pr.url} target="_blank" rel="noopener">PR #{t.pr.numero} aguardando</a>{/if}
               {#if t.rascunho}<span class="selo selo--rascunho">Rascunho de {quando(t.rascunho.salvoEm)}</span>{/if}
             </p>
+            {#if t.recado}<p><b>Recado do administrador:</b> {t.recado}</p>{/if}
             <div class="linha--botoes">
               <button type="button" class="btn btn--primario btn--pequeno" disabled={Boolean(abrindo)} onclick={() => abrir(t)} aria-label="{t.rascunho ? 'Continuar' : 'Editar'} {t.titulo}">
                 {abrindo === chaveDe(t) ? 'Abrindo…' : t.rascunho ? 'Continuar' : 'Editar'}
               </button>
-              {#if t.noSite}<a class="btn btn--pequeno" href={tourHomeUrl(t.id)} target="_blank" rel="noopener" aria-label="Ver página de {t.titulo}">Ver página</a>{/if}
+              {#if t.noSite}<a class="btn btn--pequeno" href={t.url ?? tourHomeUrl(t.id)} target="_blank" rel="noopener" aria-label="Ver página de {t.titulo}">Ver página</a>{/if}
               {#if t.rascunho}
                 <button type="button" class="btn btn--pequeno btn--perigo" onclick={() => excluir(t)} aria-label="{t.naMain ? 'Descartar rascunho de' : 'Excluir'} {t.titulo}">{t.naMain ? 'Descartar rascunho' : 'Excluir'}</button>
               {/if}
@@ -87,6 +94,7 @@
         </li>
       {/each}
     </ul>
+    {#if PAINEL}<p class="nota">O que você edita fica neste navegador até usar Publicar › Gravar no servidor.</p>{/if}
     <p class="nota">Rascunhos ficam só neste navegador. Para levar a outro computador ou guardar uma cópia, abra o tour e use Exportar › Pacote .zip; depois, Importar.</p>
   {/if}
 </main>

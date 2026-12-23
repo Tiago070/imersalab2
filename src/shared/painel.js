@@ -4,7 +4,7 @@
  */
 export const PAINEL = import.meta.env?.VITE_PAINEL === '1';
 
-/** Quem está usando o painel: { nome, email, papel, github }. Preenchido antes de o editor abrir. */
+/** Quem está usando o painel: { id, nome, email, papel, github }. Preenchido antes de o editor abrir. */
 export let sessao = null;
 
 /** Chama a API do painel. Um erro vira uma mensagem que pode ser mostrada; `err.status` diz qual foi. */
@@ -30,6 +30,7 @@ export async function pedir(caminho, { metodo = 'GET', corpo, arquivo, aceitar40
 
 export async function carregarSessao() {
   sessao = await pedir('/api/eu');
+  localStorage.setItem('imersalab-pessoa', sessao.id); // a prévia (player e página) lê os rascunhos desta pessoa
   return sessao;
 }
 export const SAIR = '/cdn-cgi/access/logout';

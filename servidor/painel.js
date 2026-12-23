@@ -4,24 +4,47 @@
  */
 import { Falha, json, criarRotas } from './http.js';
 import { emailDoAcesso } from './acesso.js';
-import { pessoaDoEmail } from './pessoas.js';
+import { pessoaDoEmail, listarPessoas, criarPessoa, mudarPessoa, excluirPessoa, listarRegistro, sincronizarAcesso } from './pessoas.js';
 import { ponteGithub } from './github.js';
-import { enviarMidiaPublica } from './midia.js';
+import * as tours from './tours.js';
+import { CSP, responderTour, responderMidia } from './visita.js';
 
 const eu = ({ pessoa, env }) =>
-  json({ nome: pessoa.nome, email: pessoa.email, papel: pessoa.papel, github: pessoa.papel === 'admin' && Boolean(env.GITHUB_TOKEN) });
+  json({ id: pessoa.id, nome: pessoa.nome, email: pessoa.email, papel: pessoa.papel, github: pessoa.papel === 'admin' && Boolean(env.GITHUB_TOKEN) });
 
 const achar = criarRotas([
   ['GET', '/api/eu', 'editor', eu],
   ['GET', '/api/github/*', 'admin', ponteGithub],
   ['PUT', '/api/github/*', 'admin', ponteGithub],
   ['POST', '/api/github/*', 'admin', ponteGithub],
-  ['PUT', '/api/midia/:id/*', 'admin', enviarMidiaPublica],
+
+  // "editor" abaixo quer dizer: o dono do tour ou o administrador (conferido em tourDaPessoa).
+  ['GET', '/api/tours', 'editor', tours.listar],
+  ['POST', '/api/tours', 'editor', tours.criar],
+  ['GET', '/api/tours/:id', 'editor', tours.abrir],
+  ['PUT', '/api/tours/:id', 'editor', tours.gravar],
+  ['DELETE', '/api/tours/:id', 'editor', tours.excluir],
+  ['POST', '/api/tours/:id/publicar', 'editor', tours.publicar],
+  ['POST', '/api/tours/:id/retirar', 'editor', tours.retirar],
+  ['GET', '/api/tours/:id/versoes', 'editor', tours.versoes],
+  ['POST', '/api/tours/:id/restaurar', 'editor', tours.restaurar],
+  ['PUT', '/api/midia/:id/*', 'editor', tours.enviarMidia],
+  ['POST', '/api/tours/:id/aprovar', 'admin', tours.aprovar],
+  ['POST', '/api/tours/:id/devolver', 'admin', tours.devolver],
+  ['POST', '/api/tours/:id/reativar', 'admin', tours.reativar],
+  ['POST', '/api/tours/:id/dono', 'admin', tours.mudarDono],
+
+  ['GET', '/api/pessoas', 'admin', listarPessoas],
+  ['POST', '/api/pessoas', 'admin', criarPessoa],
+  ['PATCH', '/api/pessoas/:id', 'admin', mudarPessoa],
+  ['DELETE', '/api/pessoas/:id', 'admin', excluirPessoa],
+  ['POST', '/api/acesso/sincronizar', 'admin', async ({ env }) => json(await sincronizarAcesso(env))],
+  ['GET', '/api/registro', 'admin', listarRegistro],
 ]);
 
 const CABECALHOS = {
   'x-content-type-options': 'nosniff',
-  'x-frame-options': 'DENY',
+  'x-frame-options': 'SAMEORIGIN',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-robots-tag': 'noindex',
 };
@@ -29,6 +52,7 @@ const CABECALHOS = {
 function comCabecalhos(res) {
   const r = new Response(res.body, res);
   for (const [k, v] of Object.entries(CABECALHOS)) r.headers.set(k, v);
+  if (!r.headers.has('content-security-policy')) r.headers.set('content-security-policy', CSP);
   return r;
 }
 
@@ -51,7 +75,16 @@ async function atender(req, env, ctx) {
   }
   if (!leitura) throw new Falha(405, 'Método não permitido.');
   if (url.pathname === '/') return Response.redirect(`${url.origin}/editor/`, 302);
-  return env.ASSETS.fetch(req);
+
+  // Prévia dos tours do painel, com o mesmo player e a mesma página do site público.
+  const [, area, id, resto = ''] = url.pathname.match(/^\/(tours|midia)\/([^/]+)\/(.*)$/) ?? [];
+  if (area === 'midia') {
+    await tours.tourDaPessoa({ env, pessoa }, id);
+    return responderMidia({ req, env, chave: `midia/${id}/${resto}`, cache: 'private, max-age=3600' });
+  }
+  const estatico = await env.ASSETS.fetch(req);
+  if (area !== 'tours' || estatico.status !== 404) return estatico;
+  return responderTour({ env, url, caminho: resto, texto: await tours.textoDaPrevia({ env, pessoa }, id) });
 }
 
 export default {

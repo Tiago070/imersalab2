@@ -21,6 +21,7 @@
   import { tourHomeUrl } from '../shared/tour.js';
   import { lerTourDoGithub } from '../shared/github.js';
   import { PAINEL, SAIR, sessao } from '../shared/painel.js';
+  import { noServidor, gravarNoServidor, publicarNoServidor } from './servidor.js';
   import { validar } from './validar.js';
   import { exportarJson, exportarPacote } from './exportar.js';
   import { iconHtml, hotspotIconName } from '../player/markers.js';
@@ -57,6 +58,7 @@
   $effect(() => {
     ed.tour;
     trilha = [];
+    publicadoNoPainel = null;
   });
   let dialogoPublicar = $state();
   let mudancas = $state(null); // resultado de compararTours
@@ -283,7 +285,8 @@
   }
   function irParaPasso(ir) {
     if (ir.publicar) {
-      if (ed.github) publicarNoGithub();
+      if (noServidor()) publicarNoPainel();
+      else if (ed.github) publicarNoGithub();
       else dialogoGithub.showModal();
       return;
     }
@@ -377,8 +380,41 @@
     }
   }
 
+  // ------------------------------------------------------------ servidor do painel
+  let publicadoNoPainel = $state(null); // { situacao, url }
+  async function comServidor(fn) {
+    if (lendoFotos) return avisar('Espere o editor terminar de ler as fotos.');
+    publicando = true;
+    publicadoNoPainel = null;
+    try {
+      await fn(async (t) => confirm(t), (t) => (mensagem = t));
+    } catch (err) {
+      avisar(err.message);
+    } finally {
+      publicando = false;
+    }
+  }
+  const gravarNoPainel = () =>
+    comServidor(async (confirmar, progresso) => {
+      if (await gravarNoServidor(confirmar, progresso)) avisar('Gravado no servidor. Você pode continuar de outro computador.');
+    });
+  function publicarNoPainel() {
+    if (resultado.erros.length) {
+      verProblemas = true;
+      return avisar(`Corrija os ${resultado.erros.length} problema(s) antes de publicar.`);
+    }
+    if (!confirm(`Publicar "${ed.tour.tour.title}"? As mudanças vão para o site${sessao.papel === 'admin' ? ' agora.' : '. Na primeira vez, o administrador precisa aprovar.'}`)) return;
+    comServidor(async (confirmar, progresso) => {
+      const r = await publicarNoServidor(confirmar, progresso);
+      if (!r) return;
+      mensagem = '';
+      ed.aviso = '';
+      publicadoNoPainel = r;
+    });
+  }
+
   async function descartarRascunho() {
-    if (!confirm(`Descartar o rascunho e abrir de novo o tour "${ed.tour.tour.title}" como está publicado? As mudanças não publicadas se perdem.`)) return;
+    if (!confirm(`Descartar o rascunho e abrir de novo o tour "${ed.tour.tour.title}" como está ${noServidor() ? 'gravado no servidor? O que não foi gravado se perde' : 'publicado? As mudanças não publicadas se perdem'}.`)) return;
     try {
       await voltarAoPublicado();
     } catch (err) {
@@ -489,6 +525,7 @@
       <p class="ed-topo__tour"></p>
       {#if PAINEL}
         <span class="ed-topo__salvo">{sessao.nome || sessao.email}</span>
+        {#if sessao.papel === 'admin'}<a class="btn" href="{BASE}painel/">Administração</a>{/if}
         <a class="btn" href={SAIR}>Sair</a>
       {:else if ed.github}
         <button type="button" class="btn" onclick={desconectar}>Desconectar do GitHub</button>
@@ -519,7 +556,16 @@
         <span class="ed-topo__nota" title="Itens de acessibilidade preenchidos">Acessibilidade {nota}/100</span>
       </button>
       {/if}
-      {#if ed.github}
+      {#if noServidor()}
+        <details class="menu-suspenso">
+          <summary class="btn">Publicar</summary>
+          <div class="menu-suspenso__lista">
+            <button type="button" onclick={gravarNoPainel} disabled={publicando}>Gravar no servidor{arquivosNovos ? ` (${arquivosNovos} arquivo(s) novo(s))` : ''}</button>
+            <button type="button" onclick={publicarNoPainel} disabled={publicando}>{publicando ? 'Aguarde…' : 'Publicar no site'}</button>
+            {#if ed.base?.servidor}<button type="button" onclick={descartarRascunho}>Descartar mudanças e voltar ao gravado</button>{/if}
+          </div>
+        </details>
+      {:else if ed.github}
         <details class="menu-suspenso">
           <summary class="btn">GitHub</summary>
           <div class="menu-suspenso__lista">
@@ -578,6 +624,17 @@
           Quando você integrar o PR (depois que o teste "build" passar), {ed.base?.sha ? 'o site é atualizado' : 'o tour entra no ar'} em <a href={tourHomeUrl(ed.tour.tour.id)} target="_blank" rel="noopener">{location.origin}{tourHomeUrl(ed.tour.tour.id)}</a>.
         </span>
         <button type="button" class="link" onclick={() => (linkPr = null)} aria-label="Fechar aviso">Fechar</button>
+      </p>
+    {:else if publicadoNoPainel}
+      <p class="ed-aviso ed-aviso--ok" role="status">
+        <span>
+          {#if publicadoNoPainel.situacao === 'publicado'}
+            Publicado em <a href={publicadoNoPainel.url} target="_blank" rel="noopener">{publicadoNoPainel.url}</a>. Pode levar até um minuto para aparecer.
+          {:else}
+            Enviado para aprovação. O tour entra no ar em {publicadoNoPainel.url} quando o administrador aprovar; depois disso, suas mudanças vão direto.
+          {/if}
+        </span>
+        <button type="button" class="link" onclick={() => (publicadoNoPainel = null)} aria-label="Fechar aviso">Fechar</button>
       </p>
     {:else if ed.aviso || mensagem}
       {@render aviso()}

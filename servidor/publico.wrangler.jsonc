@@ -1,0 +1,13 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Site público com os tours feitos no painel. Sem login, sem banco e só leitura.
+  "name": "imersalab",
+  "main": "publico.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Os arquivos do site saem direto, sem gastar execuções; o Worker só atende o que não é arquivo.
+  "assets": { "directory": "../dist-publico", "binding": "ASSETS" },
+  "r2_buckets": [{ "binding": "TOURS", "bucket_name": "imersalab-tours" }],
+  "observability": { "enabled": true }
+}

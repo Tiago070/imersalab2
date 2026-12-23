@@ -7,7 +7,10 @@
  * pelo scripts/migrar-r2.mjs.
  */
 
-const DB = 'imersalab-editor';
+import { PAINEL } from './painel.js';
+
+// No painel, cada pessoa tem o próprio banco: num computador dividido, uma não vê os rascunhos da outra.
+const nomeDoBanco = () => (PAINEL ? `imersalab-editor-${localStorage.getItem('imersalab-pessoa')}` : 'imersalab-editor');
 const VERSAO = 1;
 export const PREFIXO_LOCAL = 'local:';
 export const ehLocal = (url) => typeof url === 'string' && url.startsWith(PREFIXO_LOCAL);
@@ -15,7 +18,7 @@ export const ehLocal = (url) => typeof url === 'string' && url.startsWith(PREFIX
 let conexao;
 function abrir() {
   conexao ??= new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB, VERSAO);
+    const req = indexedDB.open(nomeDoBanco(), VERSAO);
     req.onupgradeneeded = () => {
       req.result.createObjectStore('rascunho');
       req.result.createObjectStore('arquivos');
