@@ -1,6 +1,6 @@
 # ImersaLab
 
-**Lugares reais: ver, ouvir e estar lá.** O ImersaLab é uma plataforma aberta de tours virtuais em 360° pensada para que qualquer pessoa, enxergando ou não, consiga visitar um lugar pela internet.
+**Um lugar, vários jeitos de estar lá.** O ImersaLab é uma plataforma aberta de tours virtuais em 360° pensada para que qualquer pessoa, enxergando ou não, consiga visitar um lugar pela internet.
 
 [![Publicação](https://github.com/Tiago070/imersalab2/actions/workflows/pages.yml/badge.svg)](https://github.com/Tiago070/imersalab2/actions/workflows/pages.yml)
 [![Código: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-blue.svg)](LICENSE)
@@ -74,7 +74,7 @@ O ImersaLab está em **versão alfa** (`2.0.0-alpha.1`). Já funciona e está no
 - **Audiodescrições:** os textos dos 88 ambientes são rascunhos e ainda passam por revisão humana. Depois da revisão, a voz será regravada.
 - **Som ambiente:** por enquanto é ilustrativo, gerado no próprio navegador. As gravações reais no campus virão depois, e o player avisa quando o som é ilustrativo.
 - **Realidade virtual:** testada no computador em modo simulado; o teste em óculos ainda será feito.
-- **Uso sem internet:** em Ajuda, "Baixar este tour" guarda as fotos e os sons no aparelho. Foi testado no computador; falta testar em celular e óculos. Vídeos continuam precisando de internet.
+- **Uso sem internet:** o botão Baixar guarda as fotos e os sons no aparelho. Foi testado no computador; falta testar em celular e óculos. Vídeos continuam precisando de internet.
 - **Criação de tours por outras instituições** está no planejamento.
 
 Encontrou um problema ou tem uma sugestão? Use o formulário **Fale com o ImersaLab** na [página inicial](https://tiago070.github.io/imersalab2/#contato) ou abra uma [issue](https://github.com/Tiago070/imersalab2/issues).

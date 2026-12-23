@@ -105,7 +105,13 @@ try {
   ok(`player abriu "${titulo}" com ${marcadores} marcadores`);
 
   assert.ok(await page.evaluate(() => document.body.classList.contains('mostrar-rotulos')), 'nomes deveriam estar visíveis por padrão');
-  ok('nomes dos pontos visíveis por padrão');
+  await page.click('#btn-pontos');
+  await page.click('#btn-rotulos:has-text("Esconder nomes")');
+  assert.equal(await page.evaluate(() => document.body.classList.contains('mostrar-rotulos')), false);
+  await page.click('#btn-rotulos:has-text("Mostrar nomes")');
+  await page.click('#btn-pontos');
+  assert.ok(await page.evaluate(() => document.body.classList.contains('mostrar-rotulos')));
+  ok('nomes dos pontos visíveis por padrão; o painel Pontos esconde e mostra');
 
   // Prévia: passar o mouse num ponto com capa troca o ícone pela foto do ambiente
   const comPrev = page.locator('.hs--com-prev').first();

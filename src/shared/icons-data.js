@@ -109,6 +109,8 @@ import i_file_code_2 from 'lucide-static/icons/file-code-2.svg?raw';
 import i_scale from 'lucide-static/icons/scale.svg?raw';
 import i_globe from 'lucide-static/icons/globe.svg?raw';
 import i_sun_moon from 'lucide-static/icons/sun-moon.svg?raw';
+import i_clock from 'lucide-static/icons/clock.svg?raw';
+import i_download from 'lucide-static/icons/download.svg?raw';
 import i_github from 'simple-icons/icons/github.svg?raw';
 
 export default {
@@ -222,5 +224,7 @@ export default {
   'scale': i_scale,
   'globe': i_globe,
   'sun-moon': i_sun_moon,
+  'clock': i_clock,
+  'download': i_download,
   github: i_github,
 };

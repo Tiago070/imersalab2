@@ -151,6 +151,7 @@ export function corpoDaPagina(tour, { base, player }) {
           <div class="hero-tour__acoes">
             <a class="btn btn--grande" href="${link()}"><span data-icon="compass"></span>Iniciar o tour</a>
             <a class="btn btn--grande btn--sec" href="${link({ mode: 'audio' })}"><span data-icon="headphones"></span>Com áudio-guia</a>
+            <a class="btn btn--grande btn--sec js-baixar" href="#baixar" hidden><span data-icon="download"></span>Baixar para usar sem internet</a>
           </div>
           <ul class="hero-tour__dados" aria-label="O tour em números">
             <li>${plural(tour.scenes.length, 'ambiente em 360°', 'ambientes em 360°')}</li>
@@ -191,6 +192,19 @@ export function corpoDaPagina(tour, { base, player }) {
             ${modo({ mode: 'conforto' }, 'moon', 'Conforto', 'Sem animações nem transições, para quem sente enjoo ou prefere menos movimento.')}
             <li class="surge"><div class="modo modo--info"><span class="icone-bolha icone-bolha--azul"><span data-icon="glasses"></span></span><b>Realidade virtual</b><span>No navegador do óculos (como o Meta Quest), abra o tour e toque em VR.</span></div></li>
           </ul>
+          <section id="baixar" class="baixar" aria-labelledby="offline-titulo" hidden>
+            <span class="icone-bolha"><span data-icon="download"></span></span>
+            <div class="baixar__texto">
+              <h3 id="offline-titulo">Baixe para visitar sem internet</h3>
+              <p id="offline-texto" role="status">O tour fica guardado neste aparelho e abre mesmo sem sinal.</p>
+              <progress id="offline-barra" aria-label="Progresso do download" hidden></progress>
+            </div>
+            <div class="baixar__acoes">
+              <button type="button" class="btn" id="offline-baixar" hidden></button>
+              <button type="button" class="btn btn--sec" id="offline-cancelar" hidden>Cancelar</button>
+              <button type="button" class="btn btn--sec" id="offline-apagar" hidden>Apagar deste aparelho</button>
+            </div>
+          </section>
         </div>
       </section>
       <section class="secao secao--cta">

@@ -1,12 +1,11 @@
-/** Seção "Usar sem internet" da ajuda do player. */
+/** Download do tour: janela do botão Baixar do player e bloco "Baixe para visitar" da página do tour. */
 import { suportado, baixado, mudouDesdeODownload, estimarTamanho, baixarTour, atualizarApp, apagarTourBaixado } from '../shared/offline.js';
 
 const mb = (bytes) => `${Math.max(1, Math.round(bytes / 1024 / 1024))} MB`;
 const data = (ms) => new Date(ms).toLocaleDateString('pt-BR');
 
-/** @param {{ tour: object, dialogo: HTMLDialogElement }} o */
-export async function montarPainelOffline({ tour, dialogo }) {
-  const secao = dialogo.querySelector('#offline');
+/** @param {{ tour: object, secao: HTMLElement }} o secao = onde estão os elementos #offline-*. @returns função que confere de novo a situação */
+export async function montarPainelOffline({ tour, secao }) {
   if (!suportado()) return;
   const id = tour.tour.id;
   const el = (nome) => secao.querySelector(`#offline-${nome}`);
@@ -77,10 +76,10 @@ export async function montarPainelOffline({ tour, dialogo }) {
     await situacao();
     baixar.focus();
   });
-  document.querySelector('#btn-ajuda').addEventListener('click', () => controle || situacao());
 
   vr = (await navigator.xr?.isSessionSupported?.('immersive-vr').catch(() => false)) ?? false;
   ficha = await baixado(id);
   // Mantém o player baixado na versão do site, para não quebrar quando a internet faltar.
   if (ficha && navigator.onLine) atualizarApp().catch(() => {});
+  return () => controle || situacao();
 }

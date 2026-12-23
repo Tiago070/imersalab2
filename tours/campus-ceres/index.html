@@ -46,6 +46,7 @@
           <div class="hero-tour__acoes">
             <a class="btn btn--grande js-iniciar" href="../../player/?tour=campus-ceres"><span data-icon="compass"></span>Iniciar o tour</a>
             <a class="btn btn--grande btn--sec js-iniciar" data-modo="audio" href="../../player/?tour=campus-ceres&amp;mode=audio"><span data-icon="headphones"></span>Com áudio-guia</a>
+            <a class="btn btn--grande btn--sec js-baixar" href="#baixar" hidden><span data-icon="download"></span>Baixar para usar sem internet</a>
           </div>
           <ul class="hero-tour__dados" id="dados-tour" aria-label="O tour em números">
             <li><b>88</b> ambientes em 360°</li>
@@ -96,6 +97,20 @@
             </li>
           </ul>
 
+          <section id="baixar" class="baixar" aria-labelledby="offline-titulo" hidden>
+            <span class="icone-bolha"><span data-icon="download"></span></span>
+            <div class="baixar__texto">
+              <h3 id="offline-titulo">Baixe para visitar sem internet</h3>
+              <p id="offline-texto" role="status">O tour fica guardado neste aparelho e abre mesmo sem sinal.</p>
+              <progress id="offline-barra" aria-label="Progresso do download" hidden></progress>
+            </div>
+            <div class="baixar__acoes">
+              <button type="button" class="btn" id="offline-baixar" hidden></button>
+              <button type="button" class="btn btn--sec" id="offline-cancelar" hidden>Cancelar</button>
+              <button type="button" class="btn btn--sec" id="offline-apagar" hidden>Apagar deste aparelho</button>
+            </div>
+          </section>
+
           <h3 class="subtitulo">Guia rápido</h3>
           <ol class="guia">
             <li class="surge">
@@ -114,7 +129,7 @@
             </li>
             <li class="surge">
               <span class="guia__num">3</span>
-              <div><b>Use o menu Ambientes</b><p>Busque um lugar pelo nome, filtre por área ou, na aba Roteiros, comece um percurso guiado. O botão "Nomes" mostra ou esconde os rótulos dos pontos.</p></div>
+              <div><b>Use o menu Ambientes</b><p>Busque um lugar pelo nome, filtre por área ou, na aba Roteiros, comece um percurso guiado. Para esconder os nomes dos pontos, abra "Pontos".</p></div>
             </li>
             <li class="surge">
               <span class="guia__num">4</span>

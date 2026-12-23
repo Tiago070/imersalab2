@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
+import { preencherModelo } from '../../src/shared/modelo-pagina.js';
 import { ok, abrirNavegador, gerarFotos, gerarWav, violacoes } from './apoio.mjs';
 
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.wav': 'audio/wav' };
@@ -64,6 +65,7 @@ const tour = {
 const site = servidor(4186, async (caminho) => {
   const resto = caminho.replace('/imersalab2/', '');
   if (resto === 'tours/museu/tour.json') return Buffer.from(JSON.stringify(tour));
+  if (resto === 'tours/museu/') return Buffer.from(preencherModelo(await readFile('dist/tours/modelo/index.html', 'utf8'), tour, '/imersalab2/'));
   return readFile(`dist/${resto}${resto === '' || resto.endsWith('/') ? 'index.html' : ''}`).catch(() => null);
 });
 const midia = servidor(4187, (caminho) => arquivos.get(caminho.slice(1)) ?? null);
@@ -80,9 +82,9 @@ try {
   arquivos.set('entrada/360.jpg', azul).set('sala/360.jpg', verde).set('entrada/capa.jpg', capa).set('sala/capa.jpg', capa);
   arquivos.set('entrada/voz.wav', gerarWav(2)).set('sala/sino.wav', gerarWav(2, 660));
   await Promise.all([site.ligar(), midia.ligar()]);
-  const abrirAjuda = async () => {
-    await page.click('#btn-ajuda');
-    await page.waitForSelector('#ajuda[open] #offline-texto:not(:empty)');
+  const abrirDownload = async () => {
+    await page.click('#btn-baixar');
+    await page.waitForSelector('#baixar[open] #offline-texto:not(:empty)');
   };
   const esperarTexto = (t) => page.waitForSelector(`#offline-texto:has-text("${t}")`);
   const registros = () => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length);
@@ -91,11 +93,11 @@ try {
   // ---------------------------------------------------------------- interromper e retomar
   await page.goto(`${SITE}player/?tour=museu`);
   await naCena('Entrada');
-  await abrirAjuda();
+  await abrirDownload();
   await esperarTexto('São cerca de');
   assert.equal(await registros(), 0, 'quem não baixa o tour não pode ganhar service worker');
   assert.equal(await page.getAttribute('#manifesto', 'href'), '/imersalab2/tours/museu/manifest.webmanifest');
-  assert.deepEqual(await violacoes(page), [], 'acessibilidade: ajuda com o download');
+  assert.deepEqual(await violacoes(page), [], 'acessibilidade: janela do download');
   midia.atraso = 6000; // folga para cancelar antes de a foto chegar, mesmo com o computador ocupado
   await page.click('text=Baixar este tour');
   await page.waitForSelector('#offline-barra:not([hidden])[max]');
@@ -158,7 +160,7 @@ try {
   arquivos.set('sala/360.jpg', azul); // foto trocada no mesmo endereço
   await page.goto(`${SITE}player/?tour=museu`);
   await naCena('Entrada principal');
-  await abrirAjuda();
+  await abrirDownload();
   await esperarTexto('O tour mudou desde o download');
   midia.pedidos.length = 0;
   await page.click('text=Atualizar o tour baixado');
@@ -173,10 +175,32 @@ try {
   assert.equal(await registros(), 0);
   ok('apagar não deixa nada no aparelho');
 
+  // ---------------------------------------------------------------- download pela página do tour
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${SITE}tours/museu/`);
+  midia.pedidos.length = 0;
+  await page.waitForTimeout(500);
+  assert.deepEqual(midia.pedidos.filter((p) => p.startsWith('HEAD')), [], 'o tamanho só é consultado quando o bloco aparece');
+  await page.click('.js-baixar');
+  await esperarTexto('São cerca de');
+  assert.deepEqual(await violacoes(page), [], 'acessibilidade: página do tour com o download');
+  await page.click('#offline-baixar');
+  await esperarTexto('Baixado em');
+  await Promise.all([site.desligar(), midia.desligar()]);
+  await page.goto(`${SITE}player/?tour=museu`);
+  await naCena('Entrada principal');
+  await Promise.all([site.ligar(), midia.ligar()]);
+  await page.goto(`${SITE}tours/museu/#baixar`);
+  await esperarTexto('Baixado em');
+  await page.click('#offline-apagar');
+  await esperarTexto('Baixe o tour');
+  assert.equal(await registros(), 0);
+  ok('a página do tour baixa, o tour abre sem internet, e dá para apagar por ela');
+
   assert.deepEqual(erros.filter((e) => !/WebGL|XR/.test(e)), [], 'erros de JavaScript');
   ok('sem erros de JavaScript');
 } catch (err) {
-  console.error(err);
+  console.error(err, await navegador?.contexts()[0]?.pages()[0]?.textContent('#offline-texto').catch(() => ''));
   process.exitCode = 1;
 } finally {
   await navegador?.close();

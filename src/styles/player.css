@@ -1122,15 +1122,7 @@ dialog *,
 }
 
 .offline {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--vidro-borda);
   color: #e5ecf7;
-}
-.offline h3 {
-  margin: 0 0 0.35rem;
-  color: #fff;
-  font-size: 1.05rem;
 }
 .offline p {
   margin: 0 0 0.6rem;
