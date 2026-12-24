@@ -2,6 +2,7 @@
  * Constrói e publica o servidor na Cloudflare.
  *   npm run painel:build      gera dist-painel/ (editor e administração), dist-publico/ (site) e o validador
  *   npm run painel:publicar   constrói, aplica as migrações do banco e publica (usa o login do wrangler)
+ *   node scripts/servidor.mjs enviar   só publica o que já foi construído (o GitHub Actions usa, com CLOUDFLARE_API_TOKEN)
  */
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -29,13 +30,13 @@ async function construir() {
 
 const comando = process.argv[2];
 if (comando === 'build') await construir();
-else if (comando === 'publicar') {
-  await construir();
+else if (comando === 'publicar' || comando === 'enviar') {
+  if (comando === 'publicar') await construir();
   // O banco muda antes do código: as migrações só acrescentam, então a versão no ar continua funcionando.
   wrangler(PAINEL, 'd1', 'migrations', 'apply', 'imersalab', '--remote');
   wrangler(PUBLICO, 'deploy');
   wrangler(PAINEL, 'deploy');
 } else {
-  console.error('Uso: node scripts/servidor.mjs build | publicar');
+  console.error('Uso: node scripts/servidor.mjs build | publicar | enviar');
   process.exit(1);
 }

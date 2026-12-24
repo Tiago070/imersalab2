@@ -21,15 +21,10 @@ const PERMITIDAS = [
   ['POST', /^pulls$/, ({ title, head, body }) => (exigir(RAMO.test(head)), { title, head, body, base: 'main' })],
 ];
 
-export async function ponteGithub({ req, env, url, pessoa, params }) {
-  if (!env.GITHUB_TOKEN) throw new Falha(503, 'O token do GitHub ainda não foi configurado no servidor.');
-  const regra = PERMITIDAS.find(([m, re]) => m === req.method && re.test(params.resto));
-  exigir(regra);
-  const corpo = regra[2] ? regra[2](await lerJson(req, 3 * 1024 * 1024)) : undefined;
-  const consulta = new URLSearchParams();
-  for (const k of ['ref', 'state', 'per_page']) if (url.searchParams.has(k)) consulta.set(k, url.searchParams.get(k));
-  const res = await fetch(`${env.GITHUB_API ?? 'https://api.github.com'}/repos/${env.REPO}/${params.resto}?${consulta}`, {
-    method: req.method,
+/** Um pedido à API do GitHub, dentro deste repositório, com o token do servidor. */
+export const chamarGithub = (env, caminho, { metodo = 'GET', corpo } = {}) =>
+  fetch(`${env.GITHUB_API ?? 'https://api.github.com'}/repos/${env.REPO}/${caminho}`, {
+    method: metodo,
     headers: {
       accept: 'application/vnd.github+json',
       authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -39,6 +34,15 @@ export async function ponteGithub({ req, env, url, pessoa, params }) {
     },
     body: corpo && JSON.stringify(corpo),
   });
+
+export async function ponteGithub({ req, env, url, pessoa, params }) {
+  if (!env.GITHUB_TOKEN) throw new Falha(503, 'O token do GitHub ainda não foi configurado no servidor.');
+  const regra = PERMITIDAS.find(([m, re]) => m === req.method && re.test(params.resto));
+  exigir(regra);
+  const corpo = regra[2] ? regra[2](await lerJson(req, 3 * 1024 * 1024)) : undefined;
+  const consulta = new URLSearchParams();
+  for (const k of ['ref', 'state', 'per_page']) if (url.searchParams.has(k)) consulta.set(k, url.searchParams.get(k));
+  const res = await chamarGithub(env, `${params.resto}?${consulta}`, { metodo: req.method, corpo });
   if (res.ok && corpo) await anotar(env, pessoa, `github:${req.method.toLowerCase()}`, corpo.branch ?? corpo.ref ?? corpo.head);
   return new Response(res.body, { status: res.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 }

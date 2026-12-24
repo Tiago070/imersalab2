@@ -26,6 +26,7 @@ const ACOES = {
   'termo:aceitar': 'Aceitou os termos',
   'conta:excluir': 'Excluiu a própria conta',
   'midia:enviar': 'Enviou arquivo',
+  'repositorio:retirar': 'Pediu para tirar do ar',
   'github:put': 'Gravou no GitHub',
   'github:post': 'Abriu no GitHub',
 };

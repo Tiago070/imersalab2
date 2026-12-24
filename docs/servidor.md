@@ -19,6 +19,7 @@ Os porquês estão nos ADRs [0014](adr/0014-painel-com-servidor-na-cloudflare.md
 | `limites.js` | Espaço, tours e IA por pessoa, e os prazos de guarda |
 | `ia.js` | Rascunho de textos com o Gemini, com a chave no servidor |
 | `github.js` | Ponte restrita para os tours que moram no repositório |
+| `repositorio.js` | Lista os tours do repositório e abre o PR que tira um deles do ar |
 | `midia.js` | Envio de fotos e sons, com o tipo conferido pelo conteúdo |
 | `migracoes/` | Estrutura do banco, em ordem |
 
@@ -79,7 +80,7 @@ Mudam em `vars`, no `painel.wrangler.jsonc`:
 | `LIMITE_TOURS` | 20 | Tours por pessoa |
 | `LIMITE_IA_DIA` | 60 | Cenas por pessoa e por dia com a IA |
 
-Eles não substituem o aviso de cobrança: em *Billing › Notifications*, na Cloudflare, ative o alerta de uso do R2.
+Eles não substituem o aviso de cobrança: em *Notifications*, na Cloudflare, crie um alerta de *Faturamento baseado em uso* para *R2 Storage*. O limite é em bytes (8 GB = 8000000000).
 
 ## Termos e privacidade
 
@@ -90,14 +91,22 @@ Todo dia, uma limpeza automática apaga o registro de ações com mais de 12 mes
 ## Se algo der errado
 
 1. **Conta suspeita:** bloqueie a pessoa em Administração › Pessoas. Vale no pedido seguinte.
-2. **Conteúdo indevido:** Administração › Tours › tirar do ar.
+2. **Conteúdo indevido:** Administração › Tours › Tirar do ar. Um tour feito no painel sai em até um minuto. Um publicado pelo GitHub sai quando você integra o PR que o painel abre e a publicação termina. O Campus Ceres não sai por ali, porque a página inicial depende dele.
 3. **Problema maior:** no Zero Trust, troque a política da aplicação para só o seu e-mail, ou apague o segredo `ACCESS_AUD`; sem ele, o painel não abre para ninguém.
 4. **Chave vazada:** revogue na origem (GitHub, Cloudflare ou AI Studio) e grave outra com `wrangler secret put`.
 5. **Vazamento de dados pessoais com risco relevante:** guarde o registro de ações e comunique a ANPD e as pessoas afetadas no prazo da Resolução CD/ANPD nº 15/2024 (3 dias úteis; confira se o prazo em dobro para agentes de pequeno porte se aplica).
 
 ## Publicar mudanças
 
-`npm run painel:publicar` constrói, aplica as migrações novas e publica. Uma migração nunca apaga nem renomeia coluna na mesma versão em que o código deixa de usá-la.
+Cada merge na `main` publica no GitHub Pages e nos dois Workers, depois que os testes passam. O andamento e os erros aparecem na aba *Actions* do GitHub, no trabalho `cloudflare`. Se ele falhar, a versão anterior continua no ar.
+
+Para ligar, uma vez só:
+
+1. Na Cloudflare, crie um token de API com *Workers Scripts › Edit* e *D1 › Edit*, só na sua conta.
+2. No GitHub, em *Settings › Environments*, crie o ambiente `cloudflare`, aceite publicações só da `main` e grave nele o segredo `CLOUDFLARE_API_TOKEN`.
+3. Em *Settings › Secrets and variables › Actions › Variables*, crie a variável do repositório `CLOUDFLARE_ACCOUNT_ID` com o Account ID. Sem ela, o trabalho `cloudflare` não roda. Apagar a variável desliga a publicação automática.
+
+À mão, no computador, `npm run painel:publicar` faz o mesmo: constrói, aplica as migrações novas e publica. Uma migração nunca apaga nem renomeia coluna na mesma versão em que o código deixa de usá-la.
 
 ## Testar
 

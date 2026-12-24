@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import BotaoTema from '../editor/BotaoTema.svelte';
   import Tours from './Tours.svelte';
+  import Repositorio from './Repositorio.svelte';
   import Pessoas from './Pessoas.svelte';
   import Registro from './Registro.svelte';
   import { CONTA, SAIR, sessao, pedir } from '../shared/painel.js';
@@ -16,12 +17,13 @@
   let aba = $state(ABAS.some((a) => a.id === location.hash.slice(1)) ? location.hash.slice(1) : 'tours');
   let tours = $state.raw(null);
   let pessoas = $state.raw(null);
+  let repositorio = $state.raw(null);
   let erro = $state('');
   let aviso = $state('');
   const aprovar = $derived((tours ?? []).filter((t) => t.pendente).length);
 
   async function atualizar() {
-    [tours, pessoas] = await Promise.all([pedir('/api/tours'), pedir('/api/pessoas')]);
+    [tours, pessoas, repositorio] = await Promise.all([pedir('/api/tours'), pedir('/api/pessoas'), pedir('/api/repositorio')]);
   }
   /** Faz uma ação, atualiza as listas e conta o resultado. */
   async function fazer(fn, texto = '') {
@@ -75,6 +77,7 @@
       {#if !erro}<p>Carregando…</p>{/if}
     {:else if aba === 'tours'}
       <Tours {tours} {pessoas} {fazer} />
+      <Repositorio {repositorio} {fazer} />
     {:else if aba === 'pessoas'}
       <Pessoas {pessoas} {fazer} />
     {:else}
