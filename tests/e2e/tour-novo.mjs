@@ -35,8 +35,8 @@ try {
   const page = await ctx.newPage();
   page.setDefaultTimeout(20000);
   const erros = [];
-  ctx.on('page', (p) => p.on('pageerror', (e) => erros.push(e.message)));
-  page.on('pageerror', (e) => erros.push(e.message));
+  ctx.on('page', (p) => p.on('pageerror', (e) => erros.push(e.stack)));
+  page.on('pageerror', (e) => erros.push(e.stack));
   page.on('dialog', (d) => d.accept());
   const tela = (p, nome) => (TELAS ? p.screenshot({ path: join(TELAS, `${nome}.png`) }) : null);
   const semViolacoes = async (p, onde) => assert.deepEqual(await violacoes(p), [], `acessibilidade: ${onde}`);
